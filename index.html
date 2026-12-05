@@ -85,6 +85,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .bagb em:empty{display:none}
 #mbtns{align-items:center}
 #bagBtn{position:absolute;right:calc(5.6em + env(safe-area-inset-right,0px));top:.8em;z-index:5}
+#uinfo{position:absolute;left:50%;top:.5em;transform:translateX(-50%);z-index:7;width:min(30em,46%);background:#1a0f08f2;color:#f4e6c4;padding:.5em .7em .6em;font-size:.82em;line-height:1.45;pointer-events:auto}
+#uinfo.hide{display:none}#uinfo .uh{display:flex;align-items:baseline;gap:.5em;border-bottom:2px solid #5a3a18;padding-bottom:.25em;margin-bottom:.3em}
+#uinfo .uh b{font-size:1.2em;color:#ffd54a}#uinfo.e .uh b{color:#ff9a8a}#uinfo .uh span{color:#c8a878;flex:1}#uinfo .ux{color:#c8a878;padding:0 .3em;cursor:pointer}
+#uinfo p{margin:.12em 0}#uinfo i{font-style:normal;color:#c8a878}#uinfo .hpb{height:.55em;background:#000;margin:.15em 0 .3em;box-shadow:0 0 0 2px #0c0810}#uinfo .hpb b{display:block;height:100%;background:#4caf50}#uinfo.e .hpb b{background:#d9534f}
+#uinfo .g{color:#8fe07a}#uinfo .bd{color:#ff8a7a}#uinfo .k{color:#9ad8ff}
 #pred{position:absolute;left:3%;right:3%;bottom:calc(100% + 1.5em);z-index:3;background:#1a0f08ee;color:#f4e6c4;display:flex;flex-direction:column;max-height:16em}
 #pred .pr-h{display:flex;align-items:center;gap:.8em;min-height:3.4em;padding:.2em .8em;cursor:pointer;white-space:nowrap;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #pred .pr-h .tg{margin-left:auto;flex:none;font-style:normal;color:#ffd54a;width:2.8em;height:2.6em;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #5a3a18;background:#2a1a0e}
@@ -262,6 +267,10 @@ clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);b
 .pin{position:relative;display:block;flex:1;min-width:0;height:1.7em;overflow:hidden;background:#2a1a0e;box-shadow:inset 0 0 0 2px #5a3a18;cursor:text}
 .pin:focus-within{box-shadow:inset 0 0 0 2px #ffd54a}
 .pin input{position:absolute;left:0;top:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;font:inherit;font-size:2em;line-height:1;color:#efe0c0;caret-color:#ffd54a;background:transparent;border:0;outline:0;padding:0 .5em;margin:0;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;touch-action:manipulation;-webkit-user-select:text;user-select:text}
+#kbx{position:fixed;left:0;right:0;top:0;z-index:99999;display:none;touch-action:manipulation;padding:8px;padding-top:max(8px,env(safe-area-inset-top));background:#0b0810e8}
+#kbx.on{display:block}#kbx .kbw{display:flex;gap:8px;align-items:center;background:#1a0f08;padding:8px;box-shadow:inset 0 0 0 2px #ffd54a}
+#kbx input{flex:1;min-width:0;font:inherit;font-size:16px;line-height:1.4;color:#efe0c0;caret-color:#ffd54a;background:#2a1a0e;border:0;outline:0;padding:8px 10px;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:inset 0 0 0 2px #5a3a18;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+#kbx input::placeholder{color:#8a6a48}#kbx button{font-size:16px;padding:6px 12px;flex:none}
 .pin input::placeholder{color:#8a6a48;opacity:1}
 .pxb{font:inherit;color:#ffe9b0;background:#4a2c16;border:0;border-radius:0;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #c9962e,inset -3px -3px 0 #2a1608;padding:0 .5em;height:1.7em;min-width:1.7em;cursor:pointer;-webkit-appearance:none;appearance:none}
 .pxb:active{box-shadow:0 0 0 2px #000,inset 0 0 0 2px #c9962e,inset 3px 3px 0 #2a1608}
@@ -289,7 +298,7 @@ clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);b
 <div id="game">
   <div id="stage"></div>
   <div id="bui" class="hidden">
-    <div id="hud" class="px"></div>
+    <div id="hud" class="px"></div><div id="uinfo" class="px hide"></div>
     <button id="bookBtn" class="bagb" data-ic="book" data-a="book" aria-label="魔书"></button>
     <button id="bagBtn" class="bagb" data-ic="bag" data-a="coll" aria-label="背包"><em></em></button>
     <button id="fleeBtn" class="bagb" data-ic="flag" data-a="flee" aria-label="撤退"></button>
@@ -1235,8 +1244,8 @@ function finalDeath(){const md=getMeta();md.ec=0;md.up={};md.nx=[];md.et=[];md.m
 let ROT=false,GW=0,GH=0;const bubEls=new Map();
 const FS=()=>parseFloat($('game').style.fontSize)||12;
 const toLocal=(cx,cy)=>ROT?[cy,innerWidth-cx]:[cx,cy];
-function fit(){const W=innerWidth,H=innerHeight,g=$('game');ROT=H>W;GW=ROT?H:W;GH=ROT?W:H;g.style.width=GW+'px';g.style.height=GH+'px';
-g.style.transform=ROT?'rotate(90deg) translateY(-100%)':'none';g.style.fontSize=(GH>=1000&&GW>=1750?24:GH>=640&&GW>=1150?18:12)+'px';V.resize();if(UI.mode=='battle'&&B)renderBubbles()}
+function fit(){if(UI.kbLock&&GW){kbReset();return}const W=innerWidth,H=innerHeight,g=$('game');ROT=H>W;GW=ROT?H:W;GH=ROT?W:H;g.style.width=GW+'px';g.style.height=GH+'px';
+g.style.transform=ROT?'rotate(90deg) translateY(-100%)':'none';g.style.fontSize=(GH>=1000&&GW>=1750?24:GH>=640&&GW>=1150?18:12)+'px';V.resize();if(UI.mode=='battle'&&B)renderBubbles();document.querySelectorAll('#game .pin input').forEach(i=>i.readOnly=ROT)}
 /* 像素素材 */
 const hexRGB=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const ORB={};function orbURL(hex){if(ORB[hex])return ORB[hex];const N=24,cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d'),[r,g,b]=hexRGB(hex),im=x.createImageData(N,N);
@@ -1488,10 +1497,11 @@ function afterReward(){G.pend=null;save();showMap(false);if(G.boss&&G.map.nodes[
 function resultUI(title,msg){ovl(`<div class="ph">${title}</div><div class="pb" style="text-align:center">${msg}</div><div class="pf"><button class="btn" data-a="leave">离开</button></div>`,1)}
 function chestUI(){const n=G.map.nodes[G.cur];if(!n.res){const r=Math.random();if(r<.55){const g=30+10*G.m;G.gold+=g;n.res=`金币 +${g}`}else if(r<.85){const mi=newMat(dropCap('elite'));if(mi!=null){gain(mi);n.res=`获得材料「${MAT[mi].n}」`}else{G.gold+=40;n.res='金币 +40'}}else{const k=pick(['pot','heal','ref']);G.items[k]++;n.res=`获得「${ITEMS[k][0]}」`}save()}
 resultUI('宝箱',`<p class="big">${n.res}</p>`)}
-function eventUI(){const n=G.map.nodes[G.cur];if(n.npcE===undefined)n.npcE=Math.random()<.35?pick(NPCK):null;if(n.npcE&&!n.res)return npcGo(n,n.npcE,1);if(n.ev==null)n.ev=R(EVENTS.length);const e=EVENTS[n.ev];if(n.res)return resultUI(e[0],`<p>${n.res}</p>`);
+function eventUI(){const n=G.map.nodes[G.cur];if(n.npcE===undefined)n.npcE=Math.random()<.35?pick(NPCK):null;if(n.npcE&&!n.res)return npcGo(n,n.npcE,1);if(n.bk&&!n.res)return evFight(n,n.bk);if(n.ev==null)n.ev=R(EVENTS.length);const e=EVENTS[n.ev];if(n.res)return resultUI(e[0],`<p>${n.res}</p>`);
 ovl(`<div class="ph">奇遇 · ${e[0]}</div><div class="pb"><p>${e[1]}</p><div class="ch">${e[2].map((c,j)=>`<div class="chc" data-a="evc" data-i="${j}"><b>${c[0]}</b></div>`).join('')}</div></div>`,1)}
 function eventPick(j){const n=G.map.nodes[G.cur],c=EVENTS[n.ev][2][j];if(c[1]=='g'&&G.gold<-c[2])return tip('金币不足');if(c[1]=='c'&&G.core<=-c[2])return tip('核心不足');
 if(c[1]=='g')G.gold+=c[2];if(c[1]=='c')G.core+=c[2];let msg='你离开了。';const cap=dropCap('elite');
+if(c[4]!==undefined){if(c[3]=='fight'||c[3]=='elite'){tip(c[4]);return evFight(n,c[3])}const r=c[3]=='none'?[]:evEff(c[3],n);msg=c[4]+(r.length?'<br><b>'+r.join('，')+'</b>':'');n.res=msg;save();mapHUD();return resultUI(EVENTS[n.ev][0],`<p>${msg}</p>`)}
 switch(c[3]){case 'mat':{const mi=newMat(cap);if(mi!=null){gain(mi);msg=`旅人送你一件「${MAT[mi].n}」。`}else{G.gold+=30;msg='旅人塞给你 30 金。'}break}
 case 'wish':if(Math.random()<.5){G.coreMax+=5;G.core+=5;msg='愿望成真：核心上限 +5。'}else msg='井里只传来回声。';break;
 case 'mat2':{const a=[newMat(cap)].filter(x=>x!=null);a.forEach(gain);const b=newMat(cap);if(b!=null){gain(b);a.push(b)}msg=a.length?'获得：'+a.map(i=>MAT[i].n).join('、'):'货物都是你已有的，商人退给你 35 金。';if(!a.length)G.gold+=35;break}
@@ -1514,7 +1524,7 @@ function bucketTap(){if(UI.mode!='map'||$('ovl').className=='on')return;if(!G.bo
 if(left)return ovl(`<div class="ph">取下一卷</div><div class="pb">本卷还有 ${left} 个点位未探索，离开后将作废。确定前往第 ${G.m+1} 卷吗？</div><div class="pf"><button class="btn g" data-a="x">再看看</button><button class="btn" data-a="nextok">前往</button></div>`,1);nextMap()}
 function nextMap(){closeOvl();UI.lock=1;V.mapNext(()=>{G.m++;G.map=genMap(G.m);G.boss=0;G.bless=null;recordBest();UI.lock=0;mapHUD();save();setTimeout(()=>banner(`第 ${G.m} 卷`,'敌人又强了一些'),300);setTimeout(()=>{if(UI.mode=='map')storyVol()},1700)})}
 function defeat(){UI.lock=1;if(B)etSync([...B.P,...B.bench]);recordBest();const m=G.m,k=G.kills;clearRun();B=null;
-const g=G;talk([L_('me','d',pick(STORY.lose))]).then(()=>settleUI(g))}
+const g=G;talk([L_('me','n',pick(STORY.lose))]).then(()=>settleUI(g))}
 
 /* 战斗界面 */
 function enterBattle(resume){closeOvl();setMode('battle');V.reset();V.setScene(B.sc);UI.sel=0;UI.lock=0;bubEls.forEach(e=>e.remove());bubEls.clear();setPaper(false,true);
@@ -1547,8 +1557,26 @@ renderPred();pp.querySelector('.ft').innerHTML=`<span class="pv"></span>`+
 function renderHUD(){if(!B)return;bagBadge();const sy=(B.syP||[]).map(s=>s.n);$('hud').innerHTML=`<div class="t">第${G.m}卷 · ${NTN[B.kind][1]} · 第${B.t}回合${B.kind=='trial'?'/4':''}</div><div class="sc">场景：${SC[B.sc].n}</div><div class="ecl"><span><i class="eico"></i>${B.en}/${B.mx}<i class="bar e"><b style="width:${Math.min(1,B.en/Math.max(1,B.mx))*100}%"></b></i></span><span><i class="hico">♥</i>${Math.max(0,G.core)}/${G.coreMax}<i class="bar"><b style="width:${Math.max(0,G.core)/G.coreMax*100}%"></b></i></span></div>${sy.length?`<div class="sy">共鸣：${sy.join('·')}</div>`:''}`;
 $('endBtn').disabled=!!UI.lock;$('box').innerHTML=`<span>符咒盒</span><span>${UI.open?'收起':'展开'}</span>`;$('box').classList.toggle('open',UI.open);
 $('bench').innerHTML=(B.bench.length?'<div class="bh">阵外 · 点击花 1 能量上阵</div>':'')+B.bench.map(u=>`<div class="bc" data-a="deploy" data-i="${u.id}">↑${u.n} ♥${Math.round(u.hp)}/${u.mh}</div>`).join('')}
-function render(){if(UI.mode!='battle'||!B)return;renderHUD();renderBubbles();renderPaper();V.sync()}
-function setPaper(o,instant){UI.open=o;const p=$('paper');p.classList.remove('burn','fusing');
+function render(){if(UI.mode!='battle'||!B)return;renderHUD();renderBubbles();renderPaper();V.sync();uiRender()}
+/* 单位详情（单击单位，屏幕上方） */
+const uFind=id=>B&&[...B.P,...B.E,...(B.bench||[])].find(u=>u.id==id);
+function uiShow(id){UI.ui=id;UI.uiH='';uiRender();V.relab&&V.relab()}
+function uiHide(){if(!UI.ui)return;UI.ui=0;UI.uiH='';const d=$('uinfo');if(d)d.className='px hide';V.relab&&V.relab()}
+function uiHTML(u){const p=u.side=='p',r=RA[u.race],S=u.sk&&SKL[u.sk.i],pos=u.pos==null?'':u.pos<3?'前排':'后排';
+const st=[u.tc&&'嘲讽',u.sh>0&&`护盾 ${Math.round(u.sh)}`,u.bl>0&&`致盲 ${u.bl}`,u.cs>0&&`诅咒 ${u.cs}`,u.po>0&&`中毒 ${u.po}`,u.sn>0&&`眩晕 ${u.sn}`,u.ab>0&&`振奋 ${u.ab}`].filter(Boolean);
+const bon=[u.rxn&&'反应·'+u.rxn,u.scn&&'场景·「'+u.scn+'」',...(u.bnd||[]).map(b=>'羁绊·'+b),...(u.sps||[]).map(s=>'特技·'+s)].filter(Boolean);
+return `<div class="uh"><b>${u.n}</b><span>${p?'我方':'敌方'}${pos?' · '+pos:''} · ${TY[u.ty]}${u.et?' · 永恒':''}</span><a class="ux" data-a="uiX">×</a></div>
+<p>♥ ${Math.max(0,Math.round(u.hp))}/${u.mh}　⚔ ${eAtk(u).toFixed(0)}　⛨ ${eDef(u).toFixed(0)}</p><div class="hpb"><b style="width:${Math.max(0,Math.min(1,u.hp/u.mh))*100}%"></b></div>
+<p><i>种族</i> ${u.race}${r?' '+tgs(r.t)+' · '+TRD[r.p]:''}</p>
+<p><i>职业</i> ${u.ro?u.ro.n:'无职业'}　<i>属性</i> ${u.el?u.el.n+(u.se?'+'+GB[u.se.g]:''):'无'}</p>
+<p><i>技能</i> ${S?`<span class="k">${S.n}</span> 威力×${u.sk.pw.toFixed(2)}：${skDesc(S)}`:'普通攻击'}</p>
+${u.bsp?`<p><i>特技</i> <span class="k">${BSK[u.bsp].n}</span> 充能 ${Math.min(100,Math.round(u.chg||0))}%：${skDesc(BSK[u.bsp])}</p>`:''}
+${st.length?`<p><i>状态</i> ${st.join('　')}</p>`:''}${bon.length?`<p><i>加成</i> ${bon.join('　')}</p>`:''}${p?'<p class="dim" style="font-size:.85em;margin-top:.3em">双击撤回（1 能量）· 长按拖动换位</p>':''}`}
+function uiRender(){const d=$('uinfo');if(!d)return;if(!UI.ui)return;const u=UI.mode=='battle'&&uFind(UI.ui);if(!u||u.hp<=0&&!B.P.concat(B.E).includes(u)){uiHide();return}
+const h=uiHTML(u);if(h!=UI.uiH){UI.uiH=h;d.innerHTML=h}const c='px'+(u.side=='p'?'':' e');if(d.className!=c)d.className=c}
+setInterval(()=>{if(UI.ui)uiRender()},250);
+document.addEventListener('pointerdown',e=>{if(UI.ui&&e.target.closest&&!e.target.closest('#uinfo,#stage'))uiHide()},true);
+function setPaper(o,instant){UI.open=o;if(o)uiHide();const p=$('paper');p.classList.remove('burn','fusing');
 if(instant){p.style.transition='none';p.classList.remove('draw');p.classList.toggle('hide',!o);void p.offsetWidth;p.style.transition=''}
 else if(o){if(p.classList.contains('hide')){p.classList.remove('draw');void p.offsetWidth;p.classList.remove('hide');p.classList.add('draw');const b=$('box');b.classList.remove('jolt');void b.offsetWidth;b.classList.add('jolt')}}
 else{p.classList.remove('draw');p.classList.add('hide')}
@@ -1620,7 +1648,7 @@ const GRS=['极弱','弱','·','强','极强'];
 const gchip=(n,g)=>`<span class="gk g${g}">${n}<i>${GRS[g]}</i></span>`;
 UI.bs=UI.bs||{aff:0,rxn:0,ek:0,ck:0};UI.bq='';
 /* 像素组件：输入框（字号放大再缩回，手机聚焦时不会自动放大页面）、可搜索下拉框 */
-const pin=(id,ph,v)=>`<label class="pin"><input id="${id}" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${ph}" value="${(v||'').replace(/"/g,'')}"></label><button class="pxb clr${v?'':' hid'}" data-a="pinClr" data-i="${id}">×</button>`;
+const pin=(id,ph,v)=>`<label class="pin"><input id="${id}" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${ph}"${ROT?' readonly':''} value="${(v||'').replace(/"/g,'')}"></label><button class="pxb clr${v?'':' hid'}" data-a="pinClr" data-i="${id}">×</button>`;
 const DDL={};
 const selBox=(k,L)=>{DDL[k]=L;return `<div class="bsel">选择：<button class="dd" data-a="ddOpen" data-i="${k}"><span>${L[UI.bs[k]]}</span><i>▼</i></button><button class="pxb" data-a="ddStep" data-i="${k}:-1">◄</button><button class="pxb" data-a="ddStep" data-i="${k}:1">►</button></div>`};
 function ddOpen(k){ddClose();const L=DDL[k],d=document.createElement('div');d.id='ddp';d.dataset.k=k;
@@ -1685,14 +1713,14 @@ function renderBook(){const bk=bodyState().tier>0||bodyState().lost.length>0;if(
 const pg=$('book').querySelector('.pg');ddClose();pg.innerHTML=`<div class="bq">${pin('bkq','搜索本页（名称、标签、效果）',UI.bq)}<span id="bkc"></span></div><div class="bc">`+bookHTML(UI.bk)+'</div>';pg.scrollTop=0;bookFilter()}
 
 /* 事件 */
-const ACT={
+const ACT={uiX(){uiHide()},
 book(){$('book').classList.add('on');renderBook()},tab(i){UI.bk=i;UI.bq='';renderBook()},
-pinClr(i){const q=$(i);if(!q)return;q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));q.focus()},
+pinClr(i){const q=$(i);if(!q)return;q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));if(!ROT)q.focus();else if(KB.t==i){$('kbi').value='';$('kbi').focus()}},
 ddOpen(k){ddOpen(k)},ddClose(){ddClose()},ddPick(i){const d=$('ddp');if(!d)return;const k=d.dataset.k;ddClose();ddSet(k,+i)},
 ddStep(v){const [k,s]=v.split(':'),n=DDL[k].length;ddSet(k,(UI.bs[k]+ +s+n)%n)},close(){ddClose();$('book').classList.remove('on')},
 newgame(){newGame()},newok(){newGame(1)},cont(){contGame()},x(){closeOvl()},
 tomenu(){save();showMenu()},tomenu2(){UI.lock=0;showMenu()},
-enter(i){enterNode(+i)},leave(){leaveNode()},nextok(){nextMap()},coll(){collUI()},flee(){if(UI.lock||!B)return;ask([L_('me','d','形势不妙……要撤退吗？'),L_(null,'n','撤退不算失败：核心回到进入战斗前，这个点位可以再来；但手里的材料和保存的伙伴都会离开。')],['撤退','继续战斗']).then(c=>{if(c!==0||!B)return;etSync([...B.P,...B.bench]);G.core=B.core0;B=null;V.clear();save();showMap(false);banner('撤退','点位保留，可以再次挑战')})},bagT(i){UI.bagT=i;collUI();const pb=document.querySelector('#ovl .pb');if(pb)pb.scrollTop=0},
+enter(i){enterNode(+i)},leave(){leaveNode()},nextok(){nextMap()},coll(){collUI()},flee(){if(UI.lock||!B)return;ask([L_('me','n','不划算。撤吗？'),L_(null,'n','撤退不算失败：核心回到进入战斗前，这个点位可以再来；但手里的材料和保存的伙伴都会离开。')],['撤退','继续战斗']).then(c=>{if(c!==0||!B)return;etSync([...B.P,...B.bench]);G.core=B.core0;B=null;V.clear();save();showMap(false);banner('撤退','点位保留，可以再次挑战')})},bagT(i){UI.bagT=i;collUI();const pb=document.querySelector('#ovl .pb');if(pb)pb.scrollTop=0},
 healA(){G.core=Math.min(G.coreMax,G.core+Math.round(G.coreMax*.4*(1+.1*PU('spring'))));tip('核心回复');leaveNode()},healB(){G.coreMax+=6;G.core=Math.min(G.coreMax,G.core+6);tip('核心上限 +6');leaveNode()},
 useHeal(){if(G.items.heal<1||UI.mode=='battle')return;G.items.heal--;G.core=Math.min(G.coreMax,G.core+20);mapHUD();save();tip('核心回复 20');if($('ovl').className=='on'&&UI.bagT)reOvl(collUI)},
 buy(i){const mi=+i,p=priceOf(MAT[mi].s0),n=G.map.nodes[G.cur];if(G.gold<p)return tip('金币不足');G.gold-=p;gain(mi);n.stock=n.stock.filter(x=>x!=mi);save();tip(`获得 ${MAT[mi].n}${MAT[mi].s0>G.lv?'（暂存）':''}`);reOvl(shopUI)},
@@ -1724,7 +1752,20 @@ document.addEventListener('touchend',()=>{if(!TS)return;const el=TS.el;let vx=TS
 document.addEventListener('click',e=>{if(TSmoved&&e.target.closest('.pb,.pg')){e.stopPropagation();e.preventDefault();TSmoved=0}},true);
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(()=>{UI.kbLock=0;fit()},200));
+/* —— 软键盘：输入时锁定布局、复位滚动；竖屏用正向输入条 —— */
+function kbReset(){if(scrollX||scrollY)scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;const vv=window.visualViewport,k=$('kbx');if(k&&vv)k.style.top=Math.max(0,vv.offsetTop)+'px'}
+const KB={t:null,tm:0};
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.tagName=='INPUT'&&!t.readOnly){clearTimeout(KB.tm);UI.kbLock=1;kbReset();setTimeout(kbReset,250)}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t&&t.tagName=='INPUT'){clearTimeout(KB.tm);KB.tm=setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName=='INPUT'&&!a.readOnly)return;UI.kbLock=0;kbReset();fit();if(t.id=='kbi')kbClose()},300)}});
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>{if(UI.kbLock)kbReset()});visualViewport.addEventListener('scroll',()=>{if(UI.kbLock)kbReset()})}
+function kbOpen(src){let k=$('kbx');if(!k){k=document.createElement('div');k.id='kbx';k.innerHTML='<div class="kbw px"><input id="kbi" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="pxb" data-k="clr">×</button><button class="pxb" data-k="ok">完成</button></div>';document.body.appendChild(k);
+ const i=k.querySelector('#kbi');i.addEventListener('input',()=>{const t=$(KB.t);if(!t)return;t.value=i.value;t.dispatchEvent(new Event('input',{bubbles:true}))});
+ i.addEventListener('keydown',e=>{if(e.key!='Enter')return;e.preventDefault();const t=$(KB.t);if(t)t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));i.blur()});
+ k.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;e.preventDefault();if(b.dataset.k=='clr'){i.value='';i.dispatchEvent(new Event('input'))}else i.blur()})}
+ KB.t=src.id;const i=$('kbi');i.placeholder=src.placeholder||'搜索…';i.value=src.value;k.className='on';kbReset();i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(e){}}
+function kbClose(){const k=$('kbx');if(k)k.className='';KB.t=null}
+document.addEventListener('click',e=>{const t=e.target;if(ROT&&t&&t.matches&&t.matches('#game .pin input')){e.preventDefault();kbOpen(t)}},true);
 $('paper').style.setProperty('--ptex',paperTex());$('paper').style.setProperty('--pts','96px');
 
 (()=>{const P_=['...yyk','..yyk.','.yyk..','yyyyyk','..yyk.','.yyk..','yyk...','yk....','k.....'],cv=document.createElement('canvas');cv.width=6;cv.height=9;const x=cv.getContext('2d');
@@ -1791,6 +1832,69 @@ function hairFront(c,style){el(FX,FY-9,14,9.5,c,{lit:-.1});const hl=shade(c,1.45
 function bust(robe,trim,o){o=o||{};poly([[FX-11,FY+17],[FX+11,FY+17],[FX+28,FY+28],[FX+34,H],[FX-34,H],[FX-28,FY+28]],robe);if(trim){ln(FX-8,FY+18,FX,FY+30,trim);ln(FX+8,FY+18,FX,FY+30,trim);ln(FX-9,FY+18,FX-1,FY+31,trim);ln(FX+9,FY+18,FX+1,FY+31,trim)}
  if(o.inner)poly([[FX-7,FY+18],[FX+7,FY+18],[FX,FY+30]],o.inner);if(o.pad)[-1,1].forEach(s=>el(FX+s*25,FY+27,8,5,o.pad))}
 const BG=key.slice(0,4)=='boss'?+key.slice(4):-1;
+function genP(S){const SK=S.sk||'#e8c4a0',HC=S.hc||'#2a2228',RB=S.rb||'#3a3040',HT=S.ht||'#2a2228',fx=S.fx||[],has=k=>fx.includes(k);
+ if(S.hb)hairBack(HC,S.hb);
+ if(S.hat=='hood'||S.hat=='exe'){el(FX,FY-4,19,21,HT);poly([[FX-4,FY-24],[FX,FY-31],[FX+5,FY-24]],HT)}
+ if(S.hat=='veil')poly([[FX-17,FY-13],[FX+17,FY-13],[FX+23,FY+26],[FX-23,FY+26]],HT);
+ bust(RB,S.tr||null,{inner:S.inn||shade(RB,.55)});
+ faceShape(SK,{w:S.w||12});
+ if(S.ear&&!['hood','exe','helm','veil'].includes(S.hat))ear(SK,S.ear=='pt');
+ if(has('gills'))[-1,1].forEach(s=>{for(let i=0;i<3;i++)ln(FX+s*9,FY+4+i*2,FX+s*12,FY+3+i*2,shade(SK,.62))});
+ if(has('freck'))[[-7,4],[-5,5],[6,4],[8,5],[-8,6],[7,6]].forEach(([a,b])=>put(FX+a,FY+b,shade(SK,.75)));
+ if(has('beard'))poly([[FX-11,FY+3],[FX+11,FY+3],[FX+8,FY+18],[FX,FY+25],[FX-8,FY+18]],S.bc||HC);
+ if(has('tent'))for(let i=0;i<6;i++){const x=FX-7+i*2.8;let px=x,py=FY+9;for(let j=1;j<=14;j++){const nx=x+Math.sin(j*.6+i)*2,ny=FY+9+j*1.4;ln(px,py,nx,ny,i%2?'#4a7a6a':'#35645a');px=nx;py=ny}}
+ if(S.hs)hairFront(HC,S.hs);
+ switch(S.hat){
+  case 'hood':el(FX,FY-15,15,6,shade(HT,.6),{flat:1});break;
+  case 'exe':el(FX,FY-2,13,15,HT);break;
+  case 'top':rect(FX-12,FY-27,24,14,HT);rect(FX-17,FY-14,34,3,HT);rect(FX-12,FY-17,24,2,S.hb2||'#7a2a2a');break;
+  case 'wide':rect(FX-25,FY-14,50,4,HT);poly([[FX-13,FY-14],[FX+13,FY-14],[FX+10,FY-27],[FX-10,FY-27]],HT);rect(FX-13,FY-17,26,2,S.hb2||shade(HT,1.5));break;
+  case 'witch':rect(FX-25,FY-14,50,4,HT);poly([[FX-13,FY-14],[FX+13,FY-14],[FX+6,FY-30],[FX+15,FY-42]],HT);rect(FX-13,FY-17,26,2,S.hb2||'#7a2a5a');break;
+  case 'cap':el(FX,FY-14,14,6,HT);rect(FX-4,FY-12,22,3,shade(HT,.7));break;
+  case 'veil':rect(FX-15,FY-15,30,3,shade(HT,.7));break;
+  case 'turban':el(FX,FY-12,16,9,HT);for(let x=FX-15;x<FX+16;x+=4)ln(x,FY-6,x+2,FY-18,shade(HT,.75));el(FX,FY-17,2,2,S.gem||'#ff4a5a',{flat:1});break;
+  case 'crown':for(let i=0;i<5;i++)poly([[FX-12+i*6,FY-13],[FX-8+i*6,FY-13],[FX-10+i*6,FY-21]],GOLD);rect(FX-12,FY-14,24,3,GOLD);break;
+  case 'horns':[-1,1].forEach(s=>poly([[FX+s*7,FY-14],[FX+s*13,FY-12],[FX+s*20,FY-30]],HT));break;
+  case 'antler':[-1,1].forEach(s=>{ln(FX+s*6,FY-15,FX+s*14,FY-32,HT);ln(FX+s*11,FY-26,FX+s*20,FY-28,HT);ln(FX+s*9,FY-21,FX+s*4,FY-29,HT)});break;
+  case 'band':rect(FX-14,FY-13,28,4,HT);poly([[FX+12,FY-12],[FX+21,FY-8],[FX+17,FY-3]],HT);break;
+  case 'circ':ln(FX-13,FY-11,FX+13,FY-11,GOLD);el(FX,FY-11,1.6,1.6,S.gem||'#7fffd0',{flat:1});glow(FX,FY-11,4,S.gem||'#7fffd0');break;
+  case 'helm':el(FX,FY-3,15,17,HT);rect(FX-11,FY-1,22,3,'#0a0808');ln(FX,FY+3,FX,FY+12,shade(HT,.6));for(let i=0;i<5;i++)put(FX-6+i*3,FY+8,shade(HT,.5));break;
+  case 'ant':[-1,1].forEach(s=>{ln(FX+s*4,FY-14,FX+s*12,FY-30,HT);ln(FX+s*12,FY-30,FX+s*18,FY-31,HT);el(FX+s*18,FY-31,2.4,2,HT)});break;
+ }
+ const pr=S.prop;
+ if(pr=='lantern'){ln(FX+26,FY+22,FX+26,FY+28,'#5a4a3a');rect(FX+22,FY+28,9,11,'#3a2a1a');rect(FX+24,FY+30,5,7,'#ffd070');glow(FX+26,FY+33,10,S.gl||'#ffb050')}
+ else if(pr=='staff'){ln(FX-26,FY+60,FX-20,FY-12,'#6a4a2a');ln(FX-25,FY+60,FX-19,FY-12,'#4a3018');el(FX-19,FY-14,2.5,2.5,S.gl||'#9ad8ff',{flat:1});glow(FX-19,FY-14,5,S.gl||'#9ad8ff')}
+ else if(pr=='book'){rect(FX-24,FY+32,17,13,'#5a1a1a');rect(FX-23,FY+33,15,2,'#e8d8b0');put(FX-16,FY+38,GOLD)}
+ else if(pr=='knife'){ln(FX+20,FY+44,FX+30,FY+22,'#d0d0d8');ln(FX+21,FY+44,FX+31,FY+22,'#9a9aa8');ln(FX+18,FY+48,FX+21,FY+42,'#5a3a2a')}
+ else if(pr=='candle'){rect(FX-26,FY+30,4,12,'#e8e0c8');put(FX-25,FY+28,'#ffd070');glow(FX-25,FY+28,6,'#ffb050')}
+ else if(pr=='skull'){el(FX+24,FY+36,6,5,'#e8e0c8');rect(FX+21,FY+39,6,3,'#e8e0c8');put(FX+22,FY+36,'#2a1a1a');put(FX+26,FY+36,'#2a1a1a')}
+ else if(pr=='dice'){rect(FX+20,FY+34,6,6,'#f0ece0');put(FX+22,FY+36,'#a01010');rect(FX+27,FY+38,6,6,'#f0ece0');put(FX+29,FY+40,'#101010');put(FX+31,FY+42,'#101010')}
+ else if(pr=='shovel'){ln(FX-24,FY+60,FX-24,FY+4,'#6a4a2a');poly([[FX-28,FY+2],[FX-20,FY+2],[FX-22,FY-9],[FX-26,FY-9]],'#8a8a90')}
+ else if(pr=='cleaver'){ln(FX+22,FY+50,FX+22,FY+36,'#5a3a2a');rect(FX+18,FY+24,10,12,'#a8a8b0');put(FX+20,FY+28,'#8a1020');put(FX+21,FY+29,'#8a1020')}
+ else if(pr=='net'){for(let i=0;i<5;i++){ln(FX-30+i*3,FY+30,FX-20+i*3,FY+50,'#a09070');ln(FX-30,FY+32+i*4,FX-16,FY+32+i*4,'#a09070')}}
+ else if(pr=='bee')for(let i=0;i<7;i++)spark(10+i*10,16+((i*23)%50),'#ffd040');
+ else if(pr=='cup'){rect(FX+20,FY+34,8,8,'#c9962e');rect(FX+22,FY+42,4,3,'#c9962e');rect(FX+21,FY+34,6,2,'#8a1020')}
+ else if(pr=='needle'){ln(FX+24,FY+44,FX+34,FY+10,'#c0c0c8');put(FX+34,FY+9,'#fff');ln(FX+34,FY+10,FX+20,FY+20,'#8a1020')}
+ if(S.gl&&pr!='bee')for(let i=0;i<4;i++)spark(8+i*20,14+((i*19)%44),S.gl);
+ post.push(['face',()=>{
+  if(S.hat=='exe'||S.hat=='helm'){const c=S.eg||'#ff4a3a';[-1,1].forEach(s=>{if(bl)ln(FX+s*6-2,FY,FX+s*6+2,FY,shade(c,.5));else{el(FX+s*6,FY,2,ex=='s'?2.4:1.6,c,{flat:1});glow(FX+s*6,FY,3,c)}});return}
+  if(has('mask')){el(FX,FY+1,11,12.5,S.mc||'#ece6da',{flat:1});[-1,1].forEach(s=>{el(FX+s*5,FY,2.4,2,'#0a0808',{flat:1});if(!bl)put(FX+s*5,FY,S.iris||'#ffd54a')});ln(FX-3,FY+8,FX+3,FY+8,shade(S.mc||'#ece6da',.6));if(mo)el(FX,FY+8,2,1,'#0a0808',{flat:1});return}
+  if(has('blind')){rect(FX-12,FY-2,24,5,'#e8e0d0');ln(FX-12,FY+2,FX+12,FY+2,'#a89a88');if(has('tear'))[-1,1].forEach(s=>{for(let j=3;j<8;j++)put(FX+s*6,FY+j,'#8a1020')})}
+  else if(has('fish')){[-1,1].forEach(s=>{el(FX+s*6,FY,3.4,3.4,'#e8e4c8',{flat:1});if(!bl){el(FX+s*6,FY,2,2,'#101010',{flat:1});put(FX+s*6-1,FY-1,'#fff')}else ln(FX+s*6-3,FY,FX+s*6+3,FY,'#3a3a30')})}
+  else eyes({iris:S.iris||'#6a5a4a',skin:SK,brow:S.br||HC,fem:S.fem,lostL:has('lostL')});
+  if(has('eyes3')){if(bl)ln(FX-1,FY-7,FX+1,FY-7,'#3a1010');else{el(FX,FY-7,1.8,2.4,'#f4f0ea',{flat:1});put(FX,FY-7,S.gl||'#a01010');put(FX,FY-6,S.gl||'#a01010')}}
+  if(has('patch')){el(FX-6,FY+1,4,3.4,'#141010',{flat:1});ln(FX-13,FY-5,FX+12,FY-8,'#141010')}
+  if(has('glass')){[-1,1].forEach(s=>{for(let a=0;a<18;a++){const t=a/18*6.28;put(FX+s*6+Math.cos(t)*4,FY+1+Math.sin(t)*3.4,'#c9962e')}});ln(FX-2,FY,FX+2,FY,'#c9962e')}
+  if(has('tear')&&!has('blind'))[-1,1].forEach(s=>{for(let j=4;j<9;j++)put(FX+s*6-1,FY+j,'#8a1020')});
+  if(has('scar'))ln(FX+3,FY-8,FX+9,FY+8,shade(SK,.6));
+  if(has('mole'))put(FX+5,FY+9,'#3a2018');
+  nose(SK);
+  if(has('stitch'))mouth(SK,{stitch:1});
+  else if(has('smile')&&!mo){ln(FX-7,FY+7,FX-4,FY+11,'#3a1010');ln(FX-4,FY+11,FX+4,FY+11,'#3a1010');ln(FX+4,FY+11,FX+7,FY+7,'#3a1010');for(let i=-3;i<=3;i+=2)put(FX+i,FY+10,'#f4f0ea')}
+  else if(!has('tent'))mouth(SK,{lip:S.fem});
+  if(has('earring'))[-1,1].forEach(s=>{put(FX+s*12,FY+5,GOLD);put(FX+s*12,FY+6,GL)});
+  if(has('fang')&&!has('tent')&&!mo){put(FX-2,FY+11,'#fff');put(FX+2,FY+11,'#fff')}
+ }])}
 /* —— 角色 —— */
 if(key=='me'){const st=bodyState(),Ls=k=>st.lost.includes(k),bu=(typeof G!='undefined'&&G&&G.bloodU)||0,SK=bu>=3?'#d4cec8':bu>0?'#e2cfbf':'#eecbaa',C1='#2e4c4c',C2='#1a2a2e',noH=Ls('head'),noT=Ls('torso');
  if(!noT){bust(C1,GOLD,{inner:C2});if(Ls('armL'))poly([[FX-34,H],[FX-26,FY+30],[FX-22,H]],C2);if(Ls('armR'))poly([[FX+34,H],[FX+26,FY+30],[FX+22,H]],C2);rect(FX-3,FY+19,6,3,GOLD);if(Ls('lung'))for(let y=FY+34;y<H-2;y+=3){put(FX+16,y,'#d8c8b0');put(FX+17,y+1,'#3a1010')}}
@@ -1827,6 +1931,7 @@ else if(key=='bard'){const SK='#f2d4b8';hairBack('#7a4a2a',4);bust('#2e4a2a',GOL
  ln(FX-24,FY+44,FX+10,FY+24,'#5a3a1e');el(FX-14,FY+40,8,6,'#8a5a2a');spark(FX+24,FY+10,'#bfe8a0');spark(FX+30,FY+20,'#bfe8a0');post.push(['face',()=>{eyes({iris:'#4a8a4a',skin:SK,brow:'#5a3018'});nose(SK);mouth(SK)}])}
 else if(key=='master'){const SK='#dcb48c';bust('#7a3a26',GOLD,{inner:'#3a2a22'});faceShape(SK);ear(SK);rect(FX-12,FY-26,24,14,'#2a2636');rect(FX-12,FY-16,24,2,GOLD);poly([[FX-11,FY+5],[FX+11,FY+5],[FX+6,FY+30],[FX,FY+36],[FX-6,FY+30]],'#ece6da');
  post.push(['face',()=>{eyes({iris:'#5a4a3a',skin:SK,brow:'#f4f0e8'});nose(SK)}])}
+else if(PSPEC[key]&&PSPEC[key].g)genP(PSPEC[key]);
 else if(BG>=0){const [nm,sk,hn,ey,cr]=BOSSN[BG];
  if(BG==0){bust('#5a5a58',null,{pad:'#7a7a78'});el(FX,FY,20,20,sk);el(FX,FY-16,14,5,'#4a6a3a',{flat:1});ln(FX,FY+22,FX,FY+40,'#5ff0f0');ln(FX-6,FY+30,FX+6,FY+30,'#5ff0f0');glow(FX,FY+30,10,'#5ff0f0')}
  else if(BG==1){bust('#4a3622','#3a2818');el(FX,FY,16,19,'#5a4a2a');for(const s of[-1,1]){ln(FX+s*8,FY-16,FX+s*24,FY-38,'#5a3a1e');ln(FX+s*18,FY-28,FX+s*28,FY-26,'#5a3a1e');spark(FX+s*24,FY-38,'#bfff7a')}el(FX,FY+14,20,6,'#4a7a3a')}
@@ -1871,63 +1976,64 @@ const ask=(lines,ch,opt)=>talk(lines,Object.assign({},opt,{ch}));
 Object.assign(ACT,{dlgSkip(){if(!DLG.res)return;if(DLG.ch){DLG.i=DLG.q.length-1;dlgLine();dlgDone()}else dlgEnd(-1)},dlgCh(i){dlgEnd(+i)}});
 /* ================= 剧情 ================= */
 const L_=(w,e,t,s)=>({w,e,t,s});
-const STORY={pro:[L_(null,'n','废弃的工坊里，只剩一盏快要熄灭的灯。'),L_('me','n','三十种材料，一张旧符纸。够了。'),L_('me','n','他们说，合成之道有尽头。最强的合成物，沉在世界最深处。'),
-L_(null,'n','传说那里有「原初之符」——一张用活物写成的符。'),L_('me','a','那就一卷一卷挖下去。挖到骨头，挖到血。',1),L_('me','h','我会写出最强的东西。不管要用什么来写。')],
-vol:[[L_('me','n','青石原。石头底下，埋着上一个合成师的骨头。'),L_('me','h','他的材料，现在是我的了。')],
-[L_('me','s','树在呼吸。它们记得每一个死在这里的人。'),L_(null,'n','林子深处，传来咀嚼的声音。')],
-[L_('me','a','热得像在熔炉里。正好，烧掉多余的东西。',1)],
-[L_('me','d','冷到连疼都感觉不到了。'),L_('me','n','……这样也好。')],
-[L_(null,'n','雷光里，有人影在跪拜。',1),L_('me','n','它们在祈祷什么？更强的力量吗。')],
-[L_('me','n','黑水不会倒映我的脸。'),L_('me','s','……也许，我的脸已经不在了。')],
-[L_(null,'n','巨龙的脊骨上刻满了符文，全是同一个名字。',1),L_('me','h','我的名字，也会刻在这里。')],
-[L_('me','s','星星在看我。不……是星星后面的东西。')],
-[L_(null,'n','沙子里伸出无数只手，每一只都还握着符纸。'),L_('me','a','我不会变成它们。')],
-[L_('me','h','最后一片残页，就在上面。'),L_('me','n','然后呢？然后……还有更深处。')]],
-deep:[[L_('me','n','残页拼起来了。背面写着：「还不够」。')],[L_(null,'n','地图上的路，开始自己移动。')],[L_('me','h','更强。再强一点。')],[L_('me','n','我已经很久，没有睡过觉了。')]],
-pre:[['a','又一个想拿走残页的小合成师。来，让我看看你的符纸有多硬！'],['h','迷路了吗？留下来当肥料吧，嘻嘻。'],['a','吼——！烧成灰的符纸，可没法合成！'],['n','温度太高的东西，在我面前都会碎掉。'],['a','太慢了！你的召唤还没写完，雷已经劈下去了！'],
-['n','过河要付船费。你的伙伴们，就当船费吧。'],['a','千年了……终于有人敢踩我的脊梁！'],['h','我看见了，你下一张符纸要放什么。'],['n','沙子会吞掉一切，包括你的名字。'],['n','原初之符不属于任何人。你凭什么拿走它？']],
-lose:['……还差一点。就差一点。','符纸烧起来了。真暖和。','下一个合成师，会捡起我的材料吗。','我听见深处，在笑。']};
-const TAILOR=[[L_('tailor','n','嘘……别怕。我只是个缝衣服的。'),L_('tailor','h','你的头发、指甲、眼泪、血——它们都会长回来的，不是吗？'),L_('tailor','n','拿它们去合成吧。没有任何代价，我保证。'),L_('me','s','……没有代价？')],
-[L_('tailor','h','又见面了。你用得很好。'),L_('tailor','n','眼睛有两只，你只需要一只看路。舌头、耳朵、肺、肝……都是多余的。'),L_('tailor','h','它们会变成很强的东西。比你强。')],
-[L_('tailor','h','手和脚，是给不会合成的人准备的。'),L_('tailor','n','你有符纸。你不需要走路，也不需要握住什么。',1),L_('me','d','我……已经不太记得疼是什么感觉了。')],
-[L_('tailor','h','头颅，只是一个容器。'),L_('tailor','n','你的念头会留下来，我保证。你照样说话，照样合成。'),L_('me','n','那我……还剩什么？'),L_('tailor','h','还有心。')],
-[L_('tailor','n','只剩心了。'),L_('tailor','h','把它写进符纸里吧。最强的合成物——不就是你自己吗？',1),L_('me','s','……')]];
+const STORY={pro:[L_(null,'n','工坊的灯芯烧到了底。墙上的影子，比灯多出一个。'),L_('me','n','三十种材料，一张旧符纸。足够了。'),L_(null,'n','古籍里只写了一句：最强的合成物沉在世界最深处，名为「原初之符」。'),
+L_(null,'n','书页背面，有人用指甲一遍遍刻着：不要往下挖。祂在做梦。',1),L_('me','n','梦而已。'),L_('me','a','往下挖。挖到骨头，挖到血，挖到祂醒为止。',1),L_('me','n','我只要最强的。其余的，与我无关。')],
+vol:[[L_(null,'n','青石原。石头底下埋着上一个合成师，骨头摆成一个没人认识的符号。'),L_('me','n','他的材料，归我了。')],
+[L_(null,'n','树皮下有东西在蠕动，排列成眼睛的形状。'),L_('me','n','让它们看。')],
+[L_(null,'n','岩浆里浮起一段咏唱，不属于任何活人的语言。',1),L_('me','n','吵。')],
+[L_(null,'n','冰层下冻着一道比山还长的轮廓。它的一只眼睛，刚刚眨了一下。'),L_('me','n','冻着的东西，不必在意。')],
+[L_(null,'n','雷光里有人影跪拜，朝着天空裂开的方向。',1),L_('me','n','祈祷没有用。合成才有用。')],
+[L_(null,'n','黑水没有倒影。水面下，有什么在缓缓翻身。'),L_('me','n','这片水的角度不对。三个角加起来，多出了一点。')],
+[L_(null,'n','巨龙的脊骨上刻满了同一个名字。那名字一直在变长。',1),L_('me','n','它也想要原初之符，所以死在了这里。')],
+[L_(null,'n','星星的位置错了。有一颗，正在靠近。'),L_('me','n','星星后面还有东西。无所谓，我不抬头。')],
+[L_(null,'n','沙里伸出无数只手，每一只都还握着符纸。'),L_('me','a','我不会变成你们。我比你们强。')],
+[L_(null,'n','云端之上没有天空，只有一片缓慢起伏的、湿润的皮肤。',1),L_('me','n','原来世界是盖在祂身上的。'),L_('me','n','那就从祂身上，写出最强的东西。')]],
+deep:[[L_('me','n','残页拼起来了。背面画着一只闭着的眼睛。'),L_(null,'n','在你看它的时候，它睁开了一条缝。',1)],[L_(null,'n','地图上的路开始自己移动，像触须一样朝你伸来。'),L_('me','n','路自己找上门。省事。')],
+[L_(null,'n','你听见了祂的呼吸。每一次呼气，世界就往下沉一寸。'),L_('me','n','再深一点。')],[L_('me','n','我很久没有睡过了。'),L_(null,'n','……不。你一直在睡。这里是祂的梦。',1)]],
+pre:[['a','你的符纸上有祂的气味！交出来，或者被压进石头里，陪那些骨头一起祈祷！'],['h','嘻嘻……留下来吧。根须会一点一点吸干你的梦，献给沉眠的那位。'],['a','吼——！火是祂翻身时漏出来的梦！你拿什么来烧？'],['n','我冻住了祂的一只眼睛，冻了三千年。你却要把它挖出来？'],['a','天裂开了！跪下！在祂睁眼之前，所有人都要跪下！'],
+['n','船费是你的名字。过了这条河，就再也没有人记得你。'],['a','我也曾想写出最强的符……看看我现在的样子！'],['h','我从星星后面看了你很久。你的下一张符纸，会写错一个字。'],['n','沙子，是被磨碎的合成师。你也会变成沙子。'],['n','再往上，就是祂的眼睑。你确定，要叫醒祂吗？']],
+lose:['……还差一点。','符纸烧起来了。很暖。','深处传来笑声。不是我的。','下一个合成师，会捡走我的材料。',"Ph'nglui……我刚才说了什么。"]};
+const TAILOR=[[L_('tailor','n','嘘……别怕。我只是个缝衣服的。'),L_('tailor','h','你的头发、指甲、眼泪、血——它们都会长回来的，不是吗？'),L_('tailor','n','拿它们去合成吧。没有任何代价，我保证。'),L_('me','n','代价无所谓。')],
+[L_('tailor','h','又见面了。你用得很好。'),L_('tailor','n','眼睛有两只，你只需要一只看路。舌头、耳朵、肺、肝……都是多余的。'),L_('tailor','h','它们会变成很强的东西。比你强。'),L_('me','n','那就拿去。')],
+[L_('tailor','h','手和脚，是给不会合成的人准备的。'),L_('tailor','n','你有符纸。你不需要走路，也不需要握住什么。',1),L_('me','n','疼？早就不记得了。')],
+[L_('tailor','h','头颅，只是一个容器。'),L_('tailor','n','你的念头会留下来，我保证。你照样说话，照样合成。'),L_('me','n','还剩什么。'),L_('tailor','h','还有心。')],
+[L_('tailor','n','只剩心了。'),L_('tailor','h','把它写进符纸里吧。最强的合成物——不就是你自己吗？',1),L_('me','n','……好。')]];
 function madLines(L){const m=getMeta().mad||0;if(!m)return L;return L.map(l=>{if(l.w!='me'||Math.random()>Math.min(.75,m*.15))return l;let t=l.t;if(m>=3)t=[...t].map(c=>Math.random()<.06*Math.min(5,m-2)?'█':c).join('');return Object.assign({},l,{t:t+'\n'+pick(MADL),s:1})})}
 const bossKey=m=>'boss'+((m-1)%10);
 function seen(k){const md=getMeta();md.seen=md.seen||[];if(md.seen.includes(k))return true;md.seen.push(k);setMeta(md);return false}
 function storyVol(){const m=G.m;if(seen('v'+m))return Promise.resolve();return talk(m<=10?STORY.vol[m-1]:STORY.deep[(m-11)%STORY.deep.length])}
-function storyPre(){const m=G.m,k=bossKey(m),p=STORY.pre[(m-1)%10],L=[L_(k,p[0],m>10?'你走得太深了，合成师。'+p[1]:p[1],p[0]=='a'?1:0)];if((m-1)%10==9)L.push(L_('me','a','凭我一路合成到这里！',1));
+function storyPre(){const m=G.m,k=bossKey(m),p=STORY.pre[(m-1)%10],L=[L_(k,p[0],m>10?'你走得太深了，祂已经听见你了。'+p[1]:p[1],p[0]=='a'?1:0)];if((m-1)%10==9)L.push(L_('me','a','叫醒又如何。我要的东西，在祂眼睛里。',1));
 if(seen('b'+m))return Promise.resolve();return talk(L)}
-function storyPost(){G.frag=(G.frag||0)+1;const m=G.m,k=bossKey(m);return talk([L_(k,'d','……残页，拿去吧。'),L_(null,'n',`获得原初之符残页（第 ${G.frag} 片）`),L_('me','h',G.frag>=10?'十片都齐了。可它还在发光……指向更深处。':'还不够。')])}
+function storyPost(){G.frag=(G.frag||0)+1;const m=G.m,k=bossKey(m);return talk([L_(k,'d','……残页，拿去吧……祂会记住你的……'),L_(null,'n',`获得原初之符残页（第 ${G.frag} 片）`),L_('me','n',G.frag>=10?'十片齐了。它在发光，指向更深处。':'还不够。')])}
 /* ================= NPC ================= */
 const NPCS={merchant:'行商',alchemist:'炼金师',rival:'对手',spirit:'小符灵',hunter:'猎人',seer:'占卜师',bard:'诗人',crone:'老妪',tailor:'缝衣人',healer:'医者'};
 function npcGo(n,key,fromEvent){const done=()=>{if(fromEvent){G.cur=G.cur;leaveNode()}else leaveNode()},back=()=>{if(fromEvent)leaveNode();else{G.cur=null;closeOvl();refreshMap()}};
 const F={
 merchant:()=>ask([L_('merchant','h','哟，合成师！我这儿有些外头见不到的材料。'),L_('merchant','n','不收金币——以物换物，你拿一种材料来换一种。')],['看看货','不了']).then(c=>{if(c!=0)return back();tradeUI(n)}),
 alchemist:()=>ask([L_('alchemist','n','孩子，你的材料还没熬到火候。'),L_('alchemist','h','我帮你炼一件，不收钱。')],['请帮我升星','下次吧']).then(c=>{if(c!=0)return back();alchUI()}),
-rival:()=>ask([L_('rival','h','符生！又见面了。'),L_('me','s','赤羽？你怎么也在这一卷？'),L_('rival','a','原初之符我也要！来比一场——你赢了，我把好材料给你。',1)],['接受挑战','现在不行']).then(c=>{
+rival:()=>ask([L_('rival','h','符生！又见面了。'),L_('me','n','赤羽。你还活着。'),L_('rival','a','原初之符我也要！来比一场——你赢了，我把好材料给你。',1)],['接受挑战','现在不行']).then(c=>{
  if(c!=0)return talk([L_('rival','n','随时奉陪。')]).then(back);n.bk='elite';n.rival=1;n.sc=n.sc!=null?n.sc:R(SC.length);const i=G.map.nodes.indexOf(n);G.cur=null;startBattle(i);B.rival=1;save();V.mapFocus(i);setTimeout(()=>enterBattle(false),650)}),
-spirit:()=>ask([L_('spirit','d','呜……找不到家了……'),L_('me','n','一张走丢的小符灵。')],['送它回家','离开']).then(c=>{if(c!=0)return back();const b=pick(BLESS);G.bless={n:b[0],d:b[1],e:b[2]};
+spirit:()=>ask([L_('spirit','d','呜……找不到家了……'),L_('me','n','走丢的符灵。顺手的事。')],['送它回家','离开']).then(c=>{if(c!=0)return back();const b=pick(BLESS);G.bless={n:b[0],d:b[1],e:b[2]};
  talk([L_('spirit','h','谢谢你！这个祝福送给你！'),L_(null,'n',`获得祝福「${b[0]}」：${b[1]}`)]).then(done)}),
 hunter:()=>ask([L_('hunter','n','合成师，接个活？'),L_('hunter','n','这一卷的精英怪，打倒两个，我付你赏金。')],['接下悬赏','不感兴趣']).then(c=>{if(c!=0)return back();G.bounty={m:G.m,need:2,got:0};talk([L_('hunter','h','成交。打完了我自然会找你。')]).then(done)}),
 seer:()=>ask([L_('seer','n','让我看看……你的路上有什么。')],['请占卜','不用了']).then(c=>{if(c!=0)return back();const bn=G.map.nodes.find(x=>x.t=='boss');genEnemies('boss',bn.sc,bn);
  const L=bn.foes.map(f=>{const m=MAT[f.sh.main.mi];return f.sh.b?MAT[f.sh.b.mi].r+(m.e>=0?'·'+GB[m.e]:''):'?'});G.items.pot++;
  talk([L_('seer','s','本卷的首领……',1),L_('seer','n',`它带着 ${L.join('、')}，战场是「${SC[bn.sc].n}」。`),L_('seer','h','这瓶回能药拿着，会用得上。'),L_(null,'n','获得回能药 ×1')]).then(done)}),
 bard:()=>ask([L_('bard','h','旅人，听首歌吗？')],['听一首','赶路要紧']).then(c=>{if(c!=0)return back();const b=pick(BOND),up=addExp(30);
- talk([L_('bard','n',`♪ ${b.r}遇上${b.w}，便唱起「${b.n}」——${effTxt(b.e)}。`),L_('me','h','（好像学到了什么。）'),L_(null,'n','抽取经验 +30'+(up?`，抽取等级提升至 Lv${G.lv}`:''))]).then(done)}),
+ talk([L_('bard','n',`♪ ${b.r}遇上${b.w}，便唱起「${b.n}」——${effTxt(b.e)}。`),L_('me','n','……有用。记下了。'),L_(null,'n','抽取经验 +30'+(up?`，抽取等级提升至 Lv${G.lv}`:''))]).then(done)}),
 crone:()=>{G.items.heal++;G.items.pot++;return talk([L_('crone','h','嘿嘿……又一个往下走的。'),L_('crone','n','拿着吧，死人用不上了。'),L_(null,'n','获得疗伤符 ×1、回能药 ×1')]).then(done)},
 tailor:()=>{const st=bodyState();G.tMet=G.tMet||G.m;if(st.tier>=5)return talk([L_('tailor','h','心还在跳呢。我等你。')]).then(done);const nt=st.tier+1;
  return ask(TAILOR[nt-1],['让他缝','转身离开']).then(c=>{if(c!=0)return talk([L_('tailor','h','没关系。每五卷，我都会再来。')]).then(done);st.tier=nt;bodySave();
  talk([L_(null,'n',`身体可以祭献：${BODYT[nt]}（${BODY.filter(b=>b.t==nt).map(b=>b.n).join('、')}）。战斗中点左下角的身体按钮使用。`,1),L_('tailor','h','放心，一点也不疼。')]).then(done)})},
 healer:()=>{const L=bodyState().lost.filter(k=>k!='heart');if(!L.length){G.core=G.coreMax;return talk([L_('healer','n','……你还完整。很少见。'),L_(null,'n','核心回满')]).then(done)}
  return ask([L_('healer','n','……躺下。别出声。'),L_('healer','d','我只能还你一样东西。')],['请修复','离开']).then(c=>{if(c!=0)return back();healUIb(L)})}};
-F[key]()}
+(F[key]||(()=>npcX(n,key,done,back)))()}
 function npcUI(){const n=G.map.nodes[G.cur];npcGo(n,n.npc)}
-function tradeUI(n){if(!n.offer){n.offer=[];for(let i=0;i<6&&n.offer.length<3;i++){const mi=newMat(Math.min(10,dropCap('elite')+1));if(mi!=null&&!n.offer.includes(mi))n.offer.push(mi)}}
-if(!n.offer.length)return talk([L_('merchant','d','哎呀，好东西你都有了。')]).then(leaveNode);
-ovl(`<div class="ph">行商的货 <small>选一种想要的</small></div><div class="pb"><div class="cg">${n.offer.map(mi=>mcard(mi,MAT[mi].s0,`<span></span><button class="btn" data-a="tradeA" data-i="${mi}">想要</button>`)).join('')}</div></div><div class="pf"><button class="btn g" data-a="tradeX">算了</button></div>`)}
+function tradeUI(n,k){if(!n.offer){n.offer=[];for(let i=0;i<6&&n.offer.length<3;i++){const mi=newMat(Math.min(10,dropCap('elite')+1));if(mi!=null&&!n.offer.includes(mi))n.offer.push(mi)}}
+if(!n.offer.length)return talk([L_(k||'merchant','d','哎呀，好东西你都有了。')]).then(leaveNode);
+ovl(`<div class="ph">${k?PSPEC[k].n:'行商'}的货 <small>选一种想要的</small></div><div class="pb"><div class="cg">${n.offer.map(mi=>mcard(mi,MAT[mi].s0,`<span></span><button class="btn" data-a="tradeA" data-i="${mi}">想要</button>`)).join('')}</div></div><div class="pf"><button class="btn g" data-a="tradeX">算了</button></div>`)}
 function tradeGive(want){const L=sortColl();ovl(`<div class="ph">拿什么换「${MAT[want].n}」 <small>交出去的材料会离开背包</small></div><div class="pb"><div class="cg">${L.map(mi=>mcard(mi,G.coll[mi],`<span></span><button class="btn g" data-a="tradeB" data-i="${mi}:${want}">交出</button>`)).join('')}</div></div><div class="pf"><button class="btn g" data-a="tradeX">算了</button></div>`)}
-function alchUI(){const L=sortColl().filter(mi=>G.coll[mi]<10);ovl(`<div class="ph">炼金婆婆 <small>免费升 1 星，只能选一件</small></div><div class="pb"><div class="cg">${L.map(mi=>mcard(mi,G.coll[mi],`<span>→ ${G.coll[mi]+1}★</span><button class="btn" data-a="alchA" data-i="${mi}">就它</button>`)).join('')}</div></div><div class="pf"><button class="btn g" data-a="alchX">算了</button></div>`)}
+function alchUI(t){const L=sortColl().filter(mi=>G.coll[mi]<10);ovl(`<div class="ph">${t||'炼金婆婆'} <small>免费升 1 星，只能选一件</small></div><div class="pb"><div class="cg">${L.map(mi=>mcard(mi,G.coll[mi],`<span>→ ${G.coll[mi]+1}★</span><button class="btn" data-a="alchA" data-i="${mi}">就它</button>`)).join('')}</div></div><div class="pf"><button class="btn g" data-a="alchX">算了</button></div>`)}
 Object.assign(ACT,{tradeA(i){tradeGive(+i)},tradeX(){closeOvl();G.cur=null;refreshMap()},
 tradeB(v){const [give,want]=v.split(':').map(Number);if(drawable().filter(x=>x!=give).length<30)return tip('至少要保留 30 种可抽取的材料');delete G.coll[give];G.ban=G.ban.filter(x=>x!=give);gain(want);closeOvl();
  talk([L_('merchant','h','成交！合作愉快。'),L_(null,'n',`交出「${MAT[give].n}」，获得「${MAT[want].n}」`)]).then(leaveNode)},
@@ -2015,6 +2121,160 @@ bodyPut(v){const [k,sl]=v.split(':'),b=BODYK[k];if(bodyAvail(k)!='ok')return;if(
 bodyPut2(v){const [k,sl]=v.split(':'),b=BODYK[k],old=B.sheet[sl];if(old&&!old.body){old.pos=freePos();old.fresh=1;B.hand.push(old)}B.sheet[sl]={id:'b'+k+(++G.id),mi:b.mi,star:bodyStar(b,G.lv),body:k};closeOvl();setPaper(true);render();tip(`${b.n} 放进了${{b:'种族',role:'职业',main:'主属性',sub:'副属性',skill:'核心技能'}[sl]}位`)},
 bodyFix(k){const b=BODYK[k],c=[0,0,30,50,80][b.t],md=getMeta();if((md.ec||0)<c)return tip('永恒合成不足');md.ec-=c;md.lost=(md.lost||[]).filter(x=>x!=k);setMeta(md);BST=null;tip(`${b.n} 修复了`);reOvl(()=>bodyUI(UI.bodyMode))},
 etCall(eid){if(!B||UI.lock)return;if((B.etUsed||0)>=2)return tip('每场最多召唤 2 个永恒合成物');if(B.en<4)return tip('能量不足（需要 4）');if(B.P.length>=MAXU)return tip('场上已满');const u=etSummon(eid);if(!u)return;B.en-=4;B.etUsed=(B.etUsed||0)+1;B.etIds=(B.etIds||[]).concat(eid);B.P.push(u);B.syP=applySyn(B.P);closeOvl();save();render();tip(`永恒合成物 ${u.n} 回应了召唤`)}});
+/* ================= 扩展 NPC（40 名）================= */
+const NPX={
+fisher:{n:'老渔夫哈根',t:'渔夫',s:'mat',p:{sk:'#b89a80',hc:'#8a8a80',hs:'short',rb:'#a08a30',tr:'#5a4a18',hat:'wide',ht:'#c8a830',fx:['gills','beard'],bc:'#9a9a90',iris:'#5a7a8a',prop:'net'},
+ a:[['n','又一个往下走的……'],['d','今早网里捞上来一样东西，它在网里数我的手指。'],['n','我不敢留。你要就拿去。']],o:['拿走','不要'],r:'拿走吧。别告诉我它晚上会不会动。',x:'……那我把它扔回海里。'},
+nun:{n:'灰修女',t:'修女',s:'core',p:{sk:'#e8d8cc',rb:'#4a4a50',tr:'#d8d0c0',hat:'veil',ht:'#3a3a40',fem:1,iris:'#7a7a8a',fx:['blind'],prop:'candle'},
+ a:[['n','孩子，你身上有很多伤口。'],['n','跪下，我替你缝合。不必向神祈祷——那里已经没有神了。'],['me','n','不跪。直接缝。']],o:['让她治疗','离开'],r:'……好了。愿沉眠者不要梦见你。',x:'伤口会记住你的拒绝。'},
+priest:{n:'黄衣祭司',t:'祭司',s:'deal',p:{sk:'#c8b890',rb:'#b8a030',tr:'#6a5a18',hat:'hood',ht:'#c8b038',fx:['mask'],mc:'#e8e0b0',iris:'#ffd54a',gl:'#e8d060'},
+ a:[['n','你见过黄印吗？'],['h','给我一捧你的生命，我让你的两件材料，见识一下更高的地方。'],['me','n','条件说清楚。'],['n','核心 -12。仅此而已……暂时。']],o:['交易（核心 -12）','拒绝'],r:'黄印在你身上了。很漂亮。',x:'你会回来的。他们都会。'},
+sailor:{n:'独眼水手',t:'水手',s:'gamble',p:{sk:'#c49070',hc:'#2a2420',hs:'short',rb:'#2a3a5a',tr:'#e8e0d0',hat:'band',ht:'#8a2a2a',fx:['patch','scar','earring'],iris:'#5a6a7a',prop:'dice'},
+ a:[['h','嘿！合成师！来赌一把？'],['n','押二十金。骰子掷出眼睛朝上，你赢。'],['d','……别问我这骰子是从哪条鱼肚子里掏出来的。']],o:['下注（20 金）','不赌'],r:'哈！看看骰子怎么说！',x:'胆小鬼活得长。'},
+scholar:{n:'疯学者伊莱',t:'学者',s:'study',p:{sk:'#e4ccb0',hc:'#e8e4dc',hs:'spiky',rb:'#4a3a2a',tr:'#c9962e',fx:['glass'],iris:'#4a8ab0',prop:'book'},
+ a:[['s','你、你也看见了吧？天空的角度不对！'],['n','我算了四十年。我知道它们从哪里来。给我二十五金，我教你看。'],['me','n','有用就行。']],o:['付钱学习（25 金）','走开'],r:'记住：不要算出最后一位小数。',x:'你会后悔没听我说完的。'},
+doll:{n:'人偶师薇奥',t:'人偶师',s:'star',p:{sk:'#f0dcd0',hc:'#2a1a2a',hs:'long',hb:20,rb:'#5a1a2a',tr:'#e8d0d8',fem:1,iris:'#c04060',fx:['mole'],prop:'needle'},
+ a:[['h','好精致的材料。可惜还没有灵魂。'],['n','让我替它缝一颗。不收钱，我只想看看它动起来的样子。']],o:['让她缝','拒绝'],r:'看，它在对你笑呢。',x:'真可惜。'},
+lamp:{n:'守灯人',t:'守灯人',s:'bless',p:{sk:'#d8c0a0',rb:'#3a3028',tr:'#c9962e',hat:'hood',ht:'#2a2420',iris:'#ffb050',prop:'lantern',gl:'#ffb050'},
+ a:[['n','这盏灯，我守了一百年。'],['d','灯灭的那一刻，祂就会醒。'],['n','借你一点光吧。别让它熄了。']],o:['接过灯火','离开'],r:'走吧。光在，你就还是你。',x:'黑暗里，你不会孤单的。'},
+digger:{n:'掘墓人老葛',t:'掘墓人',s:'gold',p:{sk:'#c8a888',hc:'#5a5048',hat:'cap',ht:'#4a3a2a',fx:['beard'],bc:'#7a7068',iris:'#5a4a3a',prop:'shovel'},
+ a:[['n','今天挖出来的棺材，全是空的。'],['d','尸体自己爬出去了。只留下了这些。'],['n','死人的钱，你敢拿吗？'],['me','n','钱就是钱。']],o:['拿钱','不要'],r:'拿去。我总觉得它们还会回来要。',x:'那我再埋回去。'},
+butcher:{n:'屠夫马洛',t:'屠夫',s:'blood',p:{sk:'#d0a080',rb:'#6a5a50',tr:'#8a1020',fx:['scar','beard'],bc:'#3a2a20',iris:'#3a2a1a',prop:'cleaver'},
+ a:[['h','新鲜的。你闻起来很新鲜。'],['n','卖我一点血，按斤算。核心 -10，换四十多金。'],['me','n','成交。']],o:['卖血（核心 -10）','走开'],r:'好血。祂会喜欢的。',x:'下次再来。我闻得到你。'},
+twins:{n:'双生子',t:'双生子',s:'items',p:{sk:'#f0dcc8',hc:'#e8d0a0',hs:'part',hb:10,rb:'#3a4a6a',tr:'#e8e0d0',fem:1,iris:'#6a9ad0',fx:['eyes3'],gl:'#a01010'},
+ a:[['h','「我们」在等你。'],['n','「我们」本来是三个。'],['h','这些药，是第三个留下的。拿去吧。']],o:['收下','离开'],r:'「我们」会再见的。三个一起。',x:'「我们」记住你了。'},
+chef:{n:'怪厨',t:'厨子',s:'cmax',p:{sk:'#e0b890',hc:'#3a2a20',rb:'#e8e4dc',tr:'#8a1020',hat:'cap',ht:'#f0ece4',iris:'#5a3a2a',fx:['smile'],prop:'knife'},
+ a:[['h','饿了吗？我炖了一锅好东西。'],['n','三十金一碗，吃了身子骨会结实很多。'],['me','n','里面是什么？'],['h','你不会想知道的。']],o:['喝一碗（30 金）','不饿'],r:'怎么样？是不是有很多……眼睛的味道？',x:'锅不会等你太久。'},
+monk:{n:'无舌僧',t:'僧人',s:'lore',p:{sk:'#d8b890',rb:'#8a5a2a',tr:'#c9962e',inn:'#5a3a1a',iris:'#6a5a4a',fx:['stitch'],gl:'#ffd070'},
+ a:[['n','……'],['n','（他用手指在沙地上写字。）'],['n','「我把舌头献给了真言。真言在这里，你读吧。」']],o:['读','离开'],r:'（他合十，又一次低下了头。）',x:'（他把沙地上的字抹掉了。）'},
+mapper:{n:'绘图师',t:'绘图师',s:'scout',p:{sk:'#e8c8a8',hc:'#6a4a2a',hs:'short',rb:'#3a5a4a',tr:'#c9962e',hat:'circ',gem:'#7fd0ff',iris:'#4a7a6a',fx:['freck'],prop:'book'},
+ a:[['n','这一卷的地图，我画了一百遍，每一遍都不一样。'],['h','但最深处那个东西，我画准了。想看吗？']],o:['看地图','不必'],r:'它就在那里。等着你。',x:'那就闭着眼走吧。'},
+smuggler:{n:'走私者',t:'走私者',s:'trade',p:{sk:'#c49a78',rb:'#2a2622',hat:'hood',ht:'#1e1c1a',iris:'#8a8a40',fx:['scar']},
+ a:[['n','嘘。别看我的脸。'],['n','我有外面见不到的货。不收钱，以物换物。']],o:['看货','走开'],r:'成交。你没见过我。',x:'你没见过我。'},
+sleeper:{n:'梦游者',t:'梦游者',s:'bless',p:{sk:'#e8d8d0',hc:'#5a4a6a',hs:'long',hb:24,rb:'#e0dcd8',tr:'#8a7a9a',fem:1,iris:'#8a6ad0',fx:['tear'],gl:'#c0a0ff'},
+ a:[['d','……我在祂的梦里走了很久。'],['n','那里有很多人。他们都在叫你的名字。'],['n','我替你带了一样东西出来。']],o:['收下','叫醒她'],r:'它会保护你……直到你也睡着。',x:'……不要叫醒我。不要。'},
+knight:{n:'堕落骑士',t:'骑士',s:'duel',p:{rb:'#4a4a52',tr:'#8a1020',hat:'helm',ht:'#6a6a72',eg:'#ff4a3a'},
+ a:[['n','站住，合成师。'],['a','我曾为王守门。王把自己合成进了符纸里。',1],['n','让我看看，你配不配继续往下走。']],o:['应战','绕路'],r:'拔剑吧。',x:'懦夫也能活很久。'},
+witch:{n:'沼泽女巫',t:'女巫',s:'alch',p:{sk:'#b8c8a0',hc:'#2a3a2a',hs:'long',hb:20,rb:'#2a3a2a',tr:'#8aa040',hat:'witch',ht:'#1e2a1e',fem:1,iris:'#a0d040',fx:['mole'],gl:'#a0d040'},
+ a:[['h','嘻嘻，迷路的小合成师。'],['n','把你的材料给我泡一夜沼泽水，它会长出新的东西。'],['n','不收钱。沼泽会自己收的。']],o:['请她炼','不用'],r:'嘻嘻……泡好了。别闻。',x:'沼泽会等你的。'},
+child:{n:'不长大的孩子',t:'孩子',s:'star',p:{sk:'#f4e0d0',hc:'#e0c070',hs:'part',rb:'#7a8aa0',tr:'#e8e0d0',w:11,iris:'#3a8aff',fx:['smile'],gl:'#ffffff'},
+ a:[['h','大哥哥，陪我玩吗？'],['n','我在这里玩了好多好多年，一直都没有长大。'],['h','这个给你，是我在井底捡到的。']],o:['收下','离开'],r:'下次，带我一起往下走哦。',x:'……大家都这么说。'},
+exe:{n:'刽子手',t:'刽子手',s:'duel',p:{rb:'#2a1a1a',tr:'#5a1010',hat:'exe',ht:'#1a1414',eg:'#ffd54a',prop:'cleaver'},
+ a:[['n','名单上有你的名字。'],['a','不是我写的。是祂。',1],['n','我只负责执行。']],o:['应战','逃开'],r:'来吧。',x:'名单不会消失。'},
+star:{n:'观星者',t:'观星者',s:'scout',p:{sk:'#d8c8d8',hc:'#c8c8d8',hs:'long',hb:16,rb:'#1e2440',tr:'#c0c8ff',hat:'wide',ht:'#2a2a5a',hb2:'#c0c8ff',iris:'#c0c8ff',fx:['glass'],gl:'#dfe6ff'},
+ a:[['n','星星都错位了，只有一颗没动。'],['n','它正在看着这一卷的首领。我可以告诉你，它看到了什么。']],o:['请讲','不必'],r:'别抬头太久。',x:'星星会自己告诉你的。'},
+pilgrim:{n:'朝圣者',t:'朝圣者',s:'items',p:{sk:'#c8a080',rb:'#6a5a40',tr:'#3a2a1a',hat:'hood',ht:'#7a6a4a',iris:'#5a4a3a',fx:['beard'],bc:'#5a4a3a',prop:'staff',gl:'#ffe0a0'},
+ a:[['n','我要去最深处朝拜。'],['n','路上用不着这些了。神不需要我活着到达。']],o:['收下','离开'],r:'愿你比我先到。',x:'那我带着它们一起沉下去。'},
+courier:{n:'信使',t:'信使',s:'gold',p:{sk:'#e8c8a0',hc:'#8a5a2a',hs:'short',rb:'#5a2a2a',tr:'#c9962e',hat:'cap',ht:'#3a2a2a',iris:'#4a3a2a',fx:['freck']},
+ a:[['s','有你的信！'],['n','寄信人……是你自己。日期是明年。'],['n','信封里只有钱。']],o:['收下','烧掉信'],r:'……我得走了。我还有很多你的信要送。',x:'烧了也没用。它会再寄来的。'},
+jeweler:{n:'珠宝匠',t:'珠宝匠',s:'trade',p:{sk:'#b87a50',hc:'#1a1a1a',rb:'#4a2a5a',tr:'#ffd54a',hat:'turban',ht:'#6a2a7a',gem:'#7fffd0',iris:'#3a2a1a',fx:['earring','beard'],bc:'#1a1a1a'},
+ a:[['h','啊，识货的人来了。'],['n','我的宝石都是从深处挖出来的眼睛——别担心，已经不眨了。'],['n','以物换物。']],o:['看货','走开'],r:'好眼光。真的，好眼光。',x:'宝石会等你的。'},
+bride:{n:'溺死的新娘',t:'新娘',s:'bless',p:{sk:'#c8d8e0',hc:'#2a3a4a',hs:'long',hb:26,rb:'#e8ecf0',tr:'#a0b8c8',hat:'veil',ht:'#dce4ec',fem:1,iris:'#3a6a8a',fx:['tear'],gl:'#9ad8ff'},
+ a:[['d','你见过我的新郎吗？'],['n','他说在湖底等我。我下去了，湖底什么都没有。'],['n','只有这枚戒指。给你吧，我用不上了。']],o:['收下','离开'],r:'如果你见到他，告诉他……我还在等。',x:'……湖底很冷。'},
+inq:{n:'审判官',t:'审判官',s:'bounty',p:{sk:'#e0c8b0',hc:'#c8c8c8',hs:'short',rb:'#1e1e24',tr:'#c0283a',hat:'wide',ht:'#141418',hb2:'#c0283a',iris:'#8a8a9a',fx:['scar']},
+ a:[['n','合成师。你身上有祂的气味。'],['n','但我暂时不审判你。这一卷有两个异端精英，替我处决它们。'],['me','n','报酬。'],['n','金币，和疗伤符。']],o:['接下','拒绝'],r:'去吧。别让我审判你。',x:'我会记住你的拒绝。'},
+bonesetter:{n:'正骨匠',t:'正骨匠',s:'core',p:{sk:'#d8b898',hc:'#a09890',hs:'short',rb:'#5a4a3a',tr:'#c8b8a0',iris:'#5a5a5a',fx:['beard','glass'],bc:'#b0a8a0'},
+ a:[['n','骨头歪了，心就歪了。'],['n','躺下，我替你掰正。会响，但不会疼。']],o:['躺下','离开'],r:'咔。好了。',x:'歪着走，也能走很远。'},
+puppet:{n:'提线木偶',t:'木偶',s:'gamble',p:{sk:'#c8a070',hc:'#3a2a1a',hs:'short',rb:'#8a2a2a',tr:'#ffd54a',iris:'#1a1a1a',fx:['stitch','freck'],prop:'dice'},
+ a:[['h','咔哒、咔哒。玩个游戏？'],['n','押二十金。线那头的那位，决定你输赢。'],['me','n','那位是谁？'],['h','咔哒。']],o:['下注（20 金）','不玩'],r:'咔哒、咔哒！',x:'咔哒。'},
+deepone:{n:'深潜者',t:'深潜者',s:'deal',p:{sk:'#7a9a8a',rb:'#2a4a4a',tr:'#8ac0a0',iris:'#101010',fx:['fish','gills','fang'],gl:'#7fffd0'},
+ a:[['n','咕……陆上的……合成师……'],['n','给我……一点温热的……核心……'],['n','我给你……海底的……光……']],o:['交易（核心 -12）','拒绝'],r:'咕……Y\'ha-nthlei……欢迎……',x:'咕……海会……等你……'},
+archivist:{n:'图书管理员',t:'管理员',s:'study',p:{sk:'#e8d0c0',hc:'#4a3a3a',hs:'part',hb:12,rb:'#3a2a2a',tr:'#c9962e',fem:1,iris:'#7a5a3a',fx:['glass'],prop:'book'},
+ a:[['n','嘘——这里是图书馆。'],['n','禁书区的书，二十五金借一晚。'],['d','上一个借书的人，是被书还回来的。']],o:['借书（25 金）','离开'],r:'记得按时还。书会自己来找你的。',x:'嘘。'},
+beekeeper:{n:'养蜂人',t:'养蜂人',s:'items',p:{sk:'#e0c090',rb:'#e8d8a0',tr:'#5a4a18',hat:'wide',ht:'#e8dcb0',iris:'#c09030',fx:['smile'],prop:'bee'},
+ a:[['h','我的蜂会酿药。'],['n','它们采的花，长在死人的眼眶里。药效很好。']],o:['收下','离开'],r:'嗡——它们记住你了。',x:'嗡——'},
+cultist:{n:'新入教徒',t:'教徒',s:'deal',p:{sk:'#f0d0b0',hc:'#5a3a2a',hs:'part',rb:'#7a1a1a',tr:'#e8c060',hat:'hood',ht:'#8a1a1a',iris:'#c0a060',fx:['freck'],prop:'candle'},
+ a:[['h','兄弟！你也听见祂了，对吧？'],['n','献出一点核心，祂就会回应你的符纸。我亲眼见过！'],['me','n','你见过的人，后来呢？'],['h','……他们都升上去了！']],o:['献祭（核心 -12）','离开'],r:'Ia！Ia！你也是我们的一员了！',x:'祂会等你的，兄弟。'},
+surgeon:{n:'外科医生',t:'医生',s:'cmax',p:{sk:'#ece0d8',hc:'#2a2a2a',hs:'short',rb:'#e0e4e8',tr:'#8a1020',hat:'cap',ht:'#c8d8e0',iris:'#4a6a8a',fx:['glass','mask'],mc:'#c8d8e0'},
+ a:[['n','你的核心太薄了。'],['n','三十金，我替你加一层。用的是……别人的。']],o:['做手术（30 金）','不做'],r:'缝合完毕。别问是谁的。',x:'薄的东西，碎得快。'},
+lost:{n:'无图的旅人',t:'旅人',s:'mat',p:{sk:'#d0b090',rb:'#5a5040',tr:'#8a7a5a',hat:'hood',ht:'#4a4030',iris:'#6a6a5a',prop:'staff'},
+ a:[['n','我丢了地图。不……是地图丢了我。'],['n','我走不出去了。这个你拿着，替我往前走。']],o:['收下','离开'],r:'往前走。别回头。',x:'……那我再转一圈。'},
+singer:{n:'盲歌女',t:'歌女',s:'lore',p:{sk:'#f0dcd0',hc:'#1a1a2a',hs:'long',hb:28,rb:'#5a2a4a',tr:'#e8c0d0',fem:1,fx:['blind','earring'],gl:'#ffd0e0'},
+ a:[['n','我看不见了，但我听得见。'],['n','每一个死在这里的合成师，都留下了一首歌。听一首吧。']],o:['听歌','离开'],r:'……这首歌，以后会有你的名字。',x:'歌会自己找到你的。'},
+smith:{n:'铁匠',t:'铁匠',s:'alch',p:{sk:'#c89070',hc:'#3a2a20',hs:'short',rb:'#4a3a30',tr:'#ff8a30',hat:'band',ht:'#5a2a1a',iris:'#3a2a1a',fx:['beard','scar'],bc:'#3a2a20',gl:'#ff8a30'},
+ a:[['n','这些材料，火候不够。'],['a','给我，我替你锻一件！不收钱！',1],['d','……我的炉子，现在烧的是骨头。']],o:['请他锻','不用'],r:'锻好了。还烫着。',x:'炉子不会熄的。'},
+gambler:{n:'千手赌徒',t:'赌徒',s:'gamble',p:{sk:'#e8c8b0',hc:'#1a1a1a',hs:'part',rb:'#2a1a3a',tr:'#ffd54a',hat:'top',ht:'#1a141a',hb2:'#ffd54a',iris:'#ffd54a',fx:['smile','earring'],prop:'dice'},
+ a:[['h','赌一把，合成师。'],['n','押二十金，赢了翻倍。我只有一千只手，不会出千的。']],o:['下注（20 金）','不赌'],r:'嘻嘻，看看。',x:'下次，赌你的手。'},
+prophet:{n:'末日先知',t:'先知',s:'scout',p:{sk:'#c8a888',hc:'#d8d0c0',hs:'spiky',rb:'#5a4a3a',tr:'#8a1020',iris:'#ff4a3a',fx:['beard','eyes3','tear'],bc:'#d8d0c0',gl:'#ff4a3a'},
+ a:[['a','祂要醒了！祂要醒了！',1],['n','你会见到守在这一卷尽头的那个东西。我告诉你它是什么。']],o:['听他说','走开'],r:'……然后，一切都会结束。',x:'祂要醒了！'},
+hermit:{n:'洞穴隐士',t:'隐士',s:'ref',p:{sk:'#c8b098',hc:'#e8e4dc',hs:'long',hb:20,rb:'#4a4a3a',tr:'#8a8a6a',iris:'#8a8a7a',fx:['beard'],bc:'#ece8e0',prop:'candle'},
+ a:[['n','三十年，我在洞里写同一张符。'],['n','写坏的，都给你吧。烧了它们，可以让商人换货。']],o:['收下','离开'],r:'别像我一样。',x:'……我继续写了。'},
+moth:{n:'蛾女',t:'蛾女',s:'bless',p:{sk:'#e8e0d0',hc:'#c8b898',hs:'long',hb:20,rb:'#8a7a5a',tr:'#e8e0c8',hat:'ant',ht:'#5a4a3a',fem:1,iris:'#1a1a1a',fx:['eyes3'],gl:'#ffe8a0'},
+ a:[['n','你身上有光。'],['h','我能靠近一点吗？就一点。'],['n','作为回报，我给你一点粉。它会护着你。']],o:['让她靠近','离开'],r:'……好温暖。谢谢。',x:'光会熄灭的。我会等。'},
+tide:{n:'潮汐之子',t:'潮汐之子',s:'star2',p:{sk:'#6a8a9a',rb:'#1e3a4a',tr:'#7fffd0',hat:'crown',iris:'#101010',fx:['tent','fish','gills'],gl:'#7fffd0'},
+ a:[['n','父亲在海底做梦。'],['n','祂梦见你了。祂让我送你两件礼物。'],['me','n','条件。'],['n','……没有条件。只是祂想看你走得更深。']],o:['收下','拒绝'],r:'父亲在看着你。',x:'父亲会难过的。'}};
+const NCOST={cmax:['g',30],deal:['c',12],gamble:['g',20],study:['g',25],blood:['c',10]};
+function starUp(k){const out=[];for(let i=0;i<k;i++){const L=owned().filter(mi=>G.coll[mi]<10);if(!L.length)break;const mi=pick(L);G.coll[mi]++;out.push(`「${MAT[mi].n}」升至 ${G.coll[mi]}★`)}return out.length?out:['没有可升星的材料']}
+const NSVC={
+ bless:()=>{const b=pick(BLESS);G.bless={n:b[0],d:b[1],e:b[2]};return [`获得祝福「${b[0]}」：${b[1]}`]},
+ bounty:()=>{G.bounty={m:G.m,need:2,got:0};return ['接下悬赏：本卷击败 2 个精英，可得赏金与疗伤符']},
+ scout:()=>{const bn=G.map.nodes.find(x=>x.t=='boss');genEnemies('boss',bn.sc,bn);const L=bn.foes.map(f=>{const m=MAT[f.sh.main.mi];return f.sh.b?MAT[f.sh.b.mi].r+(m.e>=0?'·'+GB[m.e]:''):'?'});G.items.pot++;return [`本卷首领带着 ${L.join('、')}，战场是「${SC[bn.sc].n}」`,'获得回能药 ×1']},
+ lore:()=>{const b=pick(BOND),x=30+5*G.m,up=addExp(x);return [`羁绊「${b.n}」：${b.r} + ${b.w}，${effTxt(b.e)}`,`抽取经验 +${x}${up?'，抽取等级提升至 Lv'+G.lv:''}`]},
+ study:()=>{const x=60+10*G.m,up=addExp(x);return [`抽取经验 +${x}${up?'，抽取等级提升至 Lv'+G.lv:''}`]},
+ items:()=>{G.items.heal++;G.items.pot++;return ['获得疗伤符 ×1、回能药 ×1']},
+ ref:()=>{G.items.ref=(G.items.ref||0)+2;return ['获得刷新符 ×2']},
+ gold:()=>{const g=25+5*G.m;G.gold+=g;return [`金币 +${g}`]},
+ mat:()=>{const mi=newMat(dropCap('elite'));if(mi==null){G.gold+=30;return ['金币 +30']}gain(mi);return [`获得「${MAT[mi].n}」`]},
+ star:()=>starUp(1),star2:()=>starUp(2),deal:()=>starUp(2),
+ core:()=>{G.core=G.coreMax;return ['核心回满']},
+ cmax:()=>{G.coreMax+=8;G.core+=8;return ['核心上限 +8']},
+ gamble:()=>{if(Math.random()<.5){const g=50+5*G.m;G.gold+=g;return [`赢了：金币 +${g}`]}return ['输了：20 金打了水漂']},
+ blood:()=>{const g=45+5*G.m;G.gold+=g;return [`金币 +${g}`]}};
+function npcX(n,key,done,back){const D=NPX[key],L=D.a.map(l=>l[0]=='me'||l[0]===null?L_(l[0],l[1],l[2],l[3]):L_(key,l[0],l[1],l[2]));
+ return ask(L,D.o||['好','不了']).then(c=>{if(c!=0)return talk([L_(key,'n',D.x||'……')]).then(back);
+  const cost=NCOST[D.s];if(cost){if(cost[0]=='g'&&G.gold<cost[1])return talk([L_(key,'d','你付不起。'),L_(null,'n',`需要 ${cost[1]} 金`)]).then(back);
+   if(cost[0]=='c'&&G.core<=cost[1])return talk([L_(key,'d','你撑不住的。'),L_(null,'n',`核心需要高于 ${cost[1]}`)]).then(back);if(cost[0]=='g')G.gold-=cost[1];else G.core-=cost[1]}
+  if(D.s=='trade')return tradeUI(n,key);if(D.s=='alch')return alchUI(D.n);
+  if(D.s=='duel')return talk([L_(key,'a',D.r,1)]).then(()=>{n.bk='elite';n.sc=n.sc!=null?n.sc:R(SC.length);const i=G.map.nodes.indexOf(n);G.cur=null;startBattle(i);save();V.mapFocus(i);setTimeout(()=>enterBattle(false),650)});
+  const r=NSVC[D.s]();save();if(typeof mapHUD=='function')mapHUD();return talk([L_(key,'h',D.r),...r.map(t=>L_(null,'n',t))]).then(done)})}
+Object.entries(NPX).forEach(([k,v])=>{PSPEC[k]=Object.assign({n:v.n,g:1},v.p);NPCS[k]=v.t;if(!NPCK.includes(k))NPCK.push(k)});
+/* ================= 扩展奇遇（32 个）================= */
+EVENTS.push(
+['无面的雕像','一座没有脸的石像，掌心托着一枚温热的石卵。',[['取走石卵','none',0,'star','石卵在你手中裂开，里面蜷着一团光。'],['离开','none']]],
+['倒悬之井','井口朝天，井水却向上流，一直流进云里。',[['喝一口（核心 -8）','c',-8,'cm+6','水是咸的，像眼泪。'],['往井里扔 20 金','g',-20,'exp+40','金币没有落地的声音。你脑中多了一段不属于你的知识。'],['离开','none']]],
+['低语的贝壳','沙滩上有一枚螺旋贝壳，贴近耳朵，能听见有人在念你的名字。',[['回应它','none',0,'mat|cm-3','你说出了自己的名字。贝壳满意地沉默，吐出一件东西。'],['砸碎它','none',0,'g+20','贝壳里只有一些金币，和一截指骨。'],['离开','none']]],
+['血槽祭坛','一座被藤蔓吞没的祭坛，石槽里的血还没有干。',[['献血（核心 -12）','c',-12,'star2','血顺着纹路流进地下。远处传来满足的叹息。'],['搜刮供品','none',0,'g+30|cm-2','你拿走了供品。有什么东西记住了你的脸。'],['离开','none']]],
+['溺死者的行囊','河岸边搁浅着一个行囊。一串湿脚印从行囊旁边，一直走进水里。',[['打开行囊','none',0,'m2','行囊里塞满了材料，全都是湿的。'],['离开','none']]],
+['十三根蜡烛','十三根蜡烛围成一圈，中间空着一个人形的位置。',[['躺进去','none',0,'bless|cm-3','蜡烛同时熄灭，又同时亮起。你站起来时，身体轻了一些。'],['吹灭蜡烛','none',0,'g+15','黑暗里有东西发出失望的叹息。你摸到几枚金币。'],['离开','none']]],
+['伏击','路边草丛里的东西，已经等了你很久。',[['迎战','none',0,'fight','它们扑了上来。'],['扔下 25 金引开它们','g',-25,'none','它们为了金币互相撕咬。你走开了。']]],
+['挂满符纸的影子','一个高大的影子挡住去路，身上挂满了合成师的符纸。',[['迎战','none',0,'elite','影子发出不像任何生物的嚎叫。'],['献上 40 金','g',-40,'none','它收下金币，退回黑暗。']]],
+['慢半拍的镜子','一面落满灰的镜子。镜中的你，动作比你慢半拍。',[['与镜中人交换','none',0,'exp+60|cm-4','你眨了眨眼。镜中人没有眨。'],['打碎镜子','none',0,'heal','碎片里滚出一张疗伤符。'],['离开','none']]],
+['饥饿的书','一本摊开的书，书页在缓慢地咀嚼。',[['喂它 15 金','g',-15,'exp+45','书吃掉金币，翻到新的一页。你读懂了。'],['喂它一滴血（核心 -6）','c',-6,'star','书满足地合上，吐出一点闪光的东西。'],['离开','none']]],
+['星坠之坑','陨石砸出的深坑。坑底的石头，发出一种不该存在的颜色。',[['下坑挖掘','none',0,'mat|h-6','那颜色渗进了你的指甲。你挖到了东西。'],['离开','none']]],
+['无眼的乞丐','一个没有眼睛的乞丐举着空碗，碗底刻着你的名字。',[['放进 10 金','g',-10,'bless','乞丐咧开嘴：「祂会记得你的慷慨。」'],['离开','none']]],
+['鳃人集市','一群长着鳃的人在水边交易，没有人说话。',[['用 30 金换货','g',-30,'m2','他们用湿冷的手把货塞给你，咕哝着某种祷词。'],['离开','none']]],
+['叫不醒的旅人','一个旅人睡在路中间，嘴唇不停地动，念着同一句话。',[['搜他的口袋','none',0,'g+25|pot','你拿走了金币和药。他的念诵变快了。'],['听清他在念什么','none',0,'exp+35',"「Ph'nglui mglw'nafh……」你把这几个音节记了下来。"],['离开','none']]],
+['骨笛','地上插着一支骨笛，风吹过时，发出你母亲的声音。',[['吹响它','none',0,'cm+5|h-5','地底下，有什么东西回应了笛声。'],['离开','none']]],
+['蛛网中的茧','巨大的蛛网上挂着一个人形的茧，还在微微挣扎。',[['割开茧','none',0,'mat','茧里的人，早已化成了材料。'],['离开','none']]],
+['眼睛骰子','石桌上摆着三枚骰子，每一面都是一只眼睛。',[['下注 20 金','g',-20,'gamble','骰子滚动，所有的眼睛同时看向你。'],['离开','none']]],
+['回响洞窟','你朝洞口喊了一声。回声晚了十秒才传回来，而且换了一句话。',[['走进去','none',0,'star|h-6','洞里的东西没有现身，只留下一件礼物，和你肩上的爪痕。'],['离开','none']]],
+['红雨','天上落下温热的、红色的雨。',[['淋雨','none',0,'c+15','雨水渗进伤口，伤口愈合了。你不想知道为什么。'],['找地方躲','none',0,'none','你躲到树下。树在你头顶轻轻地呼吸。']]],
+['被遗忘的工坊','另一个合成师的工坊。桌上的符纸，写到一半。',[['续写那张符纸','none',0,'exp+50','你写完了最后一笔。符纸自己燃了起来。'],['搜刮材料','none',0,'mat','抽屉里还有没用完的材料。'],['离开','none']]],
+['潮痕文字','潮水退去，沙滩上留下一行巨大的字，不属于任何文字。',[['抄下来','none',0,'ref|exp+25','你抄下的字在纸上蠕动，变成了一张刷新符。'],['离开','none']]],
+['悬棺','悬崖上挂满了棺材。你经过时，其中一口轻轻敲了三下。',[['打开它','none',0,'g+40|cm-3','棺材里只有金币，和一张写着你名字的纸条。'],['敲回三下','none',0,'bless','棺材安静了。你得到了某种认可。'],['离开','none']]],
+['裂开的月亮','月亮裂开了一条缝，缝后面有东西在眨眼。',[['与它对视','none',0,'star2|cm-6','你看了很久。回过神时，手里多了两件闪光的东西，心跳慢了一拍。'],['低下头','none',0,'none','你没有抬头。这是对的。']]],
+['摔碎的药箱','一个摔碎的药箱，还剩几只完好的瓶子。',[['捡起药瓶','none',0,'heal|pot','疗伤符和回能药，还能用。'],['离开','none']]],
+['血肉之树','树皮是温热的皮肤，枝头结着眼球一样的果实。',[['吃一颗（核心 -10）','c',-10,'cm+10','果实在你喉咙里眨了眨眼。你的身体变得更结实了。'],['离开','none']]],
+['无尽的阶梯','一道石阶通向地下。你走了很久，回头时，入口还在原处。',[['继续往下走','none',0,'exp+70|h-8','你走到了不该到达的地方，又被推了回来。'],['离开','none']]],
+['渔夫的网','一个渔夫拖着网，网里的东西还在动，长着太多手指。',[['帮他拉网','none',0,'g+30','渔夫塞给你一把金币，不敢看你的眼睛。'],['要网里的东西','none',0,'mat','你拿到一件材料。渔夫画了一个你没见过的符号。']]],
+['无名墓碑','一排墓碑，最新的那块还没有刻字。',[['刻上你的名字','none',0,'cm+8|bless','你刻下了名字。墓碑满意了——暂时。'],['离开','none']]],
+['招手的倒影','一汪静水。水里的倒影是一个陌生人，正冲你招手。',[['把手伸进去','none',0,'star','他握住你的手，塞给你一件东西，又把你推了回来。'],['离开','none']]],
+['黄衣人','一个穿褴褛黄衣的人站在路边，兜帽下没有脸。他递来一张戏票。',[['收下戏票','none',0,'exp+40|cm-5','你从没看过那出戏，却记得每一句台词。'],['拒绝','none',0,'none','黄衣人收回戏票。「下一次。」']]],
+['指路的指骨','一截刻满符文的指骨，固执地指向地下。',[['跟着它走','none',0,'g+20|mat','指骨把你带到了一处藏宝点。'],['离开','none']]],
+['山谷沉船','一艘沉船搁浅在没有水的山谷里，船舱塞满干枯的海草。',[['搜船舱','none',0,'g+35|ref','金币和刷新符。船底刻着：「我们是从天上掉下来的」。'],['离开','none']]]);
+function evEff(key,n){const out=[],cap=dropCap('elite');key.split('|').forEach(k=>{let m;
+ if((m=k.match(/^g\+(\d+)$/))){const g=+m[1]+2*G.m;G.gold+=g;out.push(`金币 +${g}`)}
+ else if((m=k.match(/^c\+(\d+)$/))){const v=Math.min(G.coreMax-G.core,+m[1]);G.core+=v;out.push(v>0?`核心 +${v}`:'核心已满')}
+ else if((m=k.match(/^h-(\d+)$/))){const v=Math.max(0,Math.min(G.core-1,+m[1]));G.core-=v;if(v)out.push(`核心 -${v}`)}
+ else if((m=k.match(/^cm\+(\d+)$/))){G.coreMax+=+m[1];G.core+=+m[1];out.push(`核心上限 +${m[1]}`)}
+ else if((m=k.match(/^cm-(\d+)$/))){const v=Math.min(+m[1],G.coreMax-10);G.coreMax-=v;G.core=Math.min(G.core,G.coreMax);if(v>0)out.push(`核心上限 -${v}`)}
+ else if((m=k.match(/^exp\+(\d+)$/))){const x=+m[1]+5*G.m,up=addExp(x);out.push(`抽取经验 +${x}${up?'，抽取等级提升至 Lv'+G.lv:''}`)}
+ else if(k=='heal'){G.items.heal++;out.push('疗伤符 ×1')}else if(k=='pot'){G.items.pot++;out.push('回能药 ×1')}else if(k=='ref'){G.items.ref=(G.items.ref||0)+1;out.push('刷新符 ×1')}
+ else if(k=='star'||k=='star2')out.push(...starUp(k=='star'?1:2));
+ else if(k=='mat'||k=='m2'){for(let i=0;i<(k=='m2'?2:1);i++){const mi=newMat(cap);if(mi!=null){gain(mi);out.push(`获得「${MAT[mi].n}」`)}else{G.gold+=20;out.push('金币 +20')}}}
+ else if(k=='bless'){const b=pick(BLESS);G.bless={n:b[0],d:b[1],e:b[2]};out.push(`祝福「${b[0]}」：${b[1]}`)}
+ else if(k=='gamble'){if(Math.random()<.5){const g=50+5*G.m;G.gold+=g;out.push(`赢了：金币 +${g}`)}else out.push('输了')}});return out}
+function evFight(n,kind){n.bk=kind;n.sc=n.sc!=null?n.sc:R(SC.length);const i=G.map.nodes.indexOf(n);G.cur=null;closeOvl();startBattle(i);save();V.mapFocus(i);setTimeout(()=>enterBattle(false),650)}
 /* ================= 3D：像素渲染管线 ================= */
 const PXF='"Fusion Pixel 12px Proportional SC",monospace';
 function init3D(){try{if(typeof THREE=='undefined')throw new Error('three.js 未加载');
@@ -2075,12 +2335,12 @@ WT=s?s.pt:'mote';const w=WP[WT];wm.color.setHex(w[0]);wm.size=w[1];wm.opacity=w[
 const disp=o=>o.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material){if(n.material.map&&n.material.map!==SLT&&!n.material.map.keep)n.material.map.dispose();n.material.dispose()}});
 const ntex=c=>{const t=new THREE.CanvasTexture(c);t.magFilter=NF;t.minFilter=NF;t.generateMipmaps=false;return t};
 const sprTex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingEnabled=false;fn(x);const t=new THREE.CanvasTexture(c);t.magFilter=NF;t.minFilter=NF;t.generateMipmaps=false;return{c,t}};
-function lab(m){const u=m.u,x=m.cv.getContext('2d'),p=u.side=='p',W=384;x.clearRect(0,0,W,132);x.fillStyle='#0c0810d8';x.fillRect(0,0,W,132);x.fillStyle=p?'#c9962e':'#9a2a1e';x.fillRect(0,0,W,3);x.fillRect(0,129,W,3);x.fillRect(0,0,3,132);x.fillRect(W-3,0,3,132);
-x.textAlign='center';x.textBaseline='top';x.font='24px '+PXF;x.fillStyle=p?'#ffd54a':'#ff8a80';x.fillText(u.n,W/2,6,W-12);
-x.fillStyle='#000';x.fillRect(18,38,W-36,14);x.fillStyle='#fff';x.fillRect(18,38,(W-36)*Math.max(0,m.ch/u.mh),14);x.fillStyle=p?'#4caf50':'#d9534f';x.fillRect(18,38,(W-36)*Math.max(0,m.hv/u.mh),14);x.fillStyle='#ffffff40';x.fillRect(18,38,(W-36)*Math.max(0,m.hv/u.mh),3);
-if(u.sh){x.fillStyle='#8cf';x.fillRect(18,38,Math.min(W-36,(W-36)*u.sh/u.mh),5)}if(u.bsp){x.fillStyle='#000';x.fillRect(18,54,W-36,6);x.fillStyle=(u.chg||0)>=100?'#ff80ff':'#b06bff';x.fillRect(18,54,(W-36)*Math.min(1,(u.chg||0)/100),6)}
-x.fillStyle='#eadfc8';x.fillText(`♥${Math.max(0,Math.round(m.hv))} ⚔${eAtk(u).toFixed(0)} ⛨${eDef(u).toFixed(0)} ${TY[u.ty]}`,W/2,58,W-12);
-x.fillStyle='#9ad';x.fillText([u.sk?u.sk.n:'',u.tc?'嘲':'',u.bl>0?'盲':'',u.cs>0?'咒':'',u.po>0?'毒':'',u.sn>0?'晕':'',u.ab>0?'振':'',u.rxn,u.scn?'「'+u.scn+'」':''].filter(Boolean).join(' '),W/2,94,W-12);m.tex.needsUpdate=true}
+function lab(m){const u=m.u,x=m.cv.getContext('2d'),p=u.side=='p',W=384,H=m.cv.height,sel=UI.ui==u.id;x.clearRect(0,0,W,H);
+x.textAlign='center';x.textBaseline='top';x.font='30px '+PXF;x.lineWidth=6;x.strokeStyle='#0c0810';x.strokeText(u.n,W/2,2,W-8);x.fillStyle=sel?'#ffffff':p?'#ffd54a':'#ff9a8a';x.fillText(u.n,W/2,2,W-8);
+const by=40,bh=22,bw=W-40;x.fillStyle=sel?'#fff3a0':'#0c0810';x.fillRect(16,by-4,W-32,bh+8);x.fillStyle='#000';x.fillRect(20,by,bw,bh);x.fillStyle='#fff';x.fillRect(20,by,bw*Math.max(0,Math.min(1,m.ch/u.mh)),bh);x.fillStyle=p?'#4caf50':'#d9534f';x.fillRect(20,by,bw*Math.max(0,Math.min(1,m.hv/u.mh)),bh);x.fillStyle='#ffffff40';x.fillRect(20,by,bw*Math.max(0,Math.min(1,m.hv/u.mh)),4);
+if(u.sh){x.fillStyle='#8cf';x.fillRect(20,by+bh-6,Math.min(bw,bw*u.sh/u.mh),6)}
+x.font='20px '+PXF;x.lineWidth=4;const t=`${Math.max(0,Math.round(m.hv))}/${u.mh}`;x.strokeText(t,W/2,by+1);x.fillStyle='#fff';x.fillText(t,W/2,by+1);
+if(u.bsp){x.fillStyle='#000';x.fillRect(20,by+bh+6,bw,8);x.fillStyle=(u.chg||0)>=100?'#ff80ff':'#b06bff';x.fillRect(20,by+bh+6,bw*Math.min(1,(u.chg||0)/100),8)}m.tex.needsUpdate=true}
 const MT=(c,e)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:e,roughness:.55,metalness:.2,flatShading:true});
 const TG={c:()=>new THREE.CylinderGeometry(.35,.42,.9,8),b:()=>new THREE.BoxGeometry(.95,.9,.65),s:()=>new THREE.SphereGeometry(.55,10,8),k:()=>new THREE.ConeGeometry(.5,1.2,8),o:()=>new THREE.OctahedronGeometry(.6)};
 const AUR=[()=>new THREE.OctahedronGeometry(.1),()=>new THREE.ConeGeometry(.08,.22,4),()=>new THREE.SphereGeometry(.09,6,5),()=>new THREE.ConeGeometry(.09,.3,5),()=>new THREE.BoxGeometry(.14,.14,.14),()=>new THREE.TorusGeometry(.09,.025,5,10),()=>new THREE.TetrahedronGeometry(.12),()=>new THREE.OctahedronGeometry(.11),()=>new THREE.SphereGeometry(.1,6,5),()=>new THREE.IcosahedronGeometry(.1),()=>new THREE.DodecahedronGeometry(.1),()=>new THREE.TorusGeometry(.1,.04,6,12)];
@@ -2556,8 +2816,8 @@ else if(kt=='b')EM(new THREE.SphereGeometry(.15,10,8),0xd0203a);
 if(u.boss){const cr=new THREE.Mesh(new THREE.TorusGeometry(.2,.04,6,12),new THREE.MeshBasicMaterial({color:0xffd54a}));cr.position.y=hy+.1;cr.rotation.x=Math.PI/2;orb.add(cr)}
 mdl.add(orb);g.add(mdl);
 const rg=new THREE.Mesh(new THREE.TorusGeometry(.95*(u.boss?1.3:1),.05,8,32),mat(u.side=='p'?0xf2c94c:u.boss?0xff3a1a:0xd9534f));rg.rotation.x=Math.PI/2;rg.position.y=.05;g.add(rg);
-const cv=document.createElement('canvas');cv.width=384;cv.height=132;const tex=ntex(cv),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));sp.scale.set(1.9,.65,1);ov.add(sp);
-const m={g,body:mdl,orb,u,cv,tex,lab:sp,labY:hy+.3,mats:B_.mats,rig:B_.rig,hv:u.hp,ch:u.hp,ph:Math.random()*6,col:eg>=0?mc:0xf2c94c};lab(m);return m}
+const cv=document.createElement('canvas');cv.width=384;cv.height=76;const tex=ntex(cv),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));{const k_=u.side=='p'?2.8:3.5;sp.scale.set(k_,k_*76/384,1)};ov.add(sp);
+const m={g,body:mdl,orb,u,cv,tex,lab:sp,labY:hy+.6,mats:B_.mats,rig:B_.rig,hv:u.hp,ch:u.hp,ph:Math.random()*6,col:eg>=0?mc:0xf2c94c};lab(m);return m}
 
 V.dbgSheet=(names,cols,w,h,yaw)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const r=new THREE.WebGLRenderer({canvas:cv,antialias:false,preserveDrawingBuffer:true});r.setScissorTest(true);r.autoClear=false;
 const rows=Math.ceil(names.length/cols),tw=w/cols,th=h/rows;r.setClearColor(0x3e4340);r.clear();
@@ -2657,16 +2917,18 @@ rd.domElement.addEventListener('click',e=>{if(UI.mode=='map'){if(UI.lock||roll.t
 /* 战斗：单击看提示，双击撤回，长按拖动换站位（仅在布阵阶段） */
 const gpl=new THREE.Plane(new THREE.Vector3(0,1,0),0),gpt=new THREE.Vector3();let LP=null,LT={id:0,t:0};
 const rayAt=(cx,cy)=>{const [lx,ly]=toLocal(cx,cy);mp.set(lx/GW*2-1,-(ly/GH)*2+1);ray.setFromCamera(mp,cam)};
-const unitAt=(cx,cy)=>{rayAt(cx,cy);const h=ray.intersectObjects(Object.values(M).filter(m=>m.u.side=='p'&&!m.dying&&m.g.visible).map(m=>m.g),true)[0];if(!h)return null;let o=h.object;while(o&&!o.userData.id)o=o.parent;return o?o.userData.id:null};
+V.relab=()=>Object.values(M).forEach(m=>{if(!m.dying)lab(m)});
+const unitAt=(cx,cy,all)=>{rayAt(cx,cy);const h=ray.intersectObjects(Object.values(M).filter(m=>(all||m.u.side=='p')&&!m.dying&&m.g.visible).map(m=>m.g),true)[0];if(!h)return null;let o=h.object;while(o&&!o.userData.id)o=o.parent;return o?o.userData.id:null};
 const slotAt=(cx,cy)=>{rayAt(cx,cy);if(!ray.ray.intersectPlane(gpl,gpt))return -1;let b=-1,bd=2.2;SLX.forEach((x,p)=>{const d=Math.hypot(gpt.x-x,gpt.z-SLZ[p]);if(d<bd){bd=d;b=p}});return b};
 const ringHi=p=>RINGS.p.forEach((r,i)=>{r.material.color.setHex(LP&&LP.on?(i==p?0xfff3a0:0x7fd0ff):r.userData.c0)});
-rd.domElement.addEventListener('pointerdown',e=>{if(UI.mode!='battle'||!B||UI.lock)return;const id=unitAt(e.clientX,e.clientY);if(!id)return;
+rd.domElement.addEventListener('pointerdown',e=>{if(UI.mode!='battle'||!B)return;const id=unitAt(e.clientX,e.clientY,1);if(!id){uiHide();return}
+if(UI.lock||!B.P.some(u=>u.id==id)){if(UI.ui==id)uiHide();else uiShow(id);return}
 LP={id,x:e.clientX,y:e.clientY,on:0,tm:setTimeout(()=>{if(!LP||UI.lock||!B)return;LP.on=1;const m=M[LP.id];if(m)m.drag=1;ringHi(-1);tip('拖到想去的位置松手（前排 3 格，后排 2 格）')},380)}});
 addEventListener('pointermove',e=>{if(!LP)return;if(!LP.on){if(Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>12){clearTimeout(LP.tm);LP=null}return}
 const m=M[LP.id];rayAt(e.clientX,e.clientY);if(m&&ray.ray.intersectPlane(gpl,gpt)){m.tx=gpt.x;m.tz=gpt.z}ringHi(slotAt(e.clientX,e.clientY))});
 addEventListener('pointerup',e=>{if(!LP)return;const L=LP;LP=null;clearTimeout(L.tm);const m=M[L.id];if(m)m.drag=0;ringHi(-1);if(!B||UI.mode!='battle')return;
 if(L.on){const u=B.P.find(x=>x.id==L.id),p=slotAt(e.clientX,e.clientY);if(u&&p>=0&&p!=u.pos&&!UI.lock){const o=B.P.find(x=>x.pos==p);if(o)o.pos=u.pos;u.pos=p;save();tip(`${u.n} 移到${p<3?'前排':'后排'}`)}V.sync();render();return}
-const now=performance.now();if(LT.id==L.id&&now-LT.t<380){LT={id:0,t:0};recall(L.id)}else{LT={id:L.id,t:now};const u=B.P.find(x=>x.id==L.id);if(u)tip(`${u.n}：双击撤回（1 能量），长按拖动换位`)}});
+const now=performance.now();if(LT.id==L.id&&now-LT.t<380){LT={id:0,t:0};uiHide();recall(L.id)}else{LT={id:L.id,t:now};uiShow(L.id)}});
 addEventListener('pointercancel',()=>{if(LP){clearTimeout(LP.tm);const m=M[LP.id];if(m)m.drag=0;LP=null;ringHi(-1);V.sync()}});
 function mapTick(now,dt){if(roll.s!=roll.to){const p=Math.min(1,(now-roll.t0)/roll.d),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;roll.s=roll.from+(roll.to-roll.from)*e;setRoll(roll.s);if(p>=1){roll.s=roll.to;const cb=roll.cb;roll.cb=null;if(cb)cb()}}
 if(fly){const p=Math.min(1,(now-fly.t0)/fly.d),a=new THREE.Vector3(10.7,2.4,-2.4),b=new THREE.Vector3(0,.4,0);flyM.position.lerpVectors(a,b,p);flyM.position.y+=Math.sin(p*Math.PI)*3.5;flyM.rotation.set(Math.PI/2*p,0,0);flyM.scale.setScalar(1+(PH/1.9-1)*p*.95);
