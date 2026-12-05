@@ -1272,7 +1272,7 @@ function showMenu(){closeOvl();setMode('menu');const s=loadRun(),md=getMeta(),c=
 $('rec').innerHTML=(md.best.m?`最高纪录：第 ${md.best.m} 卷 · 击败 ${md.best.k} 个敌人<br>`:'')+`材料图鉴 ${md.dex.length} / ${MAT.length}<br>永恒合成 ✦ ${md.ec||0}`}
 function newGame(force){if(!force&&loadRun()){ovl(`<div class="ph">开始新游戏</div><div class="pb">已有一局进行中的存档，开始新游戏会覆盖它。确定吗？</div><div class="pf"><button class="btn g" data-a="x">取消</button><button class="btn" data-a="newok">覆盖并开始</button></div>`,1);return}
 const old=loadRun();if(old&&old.G){const r=scoreOf(old.G),c=Math.floor(r.coins/2),md=getMeta();md.ec=(md.ec||0)+c;setMeta(md);if(c)setTimeout(()=>tip(`放弃上一局：获得永恒合成 ✦${c}（得分的一半）`),400)}
-closeOvl();newRun();showMap(true);setTimeout(()=>banner('第 1 卷','背包里已有 50 种材料'),900);setTimeout(()=>{(seen('pro')?Promise.resolve():talk(STORY.pro)).then(storyVol).then(()=>{if(G.pick4)pick4UI()})},2200)}
+closeOvl();newRun();showMap(true);setTimeout(()=>banner('第 1 卷',`背包里已有 ${Object.keys(G.coll).length} 种材料`),900);setTimeout(()=>{(seen('pro')?Promise.resolve():talk(STORY.pro)).then(storyVol).then(()=>{if(G.pick4)pick4UI()})},2200)}
 function contGame(){const s=loadRun();if(!s)return;G=s.G;B=s.B;if(B){B.hand.forEach(h=>h.fresh=1);enterBattle(true)}else showMap(true)}
 
 /* 地图 */
@@ -1668,7 +1668,7 @@ if(t=='rule')return `<h3>符纸五位</h3><p>任何素材都能放进任何孔�
 <h3>交互从何而来</h3><p>每个种族、属性、职业、技能都带有「标签」（热、寒、湿、燥、刚、柔、明、冥、生、亡、速、重、蚀、诡、野、灵）。标签相同为契合，标签相反为相冲；所有交互都由标签推导，详见「标签」。</p><ul>
 <li><b>种族亲和</b>：种族 × 60 属性、160 职业、80 技能，契合为擅长，相冲为忌讳。</li><li><b>属性×技能</b>与<b>职业×技能</b>：决定技能威力（极弱 ×0.75 … 极强 ×1.25）。</li><li><b>职业精通</b>：每个职业精通 3 种属性，主属性匹配时技能威力 +10%。</li>
 <li><b>属性克制</b>：A 的标签压制 B 的标签时伤害 ×1.3，反之 ×0.8。</li><li><b>属性反应</b>：3600 种主副组合。</li><li><b>羁绊</b>：每个种族至少两条「种族 + 职业/属性」羁绊。</li><li><b>阵容共鸣</b>：同族、同属性、种族标签、职业组合、种族关系、阵型。</li><li><b>场景</b>：按标签影响所有属性、种族和技能。</li></ul>
-<h3>星级与背包</h3><ul><li>开局背包里有 50 种 1★ 材料。每种材料最高 10★，越高加成越高，耗能也越高（1–3★ 耗 1，4–6★ 耗 2，7–9★ 耗 3，10★ 耗 4）。</li>
+<h3>星级与背包</h3><ul><li>开局背包里有 30 种 1★ 材料（永久加成「博闻」每级再多 3 种）。每种材料最高 10★，越高加成越高，耗能也越高（1–3★ 耗 1，4–6★ 耗 2，7–9★ 耗 3，10★ 耗 4）。</li>
 <li>9★ 解锁第一个特技，10★ 解锁第二个；特技放在任何孔位都生效。</li>
 <li>背包只记「有哪些、各几星」，不计数量。抽取等级由战斗经验提升，战斗中抽到的星级 = min(材料星级, 抽取等级)。初始星级高于抽取等级的材料先暂存。可以花 10 金弃用不想抽到的材料。</li>
 <li>战斗掉落最高为初始 4★ 的材料；初始 5★ 以上只能在材料铺买；升星在炼器炉、血祭坛或书阁。</li></ul>
@@ -2816,8 +2816,9 @@ else if(kt=='b')EM(new THREE.SphereGeometry(.15,10,8),0xd0203a);
 if(u.boss){const cr=new THREE.Mesh(new THREE.TorusGeometry(.2,.04,6,12),new THREE.MeshBasicMaterial({color:0xffd54a}));cr.position.y=hy+.1;cr.rotation.x=Math.PI/2;orb.add(cr)}
 mdl.add(orb);g.add(mdl);
 const rg=new THREE.Mesh(new THREE.TorusGeometry(.95*(u.boss?1.3:1),.05,8,32),mat(u.side=='p'?0xf2c94c:u.boss?0xff3a1a:0xd9534f));rg.rotation.x=Math.PI/2;rg.position.y=.05;g.add(rg);
-const cv=document.createElement('canvas');cv.width=384;cv.height=76;const tex=ntex(cv),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));{const k_=u.side=='p'?2.8:3.5;sp.scale.set(k_,k_*76/384,1)};ov.add(sp);
-const m={g,body:mdl,orb,u,cv,tex,lab:sp,labY:hy+.6,mats:B_.mats,rig:B_.rig,hv:u.hp,ch:u.hp,ph:Math.random()*6,col:eg>=0?mc:0xf2c94c};lab(m);return m}
+const cv=document.createElement('canvas');cv.width=384;cv.height=76;const tex=ntex(cv),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false,stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilZPass:THREE.KeepStencilOp,stencilZFail:THREE.KeepStencilOp,stencilFail:THREE.KeepStencilOp}));{const k_=u.side=='p'?2.8:3.5;sp.scale.set(k_,k_*76/384,1)};ov.add(sp);
+B_.R.traverse(o=>{if(o.isMesh)o.layers.enable(1)});g.updateMatrixWorld(true);const pts=[0,hy+(kt?.5:.1)+(u.boss?.15:0),0],_v=new THREE.Vector3();B_.R.traverse(o=>{if(!o.isMesh||!o.geometry.attributes.position)return;const P=o.geometry.attributes.position,st=Math.max(1,Math.floor(P.count/40));for(let i=0;i<P.count;i+=st){_v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);pts.push(_v.x,_v.y,_v.z)}});const bb=new Float32Array(pts);
+const m={g,body:mdl,orb,u,cv,tex,lab:sp,labY:hy+.6,bb,mats:B_.mats,rig:B_.rig,hv:u.hp,ch:u.hp,ph:Math.random()*6,col:eg>=0?mc:0xf2c94c};lab(m);return m}
 
 V.dbgSheet=(names,cols,w,h,yaw)=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const r=new THREE.WebGLRenderer({canvas:cv,antialias:false,preserveDrawingBuffer:true});r.setScissorTest(true);r.autoClear=false;
 const rows=Math.ceil(names.length/cols),tw=w/cols,th=h/rows;r.setClearColor(0x3e4340);r.clear();
@@ -2917,6 +2918,10 @@ rd.domElement.addEventListener('click',e=>{if(UI.mode=='map'){if(UI.lock||roll.t
 /* 战斗：单击看提示，双击撤回，长按拖动换站位（仅在布阵阶段） */
 const gpl=new THREE.Plane(new THREE.Vector3(0,1,0),0),gpt=new THREE.Vector3();let LP=null,LT={id:0,t:0};
 const rayAt=(cx,cy)=>{const [lx,ly]=toLocal(cx,cy);mp.set(lx/GW*2-1,-(ly/GH)*2+1);ray.setFromCamera(mp,cam)};
+const _cu=new THREE.Vector3(),_cv=new THREE.Vector3();
+function placeLab(m,sc){const b=m.bb,gp=m.g.position;if(!b){m.lab.position.set(gp.x,m.labY*sc,gp.z);return}_cu.setFromMatrixColumn(cam.matrixWorld,1).normalize();let mx=-1e9;
+for(let i=0;i<b.length;i+=3){const d=(b[i]*_cu.x+b[i+1]*_cu.y+b[i+2]*_cu.z)*sc;if(d>mx)mx=d}
+const h=mx+(.18+(m.body.position.y||0))*sc+m.lab.scale.y*.5;m.lab.position.set(gp.x+_cu.x*h,gp.y+_cu.y*h,gp.z+_cu.z*h)}
 V.relab=()=>Object.values(M).forEach(m=>{if(!m.dying)lab(m)});
 const unitAt=(cx,cy,all)=>{rayAt(cx,cy);const h=ray.intersectObjects(Object.values(M).filter(m=>(all||m.u.side=='p')&&!m.dying&&m.g.visible).map(m=>m.g),true)[0];if(!h)return null;let o=h.object;while(o&&!o.userData.id)o=o.parent;return o?o.userData.id:null};
 const slotAt=(cx,cy)=>{rayAt(cx,cy);if(!ray.ray.intersectPlane(gpl,gpt))return -1;let b=-1,bd=2.2;SLX.forEach((x,p)=>{const d=Math.hypot(gpt.x-x,gpt.z-SLZ[p]);if(d<bd){bd=d;b=p}});return b};
@@ -2946,7 +2951,7 @@ const fp=m.fl?(now-m.fl)/300:1;m.g.position.set(m.cx+ox+(fp<1?Math.sin(now/15)*.
 const x=Math.min(1,(now-m.t0)/500);let s=1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
 if(m.dying){const p=(now-m.dying)/420;if(p>0&&!m.db){m.db=1;if(m.u.rec){pillar(m.cx,m.cz,0xf2c94c,6);burst(m.cx,m.cz,0xf3d36b,12,{geo:()=>new THREE.BoxGeometry(.16,.26,.02),sp:1.5,up:3,g:-2})}else{burst(m.cx,m.cz,m.col,22,{sp:2.5,up:2});ring(m.cx,m.cz,m.col)}}
 if(p>=1){sc.remove(m.g);disp(m.g);ov.remove(m.lab);disp(m.lab);delete M[id];continue}if(p>0)s*=1-p}
-m.g.scale.setScalar(Math.max(.001,s)*(m.drag?1.12:1));m.lab.position.set(m.g.position.x,m.labY*Math.max(.3,s),m.g.position.z);m.body.position.y=Math.sin(now/500+m.ph)*.08;animRig(m,now);m.body.rotation.z=Math.sin(now/700+m.ph)*.03;m.orb.rotation.y+=.03;
+m.g.scale.setScalar(Math.max(.001,s)*(m.drag?1.12:1));placeLab(m,m.g.scale.x);m.body.position.y=Math.sin(now/500+m.ph)*.08;animRig(m,now);m.body.rotation.z=Math.sin(now/700+m.ph)*.03;m.orb.rotation.y+=.03;
 const gw=m.gl&&now-m.gl<280;m.mats.forEach(([q,c0,e0])=>{q.emissive.setHex(fp<1?0xff2a2a:c0);q.emissiveIntensity=fp<1?2.2*(1-fp)+e0:gw?1.8:e0});
 if(m.ch!==m.hv&&now>(m.cd||0)){m.ch+=(m.hv-m.ch)*Math.min(1,dt*3.5);if(Math.abs(m.ch-m.hv)<.3)m.ch=m.hv;lab(m)}}
 for(let i=Q.length-1;i>=0;i--){const q=Q[i],p=(now-q.t)/q.d;if(p<0)continue;q.o.visible=true;q.f(q.o,Math.min(1,p));if(p>=1){sc.remove(q.o);disp(q.o);Q.splice(i,1)}}
@@ -2960,7 +2965,10 @@ torches.forEach((L,i)=>L.intensity=1.4*(1+Math.sin(now/70+i*5)*.1+Math.sin(now/3
 cir.rotation.y+=dt*.15;shake*=.9;const k=Math.max(1,1.9/cam.aspect);
 if(UI.mode=='battle'){cam.position.set(Math.sin(now/5000)*.6+(Math.random()-.5)*shake,10.8*k,13.2*k);cam.lookAt(0,.4,1)}
 else{const a=now/9000;cam.position.set(Math.sin(a)*13,8,Math.cos(a)*13);cam.lookAt(0,1.2,0)}}
-function draw(s,c,o){rd.setRenderTarget(rt);rd.render(s,c);rd.setRenderTarget(null);postM.uniforms.cn.value=c.near;postM.uniforms.cf.value=c.far;rd.render(postS,postC);rd.clearDepth();rd.render(o,c)}
+const stM=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,depthTest:false,stencilWrite:true,stencilRef:1,stencilFunc:THREE.AlwaysStencilFunc,stencilZPass:THREE.ReplaceStencilOp,stencilZFail:THREE.ReplaceStencilOp,stencilFail:THREE.ReplaceStencilOp});
+function draw(s,c,o){rd.setRenderTarget(rt);rd.render(s,c);rd.setRenderTarget(null);postM.uniforms.cn.value=c.near;postM.uniforms.cf.value=c.far;rd.render(postS,postC);rd.clearDepth();
+if(s===sc){rd.clearStencil();const bg=s.background,su=rd.shadowMap.autoUpdate;rd.shadowMap.autoUpdate=false;s.background=null;s.overrideMaterial=stM;c.layers.set(1);rd.render(s,c);c.layers.set(0);s.overrideMaterial=null;s.background=bg;rd.shadowMap.autoUpdate=su}
+rd.render(o,c)}
 let last=performance.now(),bt=0;
 (function lp(){requestAnimationFrame(lp);const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
 if(UI.mode=='map'){mapTick(now,dt);draw(scM,camM,ovM)}else{battleTick(now,dt);draw(sc,cam,ov)}})();
