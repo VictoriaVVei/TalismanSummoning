@@ -273,6 +273,7 @@ box-shadow:0 0 0 2px #3a0806,inset 0 0 0 3px #b3261e,inset 0 0 0 5px #f0cf62,ins
 @keyframes evGood{0%{opacity:1}100%{opacity:0}}
 .pn.evres.bad{animation:dshk .4s steps(10)}.pn.evres.bad .evfx{animation:evGood .9s steps(6) forwards;box-shadow:inset 0 0 0 3px #ff4a3a,inset 0 0 60px #c01a1088;background:#c01a1022}
 .pn.evres.mix .evfx{animation:evGood .8s steps(6) forwards;box-shadow:inset 0 0 0 3px #5de0c8,inset 0 0 40px #5de0c866}
+#fdRing{position:absolute;display:none;pointer-events:none;z-index:7;box-shadow:0 0 0 2px #1a0804,0 0 0 4px #ffd54a,0 0 16px 4px #ffd54a88;animation:tutP .8s steps(4) infinite}#fdRing.on{display:block}
 #paper.burn{animation:burn .4s steps(6) forwards}
 @keyframes burn{to{transform:translateY(-140%) scale(.15,.3);opacity:0;filter:brightness(3) saturate(.3)}}
 .seal{position:absolute;left:50%;top:-1em;transform:translateX(-50%);background:#b3261e;color:#ffe680;padding:0 .9em;letter-spacing:.4em;white-space:nowrap;box-shadow:0 0 0 2px #3a0806,inset 2px 2px 0 #e0503a}
@@ -2331,14 +2332,18 @@ function trialFail(){G.map.nodes[B.ni].done=1;st('nd');B=null;save();banner('试
 let drag=null;
 $('bz').addEventListener('pointerdown',e=>{const b=e.target.closest('.bub');if(!b||UI.lock||!B)return;e.preventDefault();drag={id:+b.dataset.id,el:b,x:e.clientX,y:e.clientY,mv:false,pid:e.pointerId}});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pid)return;
-if(!drag.mv&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){drag.mv=true;UI.sel=0;{const h=B.hand.find(x=>x.id==drag.id),fd=h?B.P.filter(u=>!feedOK(u,h.mi)).map(u=>u.id):[];UI.fd=fd.length?fd:null;if(UI.fd){V.relab&&V.relab();if(UI.open){drag.reopen=1;setPaper(false)}tip('拖到发光的召唤物身上升级（1 能量）；拖到符咒盒上停一下可展开符纸')}else if(!UI.open)tip('拖到符咒盒上停一下可展开符纸')}renderBubbles();renderPaper();drag.el.classList.add('drag');
+if(!drag.mv&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){drag.mv=true;UI.sel=0;{const h=B.hand.find(x=>x.id==drag.id),fd=h?B.P.filter(u=>!feedOK(u,h.mi)).map(u=>u.id):[];UI.fd=fd.length?fd:null;if(UI.fd){V.relab&&V.relab();tip(UI.open?'放进符纸孔位；或拖到发光的召唤物上停一下升级（1 能量）':'拖到发光的召唤物身上升级（1 能量）')}else if(!UI.open)tip('拖到符咒盒上停一下可展开符纸')}renderBubbles();renderPaper();drag.el.classList.add('drag');
 const g=drag.el.cloneNode(true);g.classList.remove('sel','new','drag');g.classList.add('ghost');$('game').appendChild(g);drag.g=g}
 if(drag.mv){const [lx,ly]=toLocal(e.clientX,e.clientY);drag.g.style.left=lx+'px';drag.g.style.top=ly+'px';
 const t=document.elementFromPoint(e.clientX,e.clientY),sl=t&&t.closest('.sl');document.querySelectorAll('.sl.over').forEach(x=>x!==sl&&x.classList.remove('over'));if(sl)sl.classList.add('over');
+const fu=UI.fd&&!sl&&!(t&&t.closest('#bz,#box'))?fdPick(e.clientX,e.clientY,UI.fd):0;fdRing(fu);const onP=t&&t.closest('#paper');if(fu&&UI.open&&onP){if(!drag.ct||drag.cu!=fu){clearTimeout(drag.ct);drag.cu=fu;drag.ct=setTimeout(()=>{if(drag&&UI.open){drag.reopen=1;setPaper(false,1);renderPaper();drag.ct=0}},380)}}else if(drag.ct){clearTimeout(drag.ct);drag.ct=0;drag.cu=0}
 const bx=t&&t.closest('#box');$('box').classList.toggle('dropHot',!!bx&&!UI.open);if(bx&&!UI.open){if(!drag.bt)drag.bt=setTimeout(()=>{if(drag&&!UI.open){setPaper(true,1);renderPaper();$('box').classList.remove('dropHot')}},320)}else if(drag.bt){clearTimeout(drag.bt);drag.bt=0}}});
 function endDrag(e,cancel){if(!drag||e.pointerId!==drag.pid)return;const d=drag;drag=null;
-if(d.bt)clearTimeout(d.bt);$('box').classList.remove('dropHot');if(d.mv){d.g.remove();d.el.classList.remove('drag');const hadFd=UI.fd;UI.fd=null;if(hadFd&&V.relab)V.relab();const t=cancel?null:document.elementFromPoint(e.clientX,e.clientY),sl=t&&t.closest('.sl');if(sl&&B)place(d.id,sl.dataset.k);else if(B&&t&&t.closest('#stage')&&V.unitAt){const uid=V.unitAt(e.clientX,e.clientY);if(uid)tryFeed(uid,d.id);else render()}else render();if(d.reopen&&!UI.open&&B&&UI.mode=='battle'&&!UI.lock)setTimeout(()=>{if(!UI.open&&!drag&&B&&!UI.lock&&UI.mode=='battle')setPaper(true)},450)}
+if(d.bt)clearTimeout(d.bt);if(d.ct)clearTimeout(d.ct);fdRing(0);$('box').classList.remove('dropHot');if(d.mv){d.g.remove();d.el.classList.remove('drag');const hadFd=UI.fd;UI.fd=null;if(hadFd&&V.relab)V.relab();const t=cancel?null:document.elementFromPoint(e.clientX,e.clientY),sl=t&&t.closest('.sl');const onP=t&&t.closest('#paper'),onB=t&&t.closest('#bz,#box,#hud,#bench');if(sl&&B)place(d.id,sl.dataset.k);else if(B&&t&&!onP&&!onB&&V.unitAt){const uid=fdPick(e.clientX,e.clientY,hadFd);if(uid)tryFeed(uid,d.id);else{if(hadFd&&t.closest('#stage'))tip('要拖到发光的召唤物身上才能升级');render()}}else render();if(d.reopen&&!UI.open&&B&&UI.mode=='battle'&&!UI.lock)setTimeout(()=>{if(!UI.open&&!drag&&B&&!UI.lock&&UI.mode=='battle')setPaper(true)},450)}
 else if(!cancel)tapBubble(d.id)}
+/* 宽松命中：射线没打中模型时，用召唤物在屏幕上的包围框判定 */
+function fdPick(cx,cy,ok){const h=V.unitAt&&V.unitAt(cx,cy);if(h)return h;if(!B||!V.unitRect)return 0;const [lx,ly]=toLocal(cx,cy);let best=0,bd=1e9;B.P.forEach(u=>{if(u.hp<=0||(ok&&!ok.includes(u.id)))return;const r=V.unitRect(u.id);if(!r)return;const p=14;if(lx<r.x-p||lx>r.x+r.w+p||ly<r.y-p||ly>r.y+r.h+p)return;const d=Math.hypot(lx-(r.x+r.w/2),ly-(r.y+r.h/2));if(d<bd){bd=d;best=u.id}});return best}
+function fdRing(id){let el=$('fdRing');if(!id){if(el)el.className='';return}if(!el){el=document.createElement('div');el.id='fdRing';$('game').appendChild(el)}const r=V.unitRect&&V.unitRect(id);if(!r){el.className='';return}el.style.left=Math.round(r.x-8)+'px';el.style.top=Math.round(r.y-8)+'px';el.style.width=Math.round(r.w+16)+'px';el.style.height=Math.round(r.h+16)+'px';el.className='on'}
 addEventListener('pointerup',e=>endDrag(e));addEventListener('pointercancel',e=>endDrag(e,1));
 /* 符纸上的素材：拖到别的孔位交换，拖出符纸取回 */
 let sdrag=null;$('paper').addEventListener('pointerdown',e=>{const sl=e.target.closest('.sl.full');if(!sl||UI.lock||!B)return;sdrag={k:sl.dataset.k,el:sl,x:e.clientX,y:e.clientY,mv:false,pid:e.pointerId}});
@@ -2804,7 +2809,11 @@ return head+`<div class="pr-b pb"><section><h4>属性</h4><div class="st"><span>
 <section><h4>技能</h4>${sk}</section><section><h4>加成来源</h4><div class="chips">${src.map(([k,t])=>`<span class="${k}">${t}</span>`).join('')}</div></section>
 <section><h4>对当前敌人</h4>${vs}</section><section><h4>阵容变化</h4>${tm}</section>${miss?`<section><h4>空孔位</h4><ul>${miss}</ul></section>`:''}</div>`}
 function renderPred(){const p=$('pred');if(!p||!B)return;const cls=UI.predOpen?'px open':'px';if(p.className!=cls)p.className=cls;const mh=Math.max(FS()*4,$('paper').offsetTop-FS()*2.6)+'px';if(p.style.maxHeight!=mh)p.style.maxHeight=mh;const h=predHTML();if(h===p._h)return;p._h=h;const pb=p.querySelector('.pr-b'),st=pb?pb.scrollTop:0;p.innerHTML=h;const nb=p.querySelector('.pr-b');if(nb)nb.scrollTop=st}
-Object.assign(ACT,{predT(){UI.predOpen=!UI.predOpen;renderPred()}});
+Object.assign(ACT,{predT(){if(performance.now()-(UI.predTT||0)<500)return;UI.predOpen=!UI.predOpen;renderPred()}});
+/* 预测面板：直接用 pointer 判定轻点，不依赖 click（触屏上 click 可能被滑动处理吞掉） */
+{let pd=null;$('pred').addEventListener('pointerdown',e=>{const h=e.target.closest('.pr-h[data-a=predT]');pd=h?{x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}:null});
+ $('pred').addEventListener('pointerup',e=>{if(!pd||e.pointerId!==pd.id)return;const ok=Math.hypot(e.clientX-pd.x,e.clientY-pd.y)<14&&performance.now()-pd.t<700&&e.target.closest('#pred');pd=null;if(!ok||!B)return;UI.predOpen=!UI.predOpen;renderPred();UI.predTT=performance.now()});
+ $('pred').addEventListener('pointercancel',()=>{pd=null})}
 /* ================= 结算 & 永恒商店 ================= */
 function settleUI(g){const r=scoreOf(g),md=getMeta();md.ec=(md.ec||0)+r.coins;md.ecAll=(md.ecAll||0)+r.coins;setMeta(md);
 ovl(`<div class="ph">结算 <small>止步第 ${g.m} 卷 · 总分 <span class="gold">${r.total}</span> · 获得永恒合成 <span class="gold">✦${r.coins}</span></small></div><div class="pb"><div class="sct">${r.R.map((x,i)=>`<div class="scr" style="animation-delay:${i*.12}s"><span>${x[0]}</span><i>${x[1]} × ${x[2]}</i><b>${x[1]*x[2]}</b></div>`).join('')}
