@@ -274,6 +274,7 @@ box-shadow:0 0 0 2px #3a0806,inset 0 0 0 3px #b3261e,inset 0 0 0 5px #f0cf62,ins
 .pn.evres.bad{animation:dshk .4s steps(10)}.pn.evres.bad .evfx{animation:evGood .9s steps(6) forwards;box-shadow:inset 0 0 0 3px #ff4a3a,inset 0 0 60px #c01a1088;background:#c01a1022}
 .pn.evres.mix .evfx{animation:evGood .8s steps(6) forwards;box-shadow:inset 0 0 0 3px #5de0c8,inset 0 0 40px #5de0c866}
 #fdRing{position:absolute;display:none;pointer-events:none;z-index:7;box-shadow:0 0 0 2px #1a0804,0 0 0 4px #ffd54a,0 0 16px 4px #ffd54a88;animation:tutP .8s steps(4) infinite}#fdRing.on{display:block}
+.pf .btn.off{opacity:.45;filter:grayscale(.6)}.pf .btn.r{background:#7a1a12;color:#ffe0d0;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #ff6a5a}
 #paper.burn{animation:burn .4s steps(6) forwards}
 @keyframes burn{to{transform:translateY(-140%) scale(.15,.3);opacity:0;filter:brightness(3) saturate(.3)}}
 .seal{position:absolute;left:50%;top:-1em;transform:translateX(-50%);background:#b3261e;color:#ffe680;padding:0 .9em;letter-spacing:.4em;white-space:nowrap;box-shadow:0 0 0 2px #3a0806,inset 2px 2px 0 #e0503a}
@@ -3785,6 +3786,11 @@ function chestDone(n,t,anim){resultUI('宝箱 · '+CHT[t],`<p class="big">${n.re
  const n=G.map.nodes[G.cur],c=EVENTS[n.ev]&&EVENTS[n.ev][2][+i];if(!c||(c[1]=='g'&&G.gold<-c[2])||(c[1]=='c'&&G.core<=-c[2]))return _p.call(this,i);
  ch.classList.add('picked');[...ch.children].forEach((e,j)=>e.classList.add(j==+i?'pk':'nk'));sfx('click');UI.evMood=1;setTimeout(()=>{_p.call(this,i);setTimeout(()=>{UI.evMood=0},50)},650)}}
 {const _r=resultUI;resultUI=function(title,msg){const r=_r.apply(this,arguments);if(UI.evMood){const pn=$('ovl').querySelector('.pn');if(pn){const s=String(msg).replace(/<[^>]+>/g,'');const bad=/核心\s*-|受伤|伤到|失去|-\d|理智\s*-|诅咒/.test(s),good=/\+|获得|祝福|升/.test(s);pn.classList.add('evres',bad&&!good?'bad':good&&!bad?'good':'mix');const fx=document.createElement('div');fx.className='evfx';pn.appendChild(fx);if(bad&&!good)try{sfx('hit')}catch(e){}}}return r}}
+/* —— 战后留人：默认选好、必须明确选择「都不带」 —— */
+{const _k=keepUI;keepUI=function(S,then){UI.keepNo=0;_k.call(this,S,then);const K=UI.keepK;UI.keepSel=S.map((u,i)=>[i,(u.lv||1)*10+(u.r||0)*5]).sort((a,b)=>b[1]-a[1]).slice(0,K).map(x=>x[0]);
+ const d0=UI.keepDraw;UI.keepDraw=()=>{d0();const pf=$('ovl').querySelector('.pf');if(!pf)return;const n=UI.keepSel.length;pf.querySelector('span').innerHTML=UI.keepNo?'<b style="color:#ff8a7a">再点一次「确认都不带」，这些召唤物会离开</b>':`已选 ${n}/${K} · 下一场开局就在场上；撤退会让它们离开`;const no=pf.querySelector('[data-a=keepGo][data-i="0"]'),go=pf.querySelector('[data-a=keepGo][data-i="1"]');if(no){no.textContent=UI.keepNo?'确认都不带':'都不带';if(UI.keepNo)no.classList.add('r')}if(go){go.textContent=n?`带上 ${n} 个`:'带上';go.classList.toggle('off',!n)}};reOvl(UI.keepDraw)}}
+{const _g=ACT.keepGo;ACT.keepGo=function(v){if(+v){if(!UI.keepSel.length){tip('先点选要带上的召唤物，或选择「都不带」');return}UI.keepNo=0;return _g.call(this,v)}if(!UI.keepNo){UI.keepNo=1;reOvl(UI.keepDraw);return}UI.keepNo=0;return _g.call(this,v)}}
+{const _t=ACT.keepT;ACT.keepT=function(i){UI.keepNo=0;return _t.call(this,i)}}
 /* ================= 3D 小游戏：场景 · 道具模型 · 10 种玩法的 3D 表现 ================= */
 /* 逻辑坐标 480×240；地面玩法映射到 12×6 的地面，墙面玩法映射到竖直面 */
 const MG3={on:false,sc:null,cam:null,ov:null,eng:null,g:null,plane:'g',shake:0,P:[],t:0,run:false};
