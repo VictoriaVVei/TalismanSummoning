@@ -275,6 +275,12 @@ box-shadow:0 0 0 2px #3a0806,inset 0 0 0 3px #b3261e,inset 0 0 0 5px #f0cf62,ins
 .pn.evres.mix .evfx{animation:evGood .8s steps(6) forwards;box-shadow:inset 0 0 0 3px #5de0c8,inset 0 0 40px #5de0c866}
 #fdRing{position:absolute;display:none;pointer-events:none;z-index:7;box-shadow:0 0 0 2px #1a0804,0 0 0 4px #ffd54a,0 0 16px 4px #ffd54a88;animation:tutP .8s steps(4) infinite}#fdRing.on{display:block}
 .pf .btn.off{opacity:.45;filter:grayscale(.6)}.pf .btn.r{background:#7a1a12;color:#ffe0d0;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #ff6a5a}
+.bsort{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:#c8a878}
+.bsort button{font:inherit;font-size:12px;min-height:30px;padding:0 12px;color:#c8a878;background:#2a1a0e;border:0;border-radius:0;box-shadow:inset 0 0 0 2px #5a3a18;cursor:pointer}
+.bsort button.on{color:#1a0f08;background:#ffd54a;box-shadow:inset 0 0 0 2px #fff0a0,inset -3px -3px 0 #c9962e}.bsort button i{font-style:normal;margin-left:4px}
+.bgh{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font-weight:normal;font-size:13.2px;color:var(--c);box-shadow:inset 0 -2px 0 #3a2416;padding-bottom:4px}
+.bgh i{width:10px;height:10px;background:var(--c);box-shadow:0 0 0 2px #1a0804}.bgh small{color:#8a6a48;font-size:12px}
+.bgh:first-of-type{margin-top:2px}.bgh+.cg{justify-content:flex-start}
 #paper.burn{animation:burn .4s steps(6) forwards}
 @keyframes burn{to{transform:translateY(-140%) scale(.15,.3);opacity:0;filter:brightness(3) saturate(.3)}}
 .seal{position:absolute;left:50%;top:-1em;transform:translateX(-50%);background:#b3261e;color:#ffe680;padding:0 .9em;letter-spacing:.4em;white-space:nowrap;box-shadow:0 0 0 2px #3a0806,inset 2px 2px 0 #e0503a}
@@ -1536,7 +1542,7 @@ sy.forEach(s=>s.who.forEach(u=>{for(const k in s.e){const v=s.e[k];u[SK(k)]=(u[S
 const owned=()=>Object.keys(G.coll).map(Number);
 const drawable=()=>owned().filter(mi=>!G.ban.includes(mi)&&MAT[mi].s0<=G.lv);
 const dropCap=kind=>Math.min(4,1+Math.floor((G.m-1)/2)+(kind=='fight'?0:1));
-function gain(mi){G.coll[mi]=MAT[mi].s0;const md=getMeta();if(!md.dex.includes(mi)){md.dex.push(mi);setMeta(md);st('dx')}}
+function gain(mi){G.coll[mi]=MAT[mi].s0;G.collT=G.collT||{};G.collN=(G.collN||0)+1;G.collT[mi]=G.collN;const md=getMeta();if(!md.dex.includes(mi)){md.dex.push(mi);setMeta(md);st('dx')}}
 function st(k,v){if(!G)return;G.st=G.st||{};G.st[k]=(G.st[k]||0)+(v==null?1:v)}
 function addExp(n){if(typeof hasRel=='function'&&hasRel('astro'))n=Math.round(n*1.3);G.exp+=n;let up=0;while(G.lv<10&&G.exp>=LVX[G.lv]){G.lv++;up++}return up}
 function newMat(cap){const c=MAT.filter(x=>x.s0<=cap&&!(x.i in G.coll));return c.length?pick(c).i:null}
@@ -2184,8 +2190,8 @@ if(UI.bagT=='et'){const E=etList();body=E.length?`<div class="cg">${E.map(e=>etC
 else if(UI.bagT=='rel'){body=RL.length?`<div class="cg">${RL.map(k=>relCard(k)).join('')}</div>`:'<div class="bagE">还没有遗物<br>击败首领和精英可以获得</div>';foot='<span>遗物整局生效</span>'}
 else if(UI.bagT=='item'){body=IT.length?`<div class="cg">${IT.map(k=>itemCard(k,G.items[k])).join('')}</div>`:'<div class="bagE">背包里还没有道具<br>可以在杂货铺、宝箱和事件中获得</div>';foot='<span>战斗道具每回合限用 1 个，每种每场最多 2 次</span>'}
 else if(UI.bagT=='buff'){body=`<div class="cg"><div class="bf">${bl.map(r=>`<div class="row"><b>${r[0]}</b><span>${r[1]}</span><small>${r[2]}</small></div>`).join('')}</div></div>`;foot='<span>神龛祝福只在当前这一卷生效</span>'}
-else{foot='<span>弃用的材料不会在战斗中抽到，可随时免费恢复</span>';body=`<div class="cg">${L.map(mi=>{const s=G.coll[mi],ban=G.ban.includes(mi),st=MAT[mi].s0>G.lv?`<span class="tag b">暂存·需Lv${MAT[mi].s0}</span>`:ban?'<span class="tag">弃用</span>':`<span class="tag b">可抽取${s>G.lv?'·按'+G.lv+'★':''}</span>`;
-return mcard(mi,s,st+(ban?`<button class="btn g" data-a="unban" data-i="${mi}">恢复</button>`:`<button class="btn g" data-a="ban" data-i="${mi}">弃用10金</button>`))}).join('')}</div>`}
+else{foot='<span>弃用的材料不会在战斗中抽到，可随时免费恢复</span>';const card=mi=>{const s=G.coll[mi],ban=G.ban.includes(mi),st=MAT[mi].s0>G.lv?`<span class="tag b">暂存·需Lv${MAT[mi].s0}</span>`:ban?'<span class="tag">弃用</span>':`<span class="tag b">可抽取${s>G.lv?'·按'+G.lv+'★':''}</span>`;
+return mcard(mi,s,st+(ban?`<button class="btn g" data-a="unban" data-i="${mi}">恢复</button>`:`<button class="btn g" data-a="ban" data-i="${mi}">弃用10金</button>`))};body=bagMatHTML(L,card)}
 ovl(`<div class="ph">${tabs}<small>可抽取 ${nd} 种 · 抽取Lv${G.lv} · 金币 <span class="gold">${G.gold}</span></small></div><div class="pb">${body}</div><div class="pf">${foot}<button class="btn" data-a="x">关闭</button></div>`);$('ovl').querySelector('.pn').classList.add('fixh')}
 function rewardUI(r){ovl(`<div class="ph">胜利 <small>金币+${r.gold} · 经验+${r.exp}${r.up?` · <span class="gold">抽取Lv${G.lv}</span>`:''}</small></div><div class="pb"><p style="text-align:center">选择一种新材料放入背包</p><div class="cg">${r.ch.map(mi=>mcard(mi,MAT[mi].s0,`<span></span><button class="btn" data-a="pickMat" data-i="${mi}">选择</button>`)).join('')||'<p style="text-align:center">暂时没有可获得的新材料</p>'}</div></div><div class="pf"><button class="btn g" data-a="skipMat">跳过（+10 金）</button></div>`)}
 function afterReward(){G.pend=null;save();showMap(false);if(G.boss&&G.map.nodes[0].done)setTimeout(()=>banner('首领已击败','可以从卷轴桶取下一卷'),400)}
@@ -2504,6 +2510,15 @@ $('paper').style.setProperty('--ptex',paperTex());$('paper').style.setProperty('
 
 (()=>{const P_=['...yyk','..yyk.','.yyk..','yyyyyk','..yyk.','.yyk..','yyk...','yk....','k.....'],cv=document.createElement('canvas');cv.width=6;cv.height=9;const x=cv.getContext('2d');
 P_.forEach((r,j)=>[...r].forEach((c,i)=>{if(c=='y'){x.fillStyle='#ffe066';x.fillRect(i,j,1,1)}else if(c=='k'){x.fillStyle='#a06a10';x.fillRect(i,j,1,1)}}));document.documentElement.style.setProperty('--eico',`url(${cv.toDataURL()})`)})();
+
+/* 背包材料排序：分类（按属性分组）/ 获取时间 / 星级 */
+function bagMatHTML(L,card){const md=UI.bagS||'cat',ct=G.collT||{},nm=mi=>MAT[mi].n,byStar=(a,b)=>G.coll[b]-G.coll[a]||nm(a).localeCompare(nm(b),'zh');
+ const bar=`<div class="bsort"><span>排序</span>${[['cat','分类'],['time','获取时间'],['star','星级']].map(([k,n])=>`<button class="${md==k?'on':''}" data-a="bagS" data-i="${k}">${n}${md==k&&k!='cat'?'<i>↓</i>':''}</button>`).join('')}</div>`;
+ if(!L.length)return bar+'<div class="bagE">背包里还没有材料</div>';
+ if(md=='time')return bar+`<div class="cg">${L.slice().sort((a,b)=>(ct[b]||0)-(ct[a]||0)||byStar(a,b)).map(card).join('')}</div>`;
+ if(md=='star')return bar+`<div class="cg">${L.slice().sort((a,b)=>G.coll[b]-G.coll[a]||(MAT[a].e<0?99:MAT[a].e)-(MAT[b].e<0?99:MAT[b].e)||nm(a).localeCompare(nm(b),'zh')).map(card).join('')}</div>`;
+ const eo=mi=>MAT[mi].e>=0?MAT[mi].e:999;return bar+`<div class="cg">${L.slice().sort((a,b)=>eo(a)-eo(b)||byStar(a,b)).map(card).join('')}</div>`}
+Object.assign(ACT,{bagS(k){UI.bagS=k;reOvl(collUI)}});
 /* ================= 对话框组件 + 像素立绘 ================= */
 const PW=80,PH=100;
 const PSPEC={me:{n:'符生',st:'hood',skin:'#e8c4a0',hood:'#3a5a58',robe:'#2e4644',trim:'#e8b040',tal:1},
