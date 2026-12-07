@@ -361,7 +361,8 @@ background:radial-gradient(circle at 30% 25%,#f6e2b0 0,#e8c888 55%,#c99a58 100%)
 .fcard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--fc,#8a6a2a);opacity:.85}
 .fcard small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58px;color:#4a2410;position:relative}
 .fcard .nic{position:relative}
-.fcard.bat{--fc:#c24a3a}.fcard.hard{--fc:#8a2ad0}.fcard.res{--fc:#3a9a4a}.fcard.myst{--fc:#3a6ad0}.fcard.enc{--fc:#d08a2a}
+.fcard.bat,.bxc.bat{--fc:#c24a3a}.fcard.hard,.bxc.hard{--fc:#8a2ad0}.fcard.rest,.bxc.rest{--fc:#3a9a4a}.fcard.trade,.bxc.trade{--fc:#d4a020}.fcard.forge,.bxc.forge{--fc:#e06a2a}.fcard.enc,.bxc.enc{--fc:#3a6ad0}.fcard.loot,.bxc.loot{--fc:#2ab8c0}
+.fcard.boss,.bxc.boss{--fc:linear-gradient(90deg,#1a0a0a,#ffd54a,#1a0a0a);filter:drop-shadow(0 0 0 #ffd54a) drop-shadow(2px 0 0 #ffd54a) drop-shadow(-2px 0 0 #ffd54a) drop-shadow(0 3px 0 #000a)}.bxc.boss .bxt,.fcard.boss .bxt{background:#1a0a0a;color:#ffd54a;box-shadow:0 0 0 1px #ffd54a}
 .fcard.fin{animation:fin .5s steps(5)}@keyframes fin{0%{transform:translateY(-60px) scale(1.3)}100%{transform:rotate(var(--rot,0deg))}}
 #boxLab{position:absolute;transform:translate(-50%,-100%);z-index:5;padding:.15em .6em;background:#1a0f08e8;color:#f4e6c4;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #8a5a2a;cursor:pointer;white-space:nowrap;font-size:.9em}
 #boxLab.pul{animation:bxp 1s steps(2) infinite}@keyframes bxp{50%{box-shadow:0 0 0 2px #000,inset 0 0 0 2px #ffd54a,0 0 10px #ffd54a}}
@@ -372,7 +373,7 @@ background:radial-gradient(circle at 30% 25%,#f8e6b8 0,#e8c888 55%,#c49250 100%)
 transform:rotate(var(--rot));animation:bxIn .45s steps(6) var(--d) backwards;filter:drop-shadow(0 6px 0 #0009)}
 .bxc::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#7a4a1830 49%,#fff4d828 51%,transparent 52%),radial-gradient(circle at 78% 82%,#6a3a1230 0 9px,transparent 10px);pointer-events:none}
 .bxc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--fc)}
-.bxc.bat{--fc:#c24a3a}.bxc.hard{--fc:#8a2ad0}.bxc.res{--fc:#3a9a4a}.bxc.myst{--fc:#3a6ad0}.bxc.enc{--fc:#d08a2a}
+
 .bxc .nic{transform:scale(1.6);margin:.4em 0}.bxc b{font-weight:normal;font-size:1.05em}
 .bxc .bxt{position:absolute;top:.5em;left:50%;transform:translateX(-50%);padding:0 .5em;background:var(--fc);color:#fff;font-size:.8em;white-space:nowrap}
 .bxc:hover{transform:rotate(0) translateY(-6px) scale(1.04)}
@@ -389,6 +390,10 @@ transform:rotate(var(--rot));animation:bxIn .45s steps(6) var(--d) backwards;fil
 .fghost.ok{filter:drop-shadow(0 0 0 #ffd54a) drop-shadow(2px 0 0 #ffd54a) drop-shadow(-2px 0 0 #ffd54a) drop-shadow(0 10px 6px #000a)!important}
 .prw.psd{display:block;font-size:.82em;line-height:1.35;color:#e8d8b8;opacity:.85;padding-left:1.6em;margin-top:-.15em}
 .prw.psl{display:flex;gap:.5em;align-items:baseline;font-size:.85em;color:#e8d8b8;line-height:1.35}.prw.psl .rch{flex:none}
+.swt{display:inline-flex;align-items:baseline;gap:.25em;padding:0 .4em;font-size:.85em;color:#c8b898;background:#0006;box-shadow:inset 0 0 0 1px var(--sw);white-space:nowrap}.swt b{color:var(--sw);font-weight:normal}
+.mc.kc2{width:14.5em;display:flex;flex-direction:column;gap:.3em}.kc2 .kh{display:flex;justify-content:space-between;align-items:center;gap:.4em}.kc2 .kr{display:flex;flex-wrap:wrap;gap:.25em;font-size:.85em}.kc2 .kr .lv{color:#ffd54a}
+.kc2 .ks{display:flex;gap:.8em;color:#e8d8b8;font-size:.9em}.kc2 .ks b{color:#fff;font-weight:normal}.kc2 .kk{display:flex;flex-wrap:wrap;align-items:center;gap:.3em;font-size:.88em}.kc2 .kk small{flex-basis:100%;color:#c8b898;font-size:.92em}
+.mc.kp.on{box-shadow:0 0 0 2px #000,inset 0 0 0 3px #ffd54a,0 0 12px #ffd54a66}
 #achT{position:absolute;left:50%;top:3.2em;transform:translate(-50%,-260%);z-index:90;display:flex;align-items:center;gap:.7em;padding:.5em 1em;background:#1a0f08f2;color:#f4e6c4;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #ffd54a;pointer-events:none;white-space:nowrap}
 #achT.on{animation:achIn 3.2s steps(16) forwards}
 #achT b{color:#ffd54a;font-weight:normal}#achT span{font-size:.85em;opacity:.8}#achT i{font-style:normal;color:#b6e3ff}
@@ -2118,7 +2123,7 @@ ovl(`<div class="ph">${NTN[n.t][1]}${n.npc?' · '+PSPEC[n.npc].n:''}</div><div c
 function enterNode(i){const n=G.map.nodes[i];closeOvl();
 if('fight elite boss trial'.includes(n.t)){if(n.t=='fight'&&G.items.avoid>0&&!n.av){n.av=1;return ask([L_(null,'n','要点燃避战香，绕过这场战斗吗？（没有奖励）')],['点燃','迎战']).then(c=>{if(c==0){G.items.avoid--;n.done=1;st('nd');save();tip('烟雾散去，你绕了过去');showMap(false)}else enterNode(i)})}const go=()=>{startBattle(i);save();V.mapFocus(i);setTimeout(()=>enterBattle(false),650)};if(n.t=='boss')storyPre().then(go);else go();return}
 if(n.t=='npc'){G.cur=i;save();npcUI();return}
-G.cur=i;save();({mini:mgUI,heal:healUI,shop:shopUI,store:storeUI,forge:forgeUI,chest:chestUI,event:eventUI,risk:()=>riskUI(),school:()=>schoolNodeUI(),grave:()=>graveUI(),altar:altarUI,library:libraryUI,gamble:gambleUI,shrine:shrineUI})[n.t]()}
+G.cur=i;save();({mini:mgUI,heal:healUI,shop:shopUI,store:storeUI,forge:forgeUI,chest:chestUI,event:eventUI,risk:()=>riskUI(),school:()=>schoolNodeUI(),grave:()=>graveUI(),dump:()=>dumpUI(),altar:altarUI,library:libraryUI,gamble:gambleUI,shrine:shrineUI})[n.t]()}
 function leaveNode(){const n=G.map.nodes[G.cur];if(n&&!n.done){n.done=1;st('nd')}G.cur=null;closeOvl();refreshMap()}
 function healUI(){const a=Math.round(G.coreMax*.4*(1+.1*PU('spring')));ovl(`<div class="ph">灵泉 <small>核心 ${G.core}/${G.coreMax}</small></div><div class="pb"><div class="ch"><div class="chc" data-a="healA"><b>饮泉</b>核心回复 ${a} 点</div><div class="chc" data-a="healB"><b>淬心</b>核心上限 +6，并回复 6 点</div></div></div>`,1)}
 const shopCap=()=>Math.min(10,1+G.m);
@@ -2909,7 +2914,7 @@ tradeB(v){const [give,want]=v.split(':').map(Number);if(drawable().filter(x=>x!=
 alchA(i){const mi=+i;G.coll[mi]++;closeOvl();talk([L_('alchemist','h','好了，比刚才亮多了吧？'),L_(null,'n',`「${MAT[mi].n}」升至 ${G.coll[mi]}★`)]).then(leaveNode)},alchX(){closeOvl();G.cur=null;refreshMap()}});
 /* ================= 保存召唤物 ================= */
 function keepUI(S,then){const K=Math.max(1,Math.floor(S.length/2));UI.keepSel=[];const draw=()=>ovl(`<div class="ph">留下谁 <small>可以带 ${K} 个进入下一场，保留剩余生命（已选 ${UI.keepSel.length}/${K}）</small></div><div class="pb"><div class="cg">${S.map((u,i)=>{const on=UI.keepSel.includes(i);
-return `<div class="mc kp${on?' on':''}" data-a="keepT" data-i="${i}" style="--c:${u.c}"><div class="mn">${u.n}</div><div class="ms">♥${Math.round(u.hp)}/${u.mh}<small>${u.pos<3?'前排':'后排'}</small></div><i class="bar"><b style="width:${u.hp/u.mh*100}%"></b></i><div class="mt">${Object.entries(u.sh).map(([k,v])=>MAT[v.mi].n+v.star+'★').join(' ')}</div><div class="ft2">${on?'<span class="tag b">已选</span>':'<span class="tag">点选</span>'}</div></div>`}).join('')}</div></div>
+return keepCard(u,i,on)}).join('')}</div></div>
 <div class="pf"><span>下一场开局就在场上；撤退会让它们离开</span><button class="btn g" data-a="keepGo" data-i="0">都不带</button><button class="btn" data-a="keepGo" data-i="1">带上</button></div>`);
 UI.keepDraw=draw;UI.keepK=K;UI.keepS=S;UI.keepThen=then;draw()}
 Object.assign(ACT,{keepT(i){i=+i;const s=UI.keepSel;if(s.includes(i))s.splice(s.indexOf(i),1);else{if(s.length>=UI.keepK)s.shift();s.push(i)}reOvl(UI.keepDraw)},
@@ -4627,7 +4632,7 @@ predHTML=function(){const sh=B.sheet,ks=Object.keys(sh);if(!ks.length)return `<d
  const c=calc(sh,B.sc,'p'),co=cost(sh),sig=JSON.stringify(sh);if(!UI.pp||UI.pp.sig!=sig){UI.pd=UI.pp&&UI.pp.sig!=sig?{hp:c.hp-UI.pp.hp,atk:c.atk-UI.pp.atk,def:c.def-UI.pp.def}:null;UI.pp={sig,hp:c.hp,atk:c.atk,def:c.def}}
  const D=UI.pd||{},dl=k=>{const v=Math.round(D[k]||0);return v?`<i class="${v>0?'up':'dn'}">${v>0?'↑':'↓'}${Math.abs(v)}</i>`:''};const l0=lvInit(sh),gl=l0-1,T=TYI[c.ty]||TYI.m;
  const hp=Math.round(c.hp*(1+.06*gl)),at=Math.round(c.atk*(1+.06*gl)),df=Math.round(c.def*(1+.04*gl));
- const head=`<div class="pr-h" data-a="predT">${uiIco(T[0],T[1],T[2])}${c.m?elIco(c.m.g):''}${c.s?elIco(c.s.g):''}<b>${c.n}</b><span class="lv">Lv${l0}</span><span class="stx">♥${hp}${dl('hp')} ⚔${at}${dl('atk')} ⛨${df}${dl('def')}</span><span class="co"><i class="eico"></i>${co}</span>${tg}</div>`;
+ const head=`<div class="pr-h" data-a="predT">${uiIco(T[0],T[1],T[2])}${c.m?elIco(c.m.g):''}${c.s?elIco(c.s.g):''}<b>${c.n}</b><span class="lv">Lv${l0}</span>${swTag(soulCore(hp,at,df,spdOf(c),c.k,(c.psv||[]).length,(c.res||[]).length,c.rx&&c.rx.x,(c.bonds||[]).length,0))}<span class="stx">♥${hp}${dl('hp')} ⚔${at}${dl('atk')} ⛨${df}${dl('def')}</span><span class="co"><i class="eico"></i>${co}</span>${tg}</div>`;
  if(!UI.predOpen)return head;
  const S=c.k?SKL[c.k.i]:null,CI=S?CATI[S.cat]||CATI.off:null;let sdx='';try{sdx=S?skDesc(S):'';const tn=S&&TGN[S.tg];if(tn&&sdx.startsWith(tn+'：'))sdx=sdx.slice(tn.length+1)}catch(e){}const sk=S?`<div class="prw">${uiIco(CI[0],CI[1],CI[2])}<b>${S.n}</b><span class="dim">${TGN[S.tg]||''}</span></div>${sdx?`<div class="prw psd">${sdx}</div>`:''}`:`<div class="prw dim">${c.m?elIco(c.m.g):''}本源术</div><div class="prw psd">本源术：辅助型会治疗受伤的队友，其余为单体攻击</div>`;
  const E=B.E.filter(e=>e.hp>0);let vs='';if(c.m){const win=E.filter(e=>e.el&&RELM[c.m.g][e.el.g]>1),hurt=E.filter(e=>e.el&&RELM[e.el.g][c.m.g]>1);vs=`<div class="prw">${win.map(e=>`<span class="rch g">▲${e.n.split('·').pop()}</span>`).join('')}${hurt.map(e=>`<span class="rch b">▼${e.n.split('·').pop()}</span>`).join('')}${!win.length&&!hurt.length?'<span class="dim">无克制关系</span>':''}</div>`}
@@ -4649,7 +4654,7 @@ uiHTML=function(u){const p=u.side=='p',T=TYI[u.ty]||TYI.m,els=[u.el&&u.el.g,u.se
  const bon=[u.rxn&&u.rxn,...(u.res||[]).map(r=>RESN[r.t][0]+ROMAN[r.tier]),...(u.psv||[]).map(id=>PSVD[id].n),...(u.bnd||[])].filter(Boolean).map(b=>`<span class="rch g">${b}</span>`).join('');
  const afx=(u.afx||[]).map(a=>`<span class="rch b">${a}</span>`).join('')+(u.ph2?'<span class="rch b">狂化</span>':'');
  if(p&&UI.mode=='battle'&&UI._tu!==u.id){UI._tu=u.id;setTimeout(()=>tip('双击撤回（1 能量）· 长按拖动换位 · 拖到同类身上合成'),50)}
- return `<div class="uh">${uiIco(T[0],T[1],T[2])}${els.map(g=>elIco(g)).join('')}<b>${u.n}</b>${u.lv?`<span class="lv">Lv${u.lv}</span>`:''}<a class="ux" data-a="uiX">×</a></div>
+ return `<div class="uh">${uiIco(T[0],T[1],T[2])}${els.map(g=>elIco(g)).join('')}<b>${u.n}</b>${u.lv?`<span class="lv">Lv${u.lv}</span>`:''}${swTag(soulW(u))}<a class="ux" data-a="uiX">×</a></div>
  <div class="hpb"><b style="width:${Math.max(0,Math.min(1,u.hp/u.mh))*100}%"></b></div><p class="ust">♥${Math.max(0,Math.round(u.hp))}/${u.mh}　⚔${eAtk(u).toFixed(0)}　⛨${eDef(u).toFixed(0)}　»${eSpd(u)}</p>
  <div class="uch"><span class="rch">${u.race}</span>${u.ro?`<span class="rch">${u.ro.n}</span>`:''}${u.et?'<span class="rch g">永恒</span>':''}${afx}${ST.join('')}</div><div class="uch">${sk}${cs}${bs}</div>${bon?`<div class="uch">${bon}</div>`:''}`};
 /* 战况栏：一行 */
@@ -4662,14 +4667,14 @@ mcard=function(mi,star,foot,extra){const m=MAT[mi],c=m.e>=0?ECS[m.e]:'#c8b890';r
 const FCOLS=8,FROWS=3,BOSSW=4;
 const FRES='heal shop store forge chest mini'.split(' ');
 const fIsBattle=n=>n&&('fight elite trial boss'.includes(n.t)&&n.t!='')||(n&&n.t=='risk'&&RISK[n.rk]&&RISK[n.rk].fight);
-const FHARD='elite boss risk'.split(' '),FMYST='altar library shrine gamble school'.split(' ');
-const fCat=n=>!n?'enc':FHARD.includes(n.t)?'hard':fIsBattle(n)?'bat':FRES.includes(n.t)?(FMYST.includes(n.t)?'myst':'res'):FMYST.includes(n.t)?'myst':'enc';
+const FGRP={boss:'boss',elite:'hard',trial:'hard',risk:'hard',fight:'bat',heal:'rest',shrine:'rest',shop:'trade',store:'trade',gamble:'trade',forge:'forge',library:'forge',altar:'forge',mini:'loot',chest:'loot',school:'forge'};
+const fCat=n=>!n?'enc':FGRP[n.t]||(fIsBattle(n)?'bat':'enc');
 const fXY=(c,r)=>[6.5+c*12.4,18+r*31];
 function fPlace(map,i,c,r){map.cells[c+','+r]=i;const n=map.nodes[i],[x,y]=fXY(c,r);n.ph=1;n.x=x;n.y=y;n.cc=c;n.cr=r;fEdges(map)}
 function fEdges(map){const E=[];for(const k in map.cells){const [c,r]=k.split(',').map(Number),i=map.cells[k];[[c+1,r],[c,r+1]].forEach(([a,b])=>{const j=map.cells[a+','+b];if(j!=null)E.push(Math.min(i,j)+'-'+Math.max(i,j))})}map.edges=E}
 function fValid(map,c,r){if(c<0||r<0||c>=FCOLS||r>=FROWS||map.cells[c+','+r]!=null)return false;return [[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>map.cells[(c+a)+','+(r+b)]!=null)}
 function fragInit(map){const L=map.nodes,bi=L.findIndex(n=>n.t=='boss');L.forEach(n=>{n.ph=0;n.x=-300;n.y=-300});L.push({t:'start',done:1,ph:1});const si=L.length-1;map.cells={};fPlace(map,si,0,1);
- const deck=shuffle(L.map((n,i)=>i).filter(i=>i!==si&&i!==bi));Object.assign(map,{frag:1,deck,hand:[],boxL:shuffle([{b:1},{b:0}]),boxes:2,boxNew:2,wins:0,boss:bi,bossIn:0})}
+ const deck=shuffle(L.map((n,i)=>i).filter(i=>i!==si&&i!==bi));Object.assign(map,{frag:1,deck,hand:[],boxL:shuffle([{b:1},{b:0},{b:0}]),boxes:3,boxNew:3,wins:0,boss:bi,bossIn:0})}
 {const _gm=genMap;genMap=function(m){const r=_gm.apply(this,arguments);fragInit(r);return r}}
 NTN.start=['始','起点',0xc9962e];NTD.start='起点：从这里开始拼接地图碎片。';
 /* 未拼的格子画成缺口，选中碎片时高亮可放的位置 */
@@ -4681,7 +4686,7 @@ function fragPaint(x,W,H){const map=G&&G.map;if(!map||!map.frag)return;const cw=
 {const _mp=mapPaint;mapPaint=function(x,W,H){const r=_mp.apply(this,arguments);try{fragPaint(x,W,H)}catch(e){console.warn(e)}return r}}
 /* 手牌栏 */
 {const d=document.createElement('div');d.id='fragBar';$('mapScr').appendChild(d)}
-const FCN={bat:'战斗',hard:'凶险',res:'补给',myst:'秘术',enc:'奇遇'},FCC={bat:'#c24a3a',hard:'#8a2ad0',res:'#3a9a4a',myst:'#3a6ad0',enc:'#d08a2a'};
+const FCN={bat:'战斗',hard:'凶险',boss:'首领',rest:'休整',trade:'交易',forge:'淬炼',loot:'收获',enc:'奇遇'},FCC={bat:'#c24a3a',hard:'#8a2ad0',boss:'#1a0a0a',rest:'#3a9a4a',trade:'#d4a020',forge:'#e06a2a',loot:'#2ab8c0',enc:'#3a6ad0'};
 function fragBar(){const el=$('fragBar'),map=G&&G.map;if(!el)return;if(!map||!map.frag||UI.mode!='map'||G.boss){el.innerHTML='';el.className='';return}
  el.className='on';el.innerHTML=map.hand.map((ni,k)=>{const n=map.nodes[ni],cat=fCat(n);return `<button class="fcard ${cat}${UI.fragSel===k?' sel':''}" data-a="fragSel" data-i="${k}">${nodeIcon(n.t)}<small>${n.t=='risk'&&RISK[n.rk]?RISK[n.rk].n:NTN[n.t][1]}</small></button>`}).join('')+(map.hand.length?'':(map.boxes>0?'':'<span class="dim">没有木盒了 · 去打赢战斗</span>'))}
 {const _mh=mapHUD;mapHUD=function(){const r=_mh.apply(this,arguments);try{fragBar();if(G&&G.map&&G.map.frag&&$('mhint'))$('mhint').textContent=G.boss?'首领已击败 · 点卷轴桶取下一卷':UI.fragSel!=null?'点亮起的空位放下碎片':G.map.hand.length?'把碎片拖到已有碎片旁边':G.map.boxes>0?'点右下角的木盒':'去打赢战斗拿木盒'}catch(e){}return r}}
@@ -4842,8 +4847,9 @@ document.addEventListener('click',e=>{if(performance.now()-UI._fdrag<400){e.stop
 {const _co=closeOvl;closeOvl=function(){$('ovl').classList.remove('top');return _co.apply(this,arguments)}}
 /* ================= 地图木盒：战斗后得一个，点开三选一 ================= */
 const BOXSL=[[0,0,0],[0,-1.15,0],[0,0,1],[0,-1.15,1],[0,0,2],[0,-1.15,2]];
-function boxAnchor(){const M=V.M3,rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(.81,-.62),M.camM);const pt=new THREE.Vector3();if(!rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),pt))pt.set(9.95,0,3.45);
- return M.boxA=[Math.max(9.85,Math.min(11,pt.x)),Math.max(2.9,Math.min(6.2,pt.z))]}
+function boxAnchor(){const M=V.M3,rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2(.72,-.6),M.camM);const pt=new THREE.Vector3();if(!rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),pt))pt.set(9.95,0,3.45);
+ let ax=Math.max(9.2,Math.min(11,pt.x)),az=Math.max(2.9,Math.min(6.2,pt.z));const out=(x,z)=>{const v=new THREE.Vector3();for(const [dx,dz] of [[-.6,.6],[.6,.6],[.6,-1.75],[-.6,-1.75]])for(const y of [0,2.1]){v.set(x+dx,y,z+dz).project(M.camM);if(Math.abs(v.x)>.97||Math.abs(v.y)>.97)return true}return false};
+ for(let k=0;k<30&&out(ax,az);k++){if(ax>9.2)ax-=.1;else az-=.1}return M.boxA=[ax,az]}
 const boxP=i=>{const A=V.M3.boxA||boxAnchor(),[dx,dz,l]=BOXSL[i];return [A[0]+dx,l*.66,A[1]+dz]};
 let BOXT=null;
 function boxTex(){if(BOXT)return BOXT;const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');
@@ -4872,7 +4878,7 @@ function boxTick(){const M=V.M3;if(!M||!M.boxG)return;const now=performance.now(
 function boxDust(x0,z0){try{fragDust(x0,z0)}catch(e){}}
 function boxLab(){let el=$('boxLab');const M=V.M3,map=G&&G.map;if(!el){el=document.createElement('div');el.id='boxLab';$('mapScr').appendChild(el)}
  const n=map&&map.frag&&!G.boss?(map.boxes||0):0;if(!M||!M.boxG||!M.boxG.visible||!n){el.style.display='none';return}const v=new THREE.Vector3((M.boxA||[9.95])[0],.9+Math.ceil(Math.min(6,(map&&map.boxes)||0)/2)*.66,((M.boxA||[0,3.45])[1])-1.75).project(M.camM);
- el.style.display='';el.style.left=((v.x+1)/2*GW)+'px';el.style.top=((1-v.y)/2*GH)+'px';const t=`木盒 ×${n}`;if(el.textContent!==t)el.textContent=t;el.classList.toggle('pul',!!(map.hand&&!map.hand.length))}
+ el.style.display='';const hw=(el.offsetWidth||60)/2+6;el.style.left=Math.max(hw,Math.min(GW-hw,(v.x+1)/2*GW))+'px';el.style.top=((1-v.y)/2*GH)+'px';const t=`木盒 ×${n}`;if(el.textContent!==t)el.textContent=t;el.classList.toggle('pul',!!(map.hand&&!map.hand.length))}
 {const _p=V.mapProps;V.mapProps=function(){const r=_p?_p.apply(this,arguments):undefined;try{boxSync()}catch(e){console.warn(e)}return r}}
 {const _t=V.mapEnvTick;V.mapEnvTick=function(){const r=_t?_t.apply(this,arguments):undefined;try{boxTick()}catch(e){}return r}}
 /* 点击木盒 */
@@ -5035,6 +5041,69 @@ function menuBuild(){const sc=new THREE.Scene();sc.background=new THREE.Color(0x
 V.menuGet=()=>MN.s||(MN.s=menuBuild());
 /* 开始游戏：只提醒会清空数据 */
 newGame=function(force){if(!force&&hasProgress()){ovl(`<div class="ph">开始新游戏</div><div class="pb"><p>开始新游戏会<b class="bd">清空所有游戏数据</b>。确定吗？</p></div><div class="pf"><button class="btn g" data-a="x">取消</button><button class="btn r" data-a="newok">确定</button></div>`,1);return}closeOvl();fullReset();campNew()};
+/* ================= 魂重：给合成物称一称魂 ================= */
+function soulCore(hp,atk,def,spd,sk,nps,nres,rx,nb,et){const ehp=hp*(1+(def||0)/40);let sm=1;if(sk){const ef=sk.ef||{};sm=(ef.d||1)*(sk.pw||1);const tg=sk.tg;sm*=tg=='all'?1.7:tg=='r3'?1.5:tg=='r2'?1.3:tg=='allies'?1.4:1}
+ const dps=atk*(.55+.45*sm)*(spd||100)/100,b=1+.04*(nps||0)+.03*(nres||0)+(rx?.06:0)+.03*(nb||0)+(et?.12:0);return Math.max(1,Math.round(Math.sqrt(Math.max(1,ehp*dps))*b*3))}
+function soulW(u){return soulCore(u.mh,u.atk,u.def,u.spd,u.sk,(u.psv||[]).length,(u.res||[]).length,u.rxn,(u.bnd||[]).length,u.et)}
+const SWC=[[80,'#a89878'],[160,'#f0e6d0'],[300,'#7ae07a'],[500,'#6ab0ff'],[800,'#c08aff'],[1e9,'#ffd54a']];
+function swCol(v){return SWC.find(x=>v<x[0])[1]}
+function swTag(v){return `<span class="swt" style="--sw:${swCol(v)}">魂重 <b>${v}</b></span>`}
+/* 战后「留下谁」：卡片显示三围、种族、职业、属性、技能、魂重 */
+{const _v=victory;victory=function(){let info=null;try{if(B)info=[...B.P,...B.bench].filter(u=>u.hp>0&&u.sheet&&!u.et).map(u=>({atk:Math.round(u.atk),def:Math.round(u.def),race:u.race,ro:u.ro&&u.ro.n,ty:u.ty,el:u.el&&u.el.g,se:u.se&&u.se.g,sk:u.sk&&{i:u.sk.i,tg:u.sk.tg,ef:u.sk.ef,n:u.sk.n},sw:soulW(u)}))}catch(e){}
+ const r=_v.apply(this,arguments);try{if(info&&G&&G.pendKeep)G.pendKeep.forEach((s,i)=>{if(info[i])Object.assign(s,info[i])})}catch(e){}return r}}
+function keepCard(u,i,on){const T=TYI[u.ty]||TYI.m,S=u.sk&&SKL[u.sk.i],C=S?CATI[S.cat]||CATI.off:null;let sd='';try{if(S){sd=skDesc(S);const tn=TGN[S.tg];if(tn&&sd.startsWith(tn+'：'))sd=sd.slice(tn.length+1)}}catch(e){}
+ const els=[u.el,u.se].filter(g=>g!=null&&g>=0);
+ return `<div class="mc kp kc2${on?' on':''}" data-a="keepT" data-i="${i}" style="--c:${u.c}">
+ <div class="kh"><b class="mn">${u.n}</b>${u.sw!=null?swTag(u.sw):''}</div>
+ <div class="kr">${u.race?`<span class="rch">${u.race}</span>`:''}${u.ro?`<span class="rch">${uiIco(T[0],T[1],T[2])}${u.ro}</span>`:''}${els.map(g=>`<span class="rch">${elIco(g)}${EL[g]?EL[g].n:''}</span>`).join('')}${u.lv?`<span class="lv">Lv${u.lv}</span>`:''}</div>
+ <div class="ks"><span>♥<b>${Math.round(u.hp)}</b>/${u.mh}</span>${u.atk!=null?`<span>⚔<b>${u.atk}</b></span><span>⛨<b>${u.def}</b></span>`:''}</div><i class="bar"><b style="width:${u.hp/u.mh*100}%"></b></i>
+ <div class="kk">${S?`${uiIco(C[0],C[1],C[2])}<b>${S.n}</b><span class="dim">${TGN[S.tg]||''}</span>${sd?`<small>${sd}</small>`:''}`:'<span class="dim">本源术</span>'}</div>
+ <div class="ft2"><span class="dim">${u.pos<3?'前排':'后排'}</span>${on?'<span class="tag b">已选</span>':'<span class="tag">点选</span>'}</div></div>`}
+/* ================= 木盒：固定数量，换卷结转 ================= */
+boxGift=function(map,k,rk){boxFix(map);const n=(k=='elite'||k=='trial'||k=='boss'||rk)?3:2;const L=Array.from({length:n},()=>({b:0}));L[Math.floor(Math.random()*n)].b=1;map.boxL.unshift(...L);map.boxes=map.boxL.length;map.boxNew=(map.boxNew||0)+n;return n};
+{const _v=victory;victory=function(){const rk=!!(B&&B.rk);const r=_v.apply(this,arguments);try{if(G&&G.fragWin)G.fragWin.rk=rk}catch(e){}return r}}
+{const _ar=afterReward;afterReward=function(){const w=G&&G.fragWin;if(w&&G.map&&G.map.frag){if(w.k=='boss'){boxGift(G.map,'boss');save();setTimeout(()=>banner('木盒 +3','会带到下一卷'),600)}else if(w.rk){G.fragRk=1}}return _ar.apply(this,arguments)}}
+{const _bg=boxGift;boxGift=function(map,k,rk){if(G&&G.fragRk){G.fragRk=0;rk=true}return _bg(map,k,rk)}}
+{const _nm=nextMap;nextMap=function(){const old=G&&G.map;let carry=null;if(old&&old.frag){boxFix(old);carry=old.boxL.slice();const h=Math.floor((old.hand||[]).length/2);for(let i=0;i<h;i++)carry.push({b:0});carry.push({b:0})}
+ const r=_nm.apply(this,arguments);if(carry){const iv=setInterval(()=>{if(!G){clearInterval(iv);return}if(G.map&&G.map!==old){clearInterval(iv);G.map.boxL=carry;G.map.boxes=carry.length;G.map.boxNew=carry.length;save();try{boxSync();mapHUD()}catch(e){}}},100);setTimeout(()=>clearInterval(iv),8000)}return r}}
+/* ================= 难度：敌人略强 ================= */
+{const _sb=startBattle;startBattle=function(ni){const r=_sb.apply(this,arguments);try{if(B&&!B.madF&&!B._dif){B._dif=1;B.E.forEach(u=>{u.mh=Math.round(u.mh*1.1);u.hp=u.mh;u.atk*=1.08})}}catch(e){}return r}}
+/* ================= 丢弃站：本卷被你丢下的召唤物 ================= */
+NTN.dump=['弃','丢弃站',0x5a6ab0];NTD.dump='丢弃站：本卷被你丢下的召唤物，在这里徘徊。';
+const DMSAN=8;
+function dumpAvail(map){return map.nodes.some((n,i)=>n.t=='dump'&&!n.done&&(map.deck.includes(i)||map.hand.includes(i)||(map.boxOpen||[]).includes(i)||n.ph))}
+function dumpEnsure(map){if(!map||!map.frag||!(map.aban||[]).length||dumpAvail(map))return;map.nodes.push({t:'dump',sc:R(SC.length),ph:0,done:0,x:-300,y:-300});map.deck.splice(Math.floor(Math.random()*(map.deck.length+1)),0,map.nodes.length-1)}
+function dumpAdd(L){const map=G.map;map.aban=map.aban||[];L.forEach(u=>map.aban.push({id:++G.id,sh:u.sh,ext:u.ext,lv:u.lv,cap:u.cap,n:u.n,mh:u.mh,hp:u.mh,r:1,pos:u.pos,c:u.c,atk:u.atk,def:u.def,race:u.race,ro:u.ro,ty:u.ty,el:u.el,se:u.se,sk:u.sk,sw:u.sw}));dumpEnsure(map);save()}
+/* 战后没被带走的召唤物进丢弃记录 */
+{const _g=ACT.keepGo;ACT.keepGo=function(v){const S=UI.keepS,sel=(UI.keepSel||[]).slice(),had=!!(G&&G.pendKeep);const r=_g.apply(this,arguments);
+ try{if(S&&had&&G&&!G.pendKeep&&G.map){const L=S.filter((u,i)=>!(+v&&sel.includes(i)));if(L.length)dumpAdd(L)}}catch(e){console.warn(e)}return r}}
+const dmFind=(map,id)=>(map.aban||[]).find(x=>x.id==id);
+const dmDrop=(map,id)=>{map.aban=(map.aban||[]).filter(x=>x.id!=id)};
+function dumpUI(){const n=G.map.nodes[G.cur],map=G.map;if(n.res)return resultUI('丢弃站',`<p>${n.res}</p>`);
+ if(n.dm==null||!dmFind(map,n.dm)){const L=map.aban||[];if(!L.length){n.res='这里空荡荡的，只有几张被风吹散的废符。';save();return resultUI('丢弃站',`<p>${n.res}</p>`)}n.dm=pick(L).id;n.dmK=Math.random()<.5?'ask':'fight';save()}
+ const M=dmFind(map,n.dm),ask=n.dmK=='ask';
+ const txt=ask?`被你丢下的「${M.n}」还在这里。它认出了你，慢慢走过来。<br><b class="bd">「带上我。」</b>`:`被你丢下的「${M.n}」还在这里。它认出了你，眼里只剩怨恨。<br>它的影子从地上站起来，<b class="bd">一分为三</b>。`;
+ ovl(`<div class="ph">丢弃站</div><div class="pb"><p>${txt}</p><div class="cg">${keepCard(Object.assign({},M,{hp:M.mh}),0,false).replace('data-a="keepT"','').replace(/<div class="ft2">[\s\S]*?<\/div><\/div>$/,'</div>')}</div></div>
+ <div class="pf"><span></span>${ask?`<button class="btn g" data-a="dmRefuse">不带</button><button class="btn" data-a="dmTake">带上它（理智 -${DMSAN}）</button>`:`<button class="btn r" data-a="dmFight">迎战</button>`}</div>`,1);$('ovl').querySelector('.pn').classList.add('node')}
+function dmKeep(M){G.keep=G.keep||[];G.keep.push({sh:M.sh,hp:M.mh,r:1,lv:M.lv,cap:M.cap,ext:M.ext,pos:M.pos,n:M.n})}
+Object.assign(ACT,{dmTake(){const n=G.map.nodes[G.cur],M=dmFind(G.map,n.dm);if(!M)return;sanAdd(-DMSAN);dmKeep(M);dmDrop(G.map,M.id);n.res=`「${M.n}」重新跟上了你。下一场战斗开局，它就在你身边。`;dumpEnsure(G.map);save();mapHUD();resultUI('丢弃站',`<p>${n.res}</p>`)},
+ dmRefuse(){const n=G.map.nodes[G.cur];n.dmF='refuse';save();talk([L_(null,'n','你转身要走。它的影子从地上站起来，一分为三。',1)]).then(()=>evFight(n,'fight'))},
+ dmFight(){const n=G.map.nodes[G.cur];n.dmF='direct';save();evFight(n,'fight')},
+ dmTame(k){const P=G.dmPend;G.dmPend=null;closeOvl();if(!P)return;const map=G.map,M=dmFind(map,P.id);if(!M)return;
+  if(+k){dmKeep(M);dmDrop(map,M.id);banner('伙伴',`${M.n} 下一场开局在场上`)}else{tip('它还会在丢弃站等你');dumpEnsure(map)}save();mapHUD()}});
+/* 丢弃站的战斗：本体 + 3 个一半强度的分身；本体倒下，分身一起消散 */
+{const _sb=startBattle;startBattle=function(ni){const r=_sb.apply(this,arguments);try{const n=G.map.nodes[ni];if(n&&n.t=='dump'&&n.dmF&&B){const M=dmFind(G.map,n.dm);if(M){const E=[];
+ for(let i=0;i<4;i++){const u=mk(calc(M.sh,B.sc,'e',M.ext||{}),'e');u.cap=Math.max(M.cap||1,M.lv||1);setLv(u,M.lv||1);if(i){u.mh=Math.max(1,Math.round(u.mh*.5));u.atk*=.5;u.n='分身·'+u.n;u.dmClone=1}else{u.n='被丢下的·'+u.n;u.dmBody=1}u.hp=u.mh;u.sh=Math.round(u.mh*(u.shd||0));u.pos=freeSlot(E,u.ty);E.push(u)}
+ B.E=E;B.syE=applySyn(B.E);B.dumpF=n.dmF;B.dmId=M.id}}}catch(e){console.warn(e)}return r}}
+function dmCheck(){if(!B||!B.dumpF)return false;const b=B.E.find(u=>u.dmBody);if(b&&b.hp<=0){let k=0;B.E.forEach(u=>{if(u.dmClone&&u.hp>0){u.hp=0;k++}});if(k&&!B._dmSaid){B._dmSaid=1;try{log('本体倒下，分身随之消散。')}catch(e){}}return true}return false}
+{const _d=dmgTo;dmgTo=function(){const r=_d.apply(this,arguments);try{dmCheck()}catch(e){}return r}}
+{const _br=battleRound;battleRound=function(){let r=_br.apply(this,arguments);try{if(dmCheck()&&r!='lose')r='win'}catch(e){}return r}}
+/* 胜利后：选择不带后的战斗 → 它消失；直接开打的战斗 → 它服了，可以带走 */
+{const _v=victory;victory=function(){let f=null,id=null;if(B&&B.dumpF){f=B.dumpF;id=B.dmId}const r=_v.apply(this,arguments);
+ try{if(f&&G.map){const n=G.map.nodes.find(x=>x.t=='dump'&&x.dm==id);if(f=='refuse'){const M=dmFind(G.map,id);dmDrop(G.map,id);if(n)n.res=`「${M?M.n:'它'}」消散了。丢弃站里再也没有它。`;dumpEnsure(G.map)}else{G.dmPend={id};if(n)n.res='它服了。'}save()}}catch(e){console.warn(e)}return r}}
+{const _ar=afterReward;afterReward=function(){const r=_ar.apply(this,arguments);try{if(G&&G.dmPend){const M=dmFind(G.map,G.dmPend.id);if(!M){G.dmPend=null}else{const wait=()=>{if($('ovl').classList.contains('on')||($('dlg')&&$('dlg').classList.contains('on'))){setTimeout(wait,500);return}
+ ovl(`<div class="ph">丢弃站</div><div class="pb"><p>「${M.n}」趴在地上，不再反抗。<br>它看着你，<b class="bd">等你决定</b>。</p><div class="cg">${keepCard(Object.assign({},M,{hp:M.mh}),0,false).replace('data-a="keepT"','').replace(/<div class="ft2">[\s\S]*?<\/div><\/div>$/,'</div>')}</div></div>
+ <div class="pf"><span>不带的话，它还会在丢弃站等你</span><button class="btn g" data-a="dmTame" data-i="0">不带</button><button class="btn" data-a="dmTame" data-i="1">带走它</button></div>`,1)};setTimeout(wait,1400)}}}catch(e){console.warn(e)}return r}}
 /* ================= 3D 小游戏：场景 · 道具模型 · 10 种玩法的 3D 表现 ================= */
 /* 逻辑坐标 480×240；地面玩法映射到 12×6 的地面，墙面玩法映射到竖直面 */
 const MG3={on:false,sc:null,cam:null,ov:null,eng:null,g:null,plane:'g',shake:0,P:[],t:0,run:false};
