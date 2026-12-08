@@ -2388,7 +2388,7 @@ let hd;if(sel){const d=MAT[sel.mi];hd=`${typeof elIco=='function'?elIco(d.e):''}
 else hd=(getMeta().tut||0)>=2?`<span class="dim">○ ${B.hand.length}/20</span>`:has?'点孔位里的素材可取回 · 放好后点「融合」':`把两侧的素材气泡拖进孔位（或先点气泡，再点孔位） · 气泡 ${B.hand.length}/20`;
 pp.querySelector('.hd').innerHTML=hd;
 pp.querySelector('.slots').innerHTML=SLOTS.map(([k,n,y])=>{const it=sh[k];if(!it)return `<div class="sl${UI.sel?' hot':''}" data-a="slot" data-k="${k}"><span class="gl">${y}</span><em>${n}</em><b class="emp">+</b><small>&nbsp;</small></div>`;const m=MAT[it.mi];
-return `<div class="sl full${UI.sel?' hot':''}" data-a="slot" data-k="${k}"><span class="gl">${y}</span><em>${n}</em><b style="--c:${m.e>=0?ECS[m.e]:'#8a7a5a'}">${m.n}${it.star}★</b><small>${reading(k,it,sh)}</small></div>`}).join('');
+return `<div class="sl full${UI.sel?' hot':''}" data-a="slot" data-k="${k}"><span class="gl">${y}</span><em>${n}</em><b style="--c:${m.e>=0?ECS[m.e]:'#8a7a5a'}"><i class="sli" style="background-image:url(${typeof MIC!='undefined'?MIC.mat(it.mi):''})"></i><span class="sln">${m.n}</span><span class="sls">${it.star}★</span></b><small>${reading(k,it,sh)}</small></div>`}).join('');
 renderPred();pp.querySelector('.ft').innerHTML=`<span class="pv"></span>`+
 catBtn()+`<button class="fz${!has||co>B.en||B.P.length>=MAXU?' no':''}" data-a="fuse">融合 <i class="eico"></i>${co}</button>`}
 function renderHUD(){if(!B)return;bagBadge();const sy=(B.syP||[]).map(s=>s.n);$('hud').innerHTML=`<div class="t">第${G.m}卷 · ${NTN[B.kind][1]} · 第${B.t}回合${B.kind=='trial'?'/4':''}</div><div class="sc">场景：${SC[B.sc].n}</div><div class="ecl"><span><i class="eico"></i>${B.en}/${B.mx}<i class="bar e"><b style="width:${Math.min(1,B.en/Math.max(1,B.mx))*100}%"></b></i></span><span><i class="hico">♥</i>${Math.max(0,G.core)}/${G.coreMax}<i class="bar"><b style="width:${Math.max(0,G.core)/G.coreMax*100}%"></b></i></span></div>${sy.length?`<div class="sy">阵容：${sy.join('·')}</div>`:''}`;
@@ -3861,7 +3861,7 @@ function rwIcon(s){if(/金币/.test(s))return itemURL('gold');if(/核心上限|�
  const m=s.match(/「([^」]+)」/);if(m){const I=Object.values(ITM).find(x=>x.n==m[1]);if(I)return itemURL(I.k);return itemURL('star1')}return null}
 resultUI=function(title,msg){const parts=String(msg).split(/<br>|<\/p><p>|，(?=[^，]*[+\-×「])|、(?=[^、]*[+\-×「])|：(?=[^：]*「)/).map(s=>s.replace(/<[^>]+>/g,'').trim()).filter(Boolean);
  const head=parts.filter(s=>!rwIcon(s)),rw=parts.filter(s=>rwIcon(s));const big=/评级 ([SABCF])/.exec(msg);
- ovl(`<div class="ph">${title}</div><div class="pb res">${big?`<div class="stampG g${big[1]}">${big[1]}</div>`:''}${head.filter(s=>!/^评级/.test(s)).map(s=>`<p>${s}</p>`).join('')}${rw.length?`<div class="rws">${rw.map((s,j)=>`<div class="rw" style="animation-delay:${.12+j*.12}s"><i style="background-image:url(${rwIcon(s)})"></i><span>${s.replace(/^(获得|战利品)[：:]?/,'')}</span></div>`).join('')}</div>`:''}</div><div class="pf"><span></span><button class="btn" data-a="leave">离开</button></div>`,1);
+ ovl(`<div class="ph">${title}</div><div class="pb res">${big?`<div class="stampG blc g${big[1]}" aria-label="评级 ${big[1]}" style="background-image:url(${typeof bloodURL=='function'?bloodURL(big[1]):''})"></div>`:''}${head.filter(s=>!/^评级/.test(s)).map(s=>`<p>${s}</p>`).join('')}${rw.length?`<div class="rws">${rw.map((s,j)=>`<div class="rw" style="animation-delay:${.12+j*.12}s"><i style="background-image:url(${rwIcon(s)})"></i><span>${s.replace(/^(获得|战利品)[：:]?/,'')}</span></div>`).join('')}</div>`:''}</div><div class="pf"><span></span><button class="btn" data-a="leave">离开</button></div>`,1);
  if(big)setTimeout(()=>sfx('stamp'),150);else if(rw.length)sfx('coin')};
 /* 取消点位弹窗时镜头平滑复原；进入点位时保持聚焦，离开后再复原 */
 {const _c=closeOvl;closeOvl=function(){_c.apply(this,arguments);if(UI.mode=='map'&&!UI.entering&&V.mapUnfocus)V.mapUnfocus()}
@@ -4658,7 +4658,8 @@ const TYI={m:['sword','#d8dce4','近战'],r:['bow','#c8a060','远程'],c:['staff
 scBrief=function(i){const s=SC[i],E=Object.entries(s.el).map(([g,v])=>[+g,v]).filter(([g,v])=>Math.round(v*100)),up=E.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),dn=E.filter(x=>x[1]<0).sort((a,b)=>a[1]-b[1]);
  const sgn=r=>(r[1]-1)+(r[2]-1)+r[3]*3+r[4]+r[5],rUp=s.ra.filter(r=>sgn(r)>0),rDn=s.ra.filter(r=>sgn(r)<0),chip=r=>`<span class="rch">${r[0]}</span>`;
  const row=(k,c,els,rs)=>`<div class="bfr ${c}"><b>${k}</b><div>${els.map(([g])=>elIco(g)).join('')}${rs.map(chip).join('')}${!els.length&&!rs.length?'<span class="dim">—</span>':''}</div></div>`;
- return `<div class="scb3"><div class="scd"><b>${s.n} · ${s.d||''}</b>${SCDESC[s.n]||''}</div><div class="scb2"><p class="sct2">场景效果</p>${row('增益','g',up,rUp)}${row('减益','b',dn,rDn)}</div></div>`};
+ return `<div class="scb3"><div class="scd" style="--sc:${(typeof SCCOL!='undefined'&&SCCOL[s.n])||'#3a3632'}"><b>${s.n} · ${s.d||''}</b>${SCDESC[s.n]||''}</div><div class="scb2"><p class="sct2">场景效果</p>${row('增益','g',up,rUp)}${row('减益','b',dn,rDn)}</div></div>`};
+const SCCOL={晴天:'#6a5226',阴天:'#3e4248',夜晚:'#1e2040',雨天:'#22384a',雪原:'#3e5a70',雷暴:'#2e2248',迷雾:'#46504e',火山:'#561a0c',墓地:'#28302a',森林:'#1c3a1e'};
 const SCDESC={晴天:'烈日把卷轴烤得发脆，墨迹在强光下几乎透明。光与火在这里格外旺盛，畏光的东西会被晒得失去力气；远处的一切都看得清清楚楚。',阴天:'云层压得很低，纸面泛着潮气。天光被遮去了大半，月与暗的气息在云后游走，法术在阴翳里更容易成形。',夜晚:'月亮被墨云吞掉，只剩风声。夜里行走的东西格外活跃——吸血鬼与狼人会变得危险，光明在这里无处可寻。',雨天:'大雨冲刷着纸面，墨迹顺着雨水往下淌。水与雨的力量如鱼得水，火焰在湿气里噼啪作响，却怎么也烧不旺。',雪原:'万物冻结，呼吸都在纸上结成霜花。冰与霜的力量最盛，怕冷的种族会一点点迟缓下来。',雷暴:'电光一次次劈开卷轴，空气里满是焦糊味。雷与风肆意奔走，金属在雷声里嗡嗡作响，随时会有落雷砸下。',迷雾:'浓雾吞没了边界，连自己的召唤物都看不清。雾与幻的力量最强，所有人都更容易闪避，也更容易迷失。',火山:'岩浆在纸缝里翻涌，墨迹被烤成焦黑的痂。火与熔的力量暴涨，冰雪在这里撑不了太久，脚下随时会喷发。',墓地:'墓碑排到看不见的地方，泥土下传来抓挠声。亡魂与白骨在此滋长，活物的气息会被慢慢吸走。',森林:'古木遮天，根须在纸背下纠缠。木与生的力量充盈，林间生灵如鱼得水，火在这里一点就着。'};
 {const _ni=nodeInfoHTML;nodeInfoHTML=function(n){const t=n.t;if(!'fight elite boss trial'.includes(t)||n.sc==null)return _ni.apply(this,arguments);return scBrief(n.sc)}}
 /* 预测面板：图标化，去掉公式和长说明 */
@@ -6907,9 +6908,6 @@ V.vxMenuOn=()=>VXMENU.on();V.vxMenuPrep=s=>VXMENU.prep(s);
 .pn.px .mc::before{content:"";position:absolute;inset:9px;background:var(--c,#a89878);opacity:.2;mix-blend-mode:multiply;z-index:-1;pointer-events:none}
 .pn.px .mc.on{filter:drop-shadow(0 0 2px #c8402a) drop-shadow(3px 4px 0 #0006)}
 /* 留下谁：召唤物卡最外层是属性色 */
-.pn.px .mc.kc2{border-image:none;background:var(--u-card) 0 0/128px 128px;box-shadow:0 0 0 3px var(--ec),0 0 0 5px #1a0c06,inset 0 0 12px #8a5a2a55,4px 5px 0 #0006;padding:.7em .8em;filter:none}
-.pn.px .mc.kc2::before{inset:0;background:var(--ec);opacity:.14}
-.pn.px .mc.kc2.on{box-shadow:0 0 0 3px var(--ec),0 0 0 5px #8a0c06,0 0 12px #c8402a,inset 0 0 12px #8a5a2a55,4px 5px 0 #0006}
 .kpw{color:#9a0c06}
 /* 预测面板字体放大 */
 #pred{font-size:1.08em}
@@ -6918,10 +6916,8 @@ V.vxMenuOn=()=>VXMENU.on();V.vxMenuPrep=s=>VXMENU.prep(s);
 .pn.node:has(.scb3){width:min(94%,44em)}
 .scb3{display:flex;gap:1em;align-items:stretch}
 .scb3 .scb2{flex:1.3;min-width:0}
-.scb3 .scd{flex:1;min-width:0;padding:.6em .8em;background:#e9d5a6;box-shadow:inset 0 0 0 2px #4a3222,inset 2px 2px 0 #fff4d0;color:#2e1a0a;line-height:1.65;font-size:.92em}
-.scb3 .scd b{display:block;color:#8a1a08;letter-spacing:.2em;margin-bottom:.2em}
-.bfr .rch,.scb2 .rch{background:linear-gradient(#f4e4bc,#dcc490);color:#2e1a0a;box-shadow:inset 0 0 0 1px #4a3222,0 1px 0 #0004;padding:0 .5em 0 .65em;position:relative;font-size:.88em;line-height:1.7}
-.bfr .rch::before,.scb2 .rch::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#8a6a3a}
+.bfr .rch{background:linear-gradient(#f4e4bc,#dcc490);color:#2e1a0a;box-shadow:inset 0 0 0 1px #4a3222,0 1px 0 #0004;padding:0 .5em 0 .65em;position:relative;font-size:.88em;line-height:1.7}
+.bfr .rch::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#8a6a3a}
 .bfr.g .rch::before{background:#2a8a2a}.bfr.b .rch::before{background:#b0281a}
 /* 战斗中召唤物信息板：标签做精致 */
 #uinfo .uch{gap:4px}
@@ -6932,7 +6928,6 @@ V.vxMenuOn=()=>VXMENU.on();V.vxMenuPrep=s=>VXMENU.prep(s);
 
 
 /* 孔位里的材料名：浅元素底 + 深字 */
-.sl b{background:#efe0bc;background:color-mix(in srgb,var(--c) 32%,#f6ead0);color:#2a1406;text-shadow:none;box-shadow:inset 0 0 0 2px var(--c),0 2px 0 #0006}
 /* 预测面板字号 */
 #pred .prt{font-size:.95em;opacity:1;color:#7a0c06}
 #pred .psl{font-size:.95em}
@@ -6975,12 +6970,53 @@ V.vxMenuOn=()=>VXMENU.on();V.vxMenuPrep=s=>VXMENU.prep(s);
 .bub b,.bub i{display:none}
 .bub small{position:relative;display:flex;align-items:center;gap:.12em;font-size:.82em;line-height:1;color:#ffe680;background:#1a0e08b8;padding:.12em .3em;box-shadow:0 0 0 1px #000a;text-shadow:1px 1px 0 #000}
 .bub small .bi,.bub small .eli{filter:drop-shadow(0 0 1px #000)}
+
+/* ===== 第五轮 ===== */
+/* 敕令面板：血月铁框 + 羊皮纸 */
+#paper{border:12px solid transparent;border-image:var(--u-iron) 7 / 12px repeat;background:var(--u-paper) 0 0/192px 192px;background-clip:padding-box;box-shadow:6px 6px 0 #000a;padding:1.1em .7em .4em;color:#3a2410}
+#paper .seal{background:var(--u-banner) 0 0/96px 100% repeat-x;color:#ffe08a;box-shadow:0 0 0 2px #1a0402;text-shadow:1px 1px 0 #2a0402;top:-1.6em}
+#paper .hd{color:#4a2e14}
+/* 孔位：朱砂四角 + 虚线 */
+#paper .sl{background-color:#fff1;box-shadow:none;outline:1px dashed #8a1a0e55;outline-offset:-6px;
+ background-image:linear-gradient(#8a1a0e,#8a1a0e),linear-gradient(#8a1a0e,#8a1a0e),linear-gradient(#8a1a0e,#8a1a0e),linear-gradient(#8a1a0e,#8a1a0e),linear-gradient(#8a1a0e,#8a1a0e),linear-gradient(#8a1a0e,#8a1a0e),linear-gradient(#8a1a0e,#8a1a0e),linear-gradient(#8a1a0e,#8a1a0e);
+ background-size:12px 3px,3px 12px,12px 3px,3px 12px,12px 3px,3px 12px,12px 3px,3px 12px;background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;background-repeat:no-repeat}
+#paper .sl.over{background-color:#fff6}
+#paper .sl em{color:#6a1008;letter-spacing:.1em}
+#paper .sl .gl{color:#8a1a0e;opacity:.16}
+#paper .sl b.emp{color:#8a1a0e88}
+#paper .sl small{color:#4a1208}
+/* 孔位里的材料：纸条 + 材料图 + 左侧元素色条，星级小角标 */
+#paper .sl b:not(.emp),.sghost b{display:flex;align-items:center;gap:.2em;font-size:.92em;max-width:6.9em;overflow:visible;background:linear-gradient(#fbf0d4,#ead6a6);color:#2a1406;text-shadow:none;padding:.1em .45em .1em .3em;box-shadow:inset 4px 0 0 var(--c),inset 0 0 0 1px #6a3a1a,0 2px 0 #0005;white-space:nowrap}
+.sli{flex:none;width:1.35em;height:1.35em;background:center/100% 100% no-repeat;image-rendering:pixelated}
+.sln{overflow:hidden;white-space:nowrap;text-overflow:clip}
+#paper .sls,.sghost .sls{position:absolute;right:-.5em;top:-.75em;font-size:.72em;line-height:1.35;padding:0 .3em;background:#2a1406;color:#ffd54a;box-shadow:0 0 0 1px #000;text-shadow:none}
+.sghost b{position:relative}
+/* 战斗点弹窗：场景介绍 = 石碑，底色随场景 */
+.scb3 .scd{flex:1;min-width:0;background:radial-gradient(ellipse at 30% 15%,#ffffff1c,transparent 60%),linear-gradient(#0000,#0004),var(--sc,#3a3632);color:#ece0c4;box-shadow:inset 0 0 0 2px #0a0806,inset 2px 2px 0 #ffffff30,inset -2px -2px 0 #0006,4px 4px 0 #0006;text-shadow:0 1px 0 #000;line-height:1.75;padding:.8em 1em;font-size:.92em;position:relative;isolation:isolate}
+.scb3 .scd::before{content:"";position:absolute;inset:2px;background:var(--u-stone) 0 0/64px 64px;image-rendering:pixelated;mix-blend-mode:multiply;opacity:.55;z-index:-1;pointer-events:none}
+.scb3 .scd b{display:block;color:#f0c070;letter-spacing:.2em;border-bottom:1px solid #f0c07055;padding-bottom:.3em;margin-bottom:.45em}
+/* 种族 tag：撕边羊皮签 */
+.scb2 .rch{background:radial-gradient(ellipse at 80% 30%,#a0601a22,transparent 60%),#f0dcae;color:#2a1406;box-shadow:none;padding:.05em .75em;line-height:1.75;font-size:.9em;position:relative;clip-path:polygon(0 8%,6% 0,30% 6%,55% 0,80% 5%,100% 0,97% 30%,100% 55%,96% 80%,100% 100%,70% 94%,45% 100%,20% 95%,0 100%,3% 70%,0 45%);filter:drop-shadow(0 1px 0 #0006)}
+.scb2 .rch::before{display:none}
+/* 带走卡片：暗棕撕边相框，卡底淡淡元素色；整张卡可点 */
+.pn.px .mc.kc2{border:11px solid transparent;border-image:var(--u-rag) 14 / 11px round;background:linear-gradient(color-mix(in srgb,var(--ec) 14%,transparent),color-mix(in srgb,var(--ec) 14%,transparent)),var(--u-card) 0 0/128px 128px;background-clip:padding-box;box-shadow:none;padding:.35em .55em;filter:drop-shadow(3px 4px 0 #0006);cursor:pointer;width:auto;min-width:18.5em;transition:transform .12s}
+.pn.px .mc.kc2::before{display:none}
+.pn.px .mc.kc2 .ft2 .tag{display:none}
+.pn.px .mc.kc2 .ft2::after{content:"点卡片选择";color:#8a6a4a;font-size:.85em}
+.pn.px .mc.kc2.on .ft2::after{content:"已带上";color:#8a1a08}
+.pn.px .mc.kc2.on{box-shadow:none;filter:drop-shadow(0 0 3px #e0402a) drop-shadow(3px 4px 0 #0006);transform:translateY(-3px)}
+.pn.px .mc.kc2:not(.on){opacity:.92}
+.pn.px .mc.kc2.on::after{right:-18px;top:-18px;width:34px;height:34px}
+.stampG.blc{border:0;width:2.2em;height:3em;font-size:3em;background:center/100% 100% no-repeat;image-rendering:pixelated;box-shadow:none;filter:drop-shadow(2px 3px 0 #0005);transform:none;animation:bldIn .45s steps(6) both}
+@keyframes bldIn{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:scale(1)}}
 `;
  const st=document.createElement('style');st.id='uiTheme';st.textContent=css;document.head.appendChild(st);
  const deco=()=>{const o=document.getElementById('ovl');if(!o)return;const p=o.querySelector(':scope>.pn.px');if(!p)return;try{typeof uiMoveClose=='function'&&uiMoveClose(p)}catch(e){}if(p.querySelector(':scope>.uo'))return;['tl','tr','bl','br'].forEach(k=>{const i=document.createElement('i');i.className='uo '+k;p.appendChild(i)})};
  const hook=()=>{const o=document.getElementById('ovl');if(!o)return setTimeout(hook,200);new MutationObserver(deco).observe(o,{childList:true});deco()};hook()})();
 /* ================= 材料 / 道具图标：程序化像素绘制（按「形」骨架 + 名字关键字细节 + 元素配色，变体保证最多 3 个共用一张图） ================= */
-const MIC=(()=>{const N=24;
+/* 每个材料挑好的变体号（离线计算：同「形」内两两拉开差距，1554 张全部不同） */
+var MICK='();CJN+O;9()((),(R12(?V(D(((((()()0/E.+I(/8W.+KI*+(/.-.H()KG(IG)@5A(Q()(-)(2(7=(*+3@RRX2;M()*4()V)-RQ((3(B.DA.J(RU77(1U(A0)(D599:TG>CDD?OMU@((P+O)O1S>-(?4W(E*O((276NED((QH:;TV3AM,Q56V?46BC92(3/KQ3(PKUYRA43?4RRASC+;?>Q(FA+(V0)M+O//WPLR*M43<43N3+690R+>QCQN-7N0BNCH5<C=BNWLCUPF@ER*:Y7))GPN/J.F1LE=M;V)D=R?QG)<3@D9-MEO6,T+(/UMM3YMACCH,5;<?1-<+;BR84SUT3FK()+OU6GNCP*LO)MC8UC)+((4HYYW-E9NE1,HQ*AU9>(F)A+F8I@GLWU(GUO1X():3TKLPGGF;:DL=X<@XL0<33.4P41N;46H(5=LN=SQ=QD0D+D*@HT;(*YBLE(SLL0X/016D<EF1;-P8KN.M:E,MT5=4,MMFW@KV)28((==@)C98A>M2=4Q:.)LG>(TO8FH+4?(/:(J()D4C-=2EVM6<A.NOJT;:/70BC/C>BK19H+XNCXK()HT7AO03N;,HS33>?L/()>7)=>S8*8;?**AN)I<((*())++(2-(?(-()46-1*)8H,7G8/D,(E92E2MT()D5=K4,;VB9092OMI,0(+E5<-P@S;42)2)GUN9H(3(?S(:@+D<9GCSNW7VY(,S,R5;Q8;*SVGHO(Q2/Q)/I5E,4E@0:8OC>007FQ<6MS:UI>4KEBJX-*?TT()-,L++18XP<9A8+O*FM)1.<U/4D9FY*9(W)DEKX().U,U9X)0LMMHP;+URR)QS>NX-=4A,2*B<TD.3.<A>41PG=BF6M.:3?Y*@=Q=AIK+:G>AAP21C@VB9<R8H:PT,MA.K==7D6I5Q:)W-LN0)P6HU8G,3>,*D)+K7OB:+WO0EA30JU3F-((1+B=ISRL6VFDE>(LH9N(),(-)GN>D(9Y;55DX4P38PWPQJRW?<4CU<(IN97(<-LX>A9BX-K?(Q/JLCLI4>M)2F.HV40Y@S/:1PPICB95KFQ+2JPWU<Q*?B>V/>H2*;?>9AFB?H5*;@U/P::@H=SDM+BU::>LVLB()O)<5OGT;2CR*I=<F6I*YP8M)4RN/9QSVGF<H-<0Q4IR>K:U52EW)0TQQ=<SN50?/EE555203H;L85L=,VNILUIGQNMIPV@TKJ250Y0T>-B4GY/@YJ5I1(K24S.:=JD9Q60..Q*BF+)G;.TMAA0N>-*B=K02M<FKDSHD5MBDR937LUL,UH9,S(S1JT*5-XUMXBGP95:W2+:,-KEE8YWOA1@>V87<R7?I:0Y02M67@H8JN0+=E.N=.5UJMU6N6S.CL=0<A1F3QQ*L@=9F/=-4FG6.51?II/1F3<UY1CPL>)S0;WEH8SVJBF<NW05Q@@W-<C7N0IVY.1S*5TN4K87S?RY.J<VNLU94.;(8U:T.=U<5?1Q:P5*3K+/55?+7V:2TQC*FG2+/O@9D?3.32P(U3+751?S)SH4C(7)Q6,8';
+const MIC=(()=>{const N=24;let LP=null;
  const hx=c=>{c=typeof c=='string'?parseInt(c.replace('#',''),16):c;return[c>>16&255,c>>8&255,c&255]};
  const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),mul=(a,k)=>a.map(v=>Math.max(0,Math.min(255,v*k))),lt=c=>mix(c,[255,255,255],.38),dk=c=>mul(c,.58);
  const cap=(ax,ay,bx,by,ra,rb)=>{rb=rb==null?ra:rb;const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy||1e-6;return(x,y)=>{let h=((x-ax)*dx+(y-ay)*dy)/L;h=h<0?0:h>1?1:h;return Math.hypot(x-ax-dx*h,y-ay-dy*h)-(ra+(rb-ra)*h)}};
@@ -6999,7 +7035,7 @@ const MIC=(()=>{const N=24;
    if(v){c=v.c;if(parts[v.p].sep!==0)for(const[a,b]of nb){const ii=i+a,jj=j+b;if(ii<0||jj<0||ii>=W||jj>=W)continue;const w=px[jj*W+ii];if(w&&w.p>v.p&&parts[w.p].sep!==0&&!parts[w.p].nosep){c=mul(c,.55);break}}}
    else{let n=null;for(const[a,b]of nb){const ii=i+a,jj=j+b;if(ii<0||jj<0||ii>=W||jj>=W)continue;const w=px[jj*W+ii];if(w&&!parts[w.p].glow){n=w;break}}if(n)c=mul(n.c,.2).map(v=>Math.max(12,v))}
    if(c){D[o]=c[0];D[o+1]=c[1];D[o+2]=c[2];D[o+3]=255}}
-  ctx.putImageData(im,0,0);return cv.toDataURL()}
+  ctx.putImageData(im,0,0);LP=D;return cv.toDataURL()}
  /* 调色 */
  const MET={steel:[184,192,204],silver:[214,220,232],gold:[222,172,58],bronze:[196,124,60],iron:[118,122,132],bone:[232,220,192],obs:[70,58,84]};
  const WOOD=[[138,90,42],[110,66,30],[160,110,58],[96,58,34]],LEATH=[[118,64,30],[90,46,26],[140,40,32],[50,40,60]];
@@ -7088,18 +7124,44 @@ const MIC=(()=>{const N=24;
  /* —— 生成 + 保证同一张图最多 3 个材料 —— */
  const cache={},useCnt={},sigOf={};
  function draw(name,form,ecol,seed,flip){let s=seed%2147483646+1;const r=()=>(s=s*16807%2147483647)/2147483647;const E=ecol,A=kwc(name)||lt(E),M=metalOf(name,r);
-  const E2=mix(mul(E,.86+r()*.28),A,r()*.3);const f=D[form]||D.无;let parts;try{parts=f({r,E:E2,A,M,n:name})}catch(e){parts=D.珠({r,E:E2,A,M,n:name})}
-  const dec=r();if(dec<.38){const cx=[4,20,4,20][Math.floor(r()*4)],cy=[4,4,20,20][Math.floor(r()*4)];parts.push({f:U(box(cx,cy,.5,1.6),box(cx,cy,1.6,.5)),c:lt(E2),k:'g',glow:1,sep:0})}
-  else if(dec<.6){for(let i=0;i<2+Math.floor(r()*2);i++)parts.unshift({f:circ(3+r()*18,3+r()*18,.6),c:lt(E2),k:'g',glow:1,sep:0})}
+  const E2=mix(mul(E,.8+r()*.4),A,r()*.42);const f=D[form]||D.无;let parts;try{parts=f({r,E:E2,A,M,n:name})}catch(e){parts=D.珠({r,E:E2,A,M,n:name})}
+  /* 配件：挑一个空着的角放小物件，让同「形」同元素的材料也能一眼分开 */
+ let s2=((seed^0x5bd1e995)>>>0)%2147483646+1;const q=()=>(s2=s2*48271%2147483647)/2147483647;
+ const ACC=[lt(E2),A,MET.gold,[200,40,40],[90,220,230],[180,120,240],[120,220,90],[250,250,250]];
+ const free=[[4,4],[20,4],[4,20],[20,20],[12,3.5],[3.5,12],[20.5,12],[12,20.5]].filter(([cx,cy])=>parts.every(P=>{try{return P.f(cx,cy)>2.6&&P.f(cx+1.5,cy)>1.4&&P.f(cx-1.5,cy)>1.4&&P.f(cx,cy+1.5)>1.4&&P.f(cx,cy-1.5)>1.4}catch(e){return true}}));
+
+ /* 整体色调 + 主体花纹：同「形」同元素也拉开差别 */
+ const TINT=[[230,60,50],[60,140,230],[80,200,90],[240,200,60],[170,90,230],[240,240,240],[40,30,40],[230,130,40],[60,210,200]];
+ const tk=Math.floor(q()*10);if(tk>0){const tc=TINT[tk-1],ta=.16+q()*.2;parts.forEach(P=>{if(!P.glow)P.c=mix(P.c,tc,ta)})}
+ let big=-1,ba=0;parts.forEach((P,i)=>{let n=0;for(let y=1;y<24;y+=2)for(let x=1;x<24;x+=2){try{if(P.f(x,y)<=0)n++}catch(e){}}if(n>ba&&!P.glow&&P.sep!==0){ba=n;big=i}});
+ const pk=Math.floor(q()*6);if(big>=0&&pk>0){const B0=parts[big],oh=B0.hi,ph=pk==1?(x,y)=>Math.floor(y)%4==0:pk==2?(x,y)=>Math.floor(x+y)%5==0:pk==3?(x,y)=>Math.floor(x)%4==1&&Math.floor(y)%4==1:pk==4?(x,y)=>(Math.floor(x/3)+Math.floor(y/3))%2==0&&Math.floor(x+y)%2==0:(x,y)=>Math.floor(x-y+48)%6==0;
+  B0.hi=(x,y)=>{if(ph(x,y))return pk==3?lt(B0.c):mul(B0.c,.74);return oh?oh(x,y):0}}
+ const CN=[[4,4],[20,4],[4,20],[20,20]],ak=Math.floor(q()*13);if(ak>0){const fr=free.length?free:CN,[cx,cy]=fr[Math.floor(q()*fr.length)],ac=ACC[Math.floor(q()*ACC.length)],ac2=ACC[Math.floor(q()*ACC.length)];let P=[];
+  if(ak==1)P=[{f:U(box(cx,cy,.5,1.8),box(cx,cy,1.8,.5)),c:ac,k:'g',glow:1,sep:0}];
+  else if(ak==2)P=[{f:poly([[cx,cy-2.4],[cx+1.8,cy],[cx,cy+2.4],[cx-1.8,cy]]),c:ac,k:'g'}];
+  else if(ak==3)P=[{f:circ(cx,cy,1.9),c:ac,k:'g',hi:(x,y)=>Math.hypot(x-cx+.7,y-cy+.7)<.8?true:0}];
+  else if(ak==4)P=[{f:U(cap(cx-1,cy-2,cx-1.6,cy+2,.55),cap(cx+1,cy-2,cx+1.8,cy+2,.55)),c:ac,k:'c'},{f:circ(cx,cy-2.1,.9),c:ac2,k:'m'}];
+  else if(ak==5)P=[{f:ring(cx,cy,1.9,.5),c:ac,k:'g',glow:1}];
+  else if(ak==6)P=[{f:(x,y)=>{const t=(y-(cy-2.6))/4.6;if(t<0||t>1)return 1;return Math.abs(x-cx)-2*Math.sin(t*2.6)+.15},c:[255,150,40],k:'g'},{f:circ(cx,cy+.9,.8),c:[255,236,140],k:'g',sep:0}];
+  else if(ak==7)P=[{f:(x,y)=>y<cy?Math.abs(x-cx)-(y-(cy-2.6))*.55:Math.hypot(x-cx,y-cy)-1.5,c:ac,k:'g'}];
+  else if(ak==8)P=[{f:ell(cx,cy,2.4,1.1,q()<.5?.7:-.7),c:[96,176,64],k:'c'}];
+  else if(ak==9){const st=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?1:2.4;st.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}P=[{f:poly(st),c:ac,k:'g'}]}
+  else if(ak==10)P=[{f:SUB(circ(cx,cy,2.2),circ(cx+1.1,cy-.6,1.8)),c:ac,k:'g'}];
+  else if(ak==11)P=[{f:U(circ(cx,cy-1.4,.75),circ(cx-1.3,cy+.9,.75),circ(cx+1.3,cy+.9,.75)),c:ac,k:'g',glow:1,sep:0}];
+  else P=[{f:box(cx,cy,1.7,1.7,.785),c:ac2,k:'m'},{f:box(cx,cy,.7,.7,.785),c:ac,k:'g',sep:0}];
+  parts.push(...P)}
   return render(parts,flip)}
- function mat(mi){if(cache[mi])return cache[mi];const m=MAT[mi];if(!m)return '';let ec=m.e>=0?hx(ECS[m.e]||'#c8b890'):hx('#c8b890');if(ec[0]>235&&ec[1]>235&&ec[2]>235)ec=[220,226,240];const kw=kwc(m.n);if(m.e<0&&kw)ec=kw;
-  let seed=0;for(const ch of m.n)seed=(seed*31+ch.charCodeAt(0))>>>0;seed=(seed^(mi*2654435761>>>0))>>>0;let url='',k=0;
-  for(;k<24;k++){url=draw(m.n,m.o,ec,seed+k*7919,(k&1)==1);if((useCnt[url]||0)<3)break}useCnt[url]=(useCnt[url]||0)+1;return cache[mi]=url}
+ function seedOf(mi){const m=MAT[mi];let seed=0;for(const ch of m.n)seed=(seed*31+ch.charCodeAt(0))>>>0;return(seed^(mi*2654435761>>>0))>>>0}
+ function ecOf(m){let ec=m.e>=0?hx(ECS[m.e]||'#c8b890'):hx('#c8b890');if(ec[0]>235&&ec[1]>235&&ec[2]>235)ec=[220,226,240];const kw=kwc(m.n);if(m.e<0&&kw)ec=kw;return ec}
+ /* MICK：离线挑好的变体号（每个材料一张、同「形」之间互相拉开差距） */
+ function mat(mi){if(cache[mi])return cache[mi];const m=MAT[mi];if(!m)return '';const ec=ecOf(m),seed=seedOf(mi);
+  const tk=typeof MICK=='string'&&mi<MICK.length?MICK.charCodeAt(mi)-40:-1;if(tk>=0){const url=draw(m.n,m.o,ec,seed+tk*7919,(tk&1)==1);useCnt[url]=(useCnt[url]||0)+1;return cache[mi]=url}
+  let url='',k=0;for(;k<24;k++){url=draw(m.n,m.o,ec,seed+k*7919,(k&1)==1);if(!useCnt[url])break}useCnt[url]=(useCnt[url]||0)+1;return cache[mi]=url}
  const ITF2={pot:'瓶',salve:'瓶',elix:'瓶',bomb:'珠',scroll:'典',charm:'符',key:'链',gem:'晶'};
  const icache={};function item(k){if(icache[k])return icache[k];const I=(typeof ITM!='undefined'&&ITM[k])||{n:k,sh:'pot',col:'#5de0c8'};let ec=hx(I.col||'#5de0c8');let seed=0;for(const ch of (I.n||k)+k)seed=(seed*31+ch.charCodeAt(0))>>>0;
   const nm=I.n||k,form=/斧/.test(nm)?'斧':/镐/.test(nm)?'镐':/竿/.test(nm)?'竿':/偶/.test(nm)?'偶':/线/.test(nm)?'丝':/砂|沙/.test(nm)?'无':/瓶|药|剂|水|露|酒|油/.test(nm)?'无':/符|纸|卷|书|页/.test(nm)?(/书|卷/.test(nm)?'典':'符'):/香|烛|灯|火/.test(nm)?'灯':/石|晶|玉|珠|宝/.test(nm)?'珠':/刀|剑|刃/.test(nm)?'剑':/钥|锁|链/.test(nm)?'链':/铃|钟/.test(nm)?'铃':/镜/.test(nm)?'镜':/骨|牙|角/.test(nm)?'骨':/羽/.test(nm)?'翼':/袋|包|盒|箱/.test(nm)?'鼓':'无';
   const fm=/瓶|药|剂|水|露|酒|油|汤|丹/.test(nm)?'瓶':form;let url='',kk=0;for(;kk<24;kk++){url=draw(nm,fm,ec,seed+kk*7919,(kk&1)==1);if((useCnt['i'+url]||0)<3)break}useCnt['i'+url]=(useCnt['i'+url]||0)+1;return icache[k]=url}
- return{mat,item,draw,D}})();
+ return{mat,item,draw,D,seedOf,ecOf,lastPix:()=>LP}})();
 /* ================= UI 细节：材料卡（左侧材料图标、层次分明的字体）、符咒气泡元素色、弹窗关闭键移到右上 ================= */
 const MICO={无:'bubbles',典:'rune',弦:'bow',盾:'shield',珠:'gem',刃:'sword',镜:'ring',钟:'note',翼:'leaf',拳:'rock',骨:'bone',甲:'shield',爪:'thorn',扇:'swirl',棍:'staff',灯:'flame',伞:'cloud',符:'rune',轮:'spiral',剑:'sword',铃:'note',镰:'moon',冠:'star',笛:'note',角:'bone',笔:'staff',枪:'sword',弩:'bow',印:'cross',杖:'staff',链:'ring',丝:'mist',鼓:'sun',匕:'sword',斧:'ingot',鞭:'thorn',杯:'drop',矛:'sword',琴:'note',锤:'rock'};
 function matIco(m,c){try{return pxIcon(MICO[m.o]||'gem',c&&c!='#ffffff'?c:'#f0f4ff')}catch(e){return ''}}
@@ -7123,6 +7185,47 @@ try{if(typeof ITQC!='undefined'){const Q=['','#6a5a48','#2a7a1e','#1f5fa8','#7a3
 
 /* 采集点配方线索：单独成段，不被拆成碎片 */
 {const _r=resultUI;resultUI=function(t,m){const mm=/<p class="mgclue">([\s\S]*?)<\/p>/.exec(String(m));if(!mm)return _r.apply(this,arguments);const r=_r.call(this,t,String(m).replace(mm[0],''));const pb=$('ovl').querySelector('.pb');if(pb){const d=document.createElement('div');d.className='mgclue';d.innerHTML='<i style="background-image:url('+(typeof itemURL=='function'?itemURL('lv1'):'')+')"></i><span>'+mm[1].replace(/^配方线索[：:]/,'<b>配方线索</b>')+'</span>';pb.appendChild(d)}return r}}
+
+/* 撕边相框 / 石面纹理 */
+{const cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');f(x,w,h);return c.toDataURL()};let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ const rag=cv(48,48,(x,w,h)=>{const id=x.createImageData(w,h),D=id.data;const eo=[...Array(4)].map(()=>[...Array(48)].map(()=>rnd()<.5?(rnd()<.45?(rnd()<.4?3:2):1):0)),ei=[...Array(4)].map(()=>[...Array(48)].map(()=>rnd()<.3?1:0));
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const ds=[j,w-1-i,h-1-j,i],ps=[i,j,i,j];let side=0,d=99;ds.forEach((v,k)=>{if(v<d){d=v;side=k}});const o=eo[side][ps[side]],n=ei[side][ps[side]];if(d<o||d>=10+n)continue;
+   const r=rnd();let c=r<.12?[90,52,26]:r<.22?[24,12,6]:r<.27?[110,22,12]:[58,32,18];if(d>=9+n)c=[20,10,4];if(d<o+1&&rnd()<.5)c=[18,8,4];const p=(j*w+i)*4;D[p]=c[0];D[p+1]=c[1];D[p+2]=c[2];D[p+3]=255}x.putImageData(id,0,0)});
+ const stone=cv(32,32,(x,w,h)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++){const b=Math.round(200+rnd()*55);x.fillStyle=`rgb(${b},${b},${b})`;x.fillRect(i,j,1,1)}x.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<6;k++){let a=Math.floor(rnd()*w),b=Math.floor(rnd()*h);for(let s=0;s<6;s++){x.fillRect(a,b,1,1);a+=rnd()<.5?1:0;b+=1}}});
+ const R=document.documentElement.style;R.setProperty('--u-rag',`url(${rag})`);R.setProperty('--u-stone',`url(${stone})`)}
+
+/* 采集点评级：血泊大字母（C 版） */
+const GC={S:[255,213,74],A:[127,208,106],B:[106,170,255],C:[200,168,120],F:[150,140,140]};
+const BL=[[168,16,10],[224,58,42],[90,6,4],[120,10,6]];
+function bloodLetter(ch,seed){const v='c';let sd=seed||11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ const W=44,H=60,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ // 字母遮罩
+ const m=document.createElement('canvas');m.width=W;m.height=H;const mx=m.getContext('2d');mx.fillStyle='#fff';mx.font='900 40px "Arial Black","DejaVu Sans",Impact,sans-serif';mx.textAlign='center';mx.textBaseline='alphabetic';mx.fillText(ch,W/2,38);
+ const md=mx.getImageData(0,0,W,H).data,A=(i,j)=>i>=0&&j>=0&&i<W&&j<H&&md[(j*W+i)*4+3]>110;
+ const id=x.createImageData(W,H),D=id.data,put=(i,j,c)=>{if(i<0||j<0||i>=W||j>=H)return;const p=(j*W+i)*4;D[p]=c[0];D[p+1]=c[1];D[p+2]=c[2];D[p+3]=255};
+ const g=GC[ch]||GC.C;let top=H,bot=0;for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(A(i,j)){top=Math.min(top,j);bot=Math.max(bot,j)}
+ const sh=(c,k)=>c.map(v=>Math.max(0,Math.min(255,Math.round(v*k))));
+ const mix=(a,b,t)=>a.map((v,i)=>Math.round(v*(1-t)+b[i]*t));
+ // C：身后一大滩血
+ if(v=='c'){const cx=W/2,cy=(top+bot)/2+2;for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=Math.atan2(j-cy,i-cx),r=15+4*Math.sin(a*5+1)+3*Math.sin(a*9)+ (rnd()<.06?3:0);if(Math.hypot(i-cx,(j-cy)*1.1)<r)put(i,j,rnd()<.15?BL[3]:BL[2])}
+  for(let k=0;k<10;k++){const a=rnd()*6.28,r=19+rnd()*5;put(Math.round(cx+Math.cos(a)*r),Math.round(cy+Math.sin(a)*r*0.9),BL[2])}}
+ // 字母本体（上亮下暗 + 描边）
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){if(A(i,j)){const t=(j-top)/Math.max(1,bot-top);let col=sh(g,1.18-.45*t);if(!A(i,j-1))col=sh(g,1.35);
+   if(v=='a'&&t>.55){const s=(t-.55)/.45;col=mix(col,BL[0],Math.min(1,s*1.1+(rnd()-.5)*.35))}
+   put(i,j,col)}else if(A(i+1,j)||A(i-1,j)||A(i,j+1)||A(i,j-1)||A(i+1,j+1)||A(i-1,j-1)||A(i+1,j-1)||A(i-1,j+1))put(i,j,[26,8,4])}
+ // 滴血
+ const drip=(i,j0,len,w,over)=>{let ci=i;for(let k=0;k<len;k++){const j=j0+k,ww=Math.max(1,Math.round(w*(1-k/len*.55)));if(k>2&&rnd()<.12)ci+=rnd()<.5?-1:1;
+   for(let d=0;d<ww;d++){const ii=ci+d;if(!over&&A(ii,j))continue;put(ii,j,d==0&&ww>1?BL[1]:BL[0])}if(!A(ci+ww,j)||over)put(ci+ww,j,BL[2])}
+  const je=j0+len;for(let a=-1;a<=1;a++)for(let b=0;b<3;b++){const e=(Math.abs(a)==1&&(b==0||b==2));if(!e)put(ci+a,je+b,a==1||b==2?BL[2]:BL[0])}put(ci-1,je,BL[1]);
+  if(rnd()<.45){const dj=je+4+Math.floor(rnd()*3);put(ci,dj,BL[0]);put(ci,dj+1,BL[2]);put(ci-1,dj,BL[1])}};
+ if(v=='a'||v=='c'){const cols=[];for(let i=0;i<W;i++){let j=H-1;while(j>0&&!A(i,j))j--;if(j>0&&!A(i,j+1))cols.push([i,j])}
+  const n=v=='a'?6:4;for(let k=0;k<n&&cols.length;k++){const [i,j]=cols.splice(Math.floor(rnd()*cols.length),1)[0];drip(i,j+2,3+Math.floor(rnd()*(v=='a'?13:9)),rnd()<.5?3:2,false)}}
+ if(v=='b'){const cols=[];for(let i=2;i<W-2;i++){let j=0;while(j<H&&!A(i,j))j++;if(j<H)cols.push([i,j])}
+  for(let k=0;k<3&&cols.length;k++){const [i,j]=cols.splice(Math.floor(rnd()*cols.length),1)[0];drip(i,j-1,5+Math.floor(rnd()*10),rnd()<.6?2:1,true)}const bc=[];for(let i=0;i<W;i++){let j=H-1;while(j>0&&!A(i,j))j--;if(j>0)bc.push([i,j])}for(let k=0;k<4&&bc.length;k++){const [i,j]=bc.splice(Math.floor(rnd()*bc.length),1)[0];drip(i,j+2,3+Math.floor(rnd()*10),2,false)}
+  for(let i=0;i<W;i++)for(let j=0;j<H;j++)if(A(i,j)&&!A(i,j-1)&&!A(i,j-2)&&rnd()<.8)put(i,j-1,BL[0]);
+  for(let k=0;k<14;k++){const a=rnd()*6.28,r=20+rnd()*8;put(Math.round(W/2+Math.cos(a)*r),Math.round(30+Math.sin(a)*r*.9),BL[rnd()<.5?0:2])}}
+ x.putImageData(id,0,0);return c.toDataURL()}
+const BLC={};function bloodURL(g){return BLC[g]||(BLC[g]=bloodLetter(g,7))}
 /* ================= 3D 小游戏：场景 · 道具模型 · 10 种玩法的 3D 表现 ================= */
 /* 逻辑坐标 480×240；地面玩法映射到 12×6 的地面，墙面玩法映射到竖直面 */
 const MG3={on:false,sc:null,cam:null,ov:null,eng:null,g:null,plane:'g',shake:0,P:[],t:0,run:false};
