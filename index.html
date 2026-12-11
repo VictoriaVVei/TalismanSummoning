@@ -2490,7 +2490,7 @@ case 'wish':if(Math.random()<.5){G.coreMax+=5;G.core+=5;msg='愿望成真：核�
 case 'mat2':{const a=[newMat(cap)].filter(x=>x!=null);a.forEach(gain);const b=newMat(cap);if(b!=null){gain(b);a.push(b)}msg=a.length?'获得：'+a.map(i=>MAT[i].n).join('、'):'货物都是你已有的，商人退给你 35 金。';if(!a.length)G.gold+=35;break}
 case 'exp':{const up=addExp(40+10*G.m);msg=`抽取经验 +${40+10*G.m}${up?'，抽取等级提升至 Lv'+G.lv:''}。`;break}
 case 'gold':G.gold+=25;msg='金币 +25。';break;
-case 'star':{const L=owned().filter(mi=>G.coll[mi]<10);if(L.length){const mi=pick(L);G.coll[mi]++;msg=`「${MAT[mi].n}」升至 ${G.coll[mi]}★。`}else msg='泉水毫无反应。';break}
+case 'star':{const L=owned().filter(mi=>G.coll[mi]<10&&!G.ban.includes(mi));if(L.length){const mi=pick(L);G.coll[mi]++;msg=`「${MAT[mi].n}」升至 ${G.coll[mi]}★。`}else msg='泉水毫无反应。';break}
 case 'beast':{const a=MAT.filter(x=>x.s0<=cap&&!(x.i in G.coll)&&(x.f=='兽'||['狼人','兽人','妖狐','半人马','麒麟'].includes(x.r)));if(a.length){const mi=pick(a).i;gain(mi);msg=`灵兽留下了「${MAT[mi].n}」。`}else{G.gold+=20;msg='灵兽叼来 20 金。'}break}
 case 'g15':G.gold+=15;msg='金币 +15。';break;
 case 'pot':G.items.pot++;msg='找到一瓶回能药。';break;
@@ -3284,7 +3284,7 @@ moth:{n:'蛾女',t:'蛾女',s:'bless',p:{sk:'#e8e0d0',hc:'#c8b898',hs:'long',hb:
 tide:{n:'潮汐之子',t:'潮汐之子',s:'star2',p:{sk:'#6a8a9a',rb:'#1e3a4a',tr:'#7fffd0',hat:'crown',iris:'#101010',fx:['tent','fish','gills'],gl:'#7fffd0'},
  a:[['n','父亲在海底做梦。'],['n','祂梦见你了。祂让我送你两件礼物。'],['me','n','条件。'],['n','……没有条件。只是祂想看你走得更深。']],o:['收下','拒绝'],r:'父亲在看着你。',x:'父亲会难过的。'}};
 const NCOST={cmax:['g',30],deal:['c',12],gamble:['g',20],study:['g',25],blood:['c',10]};
-function starUp(k){const out=[];for(let i=0;i<k;i++){const L=owned().filter(mi=>G.coll[mi]<10);if(!L.length)break;const mi=pick(L);G.coll[mi]++;out.push(`「${MAT[mi].n}」升至 ${G.coll[mi]}★`)}return out.length?out:['没有可升星的材料']}
+function starUp(k){const out=[];for(let i=0;i<k;i++){const L=owned().filter(mi=>G.coll[mi]<10&&!G.ban.includes(mi));if(!L.length)break;const mi=pick(L);G.coll[mi]++;out.push(`「${MAT[mi].n}」升至 ${G.coll[mi]}★`)}return out.length?out:['没有可升星的材料']}
 const NSVC={
  bless:()=>{const b=pick(BLESS);G.bless={n:b[0],d:b[1],e:b[2]};return [`获得祝福「${b[0]}」：${b[1]}`]},
  bounty:()=>{G.bounty={m:G.m,need:2,got:0};return ['接下悬赏：本卷击败 2 个精英，可得赏金与疗伤符']},
@@ -4349,7 +4349,7 @@ const RISK={
  blood:{n:'血月斗场',d:'血红的月光下，几个强得反常的身影在等你。',r:'精英战：敌人生命 +40%、攻击 +20%',g:'胜利额外获得：1 件遗物、金币 +60',fight:'elite',mod:{h:1.4,a:1.2},win:()=>{const L=relPool(3);const out=['金币 +60'];G.gold+=60;if(L.length){const k=pick(L);addRel(k);out.unshift(`遗物「${RELS[k].n}」`)}return out}},
  curse:{n:'诅咒宝箱',d:'箱子上缠着发黑的符纸，里面有东西在敲。',r:'接下来 3 场战斗，敌人生命与攻击 +25%',g:'立刻获得：2 件精良以上道具、金币 +60',act:()=>{const a=[randItem(4,3),randItem(4,3)];a.forEach(k=>gainItem(k));G.gold+=60;G.curse=(G.curse||0)+3;return [...a.map(k=>`道具「${ITM[k].n}」`),'金币 +60','诅咒：接下来 3 场战斗敌人更强']}},
  rift:{n:'深渊裂隙',d:'地面裂开一道口子，底下有眼睛在眨。',r:'理智 −12；精英战：敌人自带「幻影」「再生」',g:'胜利额外获得：一件 5★ 以内的新材料、永恒合成 ✦5',fight:'elite',pre:()=>sanAdd(-12),mod:{afx:['幻影','再生']},win:()=>{const out=[];const mi=newMat(5);if(mi!=null){gain(mi);out.push(`材料「${MAT[mi].n}」`)}const md=getMeta();md.ec=(md.ec||0)+5;setMeta(md);out.push('永恒合成 ✦5');return out}},
- flesh:{n:'血肉祭台',d:'石台上刻着一行字：「割下一部分自己，换一部分力量。」',r:'核心上限 −25%（本局）',g:'3 件材料各升 2★',act:()=>{const c=Math.round(G.coreMax*.25);G.coreMax=Math.max(10,G.coreMax-c);G.core=Math.min(G.core,G.coreMax);const L=shuffle(owned().filter(mi=>G.coll[mi]<9)).slice(0,3);L.forEach(mi=>G.coll[mi]=Math.min(10,G.coll[mi]+2));return [`核心上限 −${c}`,...L.map(mi=>`「${MAT[mi].n}」升至 ${G.coll[mi]}★`)]}},
+ flesh:{n:'血肉祭台',d:'石台上刻着一行字：「割下一部分自己，换一部分力量。」',r:'核心上限 −25%（本局）',g:'3 件材料各升 2★',act:()=>{const c=Math.round(G.coreMax*.25);G.coreMax=Math.max(10,G.coreMax-c);G.core=Math.min(G.core,G.coreMax);const L=shuffle(owned().filter(mi=>G.coll[mi]<9&&!G.ban.includes(mi))).slice(0,3);L.forEach(mi=>G.coll[mi]=Math.min(10,G.coll[mi]+2));return [`核心上限 −${c}`,...L.map(mi=>`「${MAT[mi].n}」升至 ${G.coll[mi]}★`)]}},
  wheel:{n:'命运轮盘',d:'一个没有脸的庄家转着轮盘，等你下注。',r:'一半概率：失去 40% 当前核心和一半金币',g:'一半概率：金币 +150、1 件稀有道具',act:()=>{if(Math.random()<.5){G.gold+=150;const k=randItem(4,4);gainItem(k);return ['轮盘停在金色：金币 +150',`道具「${ITM[k].n}」`]}const d=Math.round(G.core*.4),g=Math.floor(G.gold/2);G.core-=d;G.gold-=g;return [`轮盘停在黑色：核心 −${d}`,`金币 −${g}`]}},
  madlib:{n:'狂乱书库',d:'书架无限延伸，书页上的字在爬。',r:'理智 −25，疯狂 +1',g:'抽取经验 +220',act:()=>{sanAdd(-25);const md=getMeta();md.mad=(md.mad||0)+1;setMeta(md);addExp(220);return ['抽取经验 +220','理智 −25','疯狂 +1']}},
  twin:{n:'双生镜像',d:'镜子里走出来的，是比你更强的东西。',r:'精英战：敌人生命 +80%、攻击 +30%',g:'胜利额外获得：1 件遗物、2 次升星',fight:'elite',mod:{h:1.8,a:1.3},win:()=>{const L=relPool(4);const out=[];if(L.length){const k=pick(L);addRel(k);out.push(`遗物「${RELS[k].n}」`)}return out.concat(starUp(2))}},
@@ -10841,6 +10841,170 @@ function deadBack(){if(!UI.dead||UI.mode!='battle'||B)return;if(/\bon\b/.test($(
 {const _m=showMenu;showMenu=function(){const r=_m.apply(this,arguments);try{if(!loadRun()&&hasProgress()){const c=$('contBtn');c.disabled=false;c.classList.remove('no')}}catch(e){}return r}}
 {const _cg=contGame;contGame=function(){if(!loadRun()&&hasProgress()){closeOvl();return campNew()}return _cg.apply(this,arguments)}}
 try{if(UI.mode=='menu'||!UI.mode){const c=$('contBtn');if(c&&!loadRun()&&hasProgress()){c.disabled=false;c.classList.remove('no')}}}catch(e){}
+/* ================= 魔书 · 素材图鉴：按分类排（属性 / 质 / 形 / 星级），每类一个小标题 ================= */
+const MSORT=[['e','属性'],['f','质'],['o','形'],['s','星级']];
+function matSortKey(){let k=UI.matS;if(!k){try{k=localStorage.getItem('cr_matsort')}catch(e){}}return MSORT.some(x=>x[0]==k)?k:'e'}
+function matPage(){const md=getMeta(),dex=new Set(md.dex||[]),L=MAT.filter(x=>dex.has(x.i)),k=matSortKey();
+ const fi=x=>{const j=FAM.indexOf(x.f);return j<0?99:j},oi={};MAT.forEach(x=>{if(oi[x.o]==null)oi[x.o]=Object.keys(oi).length});const ei=x=>x.e<0?999:x.e;
+ const gk={e:ei,f:fi,o:x=>oi[x.o],s:x=>x.s0}[k],gn={e:x=>x.e>=0?ce(x.e):'无属性',f:x=>'质 · '+x.f,o:x=>'形 · '+x.o,s:x=>x.s0+'★'}[k];
+ const ord={e:[fi,x=>oi[x.o],x=>x.s0],f:[ei,x=>x.s0,x=>oi[x.o]],o:[ei,x=>x.s0,fi],s:[ei,fi,x=>oi[x.o]]}[k];
+ L.sort((a,b)=>{let d=gk(a)-gk(b);for(let i=0;!d&&i<ord.length;i++)d=ord[i](a)-ord[i](b);return d||a.i-b.i});
+ const G_=[];L.forEach(x=>{const g=gk(x);if(!G_.length||G_[G_.length-1].g!==g)G_.push({g,n:gn(x),L:[]});G_[G_.length-1].L.push(x)});
+ const mic=x=>{try{return `<i class="eli" style="background-image:url(${matIco(x,x.e>=0?ECS[x.e]:'#c8b890')})"></i>`}catch(e){return ''}};const row=x=>`<tr><td class="mnm">${mic(x)}${x.n}</td><td>${x.s0}★</td><td>${G&&G.coll[x.i]?G.coll[x.i]+'★':'—'}</td><td>${x.o}</td><td>${x.f}</td><td>${x.e>=0?elIco(x.e)+ce(x.e):'—'}</td><td>${x.r}</td><td>${SKL[x.k].n}</td></tr>`;
+ return `<h3>素材图鉴 · 已发现 ${L.length}/${MAT.length}</h3><div class="msort"><span>排序</span>${MSORT.map(([c,n])=>`<button type="button" data-a="matSort" data-i="${c}" class="${c==k?'on':''}">${n}</button>`).join('')}</div>`+
+  (L.length?`<table class="mgt"><thead><tr><th>素材</th><th>初始</th><th>当前</th><th>形</th><th>质</th><th>属性</th><th>化生</th><th>行动</th></tr></thead>${G_.length*2<=L.length?G_.map(g=>`<tbody class="mg"><tr class="mgh"><th colspan="8">${g.n}<small>${g.L.length} 种</small></th></tr>${g.L.map(row).join('')}</tbody>`).join(''):`<tbody>${L.map(row).join('')}</tbody>`}</table>`:'<p class="dim">还没有发现任何素材。</p>')}
+{const _bx=bookExtra;bookExtra=function(t){if(t=='mat'){try{return matPage()}catch(e){console.warn('matPage',e)}}return _bx.apply(this,arguments)}}
+ACT.matSort=function(i){UI.matS=i;try{localStorage.setItem('cr_matsort',i)}catch(e){}const pg=$('book').querySelector('.pg');renderBook();if(pg)pg.scrollTop=0};
+/* 搜索时：一个分类下没有命中的，连小标题一起收起 */
+{const _bf=bookFilter;bookFilter=function(){const r=_bf.apply(this,arguments);try{if(UI.bk=='mat')$('book').querySelectorAll('.bc tbody.mg').forEach(tb=>{const any=[...tb.querySelectorAll('tr:not(.mgh)')].some(tr=>tr.style.display!='none');tb.querySelector('.mgh').style.display=any?'':'none'})}catch(e){}return r}}
+document.head.insertAdjacentHTML('beforeend',`<style>#book td.mnm{text-align:left;white-space:nowrap}#book .msort{display:flex;flex-wrap:wrap;align-items:center;gap:.45em;margin:.2em 0 .6em}#book .msort span{opacity:.7;margin-right:.2em}
+#book .msort button{font:inherit;padding:.25em .8em;border:2px solid #5a3a1a;background:#ead9b0;color:#3a2410;cursor:pointer;line-height:1.3}#book .msort button.on{background:#8a1a14;border-color:#3a0c08;color:#f4e6c0}
+#book table.mgt tr.mgh th{text-align:left;padding:.35em .6em;background:#2a1a10;color:#f4e6c0;letter-spacing:.08em;border-top:2px solid #8a6a3a}#book table.mgt tr.mgh th small{margin-left:.8em;opacity:.75;font-weight:normal}#book table.mgt tr.mgh .ce{text-shadow:0 1px 0 #000}</style>`);
+
+/* ================= 流派面板：打开或选完之后，把已选的那一格滚到看得见的地方 ================= */
+function schShow(){const go=()=>{try{const pb=$('ovl').querySelector('.pb'),on=pb&&pb.querySelector('.sch.on');if(!on||pb.scrollHeight<=pb.clientHeight+2)return;const a=on.getBoundingClientRect(),b=pb.getBoundingClientRect(),k=(b.height/pb.offsetHeight)||1;
+   if(a.top>=b.top+2&&a.bottom<=b.bottom-2)return;pb.scrollTop=Math.max(0,pb.scrollTop+((a.top+a.height/2)-(b.top+b.height/2))/k)}catch(e){}};go();setTimeout(go,260)}
+{const _s=schoolUI;schoolUI=function(){const r=_s.apply(this,arguments);schShow();return r}}
+if(typeof schoolNodeUI=='function'){const _n=schoolNodeUI;schoolNodeUI=function(){const r=_n.apply(this,arguments);schShow();return r}}
+/* ================= 战况栏的阵容标签：只摆前三个，多的收进「展开」，点开弹窗看全部和各自的效果 ================= */
+const SYMAX=3;
+function syWho(s){try{const live=B.P.filter(u=>u.hp>0);if(!s.who||s.who.length>=live.length)return '全队';return [...new Set(s.who.map(u=>u.n.split('·')[0]))].join('、')}catch(e){return '全队'}}
+function syUI(){const L=(B&&B.syP)||[];ovl(`<div class="ph">阵容共鸣 <small>当前生效 ${L.length} 条</small></div><div class="pb"><div class="syl">${L.length?L.map(s=>`<div class="syr"><span class="rch g">✦${s.n}</span><span class="sye"><i>${syWho(s)}</i>${String(effTxt(s.e)).replace(/\+-/g,'−')}</span></div>`).join(''):'<p class="dim" style="text-align:center">现在没有生效的共鸣。</p>'}</div></div><div class="pf"><span></span><button class="btn" data-a="x">关闭</button></div>`)}
+ACT.syAll=function(){if(!B)return;syUI()};
+{const _rh=renderHUD;renderHUD=function(){const r=_rh.apply(this,arguments);try{const sy=$('hud').querySelector('.sy'),L=(B&&B.syP)||[];if(sy&&L.length>SYMAX)sy.innerHTML=L.slice(0,SYMAX).map(s=>`<span class="rch g">✦${s.n}</span>`).join('')+`<button type="button" class="symore" data-a="syAll">展开 +${L.length-SYMAX}</button>`;}catch(e){}return r}}
+document.head.insertAdjacentHTML('beforeend',`<style>#hud .sy{max-height:none;overflow:visible;align-items:center}#hud .symore{pointer-events:auto;font:inherit;font-size:.88em;line-height:1.7;padding:0 .6em;border:0;cursor:pointer;background:#8a1a14;color:#f4e6c0;box-shadow:inset 0 0 0 1px #3a0c08,inset 1px 1px 0 #c8503c,0 2px 0 #0008;white-space:nowrap}
+.syl{display:flex;flex-direction:column;gap:.5em}.syr{display:flex;align-items:baseline;gap:.8em;padding:.35em .5em;background:#0002;box-shadow:inset 0 0 0 1px #4a322244}.syr .rch{flex:none;white-space:nowrap}.syr .sye{flex:1;min-width:0}.syr .sye i{font-style:normal;opacity:.7;margin-right:.6em}</style>`);
+/* ================= 魔书 3.0：6 组 17 页（原来 9 组 32 页并进来，页内用小标签切换）· 长表折叠 + 分类筛选 · 图标 · 示意图 ================= */
+const BK3=[
+ ['入门',[['rule','合成之道',[['rule','合成之道']]],['log','战报',[['log','战报']]]]],
+ ['材料',[['mat','素材',[['mat','素材']]],['elem','属性',[['elem','属性表'],['rxn','元素融合'],['ek','对技能']]],['tag','标签与特技',[['tag','标签'],['psv0','标签共鸣'],['sp','星级特技']]]]],
+ ['召唤物',[['race','种族',[['race','种族表'],['psv2','种族被动'],['aff','种族亲和']]],['cls','职业',[['cls','职业谱'],['job','职业一览'],['psv3','职业被动'],['ck','对技能']]],
+   ['skill','技能',[['skill','全部技能'],['k2c','控制'],['k2a','增幅']]],['k2x','状态',[['k2x','状态联动'],['psv1','元素反应']]],['cw','合成物',[['cw','合成物'],['body','身体']]]]],
+ ['搭配',[['team','阵容共鸣',[['team','阵容'],['psv4','融合被动']]],['bond','羁绊',[['bond','羁绊']]],['rec','配方与进化',[['rec','配方与进化']]]]],
+ ['冒险',[['node','地图',[['node','点位'],['ter','地格'],['scene','场景'],['mini','小游戏']]],['foe','敌人',[['foe','敌人'],['bx','首领特性']]],['item','道具与遗物',[['item','道具与遗物']]]]],
+ ['营地',[['camp','营地',[['camp','后方与残页'],['msyn','材料合成']]]]]];
+const BKP={};
+(()=>{const old=Object.assign({},BKT);BKG.length=0;for(const k in BKT)delete BKT[k];
+ BK3.forEach(([g,P])=>{const L=[];P.forEach(([pk,pn,parts])=>{parts=parts.filter(([k])=>/^psv\d$/.test(k)||old[k]);if(!parts.length)return;L.push([parts[0][0],pn]);parts.forEach(([k,n])=>{BKT[k]=[g,parts.length>1?pn+' › '+n:pn];BKP[k]={g,pk:parts[0][0],pn,parts}})});if(L.length)BKG.push([g,L])});
+ /* 以后再有人往魔书里加页，没在表里的先收进「其他」，不会丢 */
+ const rest=Object.keys(old).filter(k=>!BKP[k]&&k!='psv');if(rest.length){BKG.push(['其他',rest.map(k=>[k,old[k][1]])]);rest.forEach(k=>{BKT[k]=['其他',old[k][1]];BKP[k]={g:'其他',pk:k,pn:old[k][1],parts:[[k,old[k][1]]]}})}})();
+UI.bkF=UI.bkF||{};UI.bkO=UI.bkO||{};const BKN=24,BKG_N=60;
+/* 哪一页的第几张表，按第几列出筛选项 */
+const BKFC={skill:{0:1},job:{0:2},mini:{0:1},psv2:{0:1},psv3:{0:1},psv4:{0:1}};
+const bkFix=s=>String(s).replace(/\+-/g,'−');
+/* —— 示意图 —— */
+function dgSlots(){const S=[['乾','种族位','读「化生」','定种族：三围、天赋、3 个标签','必须放'],['坤','职业位','读「形」，配主属性位的「质」',`定职业（${CLN.length} 种）`,'空着：无职业，近战，三围不加成'],['坎','主属性位','读「属性」','定克制；它的「质」参与定职业','无属性：纯物理，攻击 +15%'],['离','副属性位','和主属性融合','60 × 60 = 3600 种','无属性：淬体，加生命'],['震','核心技能位','读「行动」',`定主动技能（${SKL.length} 种）`,'']];
+ return `<div class="dg dg5">${S.map(s=>`<div class="dgs"><b>${s[0]}</b><h6>${s[1]}</h6><p>${s[2]}</p><p class="to">${s[3]}</p>${s[4]?`<em>${s[4]}</em>`:''}</div>`).join('')}</div>`}
+function dgPairs(){const seen={},P=[];[...TAGS].forEach(t=>{if(seen[t])return;const o=TOPP[t];if(o){seen[t]=seen[o]=1;P.push(`<span class="pr"><i>${t}</i><u>⇄</u><i>${o}</i></span>`)}else P.push(`<span class="pr solo"><i>${t}</i></span>`)});
+ return `<div class="dg dgpair">${P.join('')}</div><p class="dgn">成对的互为相反。标签相同 = 契合（+1），相反 = 相冲（−1）；相加为正就是擅长、加强，为负就是忌讳、削弱。</p>`}
+function dgStars(){return `<div class="dg dgstar">${[1,2,3,4,5,6,7,8,9,10].map(s=>`<span class="c${s<=3?1:s<=7?2:3}">${s}★${s>=9?'<small>特技</small>':''}</span>`).join('')}</div><div class="dglg"><span class="c1">1–3★ 耗能 1</span><span class="c2">4–7★ 耗能 2</span><span class="c3">8–10★ 耗能 3</span></div>`}
+function dgEnergy(){const lv=G&&G.lv?G.lv:1,up=Math.ceil(lv/2),rg=5+Math.floor(lv/2);return `<div class="dg dgen">${[1,2,3,4,5,6,7,8].map(r=>{const c=Math.min(20,5+2*(r-1)+up);return `<span><b style="height:${c*3}px">${c}</b><small>回合${r}</small></span>`}).join('')}</div>
+ <p class="dgn">能量上限 = 5 + 2 ×（回合 − 1）+ 抽取等级 / 2，最高 20。每回合恢复 5 + 抽取等级 / 2（现在是 ${rg}）。图按抽取 Lv${lv} 画。</p>
+ <div class="dg dgflow"><span>开场抽 10 个气泡</span><u>→</u><span>每回合再抽 3 个</span><u>→</u><span>最多攒 20 个</span></div>`}
+function dgField(){const row=(cls,lab,n)=>`<div class="rw ${cls}"><small>${lab}</small>${'<i></i>'.repeat(n)}</div>`;
+ return `<div class="dg dgfm">${row('e','敌方后排',2)}${row('e','敌方前排',3)}<div class="mid"><span><b>近战</b>前排有人时只能打前排</span><span><b>远程 · 法术</b>打任意目标</span><span><b>刺客 ·「后排优先」</b>无视掩护</span></div>${row('p','我方前排',3)}${row('p','我方后排',2)}</div>`}
+function dgSpeed(){const G_=[['种族',[['速','+15'],['野','+6'],['重','−15'],['刚','−6']]],['职业',[['速','+8'],['重','−8'],['重甲','−8'],['远程','+4']]],['主属性',[['速','+6'],['重','−6']]],['状态',[['加速','×1.25'],['迟缓','×0.75']]]];
+ return `<div class="dg dgspd"><div class="sbar"><i style="left:0">60</i><i class="m" style="left:50%">基础 100</i><i style="left:100%">140</i></div>${G_.map(([n,L])=>`<div class="ln"><small>${n}</small>${L.map(([a,b])=>`<span class="${b[0]=='+'||b=='×1.25'?'up':'dn'}">${a} ${b}</span>`).join('')}</div>`).join('')}</div>`}
+function dgDamage(){return `<div class="dg dgflow"><span>攻击力</span><u>×</u><span>威力</span><u>×</u><span>克制</span><u>→</u><span>按防御折算</span><u>→</u><span class="hot">伤害</span></div><p class="dgn">防御等于攻击时伤害减半。防御再高，也不会只掉 1 点。</p>
+ <div class="dg dgcap"><small>一次最多掉多少生命（防秒杀）</small>${[['首领',25],['精英',50],['我方召唤物',60]].map(([n,v])=>`<div><span>${n}</span><b><i style="width:${v}%"></i></b><em>${v}%</em></div>`).join('')}</div>
+ <div class="dg dgchip"><span>构筑加成合计 −40% ～ +80%</span><span>战斗中增减益合计 ±50%</span><span>眩晕后 1 回合免控</span><span>首领受控概率减半</span></div>`}
+const fiB=(t,L)=>`<div class="fi"><h5>${t}</h5><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+function ruleHTML(){return `<h3>符纸五位</h3><p>同一件素材放进不同的孔位，作用完全不同。</p>${dgSlots()}
+<div class="dg dgex"><b>树枝（形·杖）放职业位，主属性位放：</b><span>水 → 水法师</span><span>石头 → 投石手</span><span>木头 → 战士</span><span>圣水 → 牧师</span><span>骸骨 → 死灵师</span></div>
+<p class="dgn">主属性位空着时，职业取职业位素材自己的「质」。职业怎么对出来，见「职业 › 职业谱」。</p>
+<h3>交互从何而来</h3><p>种族、属性、职业、技能都带「标签」，一共 16 个。所有加成和减成都从标签推出来。</p>${dgPairs()}
+<table><tr><th>交互</th><th>怎么算</th></tr><tr><td>种族亲和</td><td class="l">种族对 60 属性、${CLN.length} 职业、${SKL.length} 技能：契合为擅长，相冲为忌讳</td></tr><tr><td>技能威力</td><td class="l">属性 × 技能、职业 × 技能：极弱 ×0.75 … 极强 ×1.25</td></tr><tr><td>职业精通</td><td class="l">每个职业精通 3 种属性，主属性对上时技能威力 +10%</td></tr>
+<tr><td>属性克制</td><td class="l">A 的标签压制 B 的标签：伤害 ×1.3，反过来 ×0.8</td></tr><tr><td>元素融合</td><td class="l">主副属性 3600 种组合</td></tr><tr><td>羁绊</td><td class="l">每个种族至少两条「种族 + 职业 / 属性」</td></tr><tr><td>阵容共鸣</td><td class="l">同族、同属性、种族标签、职业组合、种族关系、阵型</td></tr><tr><td>场景</td><td class="l">按标签影响所有属性、种族和技能</td></tr></table>
+<h3>星级与背包</h3>${dgStars()}<ul><li>9★ 解锁第一个特技，10★ 解锁第二个；特技放在任何孔位都生效。</li><li>开局背包里有 20 种 1★ 材料（永久加成「博闻」每级再多 3 种）。融合耗能 = 放进去的材料耗能相加。</li>
+<li>背包最多 50 种，只记「有哪些、各几星」，不计数量。满了再拿到新材料，要丢一件旧的，或者放弃新的。</li><li>战斗中抽到的星级 = min（材料星级，抽取等级）。初始星级高于抽取等级的材料先暂存。抽取等级靠战斗经验提升。</li>
+<li>花 10 金可以弃用不想抽到的材料。</li><li>战斗掉落最高是初始 4★ 的材料；初始 5★ 以上只能在材料铺买；升星在炼器炉、血祭坛或书阁。</li></ul>
+<h3>能量与战阵</h3>${dgEnergy()}${dgField()}<ul><li>双方最多各 5 个单位：前排 3 格，后排 2 格。</li><li>布阵时长按我方单位拖动换位，不耗能量。</li><li>双击我方单位，花 1 能量让它下场：普通召唤物拆回材料气泡，永恒和烙印召唤物回到背包。</li>
+<li>撤退不算失败：核心回到进入战斗前，点位保留，但手里的材料和保存的伙伴会离开。</li><li>胜利后从存活的召唤物里留下一半（至少 1 个；烙印召唤物自动带走，不占名额），带着剩余生命进入下一场。</li><li>我方无人时敌人攻击核心，核心归零即失败，整局重来。</li></ul>
+<h3>出手顺序与伤害</h3><p>每回合敌我所有单位按速度从快到慢行动，同速我方先手。屏幕上方的速度条就是本回合的顺序，点头像看详情。速度范围 60–140。</p>${dgSpeed()}${dgDamage()}
+<h3>细则</h3><p class="dgn">点标题展开。</p>
+${fiB('增益与护盾',['全体增益持续 2 回合，单体与自身增益 3 回合；重复施放只刷新时间，不叠加。','护盾吸收一定伤害，最多持续 3 回合，最多为生命上限的 40%。','「减伤」：所受伤害 −20%。'])}
+${fiB('等级',['等级上限 = 10 + 所用材料的平均星级（最高 20）。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2。','每升一级：生命、攻击 +6%，防御 +4%，速度 +1。','把<b>与它同属性的材料</b>拖到它身上升 1 级（1 能量，回复 10% 生命）。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。','永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」）。','满级时领悟该职业的<b>职业技能</b>，每 3 回合可用一次。'])}
+${fiB('场上合成',['长按拖动一个召唤物（副）到另一个召唤物（主）身上；种族、职业、主属性都相同才能合成，花 1 能量。','等级取较高者 +1；技能与副属性并入主体，最多额外 2 个技能、2 个副属性。','永恒合成物只能和永恒合成物合成，不限种族与属性；每个最多合成一次，并吸收对方 25% 的三围。'])}
+${fiB('定位与本源术',['职业和副属性决定召唤物偏攻还是偏辅。','偏攻：攻击 +15%，生命 −10%，攻击技能 +15%。','偏辅：生命 +15%，攻击 −10%，治疗与增益 +25%。','没有技能可放时用主属性的本源术：偏辅的「X愈」在有队友受伤时治疗，其余是「X弹」单体攻击。'])}
+${fiB('辅助技能什么时候放',['全体增益：只要有队友缺这个增益就放。','单体增益：轮流给缺的队友放，都有了才普攻。','自身增益：自己没有才放。','治疗：有队友生命低于 70% 才放。','减益：敌人身上没有才放。'])}`}
+function dgElem(){return `<div class="dg dgvs"><span class="a">克制方</span><u>×1.3 →</u><span class="b">被克方</span><u>← ×0.8</u><small>互相克制时，双方都是 ×1.3</small></div>
+<div class="dg dgex"><b>克制按常识来：</b><span>水 → 火</span><span>火 → 草木</span><span>雷 → 水、金属</span><span>酸 → 金、石</span></div>
+<p class="dgn">主属性加成随星级提高：1★ ×1.1，10★ ×1.55。同属性同调：场上 2 名 / 3 名同主属性时生效（见表最后一列）。</p>`}
+function dgTeam(){const TK={铁三角:['m','r','c'],前卫后援:['m','|','rc','rc'],冲锋阵:['m','m','m'],箭阵:['r','r','r'],元素潮汐:['c','c','c'],双璧:['m','m']},NM={m:'近',r:'远',c:'法',rc:'远/法'};
+ return `<div class="dg dgfmn">${FMN.map(f=>`<div class="fc"><h6>${f.n}</h6><div class="tk">${(TK[f.n]||[]).map(t=>t=='|'?'<u>+</u>':`<i class="${t}">${NM[t]}</i>`).join('')}</div><p>${f.d}</p><em>${bkFix(effTxt(f.e))}</em></div>`).join('')}</div>`}
+function dgKin(){return `<div class="dg dgkin"><div><span><i></i><i></i></span><b>2 名同族</b><em>攻防 +10%</em></div><div><span><i></i><i></i><i></i></span><b>3 名同族</b><em>攻防 +20%，再多一份种族天赋</em></div><div><span><i class="t"></i><i class="t"></i><i class="t"></i></span><b>3 名种族带同一标签</b><em>三人获得该标签的共鸣</em></div></div>`}
+/* —— 页面内容：改写的页、拆开的页 —— */
+{const _bx=bookExtra;bookExtra=function(t){const m=/^psv(\d)$/.exec(t);
+ if(m){const S=String(bookHTML('psv')||'').split(/(?=<h3>)/).filter(x=>x.trim());return S[+m[1]]||'<p class="dim">暂无内容</p>'}
+ if(t=='rule'){try{return ruleHTML()}catch(e){console.warn('rule',e)}}
+ return _bx.apply(this,arguments)}}
+{const _bh=bookHTML;bookHTML=function(t){let h=_bh.apply(this,arguments);try{
+  if(t=='elem'&&h)h=h.replace(/<p>克制：[\s\S]*?<\/p>/,dgElem());
+  if(t=='team'&&h){h=h.replace(/<h3>同族<\/h3><p>[\s\S]*?<\/p><h3>种族标签同调<\/h3><p>[\s\S]*?<\/p>/,'<h3>同族与同调</h3>'+dgKin());h=h.replace(/(<h3>阵型<\/h3>)\s*<table>[\s\S]*?<\/table>/,(a,b)=>b+dgTeam());h=bkFix(h)}
+ }catch(e){console.warn('bk3 html',e)}return h}}
+/* —— 排版：菜单高亮、页内小标签、图标、折叠、筛选 —— */
+function bkRows(t){return [...t.querySelectorAll('tr')].filter(r=>r.querySelector('td'))}
+function bkFoldApply(){const bc=$('book').querySelector('.bc');if(!bc)return;const q=(UI.bq||'').trim();bc.classList.toggle('srch',!!q);
+ bc.querySelectorAll('table').forEach((t,ti)=>{if(t.classList.contains('mgt')||!t._bk)return;const key=UI.bk+':'+ti,col=t._bk.col,f=UI.bkF[key],open=!!UI.bkO[key]||!!q;let n=0;
+  bkRows(t).forEach(r=>{const ok=f==null||col==null||(r.children[col]&&r.children[col].textContent==f);r.classList.toggle('fo',!ok);r.classList.toggle('fx',ok&&!open&&n>=BKN);if(ok)n++});
+  const mb=t._bk.more;if(mb){mb.style.display=(n>BKN&&!q)?'':'none';mb.textContent=UI.bkO[key]?'收起':`展开全部（共 ${n} 行，现在显示前 ${BKN} 行）`}
+  const fl=t._bk.flt;if(fl)fl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.v||'')===(f==null?'':f)))})
+ bc.querySelectorAll('.gks').forEach((g,gi)=>{if(!g._more)return;const key=UI.bk+':g'+gi,open=!!UI.bkO[key]||!!q,C=[...g.children];C.forEach((c,i)=>c.classList.toggle('fx',!open&&i>=BKG_N));g._more.style.display=q?'none':'';g._more.textContent=UI.bkO[key]?'收起':`展开全部（共 ${C.length} 个，现在显示前 ${BKG_N} 个）`})}
+function bkIcons(bc){const k=UI.bk,first=t=>bkRows(t).map(r=>r.children[0]);const T=[...bc.querySelectorAll('table')];
+ if(k=='elem'&&T[0])first(T[0]).forEach(td=>{const g=EL.findIndex(e=>e.n==td.textContent.trim());if(g>=0)td.insertAdjacentHTML('afterbegin',elIco(g))});
+ if(k=='item'){const by={};for(const i in ITM)by[ITM[i].n]=i;T.forEach(t=>first(t).forEach(td=>{const i=by[td.textContent.trim()];if(i)td.insertAdjacentHTML('afterbegin',`<i class="bki" style="background-image:url(${itemURL(i)})"></i>`)}))}
+ if(k=='node'&&T[0]){const K=Object.keys(NTN);first(T[0]).forEach((td,i)=>{if(K[i]){td.insertAdjacentHTML('afterbegin',nodeIcon(K[i]));td.classList.add('nk')}})}
+ if(k=='ter'&&T[0])first(T[0]).forEach(td=>{const c=td.style.color;if(c)td.insertAdjacentHTML('afterbegin',`<i class="bksw" style="background:${c}"></i>`)});
+ if(k=='tag'||k=='psv0'||k=='sp')T.forEach(t=>first(t).forEach(td=>{const s=td.textContent.trim();if(s.length==1&&TAGS.includes(s))td.innerHTML=`<span class="bktg">${s}</span>`}))}
+function bk3Decor(){const B_=$('book'),P=BKP[UI.bk],bc=B_.querySelector('.bc');if(!P||!bc)return;
+ B_.querySelectorAll('.tabs .sub').forEach(b=>b.classList.toggle('on',b.dataset.i==P.pk));
+ const bk=bodyState().tier>0||bodyState().lost.length>0,parts=P.parts.filter(([k])=>k!='body'||bk);
+ if(parts.length>1){const t=bc.querySelector('.bkt');if(t)t.insertAdjacentHTML('afterend',`<div class="bks">${parts.map(([k,n])=>`<button type="button" data-a="tab" data-i="${k}" class="${k==UI.bk?'on':''}">${n}</button>`).join('')}</div>`)}
+ try{bkIcons(bc)}catch(e){console.warn('bkIcons',e)}
+ bc.querySelectorAll('table').forEach((t,ti)=>{if(t.classList.contains('mgt'))return;const rows=bkRows(t),col=(BKFC[UI.bk]||{})[ti];if(rows.length<=BKN&&col==null)return;t._bk={col};
+  if(col!=null){const V=[];rows.forEach(r=>{const v=r.children[col]?r.children[col].textContent:'';if(v&&!V.includes(v))V.push(v)});if(V.length>1&&V.length<=14){const d=document.createElement('div');d.className='bkfl';d.innerHTML=`<button type="button" data-a="bkFlt" data-i="${ti}" data-v="">全部</button>`+V.map(v=>`<button type="button" data-a="bkFlt" data-i="${ti}" data-v="${v}">${v}</button>`).join('');t.parentNode.insertBefore(d,t);t._bk.flt=d}else t._bk.col=null}
+  if(rows.length>BKN){const b=document.createElement('button');b.type='button';b.className='bkmore';b.dataset.a='bkMore';b.dataset.i=ti;t.parentNode.insertBefore(b,t.nextSibling);t._bk.more=b}});
+ bc.querySelectorAll('.gks').forEach((g,gi)=>{if(g.children.length<=BKG_N)return;const b=document.createElement('button');b.type='button';b.className='bkmore';b.dataset.a='bkMoreG';b.dataset.i=gi;g.parentNode.insertBefore(b,g.nextSibling);g._more=b});
+ bc.querySelectorAll('.fi').forEach((f,i)=>{const h=f.querySelector('h5');if(!h||f.children.length<2)return;f.classList.add('cl');h.dataset.a='bkAcc';h.dataset.i=i});
+ bkFoldApply()}
+{const _rb=renderBook;renderBook=function(){if(UI.bk=='psv')UI.bk='psv0';const r=_rb.apply(this,arguments);try{bk3Decor()}catch(e){console.warn('bk3',e)}return r}}
+{const _bf=bookFilter;bookFilter=function(){const r=_bf.apply(this,arguments);try{bkFoldApply()}catch(e){}return r}}
+Object.assign(ACT,{bkFlt(ti,el){const v=el&&el.dataset?el.dataset.v:'';UI.bkF[UI.bk+':'+ti]=v?v:null;bkFoldApply()},
+ bkMore(ti){const key=UI.bk+':'+ti;UI.bkO[key]=!UI.bkO[key];bkFoldApply();if(!UI.bkO[key]){const t=$('book').querySelectorAll('.bc table')[+ti],pg=$('book').querySelector('.pg');if(t&&pg)pg.scrollTop=Math.max(0,pg.scrollTop+t.getBoundingClientRect().top-pg.getBoundingClientRect().top-60)}},
+ bkMoreG(gi){const key=UI.bk+':g'+gi;UI.bkO[key]=!UI.bkO[key];bkFoldApply()},
+ bkAcc(i){const f=$('book').querySelectorAll('.bc .fi')[+i];if(f)f.classList.toggle('cl')}});
+/* 全书搜索：按小页逐个找，点了直接跳到命中的那一小页 */
+bookGlobal=function(){clearTimeout(bkGT);const x=$('bkx');if(!x)return;const q=(UI.bq||'').trim();if(!q){x.innerHTML='';return}
+ bkGT=setTimeout(()=>{const bk=bodyState().tier>0||bodyState().lost.length>0;const hits=Object.keys(BKP).filter(k=>k!=UI.bk&&(k!='body'||bk)).map(k=>{const s=bkText(k);let c=0,i=-1;while((i=s.indexOf(q,i+1))>=0&&c<99)c++;return[k,BKT[k][1],c]}).filter(h=>h[2]>0).sort((a,b)=>b[2]-a[2]).slice(0,8);
+  x.innerHTML=hits.length?`<span>其他页：</span>${hits.map(([k,n,c])=>`<button class="pxb" data-a="bkJump" data-i="${k}">${n}<i>${c}</i></button>`).join('')}`:''},250)};
+document.head.insertAdjacentHTML('beforeend',`<style>
+#book .bks,#book .bkfl{display:flex;flex-wrap:wrap;gap:.4em;margin:.35em 0 .7em}#book .bks button,#book .bkfl button{font:inherit;padding:.3em .85em;border:2px solid #5a3a1a;background:#2a1a10;color:#e8d8b0;cursor:pointer;line-height:1.3}
+#book .bks button.on{background:#8a1a14;border-color:#3a0c08;color:#f4e6c0}#book .bkfl button{padding:.15em .7em;border-width:1px;font-size:.95em}#book .bkfl button.on{background:#c9962e;border-color:#6a4620;color:#1a0e06}
+#book .bc tr.fo,#book .bc tr.fx,#book .bc .gks>.fx{display:none!important}#book .bkmore{display:block;width:100%;font:inherit;margin:.3em 0 1em;padding:.5em;border:1px dashed #8a6a3a;background:#22150b;color:#ffd54a;cursor:pointer}
+#book .bc .fi>h5{cursor:pointer;position:relative;padding-right:1.6em}#book .bc .fi>h5::after{content:'▾';position:absolute;right:.4em;top:0;color:#c9962e}#book .bc .fi.cl>h5::after{content:'▸'}#book .bc .fi.cl>*:not(h5){display:none}#book .bc.srch .fi.cl>*:not(h5){display:revert}
+#book .bki{display:inline-block;width:1.6em;height:1.6em;background:center/contain no-repeat;image-rendering:pixelated;vertical-align:-.4em;margin-right:.4em}#book .bksw{display:inline-block;width:.9em;height:.9em;margin-right:.45em;vertical-align:-.1em;box-shadow:0 0 0 1px #0008,inset -2px -2px 0 #0004}
+#book td.nk{white-space:nowrap;text-align:left}#book td.nk .nic{transform:none;margin:0 .6em 0 0;width:1.7em;height:1.7em;vertical-align:middle}#book .bktg{display:inline-block;min-width:1.7em;padding:.05em .3em;background:#16324a;color:#9ad0ff;box-shadow:inset 0 0 0 1px #3a6a9a;text-align:center}
+#book .dg{margin:.5em 0 .8em}#book .dgn{opacity:.78;font-size:.95em;margin:.2em 0 .7em}
+#book .dg5{display:grid;grid-template-columns:repeat(5,1fr);gap:.4em}#book .dgs{background:#22150b;border:2px solid #6a4620;padding:.4em .35em .5em;text-align:center}#book .dgs>b{display:block;font-size:1.9em;line-height:1.2;color:#8a1a14;text-shadow:0 1px 0 #000}#book .dgs h6{margin:.1em 0 .3em;font-size:1em;color:#ffd54a}
+#book .dgs p{margin:.15em 0;font-size:.92em;line-height:1.35}#book .dgs p.to{color:#9fe0a0}#book .dgs em{display:block;margin-top:.35em;padding-top:.3em;border-top:1px dashed #6a4620;font-style:normal;font-size:.88em;opacity:.8}
+#book .dgex{display:flex;flex-wrap:wrap;align-items:center;gap:.35em}#book .dgex b{font-weight:normal;margin-right:.2em}#book .dgex span,#book .dgchip span,#book .dglg span{padding:.15em .6em;background:#22150b;box-shadow:inset 0 0 0 1px #6a4620;white-space:nowrap}
+#book .dgpair{display:flex;flex-wrap:wrap;gap:.4em}#book .dgpair .pr{display:inline-flex;align-items:center;gap:.25em;padding:.2em .45em;background:#22150b;box-shadow:inset 0 0 0 1px #6a4620}#book .dgpair i{font-style:normal;min-width:1.5em;text-align:center;padding:.05em .2em;background:#16324a;color:#9ad0ff}#book .dgpair u{text-decoration:none;color:#c9962e}#book .dgpair .solo i{background:#3a2a4a;color:#d0b0ff}
+#book .dgstar{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}#book .dgstar span{padding:.45em 0 .3em;text-align:center;color:#1a0e06;position:relative}#book .dgstar small{display:block;font-size:.8em}#book .c1{background:#9fc08a}#book .c2{background:#e0b050}#book .c3{background:#e07050}
+#book .dglg{display:flex;flex-wrap:wrap;gap:.4em;margin:.3em 0 .6em}#book .dglg span{color:#1a0e06;box-shadow:none}#book .dglg span.c1{background:#9fc08a}#book .dglg span.c2{background:#e0b050}#book .dglg span.c3{background:#e07050}
+#book .dgen{display:flex;align-items:flex-end;gap:.5em;height:78px;padding:.3em .5em 0;border-bottom:2px solid #6a4620}#book .dgen span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative}#book .dgen b{display:block;width:100%;max-width:3em;background:linear-gradient(#7fe0ff,#3d8bff);color:#06203a;font-weight:normal;text-align:center;line-height:1.3;min-height:1.3em;box-shadow:inset 0 0 0 1px #0006}
+#book .dgen small{position:absolute;bottom:-1.5em;white-space:nowrap;opacity:.8;font-size:.85em}#book .dgen+.dgn{margin-top:1.8em}
+#book .dgflow{display:flex;flex-wrap:wrap;align-items:center;gap:.4em}#book .dgflow span{padding:.3em .7em;background:#22150b;border:2px solid #6a4620}#book .dgflow span.hot{border-color:#c0392b;color:#ffb0a0}#book .dgflow u{text-decoration:none;color:#c9962e}
+#book .dgfm{display:flex;flex-direction:column;gap:.3em;align-items:center;padding:.5em;background:#1a100a;border:1px solid #6a4620}#book .dgfm .rw{display:flex;align-items:center;gap:.5em}#book .dgfm small{width:5em;text-align:right;opacity:.8}#book .dgfm i{width:2em;height:1.5em;border-radius:50%}#book .dgfm .e i{background:#b05050;box-shadow:inset 0 0 0 2px #601818}#book .dgfm .p i{background:#d8b860;box-shadow:inset 0 0 0 2px #7a5a18}
+#book .dgfm .mid{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em .9em;margin:.35em 0;padding:.35em 0;border-top:1px dashed #6a4620;border-bottom:1px dashed #6a4620;width:100%}#book .dgfm .mid b{color:#ffd54a;font-weight:normal;margin-right:.4em}
+#book .dgspd .sbar{position:relative;height:.6em;margin:1.6em 1.5em .9em;background:linear-gradient(90deg,#6a5ad0,#5de0c8,#ffd54a)}#book .dgspd .sbar i{position:absolute;top:-1.6em;transform:translateX(-50%);font-style:normal;white-space:nowrap}#book .dgspd .sbar i.m{color:#ffd54a}
+#book .dgspd .ln{display:flex;flex-wrap:wrap;align-items:center;gap:.35em;margin:.25em 0}#book .dgspd .ln small{width:4em;opacity:.8}#book .dgspd .ln span{padding:.1em .5em;background:#22150b;white-space:nowrap}#book .dgspd .up{box-shadow:inset 0 0 0 1px #3a8a4a;color:#a8f0a8}#book .dgspd .dn{box-shadow:inset 0 0 0 1px #9a3a3a;color:#ffb0a0}
+#book .dgcap>small{display:block;opacity:.8;margin-bottom:.3em}#book .dgcap>div{display:flex;align-items:center;gap:.6em;margin:.2em 0}#book .dgcap span{width:6.5em}#book .dgcap b{flex:1;max-width:16em;height:.8em;background:#22150b;box-shadow:inset 0 0 0 1px #6a4620;display:block}#book .dgcap b i{display:block;height:100%;background:#c0392b}#book .dgcap em{font-style:normal;color:#ffb0a0}
+#book .dgchip{display:flex;flex-wrap:wrap;gap:.4em}
+#book .dgvs{display:flex;flex-wrap:wrap;align-items:center;gap:.5em}#book .dgvs span{padding:.35em .9em;border:2px solid #6a4620;background:#22150b}#book .dgvs .a{border-color:#3a8a4a;color:#a8f0a8}#book .dgvs .b{border-color:#9a3a3a;color:#ffb0a0}#book .dgvs u{text-decoration:none;color:#ffd54a}#book .dgvs small{opacity:.8}
+#book .dgfmn{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:.5em}#book .fc{background:#22150b;border:2px solid #6a4620;padding:.4em .5em .5em}#book .fc h6{margin:0 0 .3em;font-size:1em;color:#ffd54a}#book .fc .tk{display:flex;align-items:center;gap:.3em;margin-bottom:.3em}#book .fc .tk i{font-style:normal;min-width:1.8em;padding:.15em .3em;text-align:center;color:#1a0e06}
+#book .fc .tk .m{background:#e07050}#book .fc .tk .r{background:#9fc08a}#book .fc .tk .c{background:#7fb0ff}#book .fc .tk .rc{background:linear-gradient(90deg,#9fc08a 50%,#7fb0ff 50%)}#book .fc .tk u{text-decoration:none;color:#c9962e}#book .fc p{margin:.1em 0;font-size:.92em;opacity:.85}#book .fc em{font-style:normal;color:#a8f0a8}
+#book .dgkin{display:flex;flex-direction:column;gap:.3em}#book .dgkin>div{display:flex;align-items:center;gap:.7em;padding:.3em .5em;background:#22150b;box-shadow:inset 0 0 0 1px #6a4620}#book .dgkin span{display:flex;gap:.25em;width:5em}#book .dgkin i{width:1.1em;height:1.1em;border-radius:50%;background:#d8b860;box-shadow:inset 0 0 0 2px #7a5a18}#book .dgkin i.t{border-radius:0;background:#16324a;box-shadow:inset 0 0 0 2px #3a6a9a}#book .dgkin b{font-weight:normal;color:#ffd54a;width:11em}#book .dgkin em{font-style:normal;color:#a8f0a8}
+</style>`);
 /* ================= 3D：像素渲染管线 ================= */
 const PXF='"Fusion Pixel 12px Proportional SC",monospace';
 function init3D(){try{if(typeof THREE=='undefined')throw new Error('three.js 未加载');
