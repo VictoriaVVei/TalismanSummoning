@@ -5137,7 +5137,7 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id=='boxLab'){e.stop
 function spOK(map,n){const L=map.nodes;if(n.t=='boss'||n.t=='start')return false;if(n.t=='risk'||n.t=='school'||n.t=='grave')return !L.some(x=>x.t==n.t);if(n.t=='npc')return !['tailor','healer'].includes(n.npc)&&!L.some(x=>x.t=='npc'&&x.npc==n.npc);return true}
 function poolFill(map){const r=genMap(G.m);r.nodes.filter(n=>spOK(map,n)).forEach(n=>{n.ph=0;n.x=-300;n.y=-300;n.done=0;map.nodes.push(n);map.deck.push(map.nodes.length-1)});shuffle(map.deck)}
 function boxDraw(map,box){let g=0;while(map.deck.length<6&&g++<5)poolFill(map);const D=map.deck,out=[];
- const isB=i=>fCat(map.nodes[i])=='bat';const need=!map.hand.some(i=>fIsBattle(map.nodes[i]))&&!map.nodes.some(n=>n.ph&&!n.done&&fIsBattle(n));if((box&&box.b)||need){let b=D.findIndex(isB);for(let t=0;b<0&&t<4;t++){poolFill(map);b=D.findIndex(isB)}if(b>=0)out.push(D.splice(b,1)[0])}
+ const isB=i=>fCat(map.nodes[i])=='bat';const need=!G.boss&&!map.hand.some(i=>fIsBattle(map.nodes[i]))&&!map.nodes.some(n=>n.ph&&!n.done&&fIsBattle(n));if((box&&box.b)||need){let b=D.findIndex(isB);for(let t=0;b<0&&t<4;t++){poolFill(map);b=D.findIndex(isB)}if(b>=0)out.push(D.splice(b,1)[0])}
  while(out.length<3&&D.length)out.push(D.splice(Math.floor(Math.random()*D.length),1)[0]);
  /* 首领：剩余空位越少越容易开出；只剩最后一格时盒子里只有首领 */
  if(bossFree(map)){const room=boxRoom(map);if(room<=1)return out.forEach(i=>D.push(i)),[map.boss];const f=1-room/(FCOLS*FROWS-1);if(Math.random()<Math.min(.95,f*f)){const j=Math.floor(Math.random()*out.length);D.push(out[j]);out[j]=map.boss}}
@@ -8478,7 +8478,7 @@ const terVein=()=>{try{const map=G&&G.map,n=map&&map.nodes[G.cur];if(!n)return 1
 {const _pl=fPlace;fPlace=function(map,i,c,r){const res=_pl.apply(this,arguments);try{const n=map.nodes[i],k=map.ter&&map.ter[c+','+r];if(n.t!='start'&&UI.mode=='map'){const m=[];if(k&&TERR[k])m.push(terFits(k,n)?`${TERR[k].n}：${TERR[k].d}`:`${TERR[k].n}对这块碎片没有效果`);const L=terLinks(n).L;if(L.length)m.push(L[0]);if(m.length)setTimeout(()=>tip(m.join(' · ')),250)}}catch(e){}return res}}
 /* 最后一个木盒、而且地图上和手里都没有战斗时，提醒一句 */
 {const _bu=boxUI;boxUI=function(){const r=_bu.apply(this,arguments);try{const map=G.map,noBat=!map.hand.some(i=>fIsBattle(map.nodes[i]))&&!map.nodes.some(n=>n.ph&&!n.done&&fIsBattle(n));
- if(noBat&&(map.boxL||[]).length<=1&&(map.boxOpen||[]).length>1){const pb=$('ovl').querySelector('.pb');if(pb)pb.insertAdjacentHTML('beforeend','<p class="bxhint">这是最后一个木盒，地图上和手里都没有战斗了。<br>只有打赢战斗才能拿到新的木盒，这一次最好拿战斗碎片。</p>')}}catch(e){}return r}}
+ if(noBat&&!G.boss&&(map.boxL||[]).length<=1&&(map.boxOpen||[]).length>1){const pb=$('ovl').querySelector('.pb');if(pb)pb.insertAdjacentHTML('beforeend','<p class="bxhint" style="color:#c0190f;font-weight:bold;font-size:.95em;text-shadow:none">这是最后一个木盒，地图上和手里都没有战斗了。<br>只有打赢战斗才能拿到新的木盒，这一次最好拿战斗碎片。</p>')}}catch(e){}return r}}
 /* 魔书：地格与相邻 */
 BKG.push(['地图',[['ter','地格与相邻']]]);BKT.ter=['地图','地格与相邻'];
 {const _bx=bookExtra;bookExtra=function(t){if(t!='ter')return _bx(t);return `<h3>地格</h3><p>每一卷的桌面上有 10–12 个带名字的功能格（不超过全部 24 格的一半），每卷重新洗。把对应的碎片放上去才有效果，放错了就只是一块普通的格子。点开放好的碎片可以看到它现在吃到的全部效果。</p>
@@ -11005,6 +11005,12 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #book .fc .tk .m{background:#e07050}#book .fc .tk .r{background:#9fc08a}#book .fc .tk .c{background:#7fb0ff}#book .fc .tk .rc{background:linear-gradient(90deg,#9fc08a 50%,#7fb0ff 50%)}#book .fc .tk u{text-decoration:none;color:#c9962e}#book .fc p{margin:.1em 0;font-size:.92em;opacity:.85}#book .fc em{font-style:normal;color:#a8f0a8}
 #book .dgkin{display:flex;flex-direction:column;gap:.3em}#book .dgkin>div{display:flex;align-items:center;gap:.7em;padding:.3em .5em;background:#22150b;box-shadow:inset 0 0 0 1px #6a4620}#book .dgkin span{display:flex;gap:.25em;width:5em}#book .dgkin i{width:1.1em;height:1.1em;border-radius:50%;background:#d8b860;box-shadow:inset 0 0 0 2px #7a5a18}#book .dgkin i.t{border-radius:0;background:#16324a;box-shadow:inset 0 0 0 2px #3a6a9a}#book .dgkin b{font-weight:normal;color:#ffd54a;width:11em}#book .dgkin em{font-style:normal;color:#a8f0a8}
 </style>`);
+/* ================= 卷轴桶：碎片地图只数桌上真正拼出来、还没走的点位（原来把木盒池子里没抽到的也算进去了） ================= */
+{const _bt=bucketTap;bucketTap=function(){const map=G&&G.map;if(!map||!map.frag)return _bt.apply(this,arguments);
+ if(UI.mode!='map'||$('ovl').className=='on')return;if(!G.boss)return tip('先击败本卷首领，才能取下一卷');
+ const left=map.nodes.filter(n=>n.ph&&!n.done).length,hand=(map.hand||[]).length,box=map.boxes||0;
+ const L=[];if(left)L.push(`桌上还有 ${left} 个点位没有探索，离开后作废。`);else L.push('桌上的点位都走完了。');if(hand)L.push(`手里还有 ${hand} 块碎片没放${hand>=2?`，离开后每两块换成 1 个木盒`:'，离开后作废'}。`);if(box)L.push(`没开的 ${box} 个木盒会带到下一卷。`);
+ ovl(`<div class="ph">取下一卷</div><div class="pb">${L.map(x=>`<p style="margin:.3em 0">${x}</p>`).join('')}<p style="margin:.6em 0 0">确定前往第 ${G.m+1} 卷吗？</p></div><div class="pf"><button class="btn g" data-a="x">再看看</button><button class="btn" data-a="nextok">前往</button></div>`,1)}}
 /* ================= 3D：像素渲染管线 ================= */
 const PXF='"Fusion Pixel 12px Proportional SC",monospace';
 function init3D(){try{if(typeof THREE=='undefined')throw new Error('three.js 未加载');
