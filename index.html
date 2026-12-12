@@ -2010,7 +2010,7 @@ const sheetMats=(sh,ext)=>[...Object.values(sh||{}).filter(x=>x&&x.mi!=null),...
 const avgSt=(sh,ext)=>{const L=sheetMats(sh,ext);return L.length?L.reduce((a,x)=>a+(x.star||1),0)/L.length:1};
 const lvCap=(sh,ext)=>Math.min(LV_MAX,10+Math.round(avgSt(sh,ext)));
 /* 等级不封顶，升级靠经验：喂一份材料得到的经验 = 它的星级；每级所需 = 等级²÷13（向上取整），50 级以后固定 193 */
-const XPN=L=>Math.min(193,Math.max(1,Math.ceil(L*L/13))),LV_MILE=15;
+const XPN=L=>Math.min(193,Math.max(1,Math.ceil(L*L/13))),LV_MILE=10;
 function xpTotal(u){let x=(u&&u.xp)||0;const L=(u&&u.lv)||1;for(let i=1;i<L;i++)x+=XPN(i);return x}
 function xpToLv(x){let L=1;x=Math.max(0,Math.round(x));while(x>=XPN(L)){x-=XPN(L);L++}return [L,x]}
 function addXp(u,x){u.xp=(u.xp||0)+Math.max(0,x||0);let L=u.lv||1,up=0;while(u.xp>=XPN(L)){u.xp-=XPN(L);L++;up++}if(up)setLv(u,L);return up}
@@ -2043,7 +2043,7 @@ function feedOK(u,mi,body){if(!u||u.hp<=0||u.side!='p')return '不是我方单�
 function feedEl(u,mi){const m=MAT[mi];if(!m)return false;const e=m.e==null?-1:m.e,g=[u.el&&u.el.g,u.se&&u.se.g].filter(x=>x!=null&&x>=0);return g.length?g.includes(e):e<0}
 /* star：喂进去的材料星级（= 经验）；lvUp：直接升几级（身体部位用） */
 function feedUnit(u,star,lvUp){let up=0;if(lvUp){setLv(u,u.lv+lvUp);up=lvUp}else up=addXp(u,Math.max(1,star||1));heal(u,u.mh*.1);if(!(typeof hasRel=='function'&&hasRel('pot')))B.en-=1;return up}
-/* 到了「召唤等级 + 15」：领悟职业技能（setLv 里做），能进化的自动进化并 +2 级 */
+/* 到了「召唤等级 + 10」：领悟职业技能（setLv 里做），能进化的自动进化并 +2 级 */
 function evoReady(u){return !!(u&&u.side=='p'&&u.cap&&u.lv>=u.cap&&typeof EVO!='undefined'&&EVO[u.race]&&!(u.ext&&u.ext.evo))}
 function evoCheck(u){if(!B||!evoReady(u))return u;const i=B.P.indexOf(u);if(i<0)return u;const r0=u.hp/u.mh,nu=mkUnit(u.sheet,'p',{ext:Object.assign({},u.ext,{evo:EVO[u.race]}),lv:u.lv+2,xp:u.xp,cap:u.cap,abs:u.abs,et:u.et,eid:u.eid,fz:u.fz,br:u.br,bid:u.bid});
  nu.hp=Math.max(1,Math.round(nu.mh*r0));nu.pos=u.pos;nu.kept=u.kept;B.P[i]=nu;try{if(UI.ui==u.id)uiHide();fxP(nu,'进化','#ffd54a');log(`${u.race} 进化为 ${nu.race}！`);if(nu.et)etSync([nu])}catch(e){}return nu}
@@ -2062,7 +2062,7 @@ function fieldFuse(main,sub){const ex=main.ext||{xsk:[],xsub:[]},sx=sub.ext||{xs
 function mkUnit(sheet,side,o){o=o||{};const ext=Object.assign({xsk:[],xsub:[]},o.ext||{});const c=calc(sheet,B?B.sc:null,side,ext);const u=mk(c,side);u.sheet=sheet;u.ext=ext;u.role=c.role;u.sks=c.ks;
  u.mats=[...new Set([...sheetMats(sheet).map(x=>x.mi),...(ext.mats||[])])];u.bodyT=c.bodyK.map(k=>BODYK[k].t);
  if(o.abs){u.abs=o.abs;u.mh+=o.abs.mh;u.hp=u.mh;u.atk+=o.abs.atk;u.def+=o.abs.def}
- /* cap 不再是上限，而是「领悟等级」= 召唤时的等级 + 15；旧存档里的单位沿用存下来的数 */
+ /* cap 不再是上限，而是「领悟等级」= 召唤时的等级 + 10；旧存档里的单位沿用存下来的数 */
  const l0=o.lv||(lvInit(sheet,ext)+(side=='p'&&typeof hasRel=='function'&&hasRel('pact')?2:0)+(ext.pure||0)+(ext.evo?2:0));
  u.cap=o.cap||(l0+LV_MILE);if(o.et)u.et=1;if(o.eid)u.eid=o.eid;if(o.fz)u.fz=1;setLv(u,l0);u.xp=Math.max(0,Math.min(XPN(u.lv)-1,o.xp||0));u.hp=u.mh;return u}
 /* ================= 第三批：被动 · 共鸣 · 元素反应 ================= */
@@ -2705,7 +2705,7 @@ if(t=='rule')return `<h3>符纸五位</h3><p>任何素材都能放进任何孔�
 <li><b>加成上限</b>：亲和、羁绊、元素融合、场景、天赋等构筑加成相加计算，最多 +80%、最少 −40%；战斗中的增益减益合计最多 ±50%。</li>
 <li><b>防秒杀</b>：首领每次最多掉 25% 生命，精英 50%，我方召唤物 60%。被眩晕后获得 1 回合控制免疫；首领受控概率减半。</li>
 <li><b>增益</b>：全体增益持续 2 回合，单体与自身增益 3 回合，重复施放只刷新时间不叠加。护盾吸收一定伤害、最多持续 3 回合，最多为生命上限的 40%。「减伤」：所受伤害 −20%。</li>
-<li><b>等级</b>：等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。升到「召唤时的等级 + 15」：领悟该职业的<b>职业技能</b>（每 3 回合可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 15 级也越难升。</li>
+<li><b>等级</b>：等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。升到「召唤时的等级 + 10」：领悟该职业的<b>职业技能</b>（每 3 回合可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 10 级也越难升。</li>
 <li><b>场上合成</b>：长按拖动一个召唤物（副）到另一个召唤物（主）身上，种族、职业、主属性都相同即可合成（1 能量）：两边的经验加在一起重新算等级，技能与副属性并入主体（最多额外 2 个技能、2 个副属性）。永恒合成物只能和永恒合成物合成，不限种族与属性，每个最多合成一次，并吸收对方 25% 的三围。</li>
 <li><b>定位与本源术</b>：职业和副属性决定召唤物偏攻还是偏辅。偏攻：攻击 +15%、生命 −10%、攻击技能 +15%；偏辅：生命 +15%、攻击 −10%、治疗与增益 +25%。没有技能可放时使用主属性的本源术：偏辅的「X愈」在有队友受伤时治疗，其余为「X弹」单体攻击。</li>
 <li><b>辅助技能会看情况</b>：全体增益——只要有队友缺这个增益就放；单体增益——轮流给缺的队友放，都有了才普攻；自身增益——自己没有才放；治疗——有队友生命低于 70% 才放；减益——敌人身上没有才放。</li></ul>`;
@@ -2740,7 +2740,7 @@ if(t=='team')return `<h3>同族</h3><p>场上 2 名同族：攻防 +10%；3 名�
 if(t=='scene')return `<h3>场景</h3><p>战斗点位在地图上就能看到场景。场景对敌我双方同样生效。</p>${SC.map((s,i)=>`<div class="fi"><h5>${s.n} <small>${s.d}</small></h5><ul>${scDesc(i).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`;
 if(t=='body')return `<h3>身体</h3><p>第 5 卷之后，一个自称「缝衣人」的人会来找你：第一次相遇之后，每 5 卷必定再来一次（第 5 卷后每卷有 30% 概率首次遇见）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当回合行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 12；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>${b.t==5?'10★':'+'+BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
 if(t=='sp')return `<h3>特技</h3><p>材料升到 9★ 解锁第一个特技，10★ 解锁第二个。主题取材料属性的两个标签（无元素则取「质」与化生种族的标签）。</p><table><tr><th>主题</th><th>特技</th></tr>${Object.entries(SPT).map(([k,v])=>`<tr><td>${k}</td><td class="l">${v.map(spTxt).join('；')}</td></tr>`).join('')}</table>`;
-if(t=='node')return `<h3>点位（${Object.keys(NTN).length} 种）</h3><table><tr><th>点位</th><th>说明</th></tr>${Object.entries(NTN).map(([k,v])=>`<tr><td>${v[1]}</td><td class="l">${NTD[k]}</td></tr>`).join('')}</table><h3>神龛祝福</h3><table>${BLESS.map(b=>`<tr><td>${b[0]}</td><td class="l">${b[1]}</td></tr>`).join('')}</table>`;
+if(t=='node')return `<h3>点位（${Object.keys(NTN).length} 种）</h3><table><tr><th>点位</th><th>说明</th></tr>${Object.entries(NTN).map(([k,v])=>`<tr><td>${v[1]}</td><td class="l">${NTD[k]}</td></tr>`).join('')}</table><p>宝箱和采集点不会无限堆：桌上（走没走过都算）加手里的同一种到 3 个以后，木盒里再开出这一种的机会减半，每多一个再减半，最低一成。奇遇、人物和其他点位不受限制。</p><h3>神龛祝福</h3><table>${BLESS.map(b=>`<tr><td>${b[0]}</td><td class="l">${b[1]}</td></tr>`).join('')}</table>`;
 if(t=='mat'){const L=MAT.filter(x=>md.dex.includes(x.i));return `<h3>素材图鉴 · 已发现 ${L.length}/${MAT.length}</h3><table><tr><th>素材</th><th>初始</th><th>当前</th><th>形</th><th>质</th><th>属性</th><th>化生</th><th>行动</th></tr>${L.map(x=>`<tr><td>${x.n}</td><td>${x.s0}★</td><td>${G&&G.coll[x.i]?G.coll[x.i]+'★':'—'}</td><td>${x.o}</td><td>${x.f}</td><td>${x.e>=0?ce(x.e):'—'}</td><td>${x.r}</td><td>${SKL[x.k].n}</td></tr>`).join('')}</table>`}
 return `<h3>战报</h3>${G?G.log.slice().reverse().map(l=>`<div class="lg">${l}</div>`).join(''):'<p class="dim">尚无</p>'}`}
 const SELK={aff:'aff',rxn:'rxn',ek:'ek',ck:'ck'};
@@ -3851,7 +3851,7 @@ const RECS=`天狐|九尾狐|火||am .12,cr .1|狐火：攻击 +12%，暴击 +10
 修罗|夜叉|血|刃|am .2,bsk .3|修罗道：攻击 +20%，低血时再 +30%`.split('\n').map((l,i)=>{const [n,r,e,f,ef,d]=l.split('|');return{i,k:'rc'+i,n,r,e,f,ef:pEf(ef),d}});
 RECS.forEach(r=>{PSVD[r.k]={id:r.k,n:r.n,t:'',tr:'stat',e:r.ef,p:1,d:r.d}});
 function recOf(sh){if(!sh.b||!sh.main)return null;const r=MAT[sh.b.mi].r,e=MAT[sh.main.mi].e,f=sh.role?MAT[sh.role.mi].o:'';return RECS.find(x=>x.r==r&&GB[e]==x.e&&(!x.f||x.f==f))||null}
-/* 进化：升到「召唤等级 + 15」自动进化，或用「进化之种」直接合成进化形态 */
+/* 进化：升到「召唤等级 + 10」自动进化，或用「进化之种」直接合成进化形态 */
 const EVO={};`妖狐>九尾狐 蛟>应龙 狗头人>豺狼人 地精>大地精 半兽人>兽人 骷髅>死亡骑士 僵尸>尸鬼 幽灵>怨灵 鬼火>灯笼鬼 史莱姆>修格斯 蛇妖>美杜莎 猫妖>猫又 犬神>地狱犬 鸟灵>重明鸟 火蜥蜴>炎魔 树精>树人 花妖>曼陀罗 石人>石像鬼 小鬼>恶魔 小天使>天使 天使>秩序天使 精灵>高等精灵 人类>女武神 巨魔>食人魔 狼人>恐狼 冰狼>白狐 鱼人>深潜者 蛙人>蛤蟆仙 熊人>熊猫仙 虎人>剑齿虎 雪人>冰霜巨魔 泥人>土元素 雷灵>雷公 风灵>风伯 水灵>雨师 蜂人>蝗灵 鼠人>鼹鼠人 纸人>画皮 傀儡>铜人 骨鸟>朱雀 半人马>天马 羊人>冷原人`.split(' ').forEach(p=>{const [a,b]=p.split('>');if(RA[a]&&RA[b])EVO[a]=b});
 /* 熟练度：同一种材料累计合成 10 / 30 / 60 次，用到它时三围 +3% / +6% / +10% */
 const MASTT=[10,30,60],MASTB=[0,.03,.06,.1];
@@ -3873,7 +3873,7 @@ function synthExt(sh){const ext={},cat=B&&B.cat,msg=[];const rc=recOf(sh);if(rc)
 /* 配方线索：小游戏 S 级、讲述类 NPC 会揭示一条 */
 function recHint(){const md=getMeta();md.rec=md.rec||[];md.recH=md.recH||[];const L=RECS.filter(r=>!md.rec.includes(r.k)&&!md.recH.includes(r.k));if(!L.length)return null;const r=pick(L);md.recH.push(r.k);setMeta(md);return `配方线索：「${r.n}」需要 ${r.r} 与 ${r.e} 属性${r.f?'，以及「'+r.f+'」形的职业素材':''}`}
 function recBook(){const md=getMeta(),K=md.rec||[],H=md.recH||[];return `<h3>传说配方（${K.length}/${RECS.length}）</h3><p>特定的种族 + 主属性（+ 职业形）会合成出传说召唤物：三围更高，并附带专属被动。配方线索来自小游戏 S 评级与讲述类人物。</p><table><tr><th>传说</th><th>配方</th><th>效果</th></tr>${RECS.map(r=>K.includes(r.k)?`<tr><td><b>${r.n}</b></td><td>${r.r} + ${r.e}${r.f?' + '+r.f+'形':''}</td><td>${r.d}</td></tr>`:H.includes(r.k)?`<tr><td><b>${r.n}</b></td><td>${r.r} + ${r.e}${r.f?' + '+r.f+'形':''}</td><td class="dim">尚未合成</td></tr>`:`<tr><td class="dim">？？？</td><td class="dim">未知</td><td class="dim">—</td></tr>`).join('')}</table>
-<h3>进化</h3><p>召唤物升到「召唤时的等级 + 15」会自动进化：种族升格，三围按新种族重算，再 +2 级。职业技能也在这一级领悟。「进化之种」放入催化槽可以直接合成进化形态，不用等。</p><table><tr><th>原种族</th><th>进化为</th></tr>${Object.entries(EVO).map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
+<h3>进化</h3><p>召唤物升到「召唤时的等级 + 10」会自动进化：种族升格，三围按新种族重算，再 +2 级。职业技能也在这一级领悟。「进化之种」放入催化槽可以直接合成进化形态，不用等。</p><table><tr><th>原种族</th><th>进化为</th></tr>${Object.entries(EVO).map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
 <h3>变异</h3><p>每次合成有 5% 概率变异；种族标签与主属性标签相冲时 +7%。变异会额外获得一个种族被动，三围 +8%，名字带「异」。稳定剂可以防止变异，突变剂必定变异。</p>
 <h3>熟练度</h3><p>同一种材料累计合成 ${MASTT.join(' / ')} 次，升到熟练 Ⅰ / Ⅱ / Ⅲ，之后用到它的召唤物三围 +3% / +6% / +10%（多种材料可叠加，最多 +25%）。熟练度永久保留。</p>`}
 /* ================= 第九批：精英词缀 · 首领阶段 · 理智 · 新手引导 · 音效 ================= */
@@ -4381,7 +4381,7 @@ const RISK={
  pact:{n:'黑暗契约',d:'一张写好的契约，只差你的名字。',r:'接下来 6 场战斗，每场开局核心 −4',g:'立刻获得：金币 +200、1 件遗物',act:()=>{G.gold+=200;G.debt=(G.debt||0)+6;const L=relPool(3),out=['金币 +200'];if(L.length){const k=pick(L);addRel(k);out.push(`遗物「${RELS[k].n}」`)}out.push('契约：接下来 6 场战斗开局核心 −4');return out}}};
 const RISKK=Object.keys(RISK);
 {const _gm=genMap;genMap=function(m){const r=_gm.apply(this,arguments),L=r.nodes;
-  const sw=t=>{const c=L.filter(n=>n.t==t);return c.length?pick(c):null},take=()=>sw('chest')||sw('mini')||sw('event')||sw('gamble')||sw('library')||(L.filter(n=>n.t=='fight').length>3?sw('fight'):null);
+  const sw=t=>{const c=L.filter(n=>n.t==t);return c.length?pick(c):null},/* 高风险、流派都是额外加进去的点位，不顶任何已有点位 */take=()=>(L.push({t:'gamble',done:0,x:-300,y:-300}),L[L.length-1]);
   const nr=1+(Math.random()<.5?1:0),ks=shuffle(RISKK.slice());for(let i=0;i<nr;i++){const n=take();if(!n)break;n.t='risk';n.rk=ks[i];delete n.sc;delete n.mg;delete n.npc}
   if(m>1&&typeof G!='undefined'&&G&&G.lv>=2&&!G.camp&&schLate().some(x=>x.lo<=G.lv)&&Math.random()<.6){const n=take();if(n){n.t='school';delete n.sc;delete n.mg;delete n.npc}}
   return r}}
@@ -4533,7 +4533,7 @@ const TAILOR0=TAILOR.map(a=>a.slice());
 function tailorDeja(){const d=getMeta().deaths||0,X=[[L_('tailor','n','……你的针脚，我好像在哪见过。不，没什么。')],[L_('tailor','h','这次也要从头发开始吗？……我是说，你看起来很眼熟。')],[L_('tailor','h','欢迎回来。这一次，心会更合身的。'),L_('me','n','……你认得我？'),L_('tailor','n','我认得每一个我缝过的人。')]];TAILOR.forEach((a,i)=>{a.length=0;if(d)X[Math.min(2,d-1)].forEach(l=>a.push(l));TAILOR0[i].forEach(l=>a.push(l))})}
 tailorDeja();{const _ec=enterCamp;enterCamp=function(){tailorDeja();return _ec.apply(this,arguments)}}
 NTN.grave=['墓','无名墓',0x9a9aa8];NTD.grave='无名墓：只有死过的人才看得见。';
-{const _gm=genMap;genMap=function(m){const r=_gm.apply(this,arguments);const d=getMeta().deaths||0;if(d&&Math.random()<Math.min(.8,.3+.1*d)){const L=r.nodes,c=L.filter(n=>['chest','event','gamble','library','mini'].includes(n.t));if(c.length){const n=pick(c);n.t='grave';delete n.sc;delete n.mg;delete n.npc}}return r}}
+{const _gm=genMap;genMap=function(m){const r=_gm.apply(this,arguments);const d=getMeta().deaths||0;if(d&&Math.random()<Math.min(.8,.3+.1*d)){const L=r.nodes,/* 无名墓也是额外加，不顶任何点位 */n=(L.push({t:'gamble',done:0,x:-300,y:-300}),L[L.length-1]);n.t='grave';delete n.sc;delete n.mg;delete n.npc}return r}}
 function graveUI(){const n=G.map.nodes[G.cur],d=getMeta().deaths||1;if(n.res)return resultUI('无名墓',`<p>${n.res}</p>`);
  const T=d<=1?['墓碑上没有名字，只有一道指甲划出的痕迹。你看着它，手指隐隐作痛——那道痕迹，和你的指甲正好吻合。',[['挖开它','dig'],['跪下来','pray']]]:d==2?['墓前摆着新鲜的供品，是你喜欢吃的东西。墓碑背面，用符纸的笔法写着：「下次别那么快。」',[['收下供品','gift'],['在墓碑上补一笔','mark']]]:['‹21|墓穴是空的。你自己坐在墓穴旁边，穿着上一次的衣服，冲你笑：「你又来了。」|墓穴是空的。旁边坐着个人，背对着你，身上的衣服你看着眼熟。他没回头：「又来了。」›',[['和他说话','talk'],['拔出符纸','fight']]];
  ovl(`<div class="ph">无名墓 <small>已死之人 ${'†'.repeat(Math.min(5,d))}</small></div><div class="pb"><p>${T[0]}</p><div class="ch">${T[1].map(x=>`<div class="chc" data-a="grvDo" data-i="${x[1]}"><b>${x[0]}</b></div>`).join('')}</div></div>`,1);$('ovl').querySelector('.pn').classList.add('node')}
@@ -5159,9 +5159,15 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id=='boxLab'){e.stop
 /* 盒子里的碎片完全随机：抽空了就再生成一批新的点位；没被选中的两块直接作废 */
 function spOK(map,n){const L=map.nodes;if(n.t=='boss'||n.t=='start')return false;if(n.t=='risk'||n.t=='school'||n.t=='grave')return !L.some(x=>x.t==n.t);if(n.t=='npc')return !['tailor','healer'].includes(n.npc)&&!L.some(x=>x.t=='npc'&&x.npc==n.npc);return true}
 function poolFill(map){const r=genMap(G.m);r.nodes.filter(n=>spOK(map,n)).forEach(n=>{n.ph=0;n.x=-300;n.y=-300;n.done=0;map.nodes.push(n);map.deck.push(map.nodes.length-1)});shuffle(map.deck)}
+/* 宝箱、采集点：桌上（走没走过都算）加手里的同一种到 3 个以后，木盒里再出这一种的机会减半，每多一个再减半，最低一成。
+   没通过的碎片直接丢掉（不放回池子），否则会越积越多。奇遇、人物和其他点位不限。 */
+const FLIM={chest:1,mini:1},FLIM_N=3;
+function fLimCnt(map,t){let c=0;Object.values(map.cells||{}).forEach(i=>{const n=map.nodes[i];if(n&&n.t==t)c++});(map.hand||[]).forEach(i=>{const n=map.nodes[i];if(n&&n.t==t)c++});return c}
+function fLimP(c){return c<FLIM_N?1:Math.max(.1,Math.pow(.5,c-FLIM_N+1))}
+function fLimOK(map,i){const n=map.nodes[i];if(!n||!FLIM[n.t])return true;return Math.random()<fLimP(fLimCnt(map,n.t))}
 function boxDraw(map,box){let g=0;while(map.deck.length<6&&g++<5)poolFill(map);const D=map.deck,out=[];
  const isB=i=>fCat(map.nodes[i])=='bat';const need=!G.boss&&!map.hand.some(i=>fIsBattle(map.nodes[i]))&&!map.nodes.some(n=>n.ph&&!n.done&&fIsBattle(n));if((box&&box.b)||need){let b=D.findIndex(isB);for(let t=0;b<0&&t<4;t++){poolFill(map);b=D.findIndex(isB)}if(b>=0)out.push(D.splice(b,1)[0])}
- while(out.length<3&&D.length)out.push(D.splice(Math.floor(Math.random()*D.length),1)[0]);
+ let lg=0;while(out.length<3&&D.length){const c=D.splice(Math.floor(Math.random()*D.length),1)[0];if(lg++<40&&!fLimOK(map,c)){if(D.length<4)poolFill(map);continue}out.push(c)}
  /* 首领：剩余空位越少越容易开出；只剩最后一格时盒子里只有首领 */
  if(bossFree(map)){const room=boxRoom(map);if(room<=1)return out.forEach(i=>D.push(i)),[map.boss];const f=1-room/(FCOLS*FROWS-1);if(Math.random()<Math.min(.95,f*f)){const j=Math.floor(Math.random()*out.length);D.push(out[j]);out[j]=map.boss}}
  return shuffle(out)}
@@ -8076,13 +8082,18 @@ function unlockStar(mi){mi=+mi;const md=getMeta();if(!(md.dex||[]).some(x=>+x===
 {const _d=defeat;defeat=function(){try{if(B)brSync(B.P)}catch(e){}return _d.apply(this,arguments)}}
 {const _f=ACT.flee;ACT.flee=function(){try{if(B&&!B.train)brSync(B.P)}catch(e){}return _f.apply(this,arguments)}}
 /* 双击下场：永恒 / 烙印 → 回背包；普通召唤物 → 拆回材料气泡。不再有「阵外」 */
-recall=function(id){if(UI.lock||!B)return;const i=B.P.findIndex(u=>u.id==id);if(i<0)return;if(B.en<1)return tip('下场需要 1 点能量');const u=B.P[i];
+/* 双击只弹确认框；点「下场」才真的撤下来 */
+recall=function(id){if(UI.lock||!B)return;const u=B.P.find(x=>x.id==id);if(!u)return;if(B.en<1)return tip('下场需要 1 点能量');if($('ovl').classList.contains('on'))return;
+ const c=(u.et||u.br)?cwCost(u.et?'et':'br',u):0,what=(u.et||u.br)?`它会回到背包，等级和生命都留着。这一场想再叫它出场，要再付 ${c} 点能量。`:'它会拆回材料气泡，等级和经验不保留。气泡放不下的材料会散落。';
+ ovl(`<div class="ph">让它下场？</div><div class="pb"><p style="margin:.3em 0"><b>${u.n}</b>　Lv${u.lv}</p><p style="margin:.3em 0">${what}</p><p style="margin:.6em 0 0">下场要花 1 点能量（现在有 ${B.en}）。</p></div><div class="pf"><button class="btn g" data-a="x">留在场上</button><button class="btn" data-a="recallOk" data-i="${u.id}">下场 <i class="eico"></i>1</button></div>`,1)};
+ACT.recallOk=function(id){closeOvl();recallDo(+id)};
+function recallDo(id){if(UI.lock||!B)return;const i=B.P.findIndex(u=>u.id==id);if(i<0)return;if(B.en<1)return tip('下场需要 1 点能量');const u=B.P[i];
  B.en--;B.P.splice(i,1);u.dieAt=null;
  if(u.et||u.br){if(u.et)etSync([u]);else brSync([u]);tip(`${u.n} 回到背包（-1 能量）`)}
  else{const L=sheetMats(u.sheet,u.ext).filter(x=>x&&x.mi!=null&&MAT[x.mi]&&!MAT[x.mi].body&&!x.body);let n=0,lost=0;
   L.forEach(x=>{const pos=freePos();if(pos<0){lost++;return}B.hand.push({id:++G.id,mi:x.mi,star:Math.max(1,Math.min(x.star||1,G.lv)),pos,fresh:1});n++});
   tip(`${u.n} 拆回 ${n} 个材料（-1 能量）${lost?`，气泡满了，${lost} 个散落`:''}`)}
- if(UI.ui==u.id&&typeof uiHide=='function')uiHide();B.syP=applySyn(B.P);save();render();V.relab&&V.relab()};
+ if(UI.ui==u.id&&typeof uiHide=='function')uiHide();B.syP=applySyn(B.P);save();render();V.relab&&V.relab()}
 /* ---------- 背包「合成物」页 ---------- */
 function brUnit(e){try{return mkUnit(e.sh,'p',{ext:e.ext,lv:e.lv,cap:e.cap})}catch(err){return null}}
 function brCard(e,btn){const u=brUnit(e),mh=u?u.mh:1,hp=Math.round((e.r!=null?e.r:1)*mh);
@@ -8216,7 +8227,7 @@ BKG.push(['营地',[['camp','营地后方与残页'],['cw','合成物'],['msyn',
  <tr><td>开局</td><td class="l">被留下的在场上</td><td colspan="3" class="l">不在场上，留在背包里</td></tr>
  <tr><td>战斗中出场</td><td class="l">—</td><td>10 能量</td><td>8 能量</td><td>12 能量</td></tr>
  <tr><td>打赢之后</td><td class="l">存活的带走一半</td><td colspan="3" class="l">回到背包，等级和经验跨局保留</td></tr>
- <tr><td>双击下场（1 能量）</td><td class="l">拆回材料气泡</td><td colspan="3" class="l">回到背包，同一场还能再出场（要再付一次能量）</td></tr>
+ <tr><td>双击下场（先确认，1 能量）</td><td class="l">拆回材料气泡</td><td colspan="3" class="l">回到背包，同一场还能再出场（要再付一次能量）</td></tr>
  <tr><td>丢弃</td><td class="l">没被带走的进下一卷丢弃站</td><td colspan="3" class="l">不能丢弃</td></tr>
  <tr><td>生命</td><td class="l">留下时保留剩余生命</td><td colspan="3" class="l">受的伤一直累积</td></tr></table>
  <h3>合成消耗</h3><p>永恒合成（缝合台或战斗中用身体部位）和烙印合成都要花永恒合成 ✦，按合成出来的魂重计算：<b>✦ = 魂重 ÷ 40，向上取整，至少 1</b>。比如魂重 80 花 ✦2，魂重 300 花 ✦8。缝合台和烙印合成台的预览里会显示魂重和消耗；战斗中 ✦ 不够时缝不出永恒召唤物。</p>
@@ -10952,7 +10963,7 @@ function ruleHTML(){return `<h3>符纸五位</h3><p>同一件素材放进不同�
 <h3>出手顺序与伤害</h3><p>每回合敌我所有单位按速度从快到慢行动，同速我方先手。屏幕上方的速度条就是本回合的顺序，点头像看详情。速度随等级慢慢涨（每级 +0.3），没有上限。</p>${dgSpeed()}${dgDamage()}
 <h3>细则</h3><p class="dgn">点标题展开。</p>
 ${fiB('增益与护盾',['全体增益持续 2 回合，单体与自身增益 3 回合；重复施放只刷新时间，不叠加。','护盾吸收一定伤害，最多持续 3 回合，最多为生命上限的 40%。','「减伤」：所受伤害 −20%。'])}
-${fiB('等级',['等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。','每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。','把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。','升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。','永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。','升到「召唤时的等级 + 15」：领悟该职业的<b>职业技能</b>（每 3 回合可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 15 级也越难升。'])}
+${fiB('等级',['等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。','每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。','把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。','升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。','永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。','升到「召唤时的等级 + 10」：领悟该职业的<b>职业技能</b>（每 3 回合可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 10 级也越难升。'])}
 ${fiB('场上合成',['长按拖动一个召唤物（副）到另一个召唤物（主）身上；种族、职业、主属性都相同才能合成，花 1 能量。','两边的经验加在一起重新算等级；技能与副属性并入主体，最多额外 2 个技能、2 个副属性。领悟等级沿用主体的。','永恒合成物只能和永恒合成物合成，不限种族与属性；每个最多合成一次，并吸收对方 25% 的三围。'])}
 ${fiB('定位与本源术',['职业和副属性决定召唤物偏攻还是偏辅。','偏攻：攻击 +15%，生命 −10%，攻击技能 +15%。','偏辅：生命 +15%，攻击 −10%，治疗与增益 +25%。','没有技能可放时用主属性的本源术：偏辅的「X愈」在有队友受伤时治疗，其余是「X弹」单体攻击。'])}
 ${fiB('辅助技能什么时候放',['全体增益：只要有队友缺这个增益就放。','单体增益：轮流给缺的队友放，都有了才普攻。','自身增益：自己没有才放。','治疗：有队友生命低于 70% 才放。','减益：敌人身上没有才放。'])}`}
