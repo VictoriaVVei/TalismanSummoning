@@ -1845,8 +1845,8 @@ add('fight',4);add('elite',m>=2?2:1);add('trial',m>=2?1:0);add('heal',1);add('sh
 add('chest',1+ch(.5));add('event',2);add('npc',1+ch(.5));add('altar',ch(.5));add('mini',1+ch(.6));add('library',ch(.6));add('gamble',ch(.45));add('shrine',m==1?1:ch(.6));
 while(L.length>20){const i=1+R(L.length-1);if((L[i].t=='npc'||L[i].t=='mini')&&L.filter(x=>x.t==L[i].t).length<=1)continue;L.splice(i,1)}if(typeof MG!='undefined')L.filter(n=>n.t=='mini').forEach(n=>n.mg=R(MG.length));
 const nk=shuffle(NPCK.slice());L.filter(n=>n.t=='npc').forEach((n,i)=>n.npc=nk[i]);
-if(typeof G!='undefined'&&G&&m>5&&typeof bodyState=='function'){const st=bodyState(),due=G.tMet?(m-G.tMet)%5==0:Math.random()<.3;if(due&&st.tier<5){const n=L.find(x=>x.t=='npc')||L.find(x=>x.t=='event');if(n){n.t='npc';n.npc='tailor'}}}
-if(m%20==0){const n=L.find(x=>x.t=='event')||L.find(x=>x.t=='chest');if(n){n.t='npc';n.npc='healer'}}
+if(typeof G!='undefined'&&G&&m>5&&typeof bodyState=='function'){/* 缝衣人：这一局还没见过时，第 6、7 卷各 30%，第 8 卷起必来；见过之后每 5 卷来一次 */const st=bodyState(),due=G.tMet?(m-G.tMet)%5==0:(m>=8||Math.random()<.3);if(due&&st.tier<5){let n=L.find(x=>x.t=='npc')||L.find(x=>x.t=='event');if(!n){n={t:'npc',done:0};L.push(n)}n.t='npc';n.npc='tailor'}}
+if(m%20==0){let n=L.find(x=>x.t=='event')||L.find(x=>x.t=='chest');if(!n){n={t:'npc',done:0};L.push(n)}n.t='npc';n.npc='healer'}
 const cells=[];for(let c=0;c<7;c++)for(let r=0;r<3;r++)cells.push([c,r]);shuffle(cells);
 L.forEach((n,i)=>{n.done=0;if(n.t=='boss'){n.x=91;n.y=50}else{const [c,r]=cells[i-1];n.x=7+c*11.6+Math.random()*5;n.y=20+r*28+Math.random()*10-5}
 if('fight elite boss trial'.includes(n.t))n.sc=R(SC.length)});
@@ -2754,7 +2754,7 @@ if(t=='team')return `<h3>同族</h3><p>场上 2 名同族：攻防 +10%；3 名�
 <h3>种族关系</h3><table><tr><th>种族</th><th>名称</th><th>效果（全队）</th></tr>${RPAIR.map(p=>`<tr><td>${p.a}+${p.b}</td><td>${p.n}</td><td class="l">${effTxt(p.e)}</td></tr>`).join('')}</table>
 <h3>阵型</h3><table><tr><th>阵型</th><th>条件</th><th>效果</th></tr>${FMN.map(f=>`<tr><td>${f.n}</td><td class="l">${f.d}</td><td class="l">${effTxt(f.e)}</td></tr>`).join('')}</table>`;
 if(t=='scene')return `<h3>场景</h3><p>战斗点位在地图上就能看到场景。场景对敌我双方同样生效。</p>${SC.map((s,i)=>`<div class="fi"><h5>${s.n} <small>${s.d}</small></h5><ul>${scDesc(i).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`;
-if(t=='body')return `<h3>身体</h3><p>身体部位放进符纸时的星级 = 抽取等级 + 档位加成（可再生 +1，器官 +3，肢体 +4，首与躯 +5，最后一块 +10），最低 10★，最高 20★。</p><p>第 5 卷之后，一个自称「缝衣人」的人会来找你：第一次相遇之后，每 5 卷必定再来一次（第 5 卷后每卷有 30% 概率首次遇见）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当回合行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 12；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>${b.t==5?'10★':'+'+BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
+if(t=='body')return `<h3>身体</h3><p>身体部位放进符纸时的星级 = 抽取等级 + 档位加成（可再生 +1，器官 +3，肢体 +4，首与躯 +5，最后一块 +10），最低 10★，最高 20★。</p><p>第 6 卷起，一个自称「缝衣人」的人会来找你：这一局还没见过他时，第 6、7 卷各有 30% 的概率来，第 8 卷起一定来；见过之后，每 5 卷再来一次。轮到他来的那一卷，木盒里一定有他的碎片，不拿的话每个木盒都会再出现，直到你拿了为止（无名医者也一样）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留；「见没见过」每一局重新算。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当回合行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 12；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>+${BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
 if(t=='sp')return `<h3>特技</h3><p>材料升到 9★ 解锁第一个特技，10★ 解锁第二个。主题取材料属性的两个标签（无元素则取「质」与化生种族的标签）。</p><table><tr><th>主题</th><th>特技</th></tr>${Object.entries(SPT).map(([k,v])=>`<tr><td>${k}</td><td class="l">${v.map(spTxt).join('；')}</td></tr>`).join('')}</table>`;
 if(t=='node')return `<h3>点位（${Object.keys(NTN).length} 种）</h3><table><tr><th>点位</th><th>说明</th></tr>${Object.entries(NTN).map(([k,v])=>`<tr><td>${v[1]}</td><td class="l">${NTD[k]}</td></tr>`).join('')}</table><p>宝箱和采集点不会无限堆：桌上（走没走过都算）加手里的同一种到 3 个以后，木盒里再开出这一种的机会减半，每多一个再减半，最低一成。奇遇、人物和其他点位不受限制。</p><h3>木盒与地图碎片</h3><ul><li>每卷开始时桌上只有起点，其余点位都封在木盒里。开一个木盒给 3 块碎片，拿 1 块拼到已有点位旁边的空位，另外两块消失。</li><li>木盒从哪来：第 1 卷开局有 3 个；打赢普通战斗得 2 个，精英、试炼、首领和高风险战斗得 3 个；上一卷没开完的会带到下一卷。</li><li>保底：每次战斗给的木盒里，有一个必定带战斗碎片。首领还没打过、桌上和手里又都没有战斗时，下一个木盒也必定有战斗碎片；首领打过以后不再保底。</li><li>首领碎片：地图拼得越满越容易开出；只剩最后一格时，木盒里只有首领。</li><li>木盒用完、桌上也没有能打的战斗，这一局就到此为止。</li><li>流派石碑、无名墓每卷最多各出现一次；高风险每卷 1–2 个。它们都是额外加进来的点位，不占别的点位的名额。</li></ul><h3>神龛祝福</h3><table>${BLESS.map(b=>`<tr><td>${b[0]}</td><td class="l">${b[1]}</td></tr>`).join('')}</table>`;
 if(t=='mat'){const L=MAT.filter(x=>md.dex.includes(x.i));return `<h3>素材图鉴 · 已发现 ${L.length}/${MAT.length}</h3><table><tr><th>素材</th><th>初始</th><th>当前</th><th>形</th><th>质</th><th>属性</th><th>化生</th><th>行动</th></tr>${L.map(x=>`<tr><td>${x.n}</td><td>${x.s0}★</td><td>${G&&G.coll[x.i]?G.coll[x.i]+'★':'—'}</td><td>${x.o}</td><td>${x.f}</td><td>${x.e>=0?ce(x.e):'—'}</td><td>${x.r}</td><td>${SKL[x.k].n}</td></tr>`).join('')}</table>`}
@@ -4431,10 +4431,32 @@ STORY.pro[0].t='篝火烧到了底，四下只剩风声。';STORY.pro[1].t='二�
   for(let q=0;q<4;q++){const own=targets.filter(x=>elOf(x)===e).sort((a,b)=>(cnt[a]||0)-(cnt[b]||0)||a-b);let ok=false;
    for(const x of own){const o=forms[q%forms.length],L=tmpl(e,x,o),t=L[0]||tmpl(e,x)[0];if(t&&(cnt[x]||0)<CAPK){if(add(t,e,x)){ok=true;break}}}
    if(!ok)break}});
+ /* 4c 按核对清单改属性（Victoria 在文档里勾选的 35 件）：名字里带哪个字，就是哪个属性。
+       连带：种族忌新属性就换成同属性里不忌的；特技按新属性重算；技能对不上了就换成新属性里对得上的。
+       这一步放在新增材料之后，保证前面那批新材料的名字和编号不变。 */
+ const EFIX={花环:'花',石子:'石',沙砾:'沙',流沙:'沙',碎铁片:'铁',霜花:'霜',雪饮刀:'雪',风伯之息:'风',月华:'月',阴影:'影',碎骨:'骨',兽骨:'骨',鼠血:'血',腐液:'腐',生锈镰刀:'锈',木弩:'木',铁环:'铁',光环:'光',锁魂钩:'魂',木剑:'木',承影剑:'影',木矛:'木',雷部印:'雷',金丝:'金',冰蚕丝:'冰',金樽:'金',骨碗:'骨',花冠:'花',父神之潮:'潮',
+  海神螺:'海',金乌羽:'日',骨哨:'骨',花香:'花',往生镰:'死',风钟:'风'};
+ const one0=EL.map((E,e)=>M().filter(m=>m.e===e&&m.s0==1).length),touched=[];
+ Object.keys(EFIX).forEach(n=>{const m=MAT.find(x=>x.n==n&&!x.body),e=EN.indexOf(EFIX[n]);if(!m||e<0||m.e===e)return;m.e0=m.e;m.e=e;
+  const av=r=>{const i=RAI[r];return !!(AFE[i]&&AFE[i][e]<0)};
+  if(av(m.r)){/* 换成新属性里最常见、又不忌它的种族（同形的优先；不拿清单里别的材料当样板） */const pool=M().filter(x=>x!==m&&!x.nu&&!EFIX[x.n]&&x.e===e&&!av(x.r)),top=L=>{const c={};let b=null;L.forEach(x=>{c[x.r]=(c[x.r]||0)+1;if(!b||c[x.r]>c[b])b=x.r});return b},r2=top(pool.filter(x=>x.o===m.o))||top(pool);if(r2)m.r=r2}
+  const T=EL[e].t,L9=SPT[T[0]],L10=SPT[T[1]==T[0]?RA[m.r].t[1]:T[1]]||SPT[T[1]];m.sp9=L9[(m.i*7)%3];m.sp10=L10[(m.i*7+1)%3];m.sp30=L9[((m.i*7)%3+1)%3];touched.push(m)});
+ /* 技能对不上了才换；换的时候先挑新属性自己的法术（带得最少的那个），没有再考虑同形的武技 */
+ touched.forEach(m=>{if(!bad(m,m.k))return;const own=targets.filter(x=>!SKF2[SKL[x].n]&&(REQ[SKL[x].n]||'').includes(EN[m.e])&&(cnt[x]||0)<CAPK&&acc(m,x)).sort((a,b)=>(cnt[a]||0)-(cnt[b]||0)||EKG[m.e][b]-EKG[m.e][a]||a-b);let x=own.length?own[0]:best(m,CAPK);if(x<0)x=best(m,99);if(x>=0)move(m,x)});
+ /* 改完以后又没人带的技能：先找对得上的材料改过去，找不到就新增一件（排在最后） */
+ orphan().forEach(x=>{let b=null;M().forEach(m=>{if(cnt[m.k]<2||!acc(m,x))return;const v=cnt[m.k]*10+(m.sup?5:0)+(m.e>=0?EKG[m.e][x]:0);if(!b||v>b.v)b={m,v}});if(b)return move(b.m,x);
+  const s=SKL[x],f=SKF2[s.n],e=elOf(x);let t=null,E=e;if(f){t=tmpl(e>=0?e:-1,x,f)[0]||tmpl(-1,x,f)[0];if(t)E=e>=0?e:t.e}else if(e>=0)t=tmpl(e,x)[0];if(t)add(t,E,x)});
+ /* 被改走 1★ 材料的属性：补回原来的数量（最多补到 10 件），保证开局背包和靠 1★ 解锁的流派不受影响。新补的排在最后。 */
+ {const PRE1=['碎','残','微','细','旧','薄','小'],N1={杖:'枝杆签',刃:'片刃屑',弦:'丝线弦',盾:'片壳板',甲:'鳞皮片',拳:'块石砾',灯:'芯烛苗',典:'页签卷',骨:'骨牙屑',无:'尘滴粉屑',鞭:'须藤绳',扇:'羽叶片',枪:'刺针钉',铃:'铃片',笛:'管哨',镜:'片镜',珠:'珠粒'};let q=0;
+  EL.forEach((El,e)=>{const now=M().filter(m=>m.e===e&&m.s0==1),need=Math.min(one0[e],10)-now.length;if(need<=0||!now.length)return;
+   for(let k=0;k<need;k++){const t=now[k%now.length],own=targets.filter(x=>elOf(x)===e&&afk(t,x)).sort((a,b)=>(cnt[a]||0)-(cnt[b]||0)||a-b),x=own.length?own[0]:t.k,ns=N1[t.o]||'片屑';let nm=null;
+    for(let z=0;z<120&&!nm;z++){const c=PRE1[(q+z)%PRE1.length]+El.n+ns[Math.floor((q+z)/PRE1.length)%ns.length];if(!names.has(c))nm=c}if(!nm)continue;q++;names.add(nm);
+    const m=Object.assign({},t,{i:MAT.length,n:nm,k:x,j:1,s0:1,s0o:1,nu:2});delete m.sup;delete m.pet;delete m.e0;MAT.push(m);cnt[x]=(cnt[x]||0)+1}})}
  /* 5 解锁星级 */
  {const L=MAT.filter(m=>!m.body&&!m.nu&&m.s0>=7),ord={},c2={};
-  L.slice().sort((a,b)=>a.s0-b.s0||a.i-b.i).forEach(m=>{const k=m.s0+':'+m.e;ord[m.i]=c2[k]=(c2[k]||0)+1});
-  L.sort((a,b)=>a.s0o-b.s0o||ord[a.i]-ord[b.i]||a.e-b.e||a.i-b.i);const N=L.length;L.forEach((m,r)=>{m.s0=7+Math.floor(r*24/N)});
+  /* 排序用改属性之前的属性（e0），这样清单里的改动不会牵连别的材料的星级 */const E0=m=>m.e0!=null?m.e0:m.e;
+  L.slice().sort((a,b)=>a.s0-b.s0||a.i-b.i).forEach(m=>{const k=m.s0+':'+E0(m);ord[m.i]=c2[k]=(c2[k]||0)+1});
+  L.sort((a,b)=>a.s0o-b.s0o||ord[a.i]-ord[b.i]||E0(a)-E0(b)||a.i-b.i);const N=L.length;L.forEach((m,r)=>{m.s0=7+Math.floor(r*24/N)});
   const per={};for(let s=7;s<=30;s++)per[s]=0;L.forEach(m=>per[m.s0]++);
   NEW.forEach((m,r)=>{let b=7;for(let s=7;s<=30;s++)if(per[s]<per[b])b=s;/* 同一属性的新材料错开 */m.s0=b;per[b]++})}
  try{window.__S30={ms:Date.now()-t0,add:NEW.length}}catch(e){}})();
@@ -5243,7 +5265,10 @@ const FLIM={chest:1,mini:1},FLIM_N=3;
 function fLimCnt(map,t){let c=0;Object.values(map.cells||{}).forEach(i=>{const n=map.nodes[i];if(n&&n.t==t)c++});(map.hand||[]).forEach(i=>{const n=map.nodes[i];if(n&&n.t==t)c++});return c}
 function fLimP(c){return c<FLIM_N?1:Math.max(.1,Math.pow(.5,c-FLIM_N+1))}
 function fLimOK(map,i){const n=map.nodes[i];if(!n||!FLIM[n.t])return true;return Math.random()<fLimP(fLimCnt(map,n.t))}
+/* 缝衣人、无名医者：这一卷轮到他们来，木盒里就一定有他们的碎片；没拿的话下一个木盒还会出现，直到拿了为止 */
+function mustNpc(map){const inC=new Set(Object.values(map.cells||{})),R=[];map.nodes.forEach((n,i)=>{if(n&&n.t=='npc'&&(n.npc=='tailor'||n.npc=='healer')&&!n.done&&!inC.has(i)&&!(map.hand||[]).includes(i))R.push(i)});return R}
 function boxDraw(map,box){let g=0;while(map.deck.length<6&&g++<5)poolFill(map);const D=map.deck,out=[];
+ mustNpc(map).slice(0,2).forEach(i=>{const di=D.indexOf(i);if(di>=0)D.splice(di,1);map.nodes[i].ph=0;out.push(i)});
  const isB=i=>fCat(map.nodes[i])=='bat';const need=!G.boss&&!map.hand.some(i=>fIsBattle(map.nodes[i]))&&!map.nodes.some(n=>n.ph&&!n.done&&fIsBattle(n));if((box&&box.b)||need){let b=D.findIndex(isB);for(let t=0;b<0&&t<4;t++){poolFill(map);b=D.findIndex(isB)}if(b>=0)out.push(D.splice(b,1)[0])}
  let lg=0;while(out.length<3&&D.length){const c=D.splice(Math.floor(Math.random()*D.length),1)[0];if(lg++<40&&!fLimOK(map,c)){if(D.length<4)poolFill(map);continue}out.push(c)}
  /* 首领：剩余空位越少越容易开出；只剩最后一格时盒子里只有首领 */
