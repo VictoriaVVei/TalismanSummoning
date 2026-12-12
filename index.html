@@ -1855,11 +1855,20 @@ function freeSlot(L,ty){const used=new Set(L.map(u=>u.pos));const o=ty=='m'?[1,0
 function enemyCount(kind,m){if(kind=='boss')return Math.min(5,3+Math.floor((m-1)/3));if(kind=='elite')return Math.min(4,3+(m>=4?1:0));if(kind=='trial')return 3;return Math.min(4,2+Math.floor(m/3)+(m>=2&&Math.random()<.5?1:0))}
 function genEnemies(kind,sc,node){const m=G.m,es=Math.min(10,1+Math.floor((m-1)*DIF.es)),k=DIF.k0+DIF.k*(m-1);
 if(!node||!node.foes){const F=[],n=enemyCount(kind,m),st=(kind=='fight'?es:es+1);
-for(let i=0;i<n;i++){const boss=kind=='boss'&&i==0;F.push({sh:enemySheet(Math.min(10,boss?es+1:kind=='boss'?es:st)),hm:boss?DIF.bh:kind=='boss'?DIF.mh:kind=='elite'?DIF.eh:kind=='trial'?DIF.th:DIF.fh,am:boss?DIF.ba:kind=='boss'?DIF.ma:kind=='elite'?DIF.ea:kind=='trial'?DIF.ta:DIF.fa,boss})}
+for(let i=0;i<n;i++){const boss=kind=='boss'&&i==0,ws=boss?es+1:kind=='boss'?es:st;F.push({ov:ws>10?1.25:1,sh:enemySheet(Math.min(10,ws)),hm:boss?DIF.bh:kind=='boss'?DIF.mh:kind=='elite'?DIF.eh:kind=='trial'?DIF.th:DIF.fh,am:boss?DIF.ba:kind=='boss'?DIF.ma:kind=='elite'?DIF.ea:kind=='trial'?DIF.ta:DIF.fa,boss})}
 if(node)node.foes=F;else return mkFoes(F,sc,k)}
 return mkFoes(node.foes,sc,k)}
 var ELV=.55;
-function mkFoes(F,sc,k){const E=[];F.forEach(f=>{const u=mk(calc(f.sh,sc,'e'),'e'),wk=f.boss&&G.bw&&G.m==1?.8:1;u.hp=u.mh=Math.round(u.mh*k*f.hm*wk*.9);u.atk*=k*f.am*wk*.8;u.cap=LV_MAX;setLv(u,Math.min(LV_MAX,1+Math.floor((G.m-1)*ELV)+(f.boss?2:B&&B.kind=='elite'?1:0)));u.hp=u.mh;if(f.boss){u.boss=1;u.n='首领·'+u.n}u.sh=Math.round(u.mh*u.shd);u.pos=freeSlot(E,f.boss?'m':u.ty);E.push(u)});return E}
+/* 怪物强度：等级 = 卷数（精英 +1，首领 +2），不封顶。普通怪的魂重走折线：前 10 卷每卷 +30，之后每卷 +45。
+   FOE_B[星级] 是「倍率 1、1 级」时普通怪的平均魂重，FOE_R 是等级带来的额外系数（防御、速度随等级的那部分），都是用游戏自己的公式抽样量出来的。
+   材料星级 10 封顶以后（约第 28 卷起），精英和首领本该再高一星的那部分用 ov=1.25 补上，保持精英≈1.5 倍、首领≈2.7 倍 */
+const FOE_B=[0,43.7,54.9,67.8,84,97.5,116.3,136,159.8,186.7,235.6],FOE_LG=[1,5,10,20,30,60,100,200,400],
+FOE_R=[0,[1,1.013,1.027,1.056,1.084,1.169,1.282,1.562,2.117],[1,1.014,1.03,1.062,1.094,1.187,1.312,1.621,2.233],[1,1.015,1.033,1.069,1.104,1.209,1.348,1.692,2.375],[1,1.015,1.034,1.072,1.108,1.217,1.362,1.719,2.426],[1,1.017,1.038,1.079,1.12,1.24,1.399,1.791,2.565],
+ [1,1.018,1.041,1.086,1.13,1.26,1.431,1.853,2.683],[1,1.019,1.044,1.091,1.139,1.276,1.458,1.904,2.782],[1,1.021,1.049,1.102,1.154,1.307,1.507,1.996,2.957],[1,1.021,1.05,1.103,1.155,1.309,1.511,2.002,2.965],[1,1.024,1.057,1.116,1.175,1.348,1.572,2.117,3.18]];
+function foeLine(m){return m<=10?40+30*(m-1):310+45*(m-10)}
+function foeLvF(es,L){const T=FOE_R[es],X=FOE_LG,n=X.length;if(L<=1)return 1;let i=1;while(i<n-1&&L>X[i])i++;return T[i-1]+(T[i]-T[i-1])*(L-X[i-1])/(X[i]-X[i-1])}
+function foeK(m){m=Math.max(1,m||1);const es=Math.min(10,1+Math.floor((m-1)*DIF.es));return foeLine(m)/(FOE_B[es]*(1+.06*(m-1))*foeLvF(es,m))}
+function mkFoes(F,sc,k0){const E=[],k=foeK(G.m);F.forEach(f=>{const u=mk(calc(f.sh,sc,'e'),'e'),wk=f.boss&&G.bw&&G.m==1?.8:1;const ov=f.ov||1;u.hp=u.mh=Math.round(u.mh*k*f.hm*wk*.9*ov);u.atk*=k*f.am*wk*.8*ov;u.cap=30;setLv(u,Math.max(1,G.m)+(f.boss?2:B&&B.kind=='elite'?1:0));u.hp=u.mh;if(f.boss){u.boss=1;u.n='首领·'+u.n}u.sh=Math.round(u.mh*u.shd);u.pos=freeSlot(E,f.boss?'m':u.ty);E.push(u)});return E}
 /* 战斗 */
 const eAtk=u=>u.atk*Math.max(.5,Math.min(1.5,(1+(u.tA||0))*(u.ab>0?1.25:1)*(u.cs>0?.75:1)*(u.bsk&&u.hp<u.mh/2?1+u.bsk:1)));
 const eDef=u=>Math.max(0,u.def*Math.max(.5,Math.min(1.5,(1+(u.tD||0))*(u.wk>0?.7:1))));
@@ -1939,7 +1948,7 @@ if(G.core<=0&&G.items.doll>0){G.items.doll--;G.core=1;log('替身人偶碎裂，
 [...B.P,...B.E].forEach(u=>{['cs','ab','wk','mk','db','hs','sl','ci','ccd'].forEach(q=>u[q]=Math.max(0,(u[q]||0)-1));if(u.shT>0&&--u.shT==0)u.sh=0});
 if(G.core<=0)return 'lose';if(!B.E.length)return 'win';if(B.kind=='trial'&&B.t>=4)return 'timeout';return ''}
 function startBattle(ni){const n=G.map.nodes[ni],kind=n.bk||n.t;B={ni,kind,sc:n.sc,t:0,en:0,mx:0,hand:[],sheet:{},P:[],E:[],bench:[],syP:[],syE:[],core0:G.core};B.E=genEnemies(kind,n.sc,n);if(typeof hasRel=='function'&&hasRel('abyss'))B.E.forEach(u=>{u.mh=Math.max(1,Math.round(u.mh*.92));u.hp=Math.min(u.hp,u.mh)});B.syE=applySyn(B.E);
-(G.keep||[]).forEach(k=>{const u=mkUnit(k.sh,'p',{ext:k.ext,lv:k.lv,cap:k.cap});u.hp=Math.max(1,Math.min(u.mh,(k.r!=null?k.r*u.mh:k.hp)+u.mh*.15*PU('keep')));u.pos=B.P.some(x=>x.pos==k.pos)?freeSlot(B.P,u.ty):k.pos;u.kept=1;B.P.push(u)});G.keep=[];
+(G.keep||[]).forEach(k=>{const u=mkUnit(k.sh,'p',{ext:k.ext,lv:k.lv,xp:k.xp,cap:k.cap});u.hp=Math.max(1,Math.min(u.mh,(k.r!=null?k.r*u.mh:k.hp)+u.mh*.15*PU('keep')));u.pos=B.P.some(x=>x.pos==k.pos)?freeSlot(B.P,u.ty):k.pos;u.kept=1;B.P.push(u)});G.keep=[];
 log(`—— 第 ${G.m} 卷 · ${NTN[n.t][1]} · ${SC[n.sc].n} ——`)}
 function turnStart(){B.t++;const eb=G.bless&&G.bless.e.en?G.bless.e.en:0;B.mx=Math.min(20,5+2*(B.t-1)+Math.ceil(G.lv/2));const rb=typeof hasRel=='function'?hasRel:()=>0;B.en=B.t==1?B.mx+PU('fe')+(rb('glass')?3:0):Math.min(B.mx+(rb('crys')?1:0),B.en+5+Math.floor(G.lv/2)+eb+PU('er')+(rb('crys')?1:0));drawHand((B.t==1?10+PU('dr'):3)+(rb('bag')?1:0))}
 function freePos(){const used=new Set(B.hand.map(h=>h.pos));for(const k of ORD)if(!used.has(k))return k;return -1}
@@ -1990,20 +1999,26 @@ if(b.t==1&&k!='blood'&&G&&G.bodyUsed&&G.bodyUsed[k]==G.m)return 'used';if(k=='bl
 function bodyConsume(keys){const st=bodyState();keys.forEach(k=>{const b=BODYK[k];if(b.t==1){if(k=='blood'){G.coreMax=Math.max(10,G.coreMax-5);G.core=Math.min(G.core,G.coreMax);G.bloodU=(G.bloodU||0)+1}else{G.bodyUsed=G.bodyUsed||{};G.bodyUsed[k]=G.m}}
 else if(!st.lost.includes(k))st.lost.push(k)});bodySave();if(typeof PCACHE!='undefined')PCACHE.clear()}
 const etList=()=>getMeta().et||[];
-function etAdd(u){const md=getMeta();md.et=md.et||[];u.eid=Date.now().toString(36)+R(1e6).toString(36);md.et.push({eid:u.eid,sh:u.sheet,hp:u.hp,r:u.hp/u.mh,n:u.n,bsp:u.bsp,lv:u.lv,cap:u.cap,ext:u.ext,abs:u.abs,fz:u.fz});setMeta(md)}
-function etSync(units){const md=getMeta();if(!md.et)return;units.forEach(u=>{if(!u.eid||u.hp<=0)return;const e=md.et.find(x=>x.eid==u.eid);if(e){e.hp=Math.round(u.hp);e.r=u.hp/u.mh;e.lv=u.lv;e.cap=u.cap;e.ext=u.ext;e.abs=u.abs;e.fz=u.fz;e.n=u.n}});setMeta(md)}
+function etAdd(u){const md=getMeta();md.et=md.et||[];u.eid=Date.now().toString(36)+R(1e6).toString(36);md.et.push({eid:u.eid,sh:u.sheet,hp:u.hp,r:u.hp/u.mh,n:u.n,bsp:u.bsp,lv:u.lv,xp:u.xp||0,cap:u.cap,ext:u.ext,abs:u.abs,fz:u.fz});setMeta(md)}
+function etSync(units){const md=getMeta();if(!md.et)return;units.forEach(u=>{if(!u.eid||u.hp<=0)return;const e=md.et.find(x=>x.eid==u.eid);if(e){e.hp=Math.round(u.hp);e.r=u.hp/u.mh;e.lv=u.lv;e.xp=u.xp||0;e.cap=u.cap;e.ext=u.ext;e.abs=u.abs;e.fz=u.fz;e.n=u.n}});setMeta(md)}
 function etDie(u){const md=getMeta();md.et=(md.et||[]).filter(x=>x.eid!=u.eid);md.mad=(md.mad||0)+1;setMeta(md);if(typeof tip=='function')setTimeout(()=>tip(`${u.n} 消散了……「${pick(MADL)}」`),600)}
-function etSummon(eid){const e=etList().find(x=>x.eid==eid);if(!e)return null;const u=mkUnit(e.sh,'p',{ext:e.ext,lv:e.lv,cap:e.cap,abs:e.abs,et:1,eid:e.eid,fz:e.fz});u.hp=Math.max(1,Math.min(u.mh,e.r!=null?Math.round(e.r*u.mh):e.hp));u.pos=freeSlot(B.P,u.ty);return u}
+function etSummon(eid){const e=etList().find(x=>x.eid==eid);if(!e)return null;const u=mkUnit(e.sh,'p',{ext:e.ext,lv:e.lv,xp:e.xp,cap:e.cap,abs:e.abs,et:1,eid:e.eid,fz:e.fz});u.hp=Math.max(1,Math.min(u.mh,e.r!=null?Math.round(e.r*u.mh):e.hp));u.pos=freeSlot(B.P,u.ty);return u}
 function finalDeath(){const md=getMeta();md.ec=0;md.up={};md.nx=[];md.et=[];md.mad=0;md.tier=0;md.lost=[];md.deaths=(md.deaths||0)+1;setMeta(md);BST=null;clearRun()}
 /* ================= 第二批：等级 · 多技能 · 职业技能 · 本源术 ================= */
 const LV_MAX=20;
 const sheetMats=(sh,ext)=>[...Object.values(sh||{}).filter(x=>x&&x.mi!=null),...((ext&&ext.xsk)||[]),...((ext&&ext.xsub)||[])];
 const avgSt=(sh,ext)=>{const L=sheetMats(sh,ext);return L.length?L.reduce((a,x)=>a+(x.star||1),0)/L.length:1};
 const lvCap=(sh,ext)=>Math.min(LV_MAX,10+Math.round(avgSt(sh,ext)));
-const lvInit=(sh,ext)=>Math.min(lvCap(sh,ext),1+Math.floor(((G&&G.lv)||1)/2)+Math.floor(avgSt(sh,ext)/2));
-function setLv(u,lv){if(!u.b0)u.b0={mh:u.mh,atk:u.atk,def:u.def,spd:u.spd};const r=u.mh?u.hp/u.mh:1;u.lv=Math.max(1,Math.min(u.cap||LV_MAX,lv));const g=u.lv-1;
- u.mh=Math.round(u.b0.mh*(1+.06*g));u.atk=u.b0.atk*(1+.06*g);u.def=u.b0.def*(1+.04*g);u.spd=Math.min(160,u.b0.spd+g);u.hp=Math.max(1,Math.round(u.mh*r));
- if(u.lv>=u.cap&&u.ro&&!u.csk)u.csk=classSk(u.ro.n)}
+/* 等级不封顶，升级靠经验：喂一份材料得到的经验 = 它的星级；每级所需 = 等级²÷13（向上取整），50 级以后固定 193 */
+const XPN=L=>Math.min(193,Math.max(1,Math.ceil(L*L/13))),LV_MILE=15;
+function xpTotal(u){let x=(u&&u.xp)||0;const L=(u&&u.lv)||1;for(let i=1;i<L;i++)x+=XPN(i);return x}
+function xpToLv(x){let L=1;x=Math.max(0,Math.round(x));while(x>=XPN(L)){x-=XPN(L);L++}return [L,x]}
+function addXp(u,x){u.xp=(u.xp||0)+Math.max(0,x||0);let L=u.lv||1,up=0;while(u.xp>=XPN(L)){u.xp-=XPN(L);L++;up++}if(up)setLv(u,L);return up}
+/* 新召唤物的初始等级：抽取等级、材料星级，再加上卷数（每卷 +0.6） */
+const lvInit=(sh,ext)=>1+Math.floor(((G&&G.lv)||1)/2)+Math.floor(avgSt(sh,ext)/2)+Math.floor(Math.max(0,((G&&G.m)||1)-1)*.6);
+function setLv(u,lv){if(!u.b0)u.b0={mh:u.mh,atk:u.atk,def:u.def,spd:u.spd};const r=u.mh?u.hp/u.mh:1;u.lv=Math.max(1,Math.round(lv)||1);const g=u.lv-1;
+ u.mh=Math.round(u.b0.mh*(1+.06*g));u.atk=u.b0.atk*(1+.06*g);u.def=u.b0.def*(1+.04*g);u.spd=Math.round(u.b0.spd+.3*g);u.hp=Math.max(1,Math.round(u.mh*r));
+ if(u.cap&&u.lv>=u.cap&&u.ro&&!u.csk)u.csk=classSk(u.ro.n)}
 /* 职业技能：形决定动作，质决定风味 */
 const CSKF={杖:['法潮','all',{d:1}],刃:['绝斩','one',{d:2.1,ex:1.5}],盾:['不动','allies',{s:1.2,db:1}],弦:['贯星','back',{d:2,pen:.4}],典:['圣典','allies',{h:.8,cl:1}],拳:['百裂','r3',{d:.9}],无:['本心','self',{ab:1,h:.6}],枪:['穿阵','one',{d:1.8,pen:.5}],
  锤:['崩山','one',{d:1.8,sn:.6}],镜:['回光','allies',{s:.8,cl:1}],铃:['清音','allies',{h:1}],鞭:['缠绞','r2',{d:1.1,wk:2}],扇:['风暴','all',{d:.9,bl:.3}],珠:['星坠','all',{d:1.2}],笛:['安魂','allies',{h:.7,ab:1}],甲:['铁卫','self',{tc:1,s:2}],镰:['收割','all',{d:1.05,ex:1.5}],爪:['裂爪','r3',{d:.9,po:2}],弩:['穿云','back',{d:1.9,pen:.4}],斧:['开山','one',{d:2,wk:2}],轮:['飞轮','all',{d:.95}],链:['锁魂','r2',{d:1.1,sl:2}],伞:['雨幕','allies',{s:1,db:1}],笔:['敕令','one',{d:1.6,cs:2}],琴:['流水','allies',{h:.9,hs:1}],鼓:['擂鼓','allies',{ab:1,hs:1}],钟:['丧钟','all',{d:.7,sn:.3}],剑:['剑气','one',{d:2.1,pen:.3}],棍:['横扫千军','all',{d:.9,sn:.25}],匕:['背刺','back',{d:2.2}],矛:['贯阵','r2',{d:1.3,pen:.3}],灯:['引魂','allies',{h:.8,cl:1}],印:['镇压','one',{d:1.4,sn:.5}],符:['禁咒','all',{d:1.1}],骨:['骨牢','one',{d:1.2,sl:2,wk:2}],丝:['牵丝','r3',{d:.8,sl:1}],杯:['回春','allies',{h:1}],冠:['王权','allies',{ab:1,db:1}],翼:['羽刃风暴','all',{d:.9,bl:.25}],角:['冲撞','one',{d:1.8,sn:.4}]};
@@ -2022,11 +2037,16 @@ function chooseSk(u,al,tg){const L=(u.sks||[]).filter(Boolean),ready=u.csk&&!(u.
  const O=L.filter(k=>k.cat=='off');if(O.length){u.rot=((u.rot||0)+1)%O.length;return {k:O[u.rot]}}
  return {k:origin(u,al)}}
 /* 喂材料升级 */
-function feedOK(u,mi,body){if(!u||u.hp<=0||u.side!='p')return '不是我方单位';if(u.lv>=u.cap&&!(typeof EVO!='undefined'&&EVO[u.race]&&!(u.ext&&u.ext.evo)&&!body))return '已满级';
+function feedOK(u,mi,body){if(!u||u.hp<=0||u.side!='p')return '不是我方单位';
  if(body){if(!u.et)return '身体部位只能喂给永恒合成物';const t=BODYK[body].t,mt=Math.max(...(u.bodyT||[1]));if(t>mt)return '这个部位太珍贵了，它承受不住';return ''}
  if(!(u.mats||[]).includes(mi)&&!feedEl(u,mi))return u.el||u.se?'只能用同属性的材料升级':'只能用无属性的材料升级';return ''}
 function feedEl(u,mi){const m=MAT[mi];if(!m)return false;const e=m.e==null?-1:m.e,g=[u.el&&u.el.g,u.se&&u.se.g].filter(x=>x!=null&&x>=0);return g.length?g.includes(e):e<0}
-function feedUnit(u){setLv(u,u.lv+1);heal(u,u.mh*.1);if(!(typeof hasRel=='function'&&hasRel('pot')))B.en-=1}
+/* star：喂进去的材料星级（= 经验）；lvUp：直接升几级（身体部位用） */
+function feedUnit(u,star,lvUp){let up=0;if(lvUp){setLv(u,u.lv+lvUp);up=lvUp}else up=addXp(u,Math.max(1,star||1));heal(u,u.mh*.1);if(!(typeof hasRel=='function'&&hasRel('pot')))B.en-=1;return up}
+/* 到了「召唤等级 + 15」：领悟职业技能（setLv 里做），能进化的自动进化并 +2 级 */
+function evoReady(u){return !!(u&&u.side=='p'&&u.cap&&u.lv>=u.cap&&typeof EVO!='undefined'&&EVO[u.race]&&!(u.ext&&u.ext.evo))}
+function evoCheck(u){if(!B||!evoReady(u))return u;const i=B.P.indexOf(u);if(i<0)return u;const r0=u.hp/u.mh,nu=mkUnit(u.sheet,'p',{ext:Object.assign({},u.ext,{evo:EVO[u.race]}),lv:u.lv+2,xp:u.xp,cap:u.cap,abs:u.abs,et:u.et,eid:u.eid,fz:u.fz,br:u.br,bid:u.bid});
+ nu.hp=Math.max(1,Math.round(nu.mh*r0));nu.pos=u.pos;nu.kept=u.kept;B.P[i]=nu;try{if(UI.ui==u.id)uiHide();fxP(nu,'进化','#ffd54a');log(`${u.race} 进化为 ${nu.race}！`);if(nu.et)etSync([nu])}catch(e){}return nu}
 /* 场上合成：拖动者为副，被放上去的为主 */
 function fuseOK(a,b){if(!a||!b||a===b)return '';if(a.et||b.et){if(!(a.et&&b.et))return '永恒合成物只能和永恒合成物合成';if(a.fz||b.fz)return '永恒合成物最多合成一次';return 'ok'}
  if(a.race!=b.race)return '种族不同';if((a.el&&a.el.g)!=(b.el&&b.el.g))return '主属性不同';return 'ok'}
@@ -2034,15 +2054,17 @@ function fieldFuse(main,sub){const ex=main.ext||{xsk:[],xsub:[]},sx=sub.ext||{xs
  const have=new Set([sk(main.sheet.skill),...ex.xsk.map(sk)].filter(x=>x!=null));const xsk=ex.xsk.slice();[sub.sheet.skill,...sx.xsk].forEach(e=>{if(e&&sk(e)!=null&&!have.has(sk(e))&&xsk.length<2){xsk.push(e);have.add(sk(e))}});
  const hs=new Set([main.sheet.sub&&MAT[main.sheet.sub.mi].e,...ex.xsub.map(e=>MAT[e.mi].e)].filter(x=>x!=null&&x>=0));const xsub=ex.xsub.slice();[sub.sheet.sub,...sx.xsub].forEach(e=>{if(e&&MAT[e.mi].e>=0&&!hs.has(MAT[e.mi].e)&&(main.el?MAT[e.mi].e!=main.el.g:1)&&xsub.length<2){xsub.push(e);hs.add(MAT[e.mi].e)}});
  const mats=[...new Set([...(main.mats||[]),...(sub.mats||[])])],ext={xsk,xsub,mats,evo:ex.evo,rec:ex.rec,mut:ex.mut};
- const r=Math.max(main.hp/main.mh,sub.hp/sub.mh),lv=Math.max(main.lv,sub.lv)+1,abs=main.et?{mh:Math.round((sub.b0?sub.b0.mh:sub.mh)*.25),atk:(sub.b0?sub.b0.atk:sub.atk)*.25,def:(sub.b0?sub.b0.def:sub.def)*.25}:main.abs;
- const u=mkUnit(main.sheet,'p',{ext,lv,abs,et:main.et,eid:main.eid,fz:main.et?1:0,cap:Math.max(main.cap,sub.cap)});u.hp=Math.max(1,Math.round(u.mh*r));u.pos=main.pos;u.kept=main.kept;
+ const r=Math.max(main.hp/main.mh,sub.hp/sub.mh),[lv,xp]=xpToLv(xpTotal(main)+xpTotal(sub)),abs=main.et?{mh:Math.round((sub.b0?sub.b0.mh:sub.mh)*.25),atk:(sub.b0?sub.b0.atk:sub.atk)*.25,def:(sub.b0?sub.b0.def:sub.def)*.25}:main.abs;
+ const u=mkUnit(main.sheet,'p',{ext,lv,xp,abs,et:main.et,eid:main.eid,fz:main.et?1:0,cap:main.cap||sub.cap});u.hp=Math.max(1,Math.round(u.mh*r));u.pos=main.pos;u.kept=main.kept;
  if(sub.et&&sub.eid){const md=getMeta();md.et=(md.et||[]).filter(x=>x.eid!=sub.eid);setMeta(md)}
  return u}
 /* 统一造单位：带等级、扩展、吸收 */
 function mkUnit(sheet,side,o){o=o||{};const ext=Object.assign({xsk:[],xsub:[]},o.ext||{});const c=calc(sheet,B?B.sc:null,side,ext);const u=mk(c,side);u.sheet=sheet;u.ext=ext;u.role=c.role;u.sks=c.ks;
  u.mats=[...new Set([...sheetMats(sheet).map(x=>x.mi),...(ext.mats||[])])];u.bodyT=c.bodyK.map(k=>BODYK[k].t);
  if(o.abs){u.abs=o.abs;u.mh+=o.abs.mh;u.hp=u.mh;u.atk+=o.abs.atk;u.def+=o.abs.def}
- u.cap=o.cap||lvCap(sheet,ext)+(ext.evo?2:0);if(o.et)u.et=1;if(o.eid)u.eid=o.eid;if(o.fz)u.fz=1;setLv(u,o.lv||Math.min(u.cap,lvInit(sheet,ext)+(side=='p'&&typeof hasRel=='function'&&hasRel('pact')?2:0)+(ext.pure||0)));u.hp=u.mh;return u}
+ /* cap 不再是上限，而是「领悟等级」= 召唤时的等级 + 15；旧存档里的单位沿用存下来的数 */
+ const l0=o.lv||(lvInit(sheet,ext)+(side=='p'&&typeof hasRel=='function'&&hasRel('pact')?2:0)+(ext.pure||0)+(ext.evo?2:0));
+ u.cap=o.cap||(l0+LV_MILE);if(o.et)u.et=1;if(o.eid)u.eid=o.eid;if(o.fz)u.fz=1;setLv(u,l0);u.xp=Math.max(0,Math.min(XPN(u.lv)-1,o.xp||0));u.hp=u.mh;return u}
 /* ================= 第三批：被动 · 共鸣 · 元素反应 ================= */
 /* 被动格式：名|标签|触发|效果|描述 ；触发：stat 常驻 / start 开场 / turn 回合开始 / hit 命中 / hurt 受击 / kill 击杀 / low 首次濒危 / ally 队友阵亡 / cast 放技能后 / die 阵亡时 */
 const PSV_RACE=`烈血|热|kill|ab 2|击杀后攻击提升 2 回合
@@ -2554,11 +2576,11 @@ function uiHTML(u){const p=u.side=='p',r=RA[u.race],S=u.sk&&SKL[u.sk.i],pos=u.po
 const st=[u.tc&&'嘲讽',u.sh>0&&`护盾 ${Math.round(u.sh)}`,u.bl>0&&`致盲 ${u.bl}`,u.cs>0&&`诅咒 ${u.cs}`,u.po>0&&`中毒 ${u.po}`,u.sn>0&&`眩晕 ${u.sn}`,u.ab>0&&`振奋 ${u.ab}`].filter(Boolean);
 const bon=[u.rxn&&'融合·'+u.rxn,...(u.res||[]).map(r=>'共鸣·'+RESN[r.t][0]+ROMAN[r.tier]),...(u.psv||[]).map(id=>'被动·'+PSVD[id].n),u.emk&&u.emkT>0&&'印记·'+u.emk,u.scn&&'场景·「'+u.scn+'」',...(u.bnd||[]).map(b=>'羁绊·'+b),...(u.sps||[]).map(s=>'特技·'+s)].filter(Boolean);
 return `<div class="uh"><b>${u.n}</b><span>${p?'我方':'敌方'}${pos?' · '+pos:''} · ${TY[u.ty]}${u.et?' · 永恒':''}</span><a class="ux" data-a="uiX">×</a></div>
-<p>${u.lv?`<b style="color:#ffd54a">Lv${u.lv}</b>/${u.cap}　`:''}♥ ${Math.max(0,Math.round(u.hp))}/${u.mh}　⚔ ${eAtk(u).toFixed(0)}　⛨ ${eDef(u).toFixed(0)}　<i>速</i> ${eSpd(u)}${u.role&&u.role!='bal'?`　<span class="${u.role=='atk'?'bd':'g'}">${u.role=='atk'?'偏攻':'偏辅'}</span>`:''}</p><div class="hpb"><b style="width:${Math.max(0,Math.min(1,u.hp/u.mh))*100}%"></b></div>
+<p>${u.lv?`<b style="color:#ffd54a">Lv${u.lv}</b>${u.side=='p'?` <small>${u.xp||0}/${XPN(u.lv)}</small>`:''}　`:''}♥ ${Math.max(0,Math.round(u.hp))}/${u.mh}　⚔ ${eAtk(u).toFixed(0)}　⛨ ${eDef(u).toFixed(0)}　<i>速</i> ${eSpd(u)}${u.role&&u.role!='bal'?`　<span class="${u.role=='atk'?'bd':'g'}">${u.role=='atk'?'偏攻':'偏辅'}</span>`:''}</p><div class="hpb"><b style="width:${Math.max(0,Math.min(1,u.hp/u.mh))*100}%"></b></div>
 <p><i>种族</i> ${u.race}${r?' '+tgs(r.t)+' · '+TRD[r.p]:''}</p>
 <p><i>职业</i> ${u.ro?u.ro.n:'无职业'}　<i>属性</i> ${u.el?u.el.n+[u.se&&u.se.g,...((u.ext&&u.ext.xsub)||[]).map(e=>MAT[e.mi].e)].filter(x=>x!=null&&x>=0).map(g=>'+'+GB[g]).join(''):'无'}</p>
 ${(u.sks&&u.sks.length?u.sks:[]).map((k,i)=>{const T=SKL[k.i];return `<p><i>${i?'技能'+(i+1):'技能'}</i> <span class="k">${T?T.n:k.n}</span> 威力×${k.pw.toFixed(2)}：${T?skDesc(T):''}</p>`}).join('')||`<p><i>技能</i> 本源术「${u.el?u.el.n+(u.role=='sup'?'愈':'弹'):'普攻'}」</p>`}
-${u.ro?`<p><i>职业技能</i> ${u.csk?`<span class="k">${u.csk.n}</span>：${skDesc(u.csk)}`:`<span class="dim">${(classSk(u.ro.n)||{n:''}).n}（满级 Lv${u.cap} 解锁）</span>`}</p>`:''}
+${u.ro?`<p><i>职业技能</i> ${u.csk?`<span class="k">${u.csk.n}</span>：${skDesc(u.csk)}`:`<span class="dim">${(classSk(u.ro.n)||{n:''}).n}（Lv${u.cap} 领悟）</span>`}</p>`:''}
 ${u.bsp?`<p><i>特技</i> <span class="k">${BSK[u.bsp].n}</span> 充能 ${Math.min(100,Math.round(u.chg||0))}%：${skDesc(BSK[u.bsp])}</p>`:''}
 ${u.afx?`<p><i>词缀</i> ${u.afx.map(a=>`<span class="bd">${a}</span>（${AFXD[a]}）`).join('　')}</p>`:''}${u.ph2?'<p><i>阶段</i> <span class="bd">第二阶段：狂化</span></p>':''}${st.length?`<p><i>状态</i> ${st.join('　')}</p>`:''}${bon.length?`<p><i>加成</i> ${bon.join('　')}</p>`:''}${p?'<p class="dim" style="font-size:.85em;margin-top:.3em">双击下场（1 能量）· 长按拖动换位 · 拖到同类身上合成 · 把同属性的材料拖到它身上升级</p>':''}`}
 function uiRender(){const d=$('uinfo');if(!d)return;if(!UI.ui)return;const u=UI.mode=='battle'&&uFind(UI.ui);if(!u||u.hp<=0&&!B.P.concat(B.E).includes(u)){uiHide();return}
@@ -2576,12 +2598,12 @@ function unplace(k){const it=B.sheet[k];if(!it)return;if(it.body){delete B.sheet
 function slotTap(k){if(UI.sel)place(UI.sel,k);else unplace(k)}
 function tapBubble(id){UI.sel=UI.sel==id?0:id;if(UI.sel&&!UI.open)setPaper(true);render()}
 function tryFeed(uid,hid){const u=B.P.find(x=>x.id==uid),h=B.hand.find(x=>x.id==hid);if(!u||!h)return render();const r=feedOK(u,h.mi);if(r){tip(`${u.n}：${r}`);return render()}if(B.en<1&&!hasRel('pot')){tip('升级需要 1 点能量');return render()}
- B.hand=B.hand.filter(x=>x.id!=hid);if(u.lv>=u.cap&&EVO[u.race]&&!(u.ext&&u.ext.evo)){if(!hasRel('pot'))B.en-=1;const r0=u.hp/u.mh,i=B.P.indexOf(u),nu=mkUnit(u.sheet,'p',{ext:Object.assign({},u.ext,{evo:EVO[u.race]}),lv:u.lv,cap:u.cap+2,abs:u.abs,et:u.et,eid:u.eid,fz:u.fz,br:u.br,bid:u.bid});nu.hp=Math.max(1,Math.round(nu.mh*r0));nu.pos=u.pos;nu.kept=u.kept;B.P[i]=nu;if(UI.ui==u.id)uiHide();fxP(nu,'进化','#ffd54a');log(`${u.race} 进化为 ${nu.race}！`);tip(`进化！${u.n} → ${nu.n}`);if(nu.et)etSync([nu]);B.syP=applySyn(B.P);save();render();V.relab&&V.relab();return}
- const had=!!u.csk;feedUnit(u);fxP(u,'Lv'+u.lv,'#ffd54a');fxT=0;log(`${u.n} 吸收「${MAT[h.mi].n}」升至 Lv${u.lv}`);
- tip(u.csk&&!had?`${u.n} 满级！领悟职业技能「${u.csk.n}」`:`${u.n} 升至 Lv${u.lv}${u.lv>=u.cap?'（满级）':''}`);if(u.et)etSync([u]);B.syP=applySyn(B.P);save();render();V.relab&&V.relab()}
-function tryFieldFuse(sub,main){const fr=hasRel('ring');if(B.en<1&&!fr)return tip('场上合成需要 1 点能量');const nl=Math.min(Math.max(main.cap,sub.cap),Math.max(main.lv,sub.lv)+1);
+ B.hand=B.hand.filter(x=>x.id!=hid);const had=!!u.csk,xg=Math.max(1,h.star||1),up=feedUnit(u,xg),cur=evoCheck(u),ev=cur!==u;
+ fxP(cur,ev?'进化':up?'Lv'+cur.lv:'经验 +'+xg,'#ffd54a');fxT=0;log(`${u.n} 吸收「${MAT[h.mi].n}」，经验 +${xg}${up?`，升至 Lv${cur.lv}`:''}`);
+ tip(ev?`进化！${u.n} → ${cur.n}（Lv${cur.lv}）`:cur.csk&&!had?`${cur.n} 升至 Lv${cur.lv}，领悟职业技能「${cur.csk.n}」`:up?`${cur.n} 升至 Lv${cur.lv}`:`${cur.n} 经验 ${cur.xp||0}/${XPN(cur.lv)}`);if(cur.et)etSync([cur]);B.syP=applySyn(B.P);save();render();V.relab&&V.relab()}
+function tryFieldFuse(sub,main){const fr=hasRel('ring');if(B.en<1&&!fr)return tip('场上合成需要 1 点能量');const nl=xpToLv(xpTotal(main)+xpTotal(sub))[0];
  UI.lock=1;ask([L_(null,'n',`把 ${sub.n}（Lv${sub.lv}）合成进 ${main.n}（Lv${main.lv}）？合成后 Lv${nl}，技能与副属性合并${main.et?'，并吸收它 25% 的三围':''}。`)],['合成（1 能量）','取消']).then(c=>{UI.lock=0;if(c!=0||!B)return render();
-  const i=B.P.indexOf(main);if(i<0||!B.P.includes(sub))return render();if(!fr)B.en--;const u=fieldFuse(main,sub);B.P[i]=u;B.P=B.P.filter(x=>x!==sub);if(UI.ui==sub.id||UI.ui==main.id)uiHide();
+  const i=B.P.indexOf(main);if(i<0||!B.P.includes(sub))return render();if(!fr)B.en--;let u=fieldFuse(main,sub);B.P[i]=u;B.P=B.P.filter(x=>x!==sub);u=evoCheck(u);if(UI.ui==sub.id||UI.ui==main.id)uiHide();
   const ns=u.sks.slice(1).map(k=>k.n.split('·').pop());fxP(u,'合成！','#ff80ff');fxT=0;log(`✦ 场上合成：${sub.n} → ${u.n}，Lv${u.lv}`);tip(`合成完成：${u.n} Lv${u.lv}${ns.length?' · 额外技能 '+ns.join('、'):''}`);if(u.et)etSync([u]);B.syP=applySyn(B.P);save();render()})}
 function recall(id){if(UI.lock||!B)return;const i=B.P.findIndex(u=>u.id==id);if(i<0)return;if(B.en<1)return tip('撤回需要 1 点能量');B.en--;const u=B.P.splice(i,1)[0];u.dieAt=null;u.rec=1;B.bench.push(u);B.syP=applySyn(B.P);tip(`撤回 ${u.n}（-1 能量）`);render()}
 function deploy(id){const i=B.bench.findIndex(u=>u.id==id);if(i<0)return;if(B.P.length>=MAXU)return tip('场上已满 5 个单位');if(B.en<1)return tip('重新上阵需要 1 点能量');B.en--;const u=B.bench.splice(i,1)[0];u.rec=0;u.pos=freeSlot(B.P,u.ty);B.P.push(u);B.syP=applySyn(B.P);render()}
@@ -2604,7 +2626,7 @@ function endTurn(){if(UI.lock||!B)return;UI.lock=1;UI.sel=0;setPaper(false);rend
 setTimeout(()=>{fxT=0;const Q0=$('spd').innerHTML;const r=battleRound();const ord=(B&&B.ord)||[];render();if(Q0)$('spd').innerHTML=Q0;ord.forEach(o=>setTimeout(()=>spdHi(o.id),o.t));const T=fxT+600;fxT=0;
 setTimeout(()=>{if(r=='lose')return defeat();if(r=='win')return victory();if(r=='timeout')return trialFail();turnStart();save();UI.lock=0;render();banner(`第 ${B.t} 回合`,'');
 setTimeout(()=>{if(!UI.lock&&UI.mode=='battle')setPaper(true)},420)},T)},480)}
-function victory(){etSync([...B.P,...B.bench]);const boss=B.kind=='boss',rival=B.rival,S=[...B.P,...B.bench].filter(u=>u.hp>0&&u.sheet&&!u.et&&!u.br).map(u=>({n:u.n,hp:Math.round(u.hp),mh:u.mh,r:u.hp/u.mh,lv:u.lv,cap:u.cap,ext:u.ext,sh:u.sheet,pos:u.pos,c:u.el?ECS[u.el.g]:'#c8b890'}));
+function victory(){etSync([...B.P,...B.bench]);const boss=B.kind=='boss',rival=B.rival,S=[...B.P,...B.bench].filter(u=>u.hp>0&&u.sheet&&!u.et&&!u.br).map(u=>({n:u.n,hp:Math.round(u.hp),mh:u.mh,r:u.hp/u.mh,lv:u.lv,xp:u.xp||0,cap:u.cap,ext:u.ext,sh:u.sheet,pos:u.pos,c:u.el?ECS[u.el.g]:'#c8b890'}));
 const r=victoryRewards();if(rival){r.gold+=30;G.gold+=30}let bt=0;const drops=[];
 if(hasRel('cat')){const x=Math.round(r.gold*.25);r.gold+=x;G.gold+=x}if(hasRel('med'))G.core=Math.min(G.coreMax,G.core+8);if(B.kind=='elite'&&hasRel('altar')){G.coreMax+=3;G.core+=3}
 if(B.kind=='elite'&&Math.random()<.35){const k=randItem(3);gainItem(k);drops.push(`道具「${ITM[k].n}」`)}if(B.kind=='elite'&&Math.random()<.25){const L=relPool(2);if(L.length){const k=pick(L);addRel(k);drops.push(`遗物「${RELS[k].n}」`)}}
@@ -2683,8 +2705,8 @@ if(t=='rule')return `<h3>符纸五位</h3><p>任何素材都能放进任何孔�
 <li><b>加成上限</b>：亲和、羁绊、元素融合、场景、天赋等构筑加成相加计算，最多 +80%、最少 −40%；战斗中的增益减益合计最多 ±50%。</li>
 <li><b>防秒杀</b>：首领每次最多掉 25% 生命，精英 50%，我方召唤物 60%。被眩晕后获得 1 回合控制免疫；首领受控概率减半。</li>
 <li><b>增益</b>：全体增益持续 2 回合，单体与自身增益 3 回合，重复施放只刷新时间不叠加。护盾吸收一定伤害、最多持续 3 回合，最多为生命上限的 40%。「减伤」：所受伤害 −20%。</li>
-<li><b>等级</b>：召唤物有等级，上限 = 10 + 所用材料的平均星级（最高 20）。初始等级 = 1 + 抽取等级/2 + 平均星级/2。每升一级生命、攻击 +6%，防御 +4%，速度 +1。把<b>与它同属性的材料</b>（主属性或副属性相同；无属性召唤物用无属性材料，合成它用过的材料也行）拖到它身上即可升 1 级（1 能量，回复 10% 生命）；永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」）。满级时领悟该职业的<b>职业技能</b>（每 3 回合可用一次）。</li>
-<li><b>场上合成</b>：长按拖动一个召唤物（副）到另一个召唤物（主）身上，种族、职业、主属性都相同即可合成（1 能量）：等级取较高者 +1，技能与副属性并入主体（最多额外 2 个技能、2 个副属性）。永恒合成物只能和永恒合成物合成，不限种族与属性，每个最多合成一次，并吸收对方 25% 的三围。</li>
+<li><b>等级</b>：等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。升到「召唤时的等级 + 15」：领悟该职业的<b>职业技能</b>（每 3 回合可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 15 级也越难升。</li>
+<li><b>场上合成</b>：长按拖动一个召唤物（副）到另一个召唤物（主）身上，种族、职业、主属性都相同即可合成（1 能量）：两边的经验加在一起重新算等级，技能与副属性并入主体（最多额外 2 个技能、2 个副属性）。永恒合成物只能和永恒合成物合成，不限种族与属性，每个最多合成一次，并吸收对方 25% 的三围。</li>
 <li><b>定位与本源术</b>：职业和副属性决定召唤物偏攻还是偏辅。偏攻：攻击 +15%、生命 −10%、攻击技能 +15%；偏辅：生命 +15%、攻击 −10%、治疗与增益 +25%。没有技能可放时使用主属性的本源术：偏辅的「X愈」在有队友受伤时治疗，其余为「X弹」单体攻击。</li>
 <li><b>辅助技能会看情况</b>：全体增益——只要有队友缺这个增益就放；单体增益——轮流给缺的队友放，都有了才普攻；自身增益——自己没有才放；治疗——有队友生命低于 70% 才放；减益——敌人身上没有才放。</li></ul>`;
 if(t=='rec')return recBook();
@@ -2716,7 +2738,7 @@ if(t=='team')return `<h3>同族</h3><p>场上 2 名同族：攻防 +10%；3 名�
 <h3>种族关系</h3><table><tr><th>种族</th><th>名称</th><th>效果（全队）</th></tr>${RPAIR.map(p=>`<tr><td>${p.a}+${p.b}</td><td>${p.n}</td><td class="l">${effTxt(p.e)}</td></tr>`).join('')}</table>
 <h3>阵型</h3><table><tr><th>阵型</th><th>条件</th><th>效果</th></tr>${FMN.map(f=>`<tr><td>${f.n}</td><td class="l">${f.d}</td><td class="l">${effTxt(f.e)}</td></tr>`).join('')}</table>`;
 if(t=='scene')return `<h3>场景</h3><p>战斗点位在地图上就能看到场景。场景对敌我双方同样生效。</p>${SC.map((s,i)=>`<div class="fi"><h5>${s.n} <small>${s.d}</small></h5><ul>${scDesc(i).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`;
-if(t=='body')return `<h3>身体</h3><p>第 5 卷之后，一个自称「缝衣人」的人会来找你：第一次相遇之后，每 5 卷必定再来一次（第 5 卷后每卷有 30% 概率首次遇见）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当回合行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局；战斗外在背包「合成物」页标「出战」，下一场开局就在场上（不耗能量）；战斗中从背包补上场花 4 能量，数量只受场上 5 个的限制，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>${b.t==5?'10★':'+'+BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
+if(t=='body')return `<h3>身体</h3><p>第 5 卷之后，一个自称「缝衣人」的人会来找你：第一次相遇之后，每 5 卷必定再来一次（第 5 卷后每卷有 30% 概率首次遇见）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当回合行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 12；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>${b.t==5?'10★':'+'+BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
 if(t=='sp')return `<h3>特技</h3><p>材料升到 9★ 解锁第一个特技，10★ 解锁第二个。主题取材料属性的两个标签（无元素则取「质」与化生种族的标签）。</p><table><tr><th>主题</th><th>特技</th></tr>${Object.entries(SPT).map(([k,v])=>`<tr><td>${k}</td><td class="l">${v.map(spTxt).join('；')}</td></tr>`).join('')}</table>`;
 if(t=='node')return `<h3>点位（${Object.keys(NTN).length} 种）</h3><table><tr><th>点位</th><th>说明</th></tr>${Object.entries(NTN).map(([k,v])=>`<tr><td>${v[1]}</td><td class="l">${NTD[k]}</td></tr>`).join('')}</table><h3>神龛祝福</h3><table>${BLESS.map(b=>`<tr><td>${b[0]}</td><td class="l">${b[1]}</td></tr>`).join('')}</table>`;
 if(t=='mat'){const L=MAT.filter(x=>md.dex.includes(x.i));return `<h3>素材图鉴 · 已发现 ${L.length}/${MAT.length}</h3><table><tr><th>素材</th><th>初始</th><th>当前</th><th>形</th><th>质</th><th>属性</th><th>化生</th><th>行动</th></tr>${L.map(x=>`<tr><td>${x.n}</td><td>${x.s0}★</td><td>${G&&G.coll[x.i]?G.coll[x.i]+'★':'—'}</td><td>${x.o}</td><td>${x.f}</td><td>${x.e>=0?ce(x.e):'—'}</td><td>${x.r}</td><td>${SKL[x.k].n}</td></tr>`).join('')}</table>`}
@@ -3094,7 +3116,7 @@ return keepCard(u,i,on)}).join('')}</div></div>
 <div class="pf"><span></span><button class="btn g" data-a="keepGo" data-i="0">都不带</button><button class="btn" data-a="keepGo" data-i="1">带上</button></div>`);
 UI.keepDraw=draw;UI.keepK=K;UI.keepS=S;UI.keepThen=then;draw()}
 Object.assign(ACT,{keepT(i){i=+i;const s=UI.keepSel;if(s.includes(i))s.splice(s.indexOf(i),1);else{if(s.length>=UI.keepK)s.shift();s.push(i)}reOvl(UI.keepDraw)},
-keepGo(v){G.keep=+v?UI.keepSel.map(i=>{const u=UI.keepS[i];return{sh:u.sh,hp:u.hp,r:u.r,lv:u.lv,cap:u.cap,ext:u.ext,pos:u.pos,n:u.n}}):[];G.pendKeep=null;save();const t=UI.keepThen;UI.keepThen=null;closeOvl();t()}});
+keepGo(v){G.keep=+v?UI.keepSel.map(i=>{const u=UI.keepS[i];return{sh:u.sh,hp:u.hp,r:u.r,lv:u.lv,xp:u.xp||0,cap:u.cap,ext:u.ext,pos:u.pos,n:u.n}}):[];G.pendKeep=null;save();const t=UI.keepThen;UI.keepThen=null;closeOvl();t()}});
 /* ================= 召唤物预测面板 ================= */
 UI.predOpen=false;UI.pp=null;
 function predHTML(){const sh=B.sheet,ks=Object.keys(sh);if(!ks.length)return `<div class="pr-h dim">预测面板</div>`;
@@ -3196,7 +3218,7 @@ function finalSeq(){UI.lock=1;const NM=heroName();const m=G.m,k=G.kills;talk([L_
 ovl(`<div class="ph">最终合成</div><div class="pb" style="text-align:center"><p class="big">${NM}把自己写进了符纸</p><p>止步第 ${m} 卷 · 击败 ${k} 个敌人</p><p class="dim">永恒合成、永久加成、永恒合成物与身体都已清空。图鉴与纪录保留。</p></div><div class="pf"><button class="btn" data-a="tomenu2">返回主界面</button></div>`,1)})}
 Object.assign(ACT,{bodyB(){if(UI.lock)return;bodyUI(UI.mode=='battle'&&B?'battle':'view')},etB(){if(UI.lock||!B)return;etUI()},
 bodyFeed(k){const b=BODYK[k];if(!B||bodyAvail(k)!='ok')return;const u=B.P.filter(x=>x.et&&!feedOK(x,b.mi,k)).sort((a,c)=>a.lv-c.lv)[0];if(!u)return tip('没有能吸收它的永恒合成物');if(B.en<1)return tip('升级需要 1 点能量');
- bodyConsume([k]);const had=!!u.csk;feedUnit(u);closeOvl();fxP(u,'Lv'+u.lv,'#ff9aff');fxT=0;tip(u.csk&&!had?`${u.n} 满级！领悟职业技能「${u.csk.n}」`:`${u.n} 吸收了${b.n}，升至 Lv${u.lv}`);etSync([u]);save();render()},
+ bodyConsume([k]);const had=!!u.csk;feedUnit(u,0,1);const cur=evoCheck(u);closeOvl();fxP(cur,'Lv'+cur.lv,'#ff9aff');fxT=0;tip(cur!==u?`进化！${u.n} → ${cur.n}（Lv${cur.lv}）`:cur.csk&&!had?`${cur.n} 领悟职业技能「${cur.csk.n}」`:`${cur.n} 吸收了${b.n}，升至 Lv${cur.lv}`);etSync([cur]);save();render()},
 bodyPut(v){const [k,sl]=v.split(':'),b=BODYK[k];if(bodyAvail(k)!='ok')return;if(bodyLastPart(k)){closeOvl();return ask([L_(null,'n','这是你身上最后一块了。缝进符纸、融合之后，你就会永久死亡，所有进度清空。',1)],['我确定','再想想']).then(c=>{if(c==0)ACT.bodyPut2(v)})}ACT.bodyPut2(v)},
 bodyPut2(v){const [k,sl]=v.split(':'),b=BODYK[k],old=B.sheet[sl];if(old&&!old.body){old.pos=freePos();old.fresh=1;B.hand.push(old)}B.sheet[sl]={id:'b'+k+(++G.id),mi:b.mi,star:bodyStar(b,G.lv),body:k};closeOvl();setPaper(true);render();tip(`${b.n} 放进了${{b:'种族',role:'职业',main:'主属性',sub:'副属性',skill:'核心技能'}[sl]}位`)},
 bodyFix(k){const b=BODYK[k],c=[0,0,30,50,80][b.t],md=getMeta();if((md.ec||0)<c)return tip('永恒合成不足');md.ec-=c;md.lost=(md.lost||[]).filter(x=>x!=k);setMeta(md);BST=null;tip(`${b.n} 修复了`);reOvl(()=>bodyUI(UI.bodyMode))},
@@ -3393,7 +3415,7 @@ star1|升星石|3|m|随机一种材料 +1★|90|gem|#5de0c8
 star2|星辉石|5|m|随机两种材料各 +1★|0|gem|#dfe6ff
 map|藏宝图|2|m|下一个宝箱的收获翻倍|40|scroll|#c8a878
 lucky|幸运币|2|m|下一次赌局必定获胜|50|coin|#ffd54a
-stab|稳定剂|2|c|放入催化槽：本次合成不会变异，三围 +5%|40|pot|#c0e0ff
+stab|稳定剂|2|c|放入催化槽：本次合成不会变异|40|pot|#c0e0ff
 mut|突变剂|3|c|放入催化槽：本次合成必定变异|80|pot|#ff7ad9
 pure|提纯石|3|c|放入催化槽：本次合成的召唤物初始等级 +2|70|gem|#fff7b0
 evo|进化之种|5|c|放入催化槽：合成出的召唤物直接是进化形态|0|seed|#6aff8a
@@ -3603,7 +3625,7 @@ const _lt=c=>{const n=parseInt(c.slice(1),16),f=v=>Math.min(255,Math.round(v+(25
 function itemURL(k){if(ITU[k])return ITU[k];const I=ITM[k]||{sh:'pot',col:'#5de0c8'},cv=document.createElement('canvas');cv.width=cv.height=12;const x=cv.getContext('2d'),C={k:'#1a0e06',b:'#8a5428',w:'#dff8ff',c:I.col,l:_lt(I.col),p:'#f0dcb0',R:'#d0303a',y:'#f0cf62'};
 (ISH[I.sh]||ISH.pot).replace(/к/g,'k').split('\n').forEach((r,j)=>[...r].forEach((ch,i)=>{if(C[ch]){x.fillStyle=C[ch];x.fillRect(i,j,1,1)}}));return ITU[k]=cv.toDataURL()}
 /* —— 使用 —— */
-const bLow=()=>B.P.filter(u=>u.hp>0).sort((a,b)=>a.hp/a.mh-b.hp/b.mh)[0],bLv=()=>B.P.filter(u=>u.hp>0&&u.lv<u.cap).sort((a,b)=>a.lv-b.lv)[0],bE=()=>B.E.filter(u=>u.hp>0),bP=()=>B.P.filter(u=>u.hp>0);
+const bLow=()=>B.P.filter(u=>u.hp>0).sort((a,b)=>a.hp/a.mh-b.hp/b.mh)[0],bLv=()=>B.P.filter(u=>u.hp>0).sort((a,b)=>a.lv-b.lv)[0],bE=()=>B.E.filter(u=>u.hp>0),bP=()=>B.P.filter(u=>u.hp>0);
 const ITF={pot:()=>{B.en+=4;return '能量 +4'},pot2:()=>{B.en+=7;return '能量 +7'},
 salve:()=>{const u=bLow();if(!u)return null;heal(u,u.mh*.35);return `${u.n} 回复生命`},elix:()=>{const L=bP();if(!L.length)return null;L.forEach(u=>heal(u,u.mh*.4));return '全体回复 40% 生命'},
 shd:()=>{const L=bP();if(!L.length)return null;L.forEach(u=>{u.sh=Math.max(u.sh,Math.round(u.mh*.2));u.shT=3});return '全体获得护盾'},shd2:()=>{const L=bP();if(!L.length)return null;L.forEach(u=>{u.sh=Math.max(u.sh,Math.round(u.mh*.35));u.shT=3});return '全体获得护盾'},
@@ -3614,7 +3636,7 @@ bomb:()=>{const L=bE();if(!L.length)return null;const d=18+6*G.m;L.forEach(x=>{d
 nail:()=>{const x=bE().sort((a,b)=>b.hp-a.hp)[0];if(!x)return null;return stun(x)?`${x.n} 被定身`:`${x.n} 抵抗了定身`},
 smoke:()=>{bE().forEach(x=>x.bl=2);return '敌人致盲'},frost:()=>{bE().forEach(x=>x.sl=Math.max(x.sl||0,2));return '敌人迟缓'},mark:()=>{bE().forEach(x=>x.mk=Math.max(x.mk,2));return '敌人易伤'},
 curse:()=>{bE().forEach(x=>{x.cs=Math.max(x.cs,2);x.wk=Math.max(x.wk,2)});return '敌人虚弱、破防'},totem:()=>{bP().forEach(u=>u.und=1);return '全体获得不死'},
-hour:()=>{B.en+=4;drawHand(3);return '能量 +4，抽 3 个材料'},lv1:()=>{const u=bLv();if(!u)return null;setLv(u,u.lv+1);return `${u.n} 升至 Lv${u.lv}`},lv3:()=>{const u=bLv();if(!u)return null;setLv(u,u.lv+3);return `${u.n} 升至 Lv${u.lv}`},
+hour:()=>{B.en+=4;drawHand(3);return '能量 +4，抽 3 个材料'},lv1:()=>{let u=bLv();if(!u)return null;setLv(u,u.lv+1);u=evoCheck(u);return `${u.n} 升至 Lv${u.lv}`},lv3:()=>{let u=bLv();if(!u)return null;setLv(u,u.lv+3);u=evoCheck(u);return `${u.n} 升至 Lv${u.lv}`},
 heal:()=>{if(G.core>=G.coreMax)return null;G.core=Math.min(G.coreMax,G.core+20);return '核心回复 20'},heal2:()=>{if(G.core>=G.coreMax)return null;G.core=Math.min(G.coreMax,G.core+45);return '核心回复 45'},
 soul:()=>{G.coreMax+=10;G.core=G.coreMax;return '核心回满，上限 +10'},maxc:()=>{G.coreMax+=6;G.core+=6;return '核心上限 +6'},exp:()=>{const up=addExp(60);return '经验 +60'+(up?`，抽取 Lv${G.lv}`:'')},exp2:()=>{const up=addExp(150);return '经验 +150'+(up?`，抽取 Lv${G.lv}`:'')},
 gold:()=>{G.gold+=80;return '金币 +80'},star1:()=>starUp(1).join('；'),star2:()=>starUp(2).join('；'),map:()=>{G.tmap=1;return '下一个宝箱收获翻倍'},lucky:()=>{G.lucky=1;return '下一次赌局必胜'},
@@ -3685,7 +3707,8 @@ Object.assign(ACT,{useIt(k){useItem(k)},restock(){const n=G.map.nodes[G.cur],c=M
 const MGF='"Fusion Pixel 12px Proportional SC","Noto Sans CJK SC",monospace';
 const MGE={timing:'时机',rhythm:'节奏',tension:'张力',trace:'描线',memory:'记忆',whack:'敲击',charge:'蓄力',swipe:'滑切',match:'配对',choice:'抉择'};
 const MGH={timing:'指针停在亮区时点击，共 3 次',rhythm:'音符落到横线时点击',tension:'按住让光标上升、松开下落，尽量停在目标框里',trace:'从起点按住，沿着虚线描到终点',memory:'记住亮起的顺序，再依次点击',
- whack:'点击「{g}」，别碰「{b}」',charge:'按住蓄力，在亮区松开，共 3 次',swipe:'划过「{g}」切开它们，避开「{b}」',match:'翻开两张相同的牌',choice:'凭直觉和眼力选一个'};
+ whack:'点击「{g}」，别碰「{b}」',charge:'按住蓄力，在亮区松开，共 3 次',swipe:'划过「{g}」切开它们，避开「{b}」',match:'翻开两张相同的牌',choice:'三个里有一个和另外两个不一样，找出它'};
+const MGHC={猜杯:'盯住有球的杯子，停下后点它',塔罗占卜:'三张牌里有一张颜色略有不同，10 秒内找出它',眼睛骰子:'有一颗骰子转得比另外两颗慢，10 秒内找出它',喂食深渊:'有一团起伏得比另外两团慢，10 秒内找出它'};function mgHintT(g){return (g.e=='choice'&&MGHC[g.n])||MGH[g.e]}
 const MGC={water:['水域','rod','#3d8bff','水鱼珠贝螺海潮泉露冰'],wood:['林木','axe','#4caf50','木叶花草菇藤根枝竹蜜'],ore:['矿石','pick','#b08050','石矿金铁晶砂铜岩'],hunt:['狩猎','','#c07a3a','牙爪皮毛鳞角骨羽'],
  craft:['工坊','','#ff8a40','铁符纸墨药酒锤针'],arcane:['秘术','','#b06bff','星魂铃钟符咒灵梦'],grave:['墓穴','','#8a8a9a','骨尸魂棺土锁'],gamble:['赌运','','#ffd54a','骰金珠眼'],misc:['杂项','','#7fd0c0','露影风雾']};
 const MG=`钓鱼|tension|water|none|鱼||1
@@ -3777,16 +3800,16 @@ swipe(){const O=[];let cut=0,badc=0,total=0,sp=0,lp=null;return{down(px,py){lp=[
  draw(x){O.forEach(o=>{if(o.y>260)return;x.fillStyle=o.cut?'#3a2a1a':o.k==1?col:'#6a2a2a';x.beginPath();x.arc(o.x,o.y,24,0,7);x.fill();txt(x,'#fff',22,o.cut?'×':o.k==1?g.g:g.b,[o.x,o.y])});txt(x,'#c8a878',16,`${Math.max(0,15-Math.floor(T.t))} 秒`,[240,228])}}},
 match(){const n=6,deck=shuffle([...Array(n).keys(),...Array(n).keys()]).map(v=>({v,o:0,m:0}));let a=null,lock=0,found=0;const G2='甲乙丙丁戊己';return{down(px,py){if(lock||fin)return;const col_=Math.floor((px-60)/90),row=Math.floor((py-20)/72),i=col_+row*4;if(px<60||col_>3||row<0||row>2)return;const c=deck[i];if(c.o||c.m)return;c.o=1;if(!a){a=c;return}if(a.v==c.v){a.m=c.m=1;found++;a=null;if(found==n)done(1-Math.max(0,T.t-12)/40)}else{lock=1;setTimeout(()=>{a.o=c.o=0;a=null;lock=0},550)}},
  tick(){if(T.t>Math.max(25,40-6*D))done(found/n*.8)},draw(x){deck.forEach((c,i)=>{const X=60+(i%4)*90,Y=20+Math.floor(i/4)*72;x.fillStyle=c.m?'#2a4a2a':c.o?col:'#3a2a1a';x.fillRect(X+4,Y,80,64);x.strokeStyle='#c9962e';x.strokeRect(X+4,Y,80,64);if(c.o||c.m)txt(x,'#fff',24,g.g+G2[c.v],[X+44,Y+32])});txt(x,'#c8a878',14,`${Math.max(0,Math.floor(Math.max(25,40-6*D)-T.t))} 秒`,[440,228])}}},
-choice(){const shell=g.n=='猜杯';let st=shell?0:1,pos=[0,1,2],ball=R(3),sw=0,swT=0,pickd=-1;const val=[Math.random(),Math.random(),Math.random()];return{down(px){if(fin||st==0)return;const i=Math.max(0,Math.min(2,Math.floor((px-60)/120)));if(st==1&&pickd<0){pickd=i;done(shell?(pos[i]==ball?1:0):val[i]>.33?(val[i]>.75?1:.6):0)}},
+choice(){const shell=g.n=='猜杯';let st=shell?0:1,pos=[0,1,2],ball=R(3),sw=0,swT=0,pickd=-1;const odd=R(3),mid=(odd+1+R(2))%3,val=[0,1,2].map(k=>k==odd?.9:k==mid?.5:.1),LIM=10;return{odd,down(px){if(fin||st==0)return;const i=Math.max(0,Math.min(2,Math.floor((px-60)/120)));if(st==1&&pickd<0){pickd=i;done(shell?(pos[i]==ball?1:0):val[i]>.33?(val[i]>.75?1:.6):0)}},
  tick(dt){if(shell&&st==0){if(T.t>1.2){swT-=dt;if(swT<=0){swT=Math.max(.25,.5-.08*D);const a=R(3),b=(a+1+R(2))%3;[pos[a],pos[b]]=[pos[b],pos[a]];sw++}if(sw>=5+Math.round(D*2))st=1}}},
- draw(x){for(let i=0;i<3;i++){const X=120+i*120;x.fillStyle=pickd==i?col:'#3a2a1a';x.fillRect(X-50,70,100,110);x.strokeStyle='#c9962e';x.strokeRect(X-50,70,100,110);txt(x,'#efe0c0',32,g.g,[X,125]);
+ draw(x){if(!shell&&pickd<0&&!fin&&T.t>LIM){pickd=-2;done(0)}for(let i=0;i<3;i++){const X=120+i*120;x.fillStyle=pickd==i?col:(!shell&&i==odd?'#4a382a':'#3a2a1a');x.fillRect(X-50,70,100,110);x.strokeStyle='#c9962e';x.strokeRect(X-50,70,100,110);txt(x,'#efe0c0',32,g.g,[X,125]);
   if((shell&&st==0&&T.t<1.2&&pos[i]==ball)||(fin&&shell&&pos[i]==ball))txt(x,'#ffd54a',20,'●',[X,195]);if(fin&&!shell)txt(x,'#ffd54a',16,val[i]>.75?'吉':val[i]>.33?'平':'凶',[X,195])}txt(x,'#c8a878',16,st==0?'看好……':'选一个',[240,30])}}}};
 const fxs=[];const eng=E[g.e]();eng.T=T;return eng}
 /* —— 界面 —— */
 function mgXY(e,cv){const r=cv.getBoundingClientRect();let x,y,w;if(ROT){const [lx,ly]=toLocal(e.clientX,e.clientY);x=lx-r.top;y=ly-(innerWidth-r.right);w=r.height}else{x=e.clientX-r.left;y=e.clientY-r.top;w=r.width}const k=MGW/w;return[x*k,y*k]}
 function mgUI(){const n=G.map.nodes[G.cur];if(n.mg==null)n.mg=R(MG.length);const g=MG[n.mg],C=MGC[g.c],tk=mgTool(g.c);
  if(n.bk&&!n.res)return evFight(n,n.bk);if(n.res)return resultUI('采集点 · '+g.n,n.res);
- ovl(`<div class="ph">${g.n} <small>${C[0]} · ${MGE[g.e]}玩法 · ${MGPN[g.p]}${tk?` · 工具：${ITM[tk].n}`:''}</small></div><div class="pb" style="text-align:center"><p>${MGH[g.e].replace('{g}',g.g).replace('{b}',g.b)}</p><canvas id="mgc" width="${MGW}" height="${MGHh}" style="width:min(100%,400px);image-rendering:pixelated;background:#0e0a08;touch-action:none;box-shadow:0 0 0 2px #5a3a18"></canvas></div><div class="pf"><button class="btn g" data-a="leave">离开</button><button class="btn" data-a="mgGo">开始</button></div>`);
+ ovl(`<div class="ph">${g.n} <small>${C[0]} · ${MGE[g.e]}玩法 · ${MGPN[g.p]}${tk?` · 工具：${ITM[tk].n}`:''}</small></div><div class="pb" style="text-align:center"><p>${mgHintT(g).replace('{g}',g.g).replace('{b}',g.b)}</p><canvas id="mgc" width="${MGW}" height="${MGHh}" style="width:min(100%,400px);image-rendering:pixelated;background:#0e0a08;touch-action:none;box-shadow:0 0 0 2px #5a3a18"></canvas></div><div class="pf"><button class="btn g" data-a="leave">离开</button><button class="btn" data-a="mgGo">开始</button></div>`);
  const x=$('mgc').getContext('2d');x.fillStyle='#c8a878';x.font='22px '+MGF;x.textAlign='center';x.fillText('点「开始」',MGW/2,MGHh/2)}
 function mgTool(c){const t=MGC[c][1];if(!t)return null;for(let i=3;i>=1;i--)if(G.items[t+i]>0)return t+i;return null}
 function mgStart(){const n=G.map.nodes[G.cur],g=MG[n.mg],cv=$('mgc');if(!cv||UI.mg)return;const pf=$('ovl').querySelector('.pf');if(pf)pf.style.visibility='hidden';
@@ -3828,7 +3851,7 @@ const RECS=`天狐|九尾狐|火||am .12,cr .1|狐火：攻击 +12%，暴击 +10
 修罗|夜叉|血|刃|am .2,bsk .3|修罗道：攻击 +20%，低血时再 +30%`.split('\n').map((l,i)=>{const [n,r,e,f,ef,d]=l.split('|');return{i,k:'rc'+i,n,r,e,f,ef:pEf(ef),d}});
 RECS.forEach(r=>{PSVD[r.k]={id:r.k,n:r.n,t:'',tr:'stat',e:r.ef,p:1,d:r.d}});
 function recOf(sh){if(!sh.b||!sh.main)return null;const r=MAT[sh.b.mi].r,e=MAT[sh.main.mi].e,f=sh.role?MAT[sh.role.mi].o:'';return RECS.find(x=>x.r==r&&GB[e]==x.e&&(!x.f||x.f==f))||null}
-/* 进化：满级后再喂自己的材料，或用「进化之种」直接合成进化形态 */
+/* 进化：升到「召唤等级 + 15」自动进化，或用「进化之种」直接合成进化形态 */
 const EVO={};`妖狐>九尾狐 蛟>应龙 狗头人>豺狼人 地精>大地精 半兽人>兽人 骷髅>死亡骑士 僵尸>尸鬼 幽灵>怨灵 鬼火>灯笼鬼 史莱姆>修格斯 蛇妖>美杜莎 猫妖>猫又 犬神>地狱犬 鸟灵>重明鸟 火蜥蜴>炎魔 树精>树人 花妖>曼陀罗 石人>石像鬼 小鬼>恶魔 小天使>天使 天使>秩序天使 精灵>高等精灵 人类>女武神 巨魔>食人魔 狼人>恐狼 冰狼>白狐 鱼人>深潜者 蛙人>蛤蟆仙 熊人>熊猫仙 虎人>剑齿虎 雪人>冰霜巨魔 泥人>土元素 雷灵>雷公 风灵>风伯 水灵>雨师 蜂人>蝗灵 鼠人>鼹鼠人 纸人>画皮 傀儡>铜人 骨鸟>朱雀 半人马>天马 羊人>冷原人`.split(' ').forEach(p=>{const [a,b]=p.split('>');if(RA[a]&&RA[b])EVO[a]=b});
 /* 熟练度：同一种材料累计合成 10 / 30 / 60 次，用到它时三围 +3% / +6% / +10% */
 const MASTT=[10,30,60],MASTB=[0,.03,.06,.1];
@@ -3850,7 +3873,7 @@ function synthExt(sh){const ext={},cat=B&&B.cat,msg=[];const rc=recOf(sh);if(rc)
 /* 配方线索：小游戏 S 级、讲述类 NPC 会揭示一条 */
 function recHint(){const md=getMeta();md.rec=md.rec||[];md.recH=md.recH||[];const L=RECS.filter(r=>!md.rec.includes(r.k)&&!md.recH.includes(r.k));if(!L.length)return null;const r=pick(L);md.recH.push(r.k);setMeta(md);return `配方线索：「${r.n}」需要 ${r.r} 与 ${r.e} 属性${r.f?'，以及「'+r.f+'」形的职业素材':''}`}
 function recBook(){const md=getMeta(),K=md.rec||[],H=md.recH||[];return `<h3>传说配方（${K.length}/${RECS.length}）</h3><p>特定的种族 + 主属性（+ 职业形）会合成出传说召唤物：三围更高，并附带专属被动。配方线索来自小游戏 S 评级与讲述类人物。</p><table><tr><th>传说</th><th>配方</th><th>效果</th></tr>${RECS.map(r=>K.includes(r.k)?`<tr><td><b>${r.n}</b></td><td>${r.r} + ${r.e}${r.f?' + '+r.f+'形':''}</td><td>${r.d}</td></tr>`:H.includes(r.k)?`<tr><td><b>${r.n}</b></td><td>${r.r} + ${r.e}${r.f?' + '+r.f+'形':''}</td><td class="dim">尚未合成</td></tr>`:`<tr><td class="dim">？？？</td><td class="dim">未知</td><td class="dim">—</td></tr>`).join('')}</table>
-<h3>进化</h3><p>召唤物满级后，再喂一份同属性的材料就会进化，种族升格，三围按新种族重算，等级上限 +2。「进化之种」放入催化槽可以直接合成进化形态。</p><table><tr><th>原种族</th><th>进化为</th></tr>${Object.entries(EVO).map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
+<h3>进化</h3><p>召唤物升到「召唤时的等级 + 15」会自动进化：种族升格，三围按新种族重算，再 +2 级。职业技能也在这一级领悟。「进化之种」放入催化槽可以直接合成进化形态，不用等。</p><table><tr><th>原种族</th><th>进化为</th></tr>${Object.entries(EVO).map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>
 <h3>变异</h3><p>每次合成有 5% 概率变异；种族标签与主属性标签相冲时 +7%。变异会额外获得一个种族被动，三围 +8%，名字带「异」。稳定剂可以防止变异，突变剂必定变异。</p>
 <h3>熟练度</h3><p>同一种材料累计合成 ${MASTT.join(' / ')} 次，升到熟练 Ⅰ / Ⅱ / Ⅲ，之后用到它的召唤物三围 +3% / +6% / +10%（多种材料可叠加，最多 +25%）。熟练度永久保留。</p>`}
 /* ================= 第九批：精英词缀 · 首领阶段 · 理智 · 新手引导 · 音效 ================= */
@@ -4840,7 +4863,7 @@ function stitchSync(){if(!CAMP.O||!CAMP.O.stitch)return;const on=bodyState().tie
 {const _ca=campAct;campAct=function(k){if(k=='stitch'&&bodyState().tier<=0&&!(typeof furHas=='function'&&furHas('brand')))return;return _ca.apply(this,arguments)}}
 {const _su=stitchUI;stitchUI=function(){const r=_su.apply(this,arguments);const pf=$('ovl').querySelector('.pf');if(pf&&!pf.querySelector('[data-a=x]'))pf.insertAdjacentHTML('afterbegin','<button class="btn g" data-a="x">关闭</button>');return r}}
 /* ================= 图标化：属性图标 · 战斗点位弹窗 · 预测面板 ================= */
-const ICSH={"coin": ["..cccccc..", ".cllllllc.", "clccccccdc", "clc.dd.cdc", "clc.dd.cdc", "clc.dd.cdc", "clc.dd.cdc", "clccccccdc", ".cddddddc.", "..cccccc.."], "leaf": ["......ccc.", "....cclllc", "...cllllcc", "..clllllcd", ".cllllccdd", ".cllccddd.", ".cccdddd..", ".c.ddd....", "c.........", "c........."], "drop": ["....cc....", "....cc....", "...clcc...", "..cllccc..", "..clcccc..", ".clccccdc.", ".clccccdc.", ".ccccccdc.", "..ccccdd..", "...dddd..."], "flame": ["....c.....", "...cc..c..", "...clc.cc.", "..clcc.clc", "..cllccllc", ".cllllllcc", ".clllyyllc", ".cllyyyylc", "..clyyylc.", "...cccccc."], "rock": ["..........", "....ccc...", "...clllc..", "..cllcccc.", "..clcccdc.", ".cccccdddc", "clllccdddc", "clcccdddcc", "ccccddddcc", ".dddddddd."], "swirl": ["..........", ".ccccccc..", "........c.", ".cllll..c.", ".....l.c..", ".cccc.l...", "......c...", ".lllllc...", "..........", ".cccccccc."], "bolt": [".....ccc..", "....clc...", "...clc....", "..cllc....", ".cllllccc.", "....cllc..", "...cllc...", "...clc....", "..cc......", "..c......."], "flake": ["....c.....", "..c.c.c...", "...ccc....", "cc.clc.cc.", "..cclcc...", "cc.clc.cc.", "...ccc....", "..c.c.c...", "....c.....", ".........."], "sun": ["....c.....", ".c..c..c..", "..cllllc..", "..lllllll.", "cclllllllc", "..lllllll.", "..cllllc..", ".c..c..c..", "....c.....", ".........."], "moon": ["...cccc...", "..cllcc...", ".clcc.....", ".clc......", "clc.......", "clc.......", ".clc....c.", ".clcc..cc.", "..cllccc..", "...cccc..."], "skull": ["..cccccc..", ".cllllllc.", "cllllllllc", "cl..ll..lc", "cl..ll..lc", "cllllllllc", ".ccll.llc.", "..clllllc.", "..c.c.c.c.", ".........."], "eye": ["..........", "...cccc...", ".cclllllc.", "cll.cc.llc", "cl.cddc.lc", "cll.cc.llc", ".cclllllc.", "...cccc...", "..........", ".........."], "bone": [".cc....cc.", "clc....clc", ".clc..clc.", "..cllllc..", "...cllc...", "...cllc...", "..cllllc..", ".clc..clc.", "clc....clc", ".cc....cc."], "wisp": ["....c.....", "...clc....", "..cllc....", "..cllcc...", ".clllllc..", ".cl.l.lc..", ".clllllc..", ".cllllllc.", ".c.c.c.c..", ".........."], "star": ["....c.....", "....c.....", "...clc....", "cccclcccc.", ".cllllllc.", "..cllllc..", "..clccl.c.", ".clc..clc.", ".c......c.", ".........."], "cloud": ["..........", "...ccc....", "..clllc...", ".cllllccc.", "clllllllc.", "clllllllcc", "cllllllllc", ".cccccccc.", "..........", ".........."], "dunes": ["..........", "..........", "....ccc...", "..ccllcc..", ".clllllcc.", "cc.....ccc", ".cccc.....", "cllllcccc.", "cccccccccc", ".........."], "ingot": ["..........", "..........", "..cccccc..", ".clllllcc.", "clllllccdc", "cccccccddc", "cllllldddc", "cddddddddc", ".cccccccc.", ".........."], "gem": ["..........", "..cccccc..", ".cllllllc.", "cllllccllc", ".clllccll.", "..cllcclc.", "...clccc..", "....cdc...", ".....c....", ".........."], "note": [".....ccc..", ".....clc..", ".....c.c..", ".....c....", ".....c....", "..cccc....", ".clllc....", ".clllc....", "..ccc.....", ".........."], "shadow": ["...cccc...", "..cddddc..", "..cd.d.c..", "..cddddc..", "...cddc...", "..cddddc..", ".cddddddc.", ".cddddddc.", ".cdd..ddc.", ".cc....cc."], "rune": [".cccccccc.", ".cllllllc.", ".cllcclllc", ".clcllcllc", ".clllcllc.", ".cllcllllc", ".clcccclc.", ".cllllllc.", ".cllllllc.", ".cccccccc."], "hourglass": ["cccccccccc", ".cllllllc.", "..cllllc..", "...clyc...", "....cc....", "....cc....", "...clyc...", "..cyyyyc..", ".cyyyyyyc.", "cccccccccc"], "ring": ["...cccc...", "..cllllc..", ".cl....lc.", "cl......lc", "cl......lc", "cl......lc", "cl......lc", ".cl....lc.", "..cllllc..", "...cccc..."], "spiral": ["..cccccc..", ".c......c.", "c..cccc..c", "c.c....c.c", "c.c.cc.c.c", "c.c..c.c.c", "c..cc..c.c", ".c....c..c", "..cccc..c.", ".......c.."], "sprout": ["..........", ".ccc..ccc.", "cllc..clc.", ".cllccllc.", "..cllllc..", "....cc....", "....cc....", "...cddc...", "..cddddc..", ".cccccccc."], "bubbles": ["......cc..", ".....clc..", "......cc..", "..cccc....", ".cllllc...", "cllc..lc..", "cllc..lc..", ".cl...lc..", "..cccc..c.", ".......clc"], "wave": ["..........", "...ccc....", "..clllc...", ".cll.llc..", "cll...lcc.", "cl.ccc.llc", ".cllllllc.", "cccccccccc", ".dddddddd.", ".........."], "blot": ["...cc.....", "..cccc.c..", ".cccccccc.", "cccddcccc.", ".ccddccccc", "cccccccc..", ".cccccccc.", "..cc.cccc.", ".....cc...", "...c......"], "thorn": ["....c.....", "....cc....", "...clc....", "...clc..c.", "..cllc.cc.", "c.cllccc..", "cc.clccc..", ".cccllc...", "..ccllc...", "....cc...."], "flower": ["...cc.....", "..cllc.cc.", "..cllcclc.", ".cc.yyclc.", "cllcyycc..", "cllc.ccllc", ".cc.cllllc", "....ccllc.", "....c.cc..", "....c....."], "comb": ["..cccc....", ".cllllc...", "cllyyllcc.", "cllyylcllc", ".cllllcllc", "cccccclllc", "cllllccccc", "cllyylc...", ".cllllc...", "..cccc...."], "magnet": ["..........", "cccc..cccc", "clll..clll", "cccc..cccc", "cdc....cdc", "cdc....cdc", "cddc..cddc", ".cddccddc.", "..cddddc..", "...cccc..."], "mist": ["..........", ".ccccccc..", "..........", "...cccccc.", "..........", ".ccccccc..", "..........", "..ccccccc.", "..........", ".cccccc..."], "sword": ["........cc", ".......clc", "......clc.", ".....clc..", "c...clc...", "cc.clc....", ".cclc.....", "..cc......", ".c.cc.....", "c...c....."], "bow": ["...cc.....", "..c..c....", ".c....c...", ".c.....c..", "c......cl.", "c......cl.", ".c.....c..", ".c....c...", "..c..c....", "...cc....."], "staff": ["......ccc.", ".....cyyyc", ".....cyyyc", "......ccc.", ".....c....", "....c.....", "...c......", "..c.......", ".c........", "c........."], "cross": ["...cccc...", "...cllc...", "...cllc...", "cccclllccc", "cllllllllc", "cllllllllc", "cccclllccc", "...cllc...", "...cllc...", "...cccc..."], "shield": ["cccccccccc", "cllllllldc", "cllllllldc", "clllllldc.", "clllllldc.", ".clllldc..", ".cllllddc.", "..cllddc..", "...cddc...", "....cc...."]};
+const ICSH={"feather": [".......cc.", ".....ccllc", "....cllldc", "...clldldc", "..clldllc.", "..cldllc..", ".cdlllc...", ".cdccc....", "cdc.......", "c........."], "coin": ["..cccccc..", ".cllllllc.", "clccccccdc", "clc.dd.cdc", "clc.dd.cdc", "clc.dd.cdc", "clc.dd.cdc", "clccccccdc", ".cddddddc.", "..cccccc.."], "leaf": ["......ccc.", "....cclllc", "...cllllcc", "..clllllcd", ".cllllccdd", ".cllccddd.", ".cccdddd..", ".c.ddd....", "c.........", "c........."], "drop": ["....cc....", "....cc....", "...clcc...", "..cllccc..", "..clcccc..", ".clccccdc.", ".clccccdc.", ".ccccccdc.", "..ccccdd..", "...dddd..."], "flame": ["....c.....", "...cc..c..", "...clc.cc.", "..clcc.clc", "..cllccllc", ".cllllllcc", ".clllyyllc", ".cllyyyylc", "..clyyylc.", "...cccccc."], "rock": ["..........", "....ccc...", "...clllc..", "..cllcccc.", "..clcccdc.", ".cccccdddc", "clllccdddc", "clcccdddcc", "ccccddddcc", ".dddddddd."], "swirl": ["..........", ".ccccccc..", "........c.", ".cllll..c.", ".....l.c..", ".cccc.l...", "......c...", ".lllllc...", "..........", ".cccccccc."], "bolt": [".....ccc..", "....clc...", "...clc....", "..cllc....", ".cllllccc.", "....cllc..", "...cllc...", "...clc....", "..cc......", "..c......."], "flake": ["....c.....", "..c.c.c...", "...ccc....", "cc.clc.cc.", "..cclcc...", "cc.clc.cc.", "...ccc....", "..c.c.c...", "....c.....", ".........."], "sun": ["....c.....", ".c..c..c..", "..cllllc..", "..lllllll.", "cclllllllc", "..lllllll.", "..cllllc..", ".c..c..c..", "....c.....", ".........."], "moon": ["...cccc...", "..cllcc...", ".clcc.....", ".clc......", "clc.......", "clc.......", ".clc....c.", ".clcc..cc.", "..cllccc..", "...cccc..."], "skull": ["..cccccc..", ".cllllllc.", "cllllllllc", "cl..ll..lc", "cl..ll..lc", "cllllllllc", ".ccll.llc.", "..clllllc.", "..c.c.c.c.", ".........."], "eye": ["..........", "...cccc...", ".cclllllc.", "cll.cc.llc", "cl.cddc.lc", "cll.cc.llc", ".cclllllc.", "...cccc...", "..........", ".........."], "bone": [".cc....cc.", "clc....clc", ".clc..clc.", "..cllllc..", "...cllc...", "...cllc...", "..cllllc..", ".clc..clc.", "clc....clc", ".cc....cc."], "wisp": ["....c.....", "...clc....", "..cllc....", "..cllcc...", ".clllllc..", ".cl.l.lc..", ".clllllc..", ".cllllllc.", ".c.c.c.c..", ".........."], "star": ["....c.....", "....c.....", "...clc....", "cccclcccc.", ".cllllllc.", "..cllllc..", "..clccl.c.", ".clc..clc.", ".c......c.", ".........."], "cloud": ["..........", "...ccc....", "..clllc...", ".cllllccc.", "clllllllc.", "clllllllcc", "cllllllllc", ".cccccccc.", "..........", ".........."], "dunes": ["..........", "..........", "....ccc...", "..ccllcc..", ".clllllcc.", "cc.....ccc", ".cccc.....", "cllllcccc.", "cccccccccc", ".........."], "ingot": ["..........", "..........", "..cccccc..", ".clllllcc.", "clllllccdc", "cccccccddc", "cllllldddc", "cddddddddc", ".cccccccc.", ".........."], "gem": ["..........", "..cccccc..", ".cllllllc.", "cllllccllc", ".clllccll.", "..cllcclc.", "...clccc..", "....cdc...", ".....c....", ".........."], "note": [".....ccc..", ".....clc..", ".....c.c..", ".....c....", ".....c....", "..cccc....", ".clllc....", ".clllc....", "..ccc.....", ".........."], "shadow": ["...cccc...", "..cddddc..", "..cd.d.c..", "..cddddc..", "...cddc...", "..cddddc..", ".cddddddc.", ".cddddddc.", ".cdd..ddc.", ".cc....cc."], "rune": [".cccccccc.", ".cllllllc.", ".cllcclllc", ".clcllcllc", ".clllcllc.", ".cllcllllc", ".clcccclc.", ".cllllllc.", ".cllllllc.", ".cccccccc."], "hourglass": ["cccccccccc", ".cllllllc.", "..cllllc..", "...clyc...", "....cc....", "....cc....", "...clyc...", "..cyyyyc..", ".cyyyyyyc.", "cccccccccc"], "ring": ["...cccc...", "..cllllc..", ".cl....lc.", "cl......lc", "cl......lc", "cl......lc", "cl......lc", ".cl....lc.", "..cllllc..", "...cccc..."], "spiral": ["..cccccc..", ".c......c.", "c..cccc..c", "c.c....c.c", "c.c.cc.c.c", "c.c..c.c.c", "c..cc..c.c", ".c....c..c", "..cccc..c.", ".......c.."], "sprout": ["..........", ".ccc..ccc.", "cllc..clc.", ".cllccllc.", "..cllllc..", "....cc....", "....cc....", "...cddc...", "..cddddc..", ".cccccccc."], "bubbles": ["......cc..", ".....clc..", "......cc..", "..cccc....", ".cllllc...", "cllc..lc..", "cllc..lc..", ".cl...lc..", "..cccc..c.", ".......clc"], "wave": ["..........", "...ccc....", "..clllc...", ".cll.llc..", "cll...lcc.", "cl.ccc.llc", ".cllllllc.", "cccccccccc", ".dddddddd.", ".........."], "blot": ["...cc.....", "..cccc.c..", ".cccccccc.", "cccddcccc.", ".ccddccccc", "cccccccc..", ".cccccccc.", "..cc.cccc.", ".....cc...", "...c......"], "thorn": ["....c.....", "....cc....", "...clc....", "...clc..c.", "..cllc.cc.", "c.cllccc..", "cc.clccc..", ".cccllc...", "..ccllc...", "....cc...."], "flower": ["...cc.....", "..cllc.cc.", "..cllcclc.", ".cc.yyclc.", "cllcyycc..", "cllc.ccllc", ".cc.cllllc", "....ccllc.", "....c.cc..", "....c....."], "comb": ["..cccc....", ".cllllc...", "cllyyllcc.", "cllyylcllc", ".cllllcllc", "cccccclllc", "cllllccccc", "cllyylc...", ".cllllc...", "..cccc...."], "magnet": ["..........", "cccc..cccc", "clll..clll", "cccc..cccc", "cdc....cdc", "cdc....cdc", "cddc..cddc", ".cddccddc.", "..cddddc..", "...cccc..."], "mist": ["..........", ".ccccccc..", "..........", "...cccccc.", "..........", ".ccccccc..", "..........", "..ccccccc.", "..........", ".cccccc..."], "sword": ["........cc", ".......clc", "......clc.", ".....clc..", "c...clc...", "cc.clc....", ".cclc.....", "..cc......", ".c.cc.....", "c...c....."], "bow": ["...cc.....", "..c..c....", ".c....c...", ".c.....c..", "c......cl.", "c......cl.", ".c.....c..", ".c....c...", "..c..c....", "...cc....."], "staff": ["......ccc.", ".....cyyyc", ".....cyyyc", "......ccc.", ".....c....", "....c.....", "...c......", "..c.......", ".c........", "c........."], "cross": ["...cccc...", "...cllc...", "...cllc...", "cccclllccc", "cllllllllc", "cllllllllc", "cccclllccc", "...cllc...", "...cllc...", "...cccc..."], "shield": ["cccccccccc", "cllllllldc", "cllllllldc", "clllllldc.", "clllllldc.", ".clllldc..", ".cllllddc.", "..cllddc..", "...cddc...", "....cc...."]};
 const EMAP=["coin", "leaf", "drop", "flame", "rock", "swirl", "bolt", "flake", "sun", "moon", "skull", "eye", "drop", "bone", "wisp", "star", "moon", "sun", "cloud", "mist", "drop", "flake", "flake", "dunes", "rock", "ingot", "ingot", "gem", "gem", "flame", "cloud", "mist", "magnet", "note", "shadow", "moon", "wisp", "rune", "rune", "hourglass", "ring", "ring", "spiral", "rune", "sprout", "skull", "blot", "bubbles", "drop", "comb", "flower", "leaf", "sprout", "thorn", "wave", "wave", "bubbles", "blot", "swirl", "blot"];
 const ICC={};
 function hexMix(h,k){const n=parseInt(h.slice(1),16);let r=n>>16&255,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k>1?v+(255-v)*(k-1):v*k)));return 'rgb('+f(r)+','+f(g)+','+f(b)+')'}
@@ -4901,8 +4924,8 @@ uiHTML=function(u){const p=u.side=='p',T=TYI[u.ty]||TYI.m,els=[u.el&&u.el.g,u.se
  const bon=[u.rxn&&u.rxn,...(u.res||[]).map(r=>RESN[r.t][0]+ROMAN[r.tier]),...(u.psv||[]).map(id=>PSVD[id].n),...(u.bnd||[])].filter(Boolean).map(b=>`<span class="rch g">${b}</span>`).join('');
  const afx=(u.afx||[]).map(a=>`<span class="rch b">${a}</span>`).join('')+(u.ph2?'<span class="rch b">狂化</span>':'');
  if(p&&UI.mode=='battle'&&UI._tu!==u.id){UI._tu=u.id;setTimeout(()=>tip('双击下场（1 能量）· 长按拖动换位 · 拖到同种族、同主属性的召唤物身上合成'),50)}
- return `<div class="uh">${uiIco(T[0],T[1],T[2])}${els.map(g=>elIco(g)).join('')}<b>${u.n}</b>${u.lv?`<span class="lv">Lv${u.lv}</span>`:''}${swTag(soulW(u))}<a class="ux" data-a="uiX">×</a></div>
- <div class="hpb"><b style="width:${Math.max(0,Math.min(1,u.hp/u.mh))*100}%"></b></div><p class="ust">♥${Math.max(0,Math.round(u.hp))}/${u.mh}　⚔${eAtk(u).toFixed(0)}　⛨${eDef(u).toFixed(0)}　»${eSpd(u)}</p>
+ return `<div class="uh">${uiIco(T[0],T[1],T[2])}${els.map(g=>elIco(g)).join('')}<b>${u.n}</b>${u.lv?`<span class="lv">Lv${u.lv}${p&&typeof XPN=='function'?`<small class="xpv"> ${u.xp||0}/${XPN(u.lv)}</small>`:''}</span>`:''}${swTag(soulW(u))}<a class="ux" data-a="uiX">×</a></div>
+ <div class="hpb"><b style="width:${Math.max(0,Math.min(1,u.hp/u.mh))*100}%"></b></div><p class="ust">♥${Math.max(0,Math.round(u.hp))}/${u.mh}　⚔${eAtk(u).toFixed(0)}　⛨${eDef(u).toFixed(0)}　${uiIco('feather','#eef2ff','速度')}${eSpd(u)}</p>
  <div class="uch"><span class="rch">${u.race}</span>${u.ro?`<span class="rch">${u.ro.n}</span>`:''}${u.et?'<span class="rch g">永恒</span>':''}${u.br?'<span class="rch g">烙印</span>':''}${afx}${ST.join('')}</div><div class="uch">${sk}${cs}${bs}</div>${bon?`<div class="uch">${bon}</div>`:''}`};
 /* 战况栏：一行 */
 {const _rh=renderHUD;renderHUD=function(){const r=_rh.apply(this,arguments);try{const h=$('hud');const t=h.querySelector('.t'),sc=h.querySelector('.sc');if(t){const k=B.kind,c=NTN[k][2].toString(16).padStart(6,'0');t.innerHTML=`<span class="kb" style="--c:#${c}">${NTN[k][0]}</span> 卷${G.m} · 回合${B.t}${k=='trial'?'/4':''} · ${SC[B.sc].n}`}if(sc)sc.remove();const sy=h.querySelector('.sy');if(sy)sy.innerHTML=(B.syP||[]).map(s=>`<span class="rch g">✦${s.n}</span>`).join('')}catch(e){}return r}}
@@ -4980,7 +5003,7 @@ lostDeath=function(){UI.lostD=1;UI.lock=1;let s=san();const iv=setInterval(()=>{
 /* —— 成就系统：100 个（含多阶段），奖励永恒合成；完整重启或献祭死亡会一起清空 —— */
 const ACL=[['win','百战','战斗胜利 {n} 次',[1,10,30,100,300]],['elite','斩将','击败精英 {n} 次',[1,5,20,50]],['boss','屠魁','击败首领 {n} 次',[1,3,10,25]],['vol','深潜','到达第 {n} 卷',[2,3,5,8,10,15]],
  ['kill','血债','击败敌人 {n} 个',[10,100,500,1500]],['fuse','符匠','召唤 {n} 次',[1,20,100,300]],['et','永恒','缝出永恒召唤物 {n} 个',[1,3,10]],['feed','喂养','给召唤物升级 {n} 次',[10,50,200]],
- ['maxlv','圆满','召唤物满级 {n} 次',[1,10,30]],['evo','升格','召唤物进化 {n} 次',[1,5,20]],['mut','异变','合成出变异 {n} 次',[1,10,30]],['ffuse','并蒂','场上融合 {n} 次',[1,10,50]],
+ ['maxlv','圆满','召唤物升到领悟等级 {n} 次',[1,10,30]],['evo','升格','召唤物进化 {n} 次',[1,5,20]],['mut','异变','合成出变异 {n} 次',[1,10,30]],['ffuse','并蒂','场上融合 {n} 次',[1,10,50]],
  ['dex','博物','图鉴收录 {n} 种',[50,150,300,600]],['star','淬炼','材料升星 {n} 次',[5,30,100]],['gold','聚财','累计获得金币 {n}',[500,3000,10000]],['item','妙用','使用道具 {n} 次',[5,30,100]],
  ['relic','藏珍','获得遗物 {n} 件',[1,5,15]],['event','奇闻','完成奇遇 {n} 次',[5,30,100]],['saga','续章','完成连续奇遇 {n} 条',[1,5,20]],['risk','亡命','挑战高风险点位 {n} 次',[1,10,30]],
  ['mini','手巧','完成小游戏 {n} 次',[1,10,40]],['minis','神技','小游戏拿到 S {n} 次',[1,10]],['frag','拼图','拼上地图碎片 {n} 块',[20,100,300]],['runs','远行','从营地出发 {n} 次',[1,5,20]],
@@ -5002,7 +5025,7 @@ Object.assign(ACT,{achUI(){achUI()}});
 {const _nm=nextMap;nextMap=function(){const r=_nm.apply(this,arguments);setTimeout(()=>{if(G)acAdd('vol',G.m,1)},2000);return r}}
 {const _st=st;st=function(k,v){const r=_st.apply(this,arguments);if(k=='fu')acAdd('fuse');else if(k=='mg')acAdd('mini');else if(k=='dx')acCheck();return r}}
 {const _ea=etAdd;etAdd=function(u){const r=_ea.apply(this,arguments);acAdd('et');return r}}
-{const _fu=feedUnit;feedUnit=function(u){const r=_fu.apply(this,arguments);acAdd('feed');if(u&&u.lv>=u.cap)acAdd('maxlv');return r}}
+{const _fu=feedUnit;feedUnit=function(u){const b=!!(u&&u.cap&&u.lv>=u.cap);const r=_fu.apply(this,arguments);acAdd('feed');if(u&&!b&&u.cap&&u.lv>=u.cap)acAdd('maxlv');return r}}
 {const _lg=log;log=function(m){const s=String(m);if(/进化为/.test(s))acAdd('evo');else if(/场上合成/.test(s))acAdd('ffuse');return _lg.apply(this,arguments)}}
 {const _se=synthExt;synthExt=function(){const r=_se.apply(this,arguments);try{if(r&&r.ext&&r.ext.mut)acAdd('mut')}catch(e){}return r}}
 {const _su=starUp;starUp=function(k){const r=_su.apply(this,arguments);acAdd('star',k);return r}}
@@ -7826,11 +7849,16 @@ function mgEngine3(g,end){const D=g.d*(1+.04*Math.min(10,G.m-1)),T={t:0};let fin
     if(a.v==c.v){a.m=c.m=1;found++;fb(1,c.gr.position.x,0,c.gr.position.z,'配对');a=null;hud(`${found}/${n}`);if(found==n)done(1-Math.max(0,T.t-12)/40)}else{lock=1;setTimeout(()=>{a.o=c.o=0;a=null;lock=0},650)}},
    tick(dt){deck.forEach(c=>{const tgt=c.o||c.m?Math.PI:0;c.a+=(tgt-c.a)*Math.min(1,dt*10);c.gr.rotation.x=c.a;c.gr.position.y=.06+Math.sin(c.a)*.5;if(c.m)c.gr.children[0].material.emissive.setHex(0x2a5a2a)});const lim=Math.max(25,40-6*D);hud(`${Math.max(0,Math.floor(lim-T.t))} 秒 · ${found}/${n}`);if(T.t>lim)done(found/n*.8)}}},
  /* 抉择：三个道具（猜杯会交换位置） */
- choice(){const shell=g.n=='猜杯';let st=shell?0:1,ball=R(3),sw=0,swT=0,pickd=-1,anim=null;const val=[Math.random(),Math.random(),Math.random()];
-  const C=[0,1,2].map(k=>{const o=mgTok(g.g,1.6);o.position.set((k-1)*3,0,0);sc.add(o);return{o,s:k}});const bl=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),mgM(0xffd54a,{e:.8}));bl.position.set((ball-1)*3,.22,0);sc.add(bl);hud(shell?'看好球在哪……':'凭直觉选一个');
+ choice(){const shell=g.n=='猜杯';let st=shell?0:1,ball=R(3),sw=0,swT=0,pickd=-1,anim=null;
+  /* 不是猜杯时：三个里有一个和另外两个不一样（牌：颜色；骰：转得慢；其余：起伏得慢），找出它是「吉」。另外两个一「平」一「凶」，外观相同 */
+  const odd=R(3),mid=(odd+1+R(2))%3,val=[0,1,2].map(k=>k==odd?.9:k==mid?.5:.1),kind=g.g=='牌'?'hue':g.g=='骰'?'spin':'pulse',ratio=Math.min(.84,.6+.09*D),dl=Math.max(.05,.1-.022*D),ph=[0,1,2].map(()=>Math.random()*6.28),LIM=10;
+  const C=[0,1,2].map(k=>{const o=mgTok(g.g,1.6);o.position.set((k-1)*3,0,0);sc.add(o);return{o,s:k}});if(!shell&&kind=='hue'){const mc=(TOKM[g.g]||[0,0xc8b890])[1];C[odd].o.traverse(m=>{if(m.isMesh&&m.material&&m.material.color.getHex()==mc)m.material.color.offsetHSL(.02,0,dl)})}
+  const reveal=()=>{if(shell)return;C[odd].o.position.y=Math.max(C[odd].o.position.y,.7);if(pickd!==odd)mgFloat('不一样的是它','#ffd54a',(odd-1)*3,2.2,0)};const bl=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),mgM(0xffd54a,{e:.8}));bl.position.set((ball-1)*3,.22,0);sc.add(bl);if(!shell)bl.visible=false;hud(shell?'看好球在哪……':LIM+' 秒');
   return{plane:'g',cam:[[0,5.5,7],[0,.5,0]],down(px){if(fin||st==0)return;const i=Math.max(0,Math.min(2,Math.floor((px-60)/120)));if(pickd>=0)return;pickd=i;const c=C.find(c=>c.s==i),k=C.indexOf(c);const s=shell?(k==ball?1:0):val[i]>.33?(val[i]>.75?1:.6):0;c.o.position.y=1.4;
-    if(shell){bl.visible=true;bl.position.set((C[ball].s-1)*3,.22,0)}fb(s>=1?2:s>0?1:0,(i-1)*3,1,0,shell?(s?'猜中！':'猜错'):(s>=1?'吉':s>0?'平':'凶'));done(s)},
-   tick(dt){if(!shell||st!=0){C.forEach((c,k)=>{if(c.s!==pickd)c.o.rotation.y=Math.sin(T.t*2+k)*.2});return}bl.visible=T.t<1.2;C.forEach(c=>{if(!anim)c.o.position.set((c.s-1)*3,T.t<1.2?.9:0,0)});
+    if(shell){bl.visible=true;bl.position.set((C[ball].s-1)*3,.22,0)}fb(s>=1?2:s>0?1:0,(i-1)*3,1,0,shell?(s?'猜中！':'猜错'):(s>=1?'吉':s>0?'平':'凶'));reveal();done(s)},
+   tick(dt){if(!shell){if(pickd!=-1||fin)return;C.forEach((c,k)=>{const sl=k==odd?ratio:1;if(kind=='spin')c.o.rotation.y=ph[k]+T.t*1.9*sl;else if(kind=='pulse'){c.o.scale.setScalar(1.6*(1+.1*Math.sin(ph[k]+T.t*5.4*sl)));c.o.rotation.y=Math.sin(T.t*1.2+k)*.15}else c.o.rotation.y=Math.sin(T.t*2+k)*.2});
+     const left=LIM-T.t;hud(Math.max(0,Math.ceil(left))+' 秒');if(left<=0){pickd=-2;fb(0,0,1,0,'太慢了');reveal();done(0)}return}
+    if(st!=0){C.forEach((c,k)=>{if(c.s!==pickd)c.o.rotation.y=Math.sin(T.t*2+k)*.2});return}bl.visible=T.t<1.2;C.forEach(c=>{if(!anim)c.o.position.set((c.s-1)*3,T.t<1.2?.9:0,0)});
     if(T.t>1.2){swT-=dt;if(swT<=0&&!anim){swT=Math.max(.25,.5-.08*D);const a=R(3),b=(a+1+R(2))%3;anim={A:C.find(c=>c.s==a),B:C.find(c=>c.s==b),a,b,t:0,d:swT*.9}}
      if(anim){anim.t+=dt;const k=Math.min(1,anim.t/anim.d),xa=(anim.a-1)*3,xb=(anim.b-1)*3;anim.A.o.position.set(xa+(xb-xa)*k,0,Math.sin(k*Math.PI)*1.2);anim.B.o.position.set(xb+(xa-xb)*k,0,-Math.sin(k*Math.PI)*1.2);
       if(k>=1){anim.A.s=anim.b;anim.B.s=anim.a;anim=null;sw++;sfx('tick')}}if(sw>=5+Math.round(D*2)&&!anim){st=1;hud('选一个')}}}}}};
@@ -7838,14 +7866,14 @@ function mgEngine3(g,end){const D=g.d*(1+.04*Math.min(10,G.m-1)),T={t:0};let fin
 /* ================= 3D 小游戏：流程（开场卡 → 倒数 → 游戏 → 结算）与输入 ================= */
 MG3.hud=(a,b)=>{const e=$('mgsc');if(e&&a!=null)e.textContent=a;const h=$('mghint');if(h&&b!=null)h.textContent=b};
 function mgHUD(g,show){let d=$('mghud');if(!d){d=document.createElement('div');d.id='mghud';$('game').appendChild(d)}if(!show){d.className='hide';return}
- const C=MGC[g.c];d.className='';d.innerHTML=`<div class="mgt">${nodeIcon('mini')}<b>${g.n}</b><span>${C[0]} · ${MGE[g.e]}</span><em id="mgsc"></em></div><div id="mghint">${MGH[g.e].replace('{g}',g.g).replace('{b}',g.b)}</div><div id="mgbig"></div>`}
+ const C=MGC[g.c];d.className='';d.innerHTML=`<div class="mgt">${nodeIcon('mini')}<b>${g.n}</b><span>${C[0]} · ${MGE[g.e]}</span><em id="mgsc"></em></div><div id="mghint">${mgHintT(g).replace('{g}',g.g).replace('{b}',g.b)}</div><div id="mgbig"></div>`}
 function mgBig(t,c){const e=$('mgbig');if(!e)return;e.textContent=t;e.style.color=c||'#ffd54a';e.className='';void e.offsetWidth;e.className='pop'}
 /* 开场卡 */
 mgUI=function(){const n=G.map.nodes[G.cur];if(n.mg==null)n.mg=R(MG.length);const g=MG[n.mg],C=MGC[g.c],tk=mgTool(g.c);
  if(n.bk&&!n.res)return evFight(n,n.bk);if(n.res)return resultUI('采集点 · '+g.n,n.res);
  const st=Math.max(1,Math.min(5,Math.round(g.d*2)));
  ovl(`<div class="ph nph">${nodeIcon('mini')}<span>${g.n}</span></div><div class="pb npb mgi"><div class="mgprev"><canvas id="mgpv" width="240" height="120"></canvas></div>
- <div class="nrow"><b>玩法</b><span>${C[0]} · ${MGE[g.e]}：${MGH[g.e].replace('{g}',g.g).replace('{b}',g.b)}</span></div><div class="nrow"><b>难度</b><span class="stars">${stars(st)}</span></div>
+ <div class="nrow"><b>玩法</b><span>${C[0]} · ${MGE[g.e]}：${mgHintT(g).replace('{g}',g.g).replace('{b}',g.b)}</span></div><div class="nrow"><b>难度</b><span class="stars">${stars(st)}</span></div>
  <div class="nrow"><b>失败</b><span class="${g.p!='none'?'bd':''}">${{none:'无惩罚',hurt:'核心受伤',fight:'惊动怪物，进入战斗'}[g.p]}</span></div>${tk?`<div class="nrow"><b>工具</b><span>${ITM[tk].n}（奖励 +${{1:20,3:50,5:100}[ITM[tk].q]}%）</span></div>`:''}
  <div class="nrow"><b>奖励</b><span><i class="gS">S</i> 两份材料+稀有道具+配方线索　<i class="gA">A</i> 材料+道具　<i class="gB">B</i> 材料　<i class="gC">C</i> 金币</span></div></div><div class="pf"><button class="btn g" data-a="leave">离开</button><button class="btn go" data-a="mgGo">开始</button></div>`,1);
  $('ovl').querySelector('.pn').classList.add('node');
@@ -8019,15 +8047,15 @@ FURACT.mat=()=>matSynUI();
 {const _ch=campHud;campHud=function(){const r=_ch.apply(this,arguments);try{const h=$('campHud'),n=xsGet();if(h&&(n||furHas('mat'))&&!h.querySelector('.xsN'))h.insertAdjacentHTML('beforeend',`<span class="xsN">点星砂 ${n}</span>`)}catch(e){}return r}}
 /* ================= 合成物：永恒 · 烙印 · 永恒+烙印 ================= */
 /* 烙印召唤物跨局保存在 meta.br；永恒（含永恒+烙印）在 meta.et。
-   战斗外在背包里标「出战」（免费），下一场开局就在场上；战斗中从背包上场：烙印 2 / 永恒 4 / 永恒+烙印 6 能量。都不能丢弃。 */
+   开局不在场上；只能在战斗中从背包出场：烙印 8 / 永恒 10 / 永恒+烙印 12 能量，次数不限，打赢后回背包。都不能丢弃。 */
 const newBid=()=>'b'+Date.now().toString(36)+R(1e6).toString(36);
 function brList(){const md=getMeta();if(G&&G.br&&G.br.length){md.br=(md.br||[]).concat(G.br);G.br=[];setMeta(md)}return md.br||[]}
 function brSync(units){const md=getMeta();md.br=md.br||[];let ch=0;units.forEach(u=>{if(!u||!u.br||u.et||u.hp<=0)return;if(!u.bid)u.bid=newBid();let e=md.br.find(x=>x.bid==u.bid);if(!e){e={bid:u.bid,sel:0};md.br.push(e)}
- Object.assign(e,{sh:u.sheet,r:u.hp/u.mh,lv:u.lv,cap:u.cap,ext:u.ext,n:u.n});ch=1});if(ch)setMeta(md)}
+ Object.assign(e,{sh:u.sheet,r:u.hp/u.mh,lv:u.lv,xp:u.xp||0,cap:u.cap,ext:u.ext,n:u.n});ch=1});if(ch)setMeta(md)}
 function brDrop(ids){if(!ids.length)return;const md=getMeta();md.br=(md.br||[]).filter(x=>!ids.includes(x.bid));setMeta(md)}
 function brDie(u){if(u.et)return;brDrop([u.bid]);if(typeof tip=='function')setTimeout(()=>tip(`烙印召唤物「${u.n}」被打碎了，烙印随之熄灭`),600)}
-function brSpawn(e){const u=mkUnit(e.sh,'p',{ext:e.ext,lv:e.lv,cap:e.cap,br:1,bid:e.bid});u.hp=Math.max(1,Math.min(u.mh,Math.round((e.r!=null?e.r:1)*u.mh)));u.pos=freeSlot(B.P,u.ty);return u}
-const cwCost=(k,e)=>k=='et'?(e.br?6:4):2;
+function brSpawn(e){const u=mkUnit(e.sh,'p',{ext:e.ext,lv:e.lv,xp:e.xp,cap:e.cap,br:1,bid:e.bid});u.hp=Math.max(1,Math.min(u.mh,Math.round((e.r!=null?e.r:1)*u.mh)));u.pos=freeSlot(B.P,u.ty);return u}
+const cwCost=(k,e)=>k=='et'?(e.br?12:10):8;
 /* 每种材料「在冒险中解锁到的最高星级」 */
 function unlockStar(mi){mi=+mi;const md=getMeta();if(!(md.dex||[]).some(x=>+x===mi))return 0;return Math.max(MAT[mi].s0,(md.dexS&&md.dexS[mi])||0)}
 {const _s=save;save=function(){try{if(G&&G.coll&&(UI.mode=='battle'||UI.mode=='map')){const md=getMeta();md.dexS=md.dexS||{};let ch=0;for(const k in G.coll){const s=G.coll[k]|0;if(s>(md.dexS[k]||0)){md.dexS[k]=s;ch=1}}if(ch)setMeta(md)}}catch(e){}return _s.apply(this,arguments)}}
@@ -8040,7 +8068,7 @@ function unlockStar(mi){mi=+mi;const md=getMeta();if(!(md.dex||[]).some(x=>+x===
  if(anyBr){u.br=1;if(u.et){delete u.bid;brDrop(bids);etSync([u])}else{u.bid=bids[0]||newBid();brDrop(bids.filter(b=>b!=u.bid));brSync([u])}}}catch(e){console.warn(e)}return u}}
 /* 开局：标了「出战」的永恒 / 烙印召唤物在场上 */
 {const _sb=startBattle;startBattle=function(ni){const r=_sb.apply(this,arguments);try{if(B){B.bench=[];const md=getMeta();let miss=0,n=0;
- const L=[...(md.et||[]).filter(e=>e.sel).map(e=>['et',e]),...brList().filter(e=>e.sel).map(e=>['br',e])];
+ const L=[];/* 不再有「出战」：合成物只在战斗中从背包出场 */
  L.forEach(([k,e])=>{if(B.P.some(u=>k=='et'?u.eid==e.eid:u.bid==e.bid))return;if(B.P.length>=MAXU){miss++;return}const u=k=='et'?etSummon(e.eid):brSpawn(e);if(u){B.P.push(u);n++}});
  if(n)B.syP=applySyn(B.P);if(miss)setTimeout(()=>tip(`场上已满，${miss} 个出战的合成物留在背包里`),900)}}catch(e){console.warn(e)}return r}}
 /* 胜利 / 失败 / 撤退：同步烙印召唤物的生命和等级 */
@@ -8062,21 +8090,21 @@ function brCard(e,btn){const u=brUnit(e),mh=u?u.mh:1,hp=Math.round((e.r!=null?e.
 function cwSelN(){const md=getMeta();return (md.et||[]).filter(e=>e.sel).length+brList().filter(e=>e.sel).length}
 function cwBtn(k,e){const id=k=='et'?e.eid:e.bid;
  if(UI.mode=='battle'&&B){const on=B.P.some(u=>k=='et'?u.eid==e.eid:u.bid==e.bid),c=cwCost(k,e),ok=!UI.lock&&B.en>=c&&B.P.length<MAXU;
-  return on?'<span class="tag b">在场上</span>':`<button class="btn${ok?'':' no'}" data-a="cwCall" data-i="${k}:${id}">上场 <i class="eico"></i>${c}</button>`}
- return e.sel?`<span class="tag b">出战</span><button class="btn g" data-a="cwSel" data-i="${k}:${id}">取消出战</button>`:`<button class="btn${cwSelN()>=MAXU?' no':''}" data-a="cwSel" data-i="${k}:${id}">设为出战</button>`}
+  return on?'<span class="tag b">在场上</span>':`<button class="btn${ok?'':' no'}" data-a="cwCall" data-i="${k}:${id}">出场 <i class="eico"></i>${c}</button>`}
+ return `<span class="tag b">战斗中出场 · ${cwCost(k,e)} 能量</span>`}
 function brBagHTML(){const E=etList(),BL=brList(),inB=UI.mode=='battle'&&!!B;let h='';
  if(BL.length)h+=`<h4 class="sth">烙印召唤物</h4><div class="cg">${BL.map(e=>brCard(e,cwBtn('br',e))).join('')}</div>`;
  if(E.length)h+=`<h4 class="sth">永恒召唤物</h4><div class="cg">${E.map(e=>{let c=etCard(e,cwBtn('et',e));if(e.br)c=c.replace('class="mc et"','class="mc et br"').replace('<small>永恒</small>','<small>永恒·烙印</small>');return c}).join('')}</div>`;
  const body=h||'<div class="bagE">还没有合成物<br>永恒召唤物用身体部位缝成<br>烙印召唤物需要「烙印合成台」</div>';
- const foot=inB?'<span>上场：烙印 2 · 永恒 4 · 永恒+烙印 6 能量</span>':`<span>标「出战」的合成物，下一场开局就在场上，不耗能量（已标 ${cwSelN()}/${MAXU}）</span>`;
+ const foot=inB?'<span>出场：烙印 8 · 永恒 10 · 永恒+烙印 12 能量</span>':'<span>合成物开局不在场上，只能在战斗中从这里出场：烙印 8 · 永恒 10 · 永恒+烙印 12 能量。打赢后回到背包。</span>';
  return [body,foot]}
 etUI=function(){if(UI.lock||!B)return;UI.bagT='et';collUI()};
 Object.assign(ACT,{
  cwSel(v){const i=v.indexOf(':'),k=v.slice(0,i),id=v.slice(i+1);if(UI.mode=='battle')return;const md=getMeta(),L=k=='et'?(md.et||[]):(md.br||[]),e=L.find(x=>(k=='et'?x.eid:x.bid)==id);if(!e)return;
-  if(!e.sel&&cwSelN()>=MAXU)return tip(`最多标 ${MAXU} 个出战`);e.sel=e.sel?0:1;setMeta(md);UI.bagT='et';collUI()},
+  return tip('合成物只能在战斗中出场')},
  cwCall(v){if(!B||UI.lock)return;const i=v.indexOf(':'),k=v.slice(0,i),id=v.slice(i+1),e=(k=='et'?etList():brList()).find(x=>(k=='et'?x.eid:x.bid)==id);if(!e)return;
   if(B.P.some(u=>k=='et'?u.eid==id:u.bid==id))return tip('它已经在场上');const c=cwCost(k,e);if(B.en<c)return tip(`能量不足（需要 ${c}）`);if(B.P.length>=MAXU)return tip('场上已满 5 个单位');
-  const u=k=='et'?etSummon(id):brSpawn(e);if(!u)return;B.en-=c;B.P.push(u);B.syP=applySyn(B.P);closeOvl();save();render();V.relab&&V.relab();tip(`${u.n} 上场（-${c} 能量）`)},
+  const u=k=='et'?etSummon(id):brSpawn(e);if(!u)return;B.en-=c;B.P.push(u);B.syP=applySyn(B.P);closeOvl();save();render();V.relab&&V.relab();tip(`${u.n} 出场（-${c} 能量）`)},
  etCall(eid){ACT.cwCall('et:'+eid)}});
 /* 营地出发会重开一局：本局烙印次数跟着带过去 */
 {const _dp=depart;depart=function(){const made=G.brMade||0;brList();const r=_dp.apply(this,arguments);try{G.brMade=made;save()}catch(e){console.warn(e)}return r}}
@@ -8093,7 +8121,7 @@ function brUI(){const sh=UI.bS,md=getMeta(),god=furHas('god'),made=G.brMade||0,l
  if(sh.b){try{const c=calc(sh,null,'p',{});pv=`<p><b class="gold">${c.n}</b> · ${TY[c.ty]||''}</p><p>♥${Math.round(c.hp)} ⚔${Math.round(c.atk)} ⛨${Math.round(c.def)}</p>`}catch(e){pv='<p class="dim">暂时算不出结果</p>'}}
  const ok=!!sh.b&&!lim&&ec>=2,why=lim?'本局已经烙印过 1 个':!sh.b?'':ec<2?'✦ 不够':'';
  ovl(`<div class="ph">缝合台 <small>${god?'炼神炉':'烙印合成台'}：用图鉴里的材料烙印召唤物，材料不会被消耗</small></div><div class="pb"><div class="stsl">${STSL.map(([k,n])=>{const x=sh[k];return `<div class="sts${x?' full':''}" data-a="bPick" data-i="${k}"><small>${n}</small>${x?`<b>${MAT[x.mi].n}</b><i>${x.star}★</i>`:'<b>＋</b>'}</div>`}).join('')}</div><div class="stpv">${pv}</div>
- <div class="brn"><p>材料按已解锁的最高星级，星级不再成长</p><p>跨局保存，被打死才消失</p><p>背包里标「出战」才会上场</p><p>${god?'炼神炉：烙印次数不限':`每局只能烙印 1 个（本局 ${made}/1）`}</p>${BL.length?`<p class="brh">已有：${BL.map(e=>`<b>${e.n}</b>`).join('、')}</p>`:''}</div></div>
+ <div class="brn"><p>材料按已解锁的最高星级，星级不再成长</p><p>跨局保存，被打死才消失</p><p>战斗中从背包出场，8 能量</p><p>${god?'炼神炉：烙印次数不限':`每局只能烙印 1 个（本局 ${made}/1）`}</p>${BL.length?`<p class="brh">已有：${BL.map(e=>`<b>${e.n}</b>`).join('、')}</p>`:''}</div></div>
  <div class="pf"><span>✦ ${ec}${why?` · ${why}`:''}</span><button class="btn g" data-a="bClr">清空</button><button class="btn${ok?'':' off'}" data-a="bGo">${UI.bAsk?'确认烙印':'烙印'} ✦2</button></div>`);$('ovl').querySelector('.pn').classList.add('node')}
 function bPickUI(k){const sh=UI.bS,md=getMeta(),used=new Set(Object.entries(sh).filter(([kk])=>kk!=k).map(([,x])=>x.mi)),L=md.dex.map(Number).filter(mi=>MAT[mi]&&!MAT[mi].body&&!used.has(mi));
  const els=[...new Set(L.map(mi=>MAT[mi].e))].sort((a,b)=>a-b),f=UI.bF,show=L.filter(mi=>f==-2||MAT[mi].e===f).sort((a,b)=>MAT[a].e-MAT[b].e||unlockStar(a)-unlockStar(b));
@@ -8103,9 +8131,9 @@ Object.assign(ACT,{stT(k){UI.stT=k;UI.stAsk=0;UI.bAsk=0;stitchUI()},bPick(k){UI.
  bSet(v){const [k,mi]=v.split(':');const m=+mi;UI.bS[k]={id:'bm'+(++G.id),mi:m,star:unlockStar(m)||MAT[m].s0};UI.bAsk=0;stitchUI()},bDel(k){delete UI.bS[k];UI.bAsk=0;stitchUI()},bClr(){UI.bS={};UI.bAsk=0;stitchUI()},
  bGo(){const sh=UI.bS,md=getMeta(),god=furHas('god');if(!sh.b)return tip('种族位还空着');if(!god&&(G.brMade||0)>=1)return tip('本局已经烙印过 1 个（炼神炉可以解除限制）');if((md.ec||0)<2)return tip('✦ 不够（需要 2）');
   if(!UI.bAsk){UI.bAsk=1;return stitchUI()}UI.bAsk=0;
-  const S=JSON.parse(JSON.stringify(sh)),u=mkUnit(S,'p',{});const m2=getMeta();m2.ec-=2;m2.br=m2.br||[];m2.br.push({bid:newBid(),sh:S,n:u.n,r:1,lv:u.lv,cap:u.cap,ext:u.ext,sel:0});setMeta(m2);
+  const S=JSON.parse(JSON.stringify(sh)),u=mkUnit(S,'p',{});const m2=getMeta();m2.ec-=2;m2.br=m2.br||[];m2.br.push({bid:newBid(),sh:S,n:u.n,r:1,lv:u.lv,xp:u.xp||0,cap:u.cap,ext:u.ext,sel:0});setMeta(m2);
   G.brMade=(G.brMade||0)+1;save();UI.bS={};closeOvl();try{campHud()}catch(e){}try{sfx('fuse')}catch(e){}
-  talk([L_(null,'n','烙铁压上符纸，焦味里慢慢浮出一个影子。',1),L_(null,'n',`烙印召唤物「${u.n}」成形了。去背包里把它标成「出战」，下一场开局它就会站在你身边。`)])}});
+  talk([L_(null,'n','烙铁压上符纸，焦味里慢慢浮出一个影子。',1),L_(null,'n',`烙印召唤物「${u.n}」成形了。它先待在背包里。打起来的时候，从背包把它叫出场，要 8 点能量。`)])}});
 /* 有烙印合成台时，缝合台即使身体完整也出现在营地 */
 stitchSync=function(){if(!CAMP.O||!CAMP.O.stitch)return;const on=bodyState().tier>0||furHas('brand');CAMP.O.stitch.g.visible=on;CAMP.O.stitch.hide=!on;const el=document.querySelector('#campLab .clab[data-k=stitch]');if(el)el.style.display=on?'':'none'};
 {const _fs=furSync;furSync=function(){const r=_fs.apply(this,arguments);try{stitchSync()}catch(e){}return r}}
@@ -8154,7 +8182,7 @@ let TR=null;
 {const _tb=tutBattle;tutBattle=function(){if(TR)return;return _tb.apply(this,arguments)}}
 {const _s=save;save=function(){if(TR)return;return _s.apply(this,arguments)}}
 function dummyUI(){ovl(`<div class="ph">训练木桩 <small>在营地里试打一场：输赢都不扣任何东西，也没有奖励</small></div><div class="pb"><div class="dmy">${[['fight','普通战','第 1 卷的小怪'],['elite','精英战','更硬的对手'],['boss','首领战','第 1 卷首领的强度']].map(([k,n,d])=>`<button class="dmyb" data-a="dummyGo" data-i="${k}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
- <p class="dim" style="text-align:center">背包、道具和标了「出战」的合成物都按现在的样子带进去。<br>打完一切还原：永恒和烙印召唤物的生命、死亡都回到训练前。随时可以点「撤退」结束。</p></div><div class="pf"><span></span><button class="btn g" data-a="x">关闭</button></div>`);$('ovl').querySelector('.pn').classList.add('node')}
+ <p class="dim" style="text-align:center">背包和道具按现在的样子带进去，永恒和烙印召唤物照常从背包出场。<br>打完一切还原：永恒和烙印召唤物的生命、死亡都回到训练前。随时可以点「撤退」结束。</p></div><div class="pf"><span></span><button class="btn g" data-a="x">关闭</button></div>`);$('ovl').querySelector('.pn').classList.add('node')}
 function trainEnd(msg){if(!TR)return;try{if(typeof TT!='undefined'&&TT.on){TT.res=null;tutEnd()}}catch(e){}const g=TR.g,mm=JSON.parse(TR.m);TR=null;{const cur=getMeta();mm.tut=Math.max(mm.tut||0,cur.tut||0);setMeta(mm)}try{BST=null;PCACHE&&PCACHE.clear&&PCACHE.clear()}catch(e){}B=null;try{V.clear()}catch(e){}G=JSON.parse(g);UI.lock=0;closeOvl();save();enterCamp();setTimeout(()=>banner('训练结束',msg),700)}
 {const _v=victory;victory=function(){if(B&&B.train)return trainEnd('赢了。木桩上的刻痕已经抹平');return _v.apply(this,arguments)}}
 {const _d=defeat;defeat=function(){if(B&&B.train)return trainEnd('输了也不要紧，什么都没少');return _d.apply(this,arguments)}}
@@ -8179,15 +8207,16 @@ BKG.push(['营地',[['camp','营地后方与残页'],['cw','合成物'],['msyn',
  <table><tr><th>家具</th><th>残页</th><th>作用</th></tr>${PGS.map(s=>`<tr><td>${s.n}</td><td>${s.need}</td><td class="l">${s.d}</td></tr>`).join('')}</table>
  <h3>家具细则</h3><ul><li><b>遗物陈列架</b>：冒险中拿到过的遗物都会摆上去。出发前选 1 件，出发后放进背包；出发前可以放回或换一件。</li>
  <li><b>占卜镜</b>：显示第一卷首领、决战场景的效果、首领阵容，以及路上会经过的场景。看过之后，这一局的第一卷就固定是镜子里的样子。</li>
- <li><b>训练木桩</b>：普通战、精英战、首领战三选一，用当前的背包、道具和标了「出战」的合成物试打。没有奖励也没有损失：打完后背包、道具、核心，以及永恒和烙印召唤物的生命、死亡，都回到训练前。点「撤退」随时结束。</li>
+ <li><b>训练木桩</b>：普通战、精英战、首领战三选一，用当前的背包和道具试打，永恒和烙印召唤物照常从背包出场。没有奖励也没有损失：打完后背包、道具、核心，以及永恒和烙印召唤物的生命、死亡，都回到训练前。点「撤退」随时结束。</li>
  <li><b>抄经台</b>：每局抄出 1 条还没见过的配方线索，记进「配方与进化」页。</li>
  <li><b>炼神炉</b>：不是新家具，是烙印合成台的升级。</li></ul>`;
  if(t=='cw')return `<h3>四种召唤物</h3><table style="table-layout:fixed;width:100%"><tr><th></th><th>普通</th><th>永恒</th><th>烙印</th><th>永恒 + 烙印</th></tr>
  <tr><td>怎么得到</td><td class="l">战斗中用气泡合成</td><td class="l">缝进身体部位（战斗中或营地缝合台）</td><td class="l">营地缝合台的烙印合成台，用图鉴材料</td><td class="l">场上合成：永恒 + 烙印</td></tr>
  <tr><td>保存</td><td class="l">战后存活的留下一半</td><td class="l">跨局，直到死亡</td><td class="l">跨局，直到死亡</td><td class="l">跨局，直到死亡</td></tr>
- <tr><td>开局</td><td class="l">被留下的在场上</td><td colspan="3" class="l">战斗外在背包「合成物」页标「出战」（不耗能量，最多 5 个），下一场开局就在场上</td></tr>
- <tr><td>战斗中上场</td><td class="l">—</td><td>4 能量</td><td>2 能量</td><td>6 能量</td></tr>
- <tr><td>双击下场（1 能量）</td><td class="l">拆回材料气泡</td><td colspan="3" class="l">回到背包，同一场还能再上场</td></tr>
+ <tr><td>开局</td><td class="l">被留下的在场上</td><td colspan="3" class="l">不在场上，留在背包里</td></tr>
+ <tr><td>战斗中出场</td><td class="l">—</td><td>10 能量</td><td>8 能量</td><td>12 能量</td></tr>
+ <tr><td>打赢之后</td><td class="l">存活的带走一半</td><td colspan="3" class="l">回到背包，等级和经验跨局保留</td></tr>
+ <tr><td>双击下场（1 能量）</td><td class="l">拆回材料气泡</td><td colspan="3" class="l">回到背包，同一场还能再出场（要再付一次能量）</td></tr>
  <tr><td>丢弃</td><td class="l">没被带走的进下一卷丢弃站</td><td colspan="3" class="l">不能丢弃</td></tr>
  <tr><td>生命</td><td class="l">留下时保留剩余生命</td><td colspan="3" class="l">受的伤一直累积</td></tr></table>
  <h3>合成消耗</h3><p>永恒合成（缝合台或战斗中用身体部位）和烙印合成都要花永恒合成 ✦，按合成出来的魂重计算：<b>✦ = 魂重 ÷ 40，向上取整，至少 1</b>。比如魂重 80 花 ✦2，魂重 300 花 ✦8。缝合台和烙印合成台的预览里会显示魂重和消耗；战斗中 ✦ 不够时缝不出永恒召唤物。</p>
@@ -10903,7 +10932,7 @@ function dgEnergy(){const lv=G&&G.lv?G.lv:1,up=Math.ceil(lv/2),rg=5+Math.floor(l
  <div class="dg dgflow"><span>开场抽 10 个气泡</span><u>→</u><span>每回合再抽 3 个</span><u>→</u><span>最多攒 20 个</span></div>`}
 function dgField(){const row=(cls,lab,n)=>`<div class="rw ${cls}"><small>${lab}</small>${'<i></i>'.repeat(n)}</div>`;
  return `<div class="dg dgfm">${row('e','敌方后排',2)}${row('e','敌方前排',3)}<div class="mid"><span><b>近战</b>前排有人时只能打前排</span><span><b>远程 · 法术</b>打任意目标</span><span><b>刺客 ·「后排优先」</b>无视掩护</span></div>${row('p','我方前排',3)}${row('p','我方后排',2)}</div>`}
-function dgSpeed(){const G_=[['种族',[['速','+15'],['野','+6'],['重','−15'],['刚','−6']]],['职业',[['速','+8'],['重','−8'],['重甲','−8'],['远程','+4']]],['主属性',[['速','+6'],['重','−6']]],['状态',[['加速','×1.25'],['迟缓','×0.75']]]];
+function dgSpeed(){const G_=[['种族',[['速','+15'],['野','+6'],['重','−15'],['刚','−6']]],['职业',[['速','+8'],['重','−8'],['重甲','−8'],['远程','+4']]],['主属性',[['速','+6'],['重','−6']]],['状态',[['加速','×1.25'],['迟缓','×0.75']]],['等级',[['每升一级','+0.3']]]];
  return `<div class="dg dgspd"><div class="sbar"><i style="left:0">60</i><i class="m" style="left:50%">基础 100</i><i style="left:100%">140</i></div>${G_.map(([n,L])=>`<div class="ln"><small>${n}</small>${L.map(([a,b])=>`<span class="${b[0]=='+'||b=='×1.25'?'up':'dn'}">${a} ${b}</span>`).join('')}</div>`).join('')}</div>`}
 function dgDamage(){return `<div class="dg dgflow"><span>攻击力</span><u>×</u><span>威力</span><u>×</u><span>克制</span><u>→</u><span>按防御折算</span><u>→</u><span class="hot">伤害</span></div><p class="dgn">防御等于攻击时伤害减半。防御再高，也不会只掉 1 点。</p>
  <div class="dg dgcap"><small>一次最多掉多少生命（防秒杀）</small>${[['首领',25],['精英',50],['我方召唤物',60]].map(([n,v])=>`<div><span>${n}</span><b><i style="width:${v}%"></i></b><em>${v}%</em></div>`).join('')}</div>
@@ -10920,11 +10949,11 @@ function ruleHTML(){return `<h3>符纸五位</h3><p>同一件素材放进不同�
 <li>花 10 金可以弃用不想抽到的材料。</li><li>战斗掉落最高是初始 4★ 的材料；初始 5★ 以上只能在材料铺买；升星在炼器炉、血祭坛或书阁。</li></ul>
 <h3>能量与战阵</h3>${dgEnergy()}${dgField()}<ul><li>双方最多各 5 个单位：前排 3 格，后排 2 格。</li><li>布阵时长按我方单位拖动换位，不耗能量。</li><li>双击我方单位，花 1 能量让它下场：普通召唤物拆回材料气泡，永恒和烙印召唤物回到背包。</li>
 <li>撤退不算失败：核心回到进入战斗前，点位保留，但手里的材料和保存的伙伴会离开。</li><li>胜利后从存活的召唤物里留下一半（至少 1 个；烙印召唤物自动带走，不占名额），带着剩余生命进入下一场。</li><li>我方无人时敌人攻击核心，核心归零即失败，整局重来。</li></ul>
-<h3>出手顺序与伤害</h3><p>每回合敌我所有单位按速度从快到慢行动，同速我方先手。屏幕上方的速度条就是本回合的顺序，点头像看详情。速度范围 60–140。</p>${dgSpeed()}${dgDamage()}
+<h3>出手顺序与伤害</h3><p>每回合敌我所有单位按速度从快到慢行动，同速我方先手。屏幕上方的速度条就是本回合的顺序，点头像看详情。速度随等级慢慢涨（每级 +0.3），没有上限。</p>${dgSpeed()}${dgDamage()}
 <h3>细则</h3><p class="dgn">点标题展开。</p>
 ${fiB('增益与护盾',['全体增益持续 2 回合，单体与自身增益 3 回合；重复施放只刷新时间，不叠加。','护盾吸收一定伤害，最多持续 3 回合，最多为生命上限的 40%。','「减伤」：所受伤害 −20%。'])}
-${fiB('等级',['等级上限 = 10 + 所用材料的平均星级（最高 20）。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2。','每升一级：生命、攻击 +6%，防御 +4%，速度 +1。','把<b>与它同属性的材料</b>拖到它身上升 1 级（1 能量，回复 10% 生命）。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。','永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」）。','满级时领悟该职业的<b>职业技能</b>，每 3 回合可用一次。'])}
-${fiB('场上合成',['长按拖动一个召唤物（副）到另一个召唤物（主）身上；种族、职业、主属性都相同才能合成，花 1 能量。','等级取较高者 +1；技能与副属性并入主体，最多额外 2 个技能、2 个副属性。','永恒合成物只能和永恒合成物合成，不限种族与属性；每个最多合成一次，并吸收对方 25% 的三围。'])}
+${fiB('等级',['等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。','每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。','把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。','升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。','永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。','升到「召唤时的等级 + 15」：领悟该职业的<b>职业技能</b>（每 3 回合可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 15 级也越难升。'])}
+${fiB('场上合成',['长按拖动一个召唤物（副）到另一个召唤物（主）身上；种族、职业、主属性都相同才能合成，花 1 能量。','两边的经验加在一起重新算等级；技能与副属性并入主体，最多额外 2 个技能、2 个副属性。领悟等级沿用主体的。','永恒合成物只能和永恒合成物合成，不限种族与属性；每个最多合成一次，并吸收对方 25% 的三围。'])}
 ${fiB('定位与本源术',['职业和副属性决定召唤物偏攻还是偏辅。','偏攻：攻击 +15%，生命 −10%，攻击技能 +15%。','偏辅：生命 +15%，攻击 −10%，治疗与增益 +25%。','没有技能可放时用主属性的本源术：偏辅的「X愈」在有队友受伤时治疗，其余是「X弹」单体攻击。'])}
 ${fiB('辅助技能什么时候放',['全体增益：只要有队友缺这个增益就放。','单体增益：轮流给缺的队友放，都有了才普攻。','自身增益：自己没有才放。','治疗：有队友生命低于 70% 才放。','减益：敌人身上没有才放。'])}`}
 function dgElem(){return `<div class="dg dgvs"><span class="a">克制方</span><u>×1.3 →</u><span class="b">被克方</span><u>← ×0.8</u><small>互相克制时，双方都是 ×1.3</small></div>
@@ -11073,7 +11102,7 @@ const disp=o=>o.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material){i
 const ntex=c=>{const t=new THREE.CanvasTexture(c);t.magFilter=NF;t.minFilter=NF;t.generateMipmaps=false;return t};
 const sprTex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingEnabled=false;fn(x);const t=new THREE.CanvasTexture(c);t.magFilter=NF;t.minFilter=NF;t.generateMipmaps=false;return{c,t}};
 function lab(m){const u=m.u,x=m.cv.getContext('2d'),p=u.side=='p',W=384,H=m.cv.height,sel=UI.ui==u.id||(UI.fd&&UI.fd.includes(u.id));x.clearRect(0,0,W,H);
-x.textAlign='center';x.textBaseline='top';x.font='30px '+PXF;x.lineWidth=6;x.strokeStyle='#0c0810';const nm=(u.lv?(u.lv>=u.cap?'MAX ':'Lv'+u.lv+' '):'')+u.n;x.strokeText(nm,W/2,2,W-8);x.fillStyle=sel?'#ffffff':p?'#ffd54a':'#ff9a8a';x.fillText(nm,W/2,2,W-8);
+x.textAlign='center';x.textBaseline='top';x.font='30px '+PXF;x.lineWidth=6;x.strokeStyle='#0c0810';const nm=(u.lv?'Lv'+u.lv+' ':'')+u.n;x.strokeText(nm,W/2,2,W-8);x.fillStyle=sel?'#ffffff':p?'#ffd54a':'#ff9a8a';x.fillText(nm,W/2,2,W-8);
 const by=40,bh=22,bw=W-40;x.fillStyle=sel?'#fff3a0':'#0c0810';x.fillRect(16,by-4,W-32,bh+8);x.fillStyle='#000';x.fillRect(20,by,bw,bh);x.fillStyle='#fff';x.fillRect(20,by,bw*Math.max(0,Math.min(1,m.ch/u.mh)),bh);x.fillStyle=p?'#4caf50':'#d9534f';x.fillRect(20,by,bw*Math.max(0,Math.min(1,m.hv/u.mh)),bh);x.fillStyle='#ffffff40';x.fillRect(20,by,bw*Math.max(0,Math.min(1,m.hv/u.mh)),4);
 if(u.sh){x.fillStyle='#8cf';x.fillRect(20,by+bh-6,Math.min(bw,bw*u.sh/u.mh),6)}
 x.font='20px '+PXF;x.lineWidth=4;const t=`${Math.max(0,Math.round(m.hv))}/${u.mh}`;x.strokeText(t,W/2,by+1);x.fillStyle='#fff';x.fillText(t,W/2,by+1);
