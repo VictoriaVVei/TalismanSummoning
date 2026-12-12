@@ -1349,7 +1349,10 @@ const SPT={};`热:燎原 brn .06,炽烈 am .3,涅槃 rev .4
 诡:迷心 bln .25,幻身 dg .2,诡刺 cr .2
 野:血怒 bsk .6,嗜血 ls .35,狂暴 am .3
 灵:灵盾 shd .35,通灵 am .2,灵息 aura .05`.split('\n').forEach(l=>{const [t,r]=l.split(':');SPT[t]=r.split(',').map(x=>{const [n,k,v]=x.split(' ');return{n,k,v:+v}})});
-const spTxt=sp=>sp.n+'：'+(sp.k=='und'?SPD.und:SPD[sp.k].replace('#',Math.round(sp.v*100)));
+const spTxt=sp=>sp.n+'：'+(sp.k=='und'?SPD.und.replace('一次',sp.v>=2?'两次':'一次'):SPD[sp.k].replace('#',Math.round(sp.v*100)));
+/* 20★「精通」：9★ 特技 ×1.5；30★「极意」：10★ 特技 ×1.5，再多一个特技（sp30）。没有数值的「不屈」升阶后可以触发两次 */
+const spUp=sp=>({n:sp.n,k:sp.k,v:sp.k=='und'?2:+(sp.v*1.5).toFixed(3)});
+function spExtra(m,star,em){if(star<10||!m.sp30)return '';const e=t=>em?`<em>${t}</em>`:t+' ';return `<div class="sp${star>=20?'':' off'}">${e('20★')}精通·${m.sp9.n} ×1.5</div><div class="sp${star>=30?'':' off'}">${e('30★')}极意·${m.sp10.n} ×1.5＋${m.sp30.n}</div>`}
 /* 技能的特效类别（决定战斗动画） */
 function visT(s){const e=s.ef;if(e.tc)return 't';if(e.h)return s.tg=='allies'?'H':'h';if(!e.d){if(s.tg=='ally')return 'd';if(s.tg=='allies'||s.tg=='self')return e.ab?'r':'w';return 'c'}
 if(e.cs&&s.tg=='all')return 'c';if(e.po)return 'p';if(e.ls||e.drn)return 'b';if(e.tru||e.pen)return 'x';if(e.sn)return 'z';if(s.tg=='r2'||s.tg=='r3')return 'f';if(e.ex)return 'e';if(s.tg=='all')return 'a';return e.d>=1.5?'S':'s'}
@@ -1546,13 +1549,16 @@ fix('k',SKL.length,x=>x,w=>w.ks,w=>w.k,(w,x)=>w.k=x);
 /* 最后补全：相配检查之后仍然没有任何材料能合出的种族，找一个不相忌、同族材料 ≥3 的材料改过去 */
 {const c={};W.forEach(w=>c[w.r]=(c[w.r]||0)+1);RAL.forEach((r,x)=>{if(c[r])return;let best=null;W.forEach(w=>{if(w.j==0||w.rk||(c[w.r]||0)<3)return;if(w.e>=0&&AFE[x][w.e]<0)return;if(AFK[x][w.k]<0)return;const v=w.rs?w.rs[x]:0;if(!best||v>best.v)best={w,v}});
  if(best){c[best.w.r]--;best.w.r=r;c[r]=1}})}
+try{window.SKREQX=SKREQ;window.FKWX=FKW}catch(e){}
 W.forEach((w,i)=>{const T=w.e>=0?EL[w.e].t:[FAMT[w.f],RA[w.r].t[0]],L9=SPT[T[0]],L10=SPT[T[1]==T[0]?RA[w.r].t[1]:T[1]];
-MAT.push({i,n:w.n,s0:w.s0,o:w.o,f:w.f,e:w.e,r:w.r,k:w.k,j:w.j,sp9:L9[(i*7)%3],sp10:L10[(i*7+1)%3]})});
+MAT.push({i,n:w.n,s0:w.s0,o:w.o,f:w.f,e:w.e,r:w.r,k:w.k,j:w.j,sp9:L9[(i*7)%3],sp10:L10[(i*7+1)%3],sp30:L9[((i*7)%3+1)%3]})});
 })();
-const TIERC=[1,1,1,2,2,2,3,3,3,4];
+/* 星级、抽取等级上限都是 30。耗能：1–3★ 1，4–6★ 2，7–9★ 3，10★ 4，11–20★ 5，21–30★ 6 */
+const SMAX=30,DLMAX=30,TIERC=[1,1,1,2,2,2,3,3,3,4,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6];
 const PU=k=>(typeof G!='undefined'&&G&&G.pu&&G.pu[k])||0,itemP=k=>Math.max(1,Math.round(ITEMS[k][2]*(1-.05*PU('shop'))*(typeof relD=='function'?relD():1)*(typeof terPriceK=='function'?terPriceK():1)));
-const priceOf=s0=>Math.max(5,Math.round(25*Math.pow(1.55,s0-1)*(1-.05*PU('shop'))*(typeof terPriceK=='function'?terPriceK():1)/5)*5),upCost=s=>Math.round(20*Math.pow(1.45,s-1)*(1-.08*PU('forge'))/5)*5;
-const LVX=[0,50,140,270,450,700,1000,1400,1900,2500];
+const priceOf=s0=>Math.max(5,Math.round(25*Math.pow(1.55,Math.min(s0,10)-1)*Math.pow(1.08,Math.max(0,s0-10))*(1-.05*PU('shop'))*(typeof terPriceK=='function'?terPriceK():1)/5)*5),upCost=s=>Math.round(20*Math.pow(1.45,Math.min(s,10)-1)*Math.pow(1.08,Math.max(0,s-10))*(1-.08*PU('forge'))/5)*5;
+/* 抽取经验：升下一级要 17.5 × 等级²。LVX[L] = 从 1 级升到 L+1 级的累计经验 */
+const LVX=(()=>{const a=[0];let s=0;for(let L=1;L<DLMAX;L++){s+=17.5*L*L;a.push(Math.round(s/10)*10)}return a})();
 const ITEMS={pot:['回能药','战斗中使用：本回合能量 +4',30],heal:['疗伤符','在地图上使用：核心回复 20 点',35],maxc:['护心符','立即生效：核心上限 +6 并回复 6 点',70],exp:['悟道丹','立即生效：抽取经验 +60',55],ref:['刷新符','免费刷新一次材料铺',12]};
 /* ================= 羁绊、组合、场景、地图节点 =================*/
 const BOND=[];`人类+军师:运筹帷幄:am .1|df .1|dbl .1
@@ -1755,9 +1761,10 @@ torso,躯干,4,甲,钝,石,魔偶,铁壁,血肉壁垒,allies,s 3|db 3
 heart,心,5,珠,血,血,恶魔,献祭,最后的心跳,all,d 4|tru`).map(([k,n,t,o,f,e,r,a,sn,tg,ef])=>({k,n,t:+t,o,f,e:GB.indexOf(e),r,a,sn,tg,ef:pe(ef)}));
 const BODYK={};BODY.forEach(b=>BODYK[b.k]=b);
 const MATN=MAT.length,BODYT=['','可再生','器官','肢体','首与躯','最后一块'],BODYB=[0,1,3,4,5,10];
-BODY.forEach(b=>{const T=b.e>=0?EL[b.e].t:[FAMT[b.f],RA[b.r].t[0]];b.mi=MAT.length;MAT.push({i:b.mi,n:b.n,s0:99,o:b.o,f:b.f,e:b.e,r:b.r,k:SKI[b.a],body:b.k,sp9:SPT[T[0]][1],sp10:SPT[T[1]][2]})});
+BODY.forEach(b=>{const T=b.e>=0?EL[b.e].t:[FAMT[b.f],RA[b.r].t[0]];b.mi=MAT.length;MAT.push({i:b.mi,n:b.n,s0:99,o:b.o,f:b.f,e:b.e,r:b.r,k:SKI[b.a],body:b.k,sp9:SPT[T[0]][1],sp10:SPT[T[1]][2],sp30:SPT[T[0]][0]})});
 const BSK={};BODY.forEach(b=>{const s={n:b.sn,i:-2,tg:b.tg,ef:b.ef,cat:b.ef.d?'off':b.ef.h?'heal':'sup',t:[]};s.v=visT(s);BSK[b.k]=s});
-const bodyStar=(b,lv)=>b.t==5?10:Math.min(10,lv+BODYB[b.t]);
+/* 身体部位的星级：抽取等级 + 档位加成，最低 10★，最高 20★ */
+const bodyStar=(b,lv)=>Math.max(10,Math.min(20,lv+BODYB[b.t]));
 const MADL=['……祂在符纸背面看着我。','Ph\'nglui……不，我什么也没说。','我听见血在唱歌。','数不尽的眼睛，在墨里睁开了。','别看符纸的背面。别看。','祂说，我还缺一块。','Y\'gnaih……写下去，写下去……','我的影子，比我多一只手。','深处有门。门后，是更深处。','我好像……曾经有过名字。','它们在骨头里低语。','嘘——纸在呼吸。'];
 /* ================= 规则核心 ================= */
 let G=null,B=null,fxT=0,FX={};
@@ -1783,7 +1790,7 @@ return{n:e.m.n+'·'+S.n,i:t,tg:S.tg,ef:S.ef,cat:S.cat,v:S.v,pw:(1+.12*(e.s-1))*k
 let k=ki?mkS(ki,1):null;const xk=(ext.xsk||[]).map(e=>mkS({m:MAT[e.mi],s:e.star})).filter(Boolean);
 const xs=(ext.xsub||[]).map(e=>MAT[e.mi]).filter(x=>x&&x.e>=0&&m&&x.e!=m.g&&(!s||x.e!=s.g)).map(x=>({g:x.e,n:GB[x.e]}));const xr=xs.map(x=>react(m,x));xr.forEach(r=>{for(const q in r.F)F[q]+=r.F[q]});
 const bonds=bondsOf(R0.n,ro,m);bonds.forEach(b=>{for(const kk in b.e)F[kk]+=b.e[kk];tags.push('羁绊·'+b.n)});
-const sps=[];[rb,ri,mi,si,ki].forEach(x=>{if(!x)return;if(x.s>=9)sps.push(x.m.sp9);if(x.s>=10)sps.push(x.m.sp10)});sps.forEach(sp=>F[sp.k]+=sp.v);
+const sps=[];[rb,ri,mi,si,ki].forEach(x=>{if(!x)return;if(x.s>=9)sps.push(x.s>=20?spUp(x.m.sp9):x.m.sp9);if(x.s>=10)sps.push(x.s>=30?spUp(x.m.sp10):x.m.sp10);if(x.s>=30&&x.m.sp30)sps.push(x.m.sp30)});sps.forEach(sp=>F[sp.k]+=sp.v);
 const PB=psvBuild(R0,ro,m,[s,...xs],k,[ext.rec,ext.mut]);for(const q in PB.F)F[q]=(F[q]||0)+PB.F[q];tags.push(...PB.tags);
 if(mi&&mi.m.e<0)a*=1.15;if(si&&si.m.e<0)hp*=1.15+.02*si.s;
 const ty=ro?ro.ty:'m';let scn='';if(sc!=null&&SC[sc]){const S_=SC[sc];if(m&&S_.el[m.g])bA+=S_.el[m.g];if(S_.ty&&S_.ty[ty])bA+=S_.ty[ty];const re=scRace(S_,R0.n);if(re){bA+=re[1]-1;bD+=re[2]-1;F.rg+=re[3];F.dg+=re[4];F.ls+=re[5];scn=re[6]}}
@@ -1818,11 +1825,19 @@ function applySyn(L){L.forEach(u=>{if(u.syn)for(const k in u.syn)u[SK(k)]-=u.syn
 sy.forEach(s=>s.who.forEach(u=>{for(const k in s.e){const v=s.e[k];u[SK(k)]=(u[SK(k)]||0)+v;u.syn[k]=(u.syn[k]||0)+v}}));return sy}
 /* 收藏与抽取 */
 const owned=()=>Object.keys(G.coll).map(Number);
-const drawable=()=>owned().filter(mi=>!G.ban.includes(mi)&&MAT[mi].s0<=G.lv);
-const dropCap=kind=>Math.min(4,1+Math.floor((G.m-1)/2)+(kind=='fight'?0:1));
+/* 材料解锁星级改成 1–30 之后：旧存档里当时已经能抽的材料继续能抽（G.gf），新规则只管之后拿到的 */
+function gfFix(){if(!G||G.s30)return;G.s30=1;try{G.gf=Object.keys(G.coll||{}).map(Number).filter(mi=>{const m=MAT[mi];return m&&m.s0o!=null&&m.s0o<=G.lv&&m.s0>G.lv})}catch(e){G.gf=[]}}
+function matLock(mi){gfFix();return MAT[mi].s0>G.lv&&!(G.gf&&G.gf.includes(+mi))}
+const drawable=()=>owned().filter(mi=>!G.ban.includes(mi)&&!matLock(mi));
+/* 战斗掉落的材料：初始星级每两卷 +1，最高 10★；11★ 以上只有材料铺卖 */
+const dropCap=kind=>Math.min(10,1+Math.floor((G.m-1)/2)+(kind=='fight'?0:1));
 function gain(mi){G.coll[mi]=MAT[mi].s0;G.collT=G.collT||{};G.collN=(G.collN||0)+1;G.collT[mi]=G.collN;const md=getMeta();if(!md.dex.includes(mi)){md.dex.push(mi);setMeta(md);st('dx')}}
 function st(k,v){if(!G)return;G.st=G.st||{};G.st[k]=(G.st[k]||0)+(v==null?1:v)}
-function addExp(n){if(typeof hasRel=='function'&&hasRel('astro'))n=Math.round(n*1.3);G.exp+=n;let up=0;while(G.lv<10&&G.exp>=LVX[G.lv]){G.lv++;up++}return up}
+function addExp(n){if(typeof hasRel=='function'&&hasRel('astro'))n=Math.round(n*1.3);expFix();G.exp+=n;let up=0;while(G.lv<DLMAX&&G.exp>=LVX[G.lv]){G.lv++;up++}return up}
+/* 旧存档：等级不降，经验补到新表里这一级的起点 */
+function expFix(){if(G&&G.lv>1&&(G.exp||0)<LVX[G.lv-1])G.exp=LVX[G.lv-1]}
+/* 能量上限：抽取 10 级以内最高 20，之后每级 +1.5，30 级时 50 */
+function enCap(){const l=(G&&G.lv)||1;return l<=10?20:Math.min(50,20+Math.round(1.5*(l-10)))}
 function newMat(cap){const c=MAT.filter(x=>x.s0<=cap&&!(x.i in G.coll));return c.length?pick(c).i:null}
 /* 地图 */
 function genMap(m){const L=[{t:'boss'}],add=(t,n)=>{for(let i=0;i<n;i++)L.push({t})},ch=p=>Math.random()<p?1:0;
@@ -1846,7 +1861,7 @@ while(Object.keys(coll).length<20)take(st);
 G={v:7,keep:[],m:1,map:genMap(1),boss:0,gold:40,core:50,coreMax:50,coll:{},ban:[],lv:1,exp:0,items:{pot:1,heal:0,ref:0},kills:0,id:0,log:[],bless:null};
 Object.keys(coll).forEach(i=>gain(+i));G.st={};B=null;applyMeta();save()}
 /* 敌人 */
-function enemySheet(es){const L=MAT.filter(x=>x.s0<=es),pk=f=>{const a=L.filter(f);return{mi:pick(a.length?a:L).i,star:es}};
+function enemySheet(es){const L=MAT.filter(x=>(x.s0o||x.s0)<=es),pk=f=>{const a=L.filter(f);return{mi:pick(a.length?a:L).i,star:es}};
 const sh={b:pk(()=>1),role:pk(x=>x.o!='无'),main:pk(()=>1),skill:pk(x=>Math.random()<.65?SKL[x.k].cat=='off':1)};if(Math.random()<.3+G.m*.05)sh.sub=pk(x=>x.e>=0);return sh}
 const DIF={es:.34,k:.06,k0:.82,eh:1.2,ea:1,bh:3,ba:1.2,mh:.8,ma:.85,fh:.9,fa:.9,th:1.05,ta:1};
 /* 站位：0–2 前排，3–4 后排 */
@@ -1859,13 +1874,13 @@ for(let i=0;i<n;i++){const boss=kind=='boss'&&i==0,ws=boss?es+1:kind=='boss'?es:
 if(node)node.foes=F;else return mkFoes(F,sc,k)}
 return mkFoes(node.foes,sc,k)}
 var ELV=.55;
-/* 怪物强度：等级 = 卷数（精英 +1，首领 +2），不封顶。普通怪的魂重走折线：前 10 卷每卷 +30，之后每卷 +45。
+/* 怪物强度：等级 = 卷数（精英 +1，首领 +2），不封顶。普通怪的魂重走折线：前 10 卷每卷 +25，11–60 卷每卷 +45，60 卷以后每卷 +60。
    FOE_B[星级] 是「倍率 1、1 级」时普通怪的平均魂重，FOE_R 是等级带来的额外系数（防御、速度随等级的那部分），都是用游戏自己的公式抽样量出来的。
    材料星级 10 封顶以后（约第 28 卷起），精英和首领本该再高一星的那部分用 ov=1.25 补上，保持精英≈1.5 倍、首领≈2.7 倍 */
 const FOE_B=[0,43.7,54.9,67.8,84,97.5,116.3,136,159.8,186.7,235.6],FOE_LG=[1,5,10,20,30,60,100,200,400],
 FOE_R=[0,[1,1.013,1.027,1.056,1.084,1.169,1.282,1.562,2.117],[1,1.014,1.03,1.062,1.094,1.187,1.312,1.621,2.233],[1,1.015,1.033,1.069,1.104,1.209,1.348,1.692,2.375],[1,1.015,1.034,1.072,1.108,1.217,1.362,1.719,2.426],[1,1.017,1.038,1.079,1.12,1.24,1.399,1.791,2.565],
  [1,1.018,1.041,1.086,1.13,1.26,1.431,1.853,2.683],[1,1.019,1.044,1.091,1.139,1.276,1.458,1.904,2.782],[1,1.021,1.049,1.102,1.154,1.307,1.507,1.996,2.957],[1,1.021,1.05,1.103,1.155,1.309,1.511,2.002,2.965],[1,1.024,1.057,1.116,1.175,1.348,1.572,2.117,3.18]];
-function foeLine(m){return m<=10?40+30*(m-1):310+45*(m-10)}
+function foeLine(m){return m<=10?40+25*(m-1):m<=60?265+45*(m-10):2515+60*(m-60)}
 function foeLvF(es,L){const T=FOE_R[es],X=FOE_LG,n=X.length;if(L<=1)return 1;let i=1;while(i<n-1&&L>X[i])i++;return T[i-1]+(T[i]-T[i-1])*(L-X[i-1])/(X[i]-X[i-1])}
 function foeK(m){m=Math.max(1,m||1);const es=Math.min(10,1+Math.floor((m-1)*DIF.es));return foeLine(m)/(FOE_B[es]*(1+.06*(m-1))*foeLvF(es,m))}
 function mkFoes(F,sc,k0){const E=[],k=foeK(G.m);F.forEach(f=>{const u=mk(calc(f.sh,sc,'e'),'e'),wk=f.boss&&G.bw&&G.m==1?.8:1;const ov=f.ov||1;u.hp=u.mh=Math.round(u.mh*k*f.hm*wk*.9*ov);u.atk*=k*f.am*wk*.8*ov;u.cap=30;setLv(u,Math.max(1,G.m)+(f.boss?2:B&&B.kind=='elite'?1:0));u.hp=u.mh;if(f.boss){u.boss=1;u.n='首领·'+u.n}u.sh=Math.round(u.mh*u.shd);u.pos=freeSlot(E,f.boss?'m':u.ty);E.push(u)});return E}
@@ -1875,7 +1890,7 @@ const eDef=u=>Math.max(0,u.def*Math.max(.5,Math.min(1.5,(1+(u.tD||0))*(u.wk>0?.7
 function stun(x){if(x.hp<=0)return false;if(x.ci>0||(x.boss&&Math.random()<.5))return false;x.sn=1;x.ci=2;return true}
 function hitCap(x){if(x.side=='p')return x.mh*.6;if(x.boss)return x.mh*.25;if(B&&(B.kind=='elite'||B.kind=='trial'))return x.mh*.5;return 1e9}
 function heal(x,n){n=Math.round(n);if(n<=0||x.hp<=0)return 0;n=Math.min(n,x.mh-x.hp);if(n<=0)return 0;x.hp+=n;fxH(x,n);return n}
-function dmgTo(x,d){const ab=Math.min(x.sh,d);x.sh-=ab;x.hp-=d-ab;if(x.hp<=0&&x.und>0&&!x.uu){x.hp=1;x.uu=1;log(`${x.n} 不屈，保留 1 点生命`);fxP(x,'不屈','#ffd54a')}}
+function dmgTo(x,d){const ab=Math.min(x.sh,d);x.sh-=ab;x.hp-=d-ab;if(x.hp<=0&&x.und>0&&(x.uu||0)<Math.min(2,Math.max(1,Math.round(x.und)))){x.hp=1;x.uu=(x.uu||0)+1;log(`${x.n} 不屈，保留 1 点生命`);fxP(x,'不屈','#ffd54a')}}
 function hurt(u,x,k,pw){if(x.hp<=0)return 0;const ef=k.ef||{};
 if(x.dg>0&&Math.random()<Math.min(.6,x.dg)){log(`${x.n} 闪避了 ${u.n} 的攻击`);fxP(x,'闪避','#bfe8ff');return 0}
 const r=u.el&&x.el?rel(u.el,x.el):1,cr=u.cr>0&&Math.random()<u.cr,tru=u.tru||ef.tru,raw=eAtk(u)*pw*r*(cr?1.8:1);
@@ -1924,7 +1939,7 @@ if(ef.drn&&tot>0){const x=low();if(x)heal(x,tot*ef.drn)}
 if(ef.en&&u.side=='p'&&B){B.en=Math.min(B.mx+4,B.en+ef.en);fxP(u,'能量+'+ef.en,'#7fd0ff')}
 if(ef.rec&&tot>0){const c=Math.round(u.mh*ef.rec);u.hp=Math.max(1,u.hp-c);fxQ(u,c,'#ff9a40')}
 if(k.i>=0||k.i==-2||k.i==-3)pfire(u,'cast');
-if(!again&&u.dbl>0&&u.hp>0&&Math.random()<u.dbl){fxP(u,'连动','#ffd54a');act(u,A,F,1)}}
+if(!again&&u.dbl>0&&u.hp>0&&Math.random()<Math.min(.6,u.dbl)){fxP(u,'连动','#ffd54a');act(u,A,F,1)}}
 function tick(){[...B.P,...B.E].forEach(u=>{if(u.hp<=0)return;if(!u.pst){u.pst=1;pfire(u,'start')}pfire(u,'turn');turnX(u);
 if(u.po>0){u.po--;const d=Math.max(1,u.pd);dmgTo(u,d);fxQ(u,d,'#9cd34a');log(`${u.n} 受灼毒 -${d}`)}
 if(u.rg>0)heal(u,u.mh*u.rg);else if(u.rg<0){const d=Math.max(1,Math.round(u.mh*-u.rg));dmgTo(u,d);fxQ(u,d,'#ff9a40');log(`${u.n} ${u.scn||'受环境侵蚀'} -${d}`)}
@@ -1950,7 +1965,7 @@ if(G.core<=0)return 'lose';if(!B.E.length)return 'win';if(B.kind=='trial'&&B.t>=
 function startBattle(ni){const n=G.map.nodes[ni],kind=n.bk||n.t;B={ni,kind,sc:n.sc,t:0,en:0,mx:0,hand:[],sheet:{},P:[],E:[],bench:[],syP:[],syE:[],core0:G.core};B.E=genEnemies(kind,n.sc,n);if(typeof hasRel=='function'&&hasRel('abyss'))B.E.forEach(u=>{u.mh=Math.max(1,Math.round(u.mh*.92));u.hp=Math.min(u.hp,u.mh)});B.syE=applySyn(B.E);
 (G.keep||[]).forEach(k=>{const u=mkUnit(k.sh,'p',{ext:k.ext,lv:k.lv,xp:k.xp,cap:k.cap});u.hp=Math.max(1,Math.min(u.mh,(k.r!=null?k.r*u.mh:k.hp)+u.mh*.15*PU('keep')));u.pos=B.P.some(x=>x.pos==k.pos)?freeSlot(B.P,u.ty):k.pos;u.kept=1;B.P.push(u)});G.keep=[];
 log(`—— 第 ${G.m} 卷 · ${NTN[n.t][1]} · ${SC[n.sc].n} ——`)}
-function turnStart(){B.t++;const eb=G.bless&&G.bless.e.en?G.bless.e.en:0;B.mx=Math.min(20,5+2*(B.t-1)+Math.ceil(G.lv/2));const rb=typeof hasRel=='function'?hasRel:()=>0;B.en=B.t==1?B.mx+PU('fe')+(rb('glass')?3:0):Math.min(B.mx+(rb('crys')?1:0),B.en+5+Math.floor(G.lv/2)+eb+PU('er')+(rb('crys')?1:0));drawHand((B.t==1?10+PU('dr'):3)+(rb('bag')?1:0))}
+function turnStart(){B.t++;const eb=G.bless&&G.bless.e.en?G.bless.e.en:0;B.mx=Math.min(enCap(),5+2*(B.t-1)+Math.ceil(G.lv/2));const rb=typeof hasRel=='function'?hasRel:()=>0;B.en=B.t==1?B.mx+PU('fe')+(rb('glass')?3:0):Math.min(B.mx+(rb('crys')?1:0),B.en+5+Math.floor(G.lv/2)+eb+PU('er')+(rb('crys')?1:0));drawHand((B.t==1?10+PU('dr'):3)+(rb('bag')?1:0))}
 function freePos(){const used=new Set(B.hand.map(h=>h.pos));for(const k of ORD)if(!used.has(k))return k;return -1}
 const ORD=[0,10,1,11,2,12,3,13,4,14,5,15,6,16,7,17,8,18,9,19];
 function drawHand(n){const pool=drawable();if(!pool.length)return;for(let i=0;i<n;i++){const pos=freePos();if(pos<0)break;const mi=(typeof schPick=='function'?schPick(pool):pick(pool));B.hand.push({id:++G.id,mi,star:Math.min(G.coll[mi],G.lv),pos,fresh:1})}}
@@ -1985,7 +2000,7 @@ if(k=='ally'){const p=f=>{const a=MAT.filter(x=>x.s0<=3&&f(x));return{mi:pick(a)
 if(k=='m3')for(let i=0;i<2;i++){const c=MAT.filter(x=>x.s0==3&&!(x.i in G.coll));if(c.length){const mi=pick(c).i;gain(mi)}}
 if(k=='core15')G.coreMax+=15;if(k=='bounty')G.bounty={m:1,need:2,got:0};if(k=='x2')G.x2=1;if(k=='ref3')G.items.ref+=3;
 if(k=='mst'){const n=G.map.nodes.find(x=>x.t=='npc')||G.map.nodes.find(x=>x.t=='event');if(n){n.t='npc';n.npc='crone'}}
-if(k=='up3')for(let i=0;i<3;i++){const c=owned().filter(mi=>G.coll[mi]<10);if(c.length)G.coll[pick(c)]++}});
+if(k=='up3')for(let i=0;i<3;i++){const c=owned().filter(mi=>G.coll[mi]<SMAX);if(c.length)G.coll[pick(c)]++}});
 G.core=G.coreMax;md.nx=[];setMeta(md)}
 function scoreOf(g){const s=g.st||{},R=[['通过的卷数',g.m-1,300],['完成的点位',s.nd||0,15],['原初之符残页',g.frag||0,200],['击败普通敌人',s.kf||0,10],['击败精英',s.ke||0,30],['击败首领',s.kb||0,120],
 ['召唤次数',s.fu||0,5],['合成出的职业',(s.cl||[]).length,15],['合成出的种族',(s.ra||[]).length,15],['元素融合',s.rx||0,3],['羁绊',s.bd||0,10],['最强召唤（五孔星级和）',s.best||0,5],['新发现的材料',s.dx||0,20]];
@@ -2269,7 +2284,7 @@ function closeOvl(){$('ovl').className='';$('ovl').innerHTML=''}
 const pct=v=>(v>0?'+':'')+Math.round(v*100)+'%';
 const scShort=i=>Object.entries(SC[i].el).map(([g,v])=>`${GB[g]}${pct(v)}`).join(' ');
 function mcard(mi,star,foot,extra){const m=MAT[mi],c=m.e>=0?ECS[m.e]:'#c8b890';
-return `<div class="mc" style="--c:${c}"><div class="mn">${m.n}</div><div class="ms">${star}★<small>初始${m.s0}★ 耗能${TIERC[star-1]}</small></div><div class="mt">形·${m.o} 质·${m.f} ${m.e>=0?GB[m.e]+'系':'无元素'}</div><div class="mt">化生${m.r} · ${skS(m.k)}</div><div class="sp${star>=9?'':' off'}">9★ ${spTxt(m.sp9)}</div><div class="sp${star>=10?'':' off'}">10★ ${spTxt(m.sp10)}</div>${extra||''}${foot?`<div class="ft2">${foot}</div>`:''}</div>`}
+return `<div class="mc" style="--c:${c}"><div class="mn">${m.n}</div><div class="ms">${star}★<small>初始${m.s0}★ 耗能${TIERC[star-1]}</small></div><div class="mt">形·${m.o} 质·${m.f} ${m.e>=0?GB[m.e]+'系':'无元素'}</div><div class="mt">化生${m.r} · ${skS(m.k)}</div><div class="sp${star>=9?'':' off'}">9★ ${spTxt(star>=20?spUp(m.sp9):m.sp9)}</div><div class="sp${star>=10?'':' off'}">10★ ${spTxt(star>=30?spUp(m.sp10):m.sp10)}</div>${spExtra(m,star,0)}${extra||''}${foot?`<div class="ft2">${foot}</div>`:''}</div>`}
 
 /* 主界面 */
 function showMenu(){closeOvl();setMode('menu');const s=loadRun(),md=getMeta(),c=$('contBtn');c.disabled=!s;c.classList.toggle('no',!s);
@@ -2280,7 +2295,7 @@ closeOvl();if(typeof campNew=='function')return campNew();newRun();showMap(true)
 function contGame(){const s=loadRun();if(!s)return;G=s.G;B=s.B;if(B){B.hand.forEach(h=>h.fresh=1);enterBattle(true)}else showMap(true)}
 
 /* 地图 */
-function mapHUD(){const lvp=G.lv>=10?100:Math.round((G.exp-LVX[G.lv-1])/(LVX[G.lv]-LVX[G.lv-1])*100);
+function mapHUD(){expFix();const lvp=G.lv>=DLMAX?100:Math.max(0,Math.round((G.exp-LVX[G.lv-1])/(LVX[G.lv]-LVX[G.lv-1])*100));
 $('mhud').innerHTML=`<span class="t">第 ${G.m} 卷</span><span class="gold">金 ${G.gold}</span><span>核心 ${Math.max(0,G.core)}/${G.coreMax} <i class="bar"><b style="width:${Math.max(0,G.core)/G.coreMax*100}%"></b></i></span><span>抽取Lv${G.lv} <i class="bar x"><b style="width:${lvp}%"></b></i></span>`;bagBadge();
 $('mhint').textContent=G.boss?'首领已击败 · 点右上角卷轴桶取下一卷':'点击桌上的点位探索 · 首领在最右侧'}
 const MAPN=['青石','幽林','赤原','雪岭','雷泽','冥川','龙脊','星渊','沙海','云阙'];
@@ -2304,15 +2319,16 @@ if(n.t=='npc'){G.cur=i;save();npcUI();return}
 G.cur=i;save();({mini:mgUI,heal:healUI,shop:shopUI,store:storeUI,forge:forgeUI,chest:chestUI,event:eventUI,risk:()=>riskUI(),school:()=>schoolNodeUI(),grave:()=>graveUI(),dump:()=>dumpUI(),altar:altarUI,library:libraryUI,gamble:gambleUI,shrine:shrineUI})[n.t]()}
 function leaveNode(){const n=G.map.nodes[G.cur];if(n&&!n.done){n.done=1;st('nd')}G.cur=null;closeOvl();refreshMap()}
 function healUI(){const a=Math.round(G.coreMax*.4*(1+.1*PU('spring'))*(typeof terVein=='function'?terVein():1));ovl(`<div class="ph">灵泉 <small>核心 ${G.core}/${G.coreMax}</small></div><div class="pb"><div class="ch"><div class="chc" data-a="healA"><b>饮泉</b>核心回复 ${a} 点</div><div class="chc" data-a="healB"><b>淬心</b>核心上限 +6，并回复 6 点</div></div></div>`,1)}
-const shopCap=()=>Math.max(1,Math.min(10,1+G.m+(typeof terCapAdj=='function'?terCapAdj():0)));
+/* 材料铺最高卖到几星的材料：抽取 10 级以前按卷数（1 + 卷数，最高 10），之后是抽取等级 + 1，最高 30 */
+const shopCap=()=>Math.max(1,Math.min(SMAX,(G.lv<10?Math.min(10,1+G.m):G.lv+1)+(typeof terCapAdj=='function'?terCapAdj():0)));
 function rollShop(n){const cap=shopCap(),un=MAT.filter(x=>x.s0<=cap&&!(x.i in G.coll)),hi=shuffle(un.filter(x=>x.s0>=Math.max(2,cap-2))).slice(0,3),rest=shuffle(un.filter(x=>!hi.includes(x))).slice(0,6+(typeof terMore=='function'?terMore():0)-hi.length);n.stock=hi.concat(rest).map(x=>x.i)}
 function shopUI(){const n=G.map.nodes[G.cur];if(!n.stock)rollShop(n);
-ovl(`<div class="ph">材料铺 <small>金币 <span class="gold">${G.gold}</span> · 抽取Lv${G.lv} · 本卷最高售 ${shopCap()}★</small></div><div class="pb"><div class="cg">${n.stock.length?n.stock.map(mi=>{const p=priceOf(MAT[mi].s0);return mcard(mi,MAT[mi].s0,`<span class="gold">${p} 金</span><button class="btn${G.gold<p?' no':''}" data-a="buy" data-i="${mi}">购买</button>`,MAT[mi].s0>G.lv?'<div class="sp">抽取等级不足，买后先暂存</div>':'')}).join(''):'<p>货架已空</p>'}</div></div>
+ovl(`<div class="ph">材料铺 <small>金币 <span class="gold">${G.gold}</span> · 抽取Lv${G.lv} · 本卷最高售 ${shopCap()}★</small></div><div class="pb"><div class="cg">${n.stock.length?n.stock.map(mi=>{const p=priceOf(MAT[mi].s0);return mcard(mi,MAT[mi].s0,`<span class="gold">${p} 金</span><button class="btn${G.gold<p?' no':''}" data-a="buy" data-i="${mi}">购买</button>`,MAT[mi].s0>G.lv?`<div class="sp">抽取等级不足（需 Lv${MAT[mi].s0}），买后先暂存</div>`:'')}).join(''):'<p>货架已空</p>'}</div></div>
 <div class="pf"><button class="btn g" data-a="reshop">刷新（${G.items.ref?'刷新符':'15 金'}）</button><button class="btn" data-a="leave">离开</button></div>`)}
 function storeUI(){const n=G.map.nodes[G.cur];if(!n.stock)n.stock=shuffle(Object.keys(ITEMS)).slice(0,4+(typeof terMore=='function'?terMore():0)).map(k=>[k,1+R(2)]);
 ovl(`<div class="ph">杂货铺 <small>金币 <span class="gold">${G.gold}</span></small></div><div class="pb"><div class="cg">${n.stock.map(([k,q],j)=>`<div class="mc" style="--c:#5de0c8"><div class="mn">${ITEMS[k][0]}</div><div class="mt">${ITEMS[k][1]}</div><div class="ft2"><span class="gold">${itemP(k)} 金</span>${q>0?`<button class="btn${G.gold<itemP(k)?' no':''}" data-a="buyItem" data-i="${j}">购买×${q}</button>`:'<span class="dim">售罄</span>'}</div></div>`).join('')}</div></div><div class="pf"><button class="btn" data-a="leave">离开</button></div>`)}
 const sortColl=()=>bagOrder(owned());
-function upList(btn){return `<div class="cg">${sortColl().map(mi=>{const s=G.coll[mi];return mcard(mi,s,s>=10?'<span class="tag">已满星</span>':btn(mi,s))}).join('')}</div>`}
+function upList(btn){return `<div class="cg">${sortColl().map(mi=>{const s=G.coll[mi];return mcard(mi,s,s>=SMAX?'<span class="tag">已满星</span>':btn(mi,s))}).join('')}</div>`}
 function forgeUI(){ovl(`<div class="ph">炼器炉 <small>金币 <span class="gold">${G.gold}</span> · 战斗中最高抽到 ${G.lv}★</small></div><div class="pb">${upList((mi,s)=>`<span class="gold">${upCost(s)} 金</span><button class="btn${G.gold<upCost(s)?' no':''}" data-a="up" data-i="${mi}">升至${s+1}★</button>`)}</div><div class="pf"><button class="btn" data-a="leave">离开</button></div>`)}
 /* 背包：像素圆形按钮 + 材料 / 道具 / 增益 */
 const BAGS=`......kkkk......
@@ -2479,7 +2495,7 @@ else ft='<span class="tag b">在材料铺刷新时自动消耗</span>';
 return `<div class="mc" style="--c:${ITI[k]}"><div class="ic"><i style="background-image:url(${itemURL(k)})"></i></div><div class="mn">${nm}</div><div class="ms">×${n}</div><div class="mt">${d.replace(/^[^：]*：/,'')}</div><div class="ft2">${ft}</div></div>`}
 function collUI(){UI.bagT=UI.bagT||'mat';const L=sortColl(),nd=drawable().length,IT=Object.keys(G.items).filter(k=>G.items[k]>0),ni=IT.reduce((a,k)=>a+G.items[k],0);
 const bl=[];if(G.bless)bl.push(['祝福·'+G.bless.n,G.bless.d,'本卷有效']);
-bl.push(['抽取 Lv'+G.lv,`抽到的材料最高 ${G.lv}★；能量上限 +${Math.ceil(G.lv/2)}，每回合能量回复 +${Math.floor(G.lv/2)}`,G.lv>=10?'已满级':`经验 ${G.exp}/${LVX[G.lv]}`]);
+bl.push(['抽取 Lv'+G.lv,`抽到的材料最高 ${G.lv}★；能量上限 +${Math.ceil(G.lv/2)}，每回合能量回复 +${Math.floor(G.lv/2)}`,G.lv>=DLMAX?'已满级':`经验 ${G.exp}/${LVX[G.lv]}`]);
 if(G.coreMax>50)bl.push(['护心',`核心上限 +${G.coreMax-50}`,'永久']);
 if(G.keep&&G.keep.length)bl.push(['伙伴',G.keep.map(k=>`${k.n} ♥${k.hp}`).join('、'),'下一场开局在场']);
 if(G.bounty&&G.bounty.m==G.m)bl.push(['悬赏',`击败精英 ${G.bounty.got}/${G.bounty.need}`,'本卷有效']);
@@ -2493,7 +2509,7 @@ if(UI.bagT=='et'){[body,foot]=brBagHTML()}
 else if(UI.bagT=='rel'){body=RL.length?`<div class="cg">${RL.map(k=>relCard(k)).join('')}</div>`:'<div class="bagE">还没有遗物<br>击败首领和精英可以获得</div>';foot='<span>遗物整局生效</span>'}
 else if(UI.bagT=='item'){body=IT.length?`<div class="cg">${IT.map(k=>itemCard(k,G.items[k])).join('')}</div>`:'<div class="bagE">背包里还没有道具<br>可以在杂货铺、宝箱和事件中获得</div>';foot='<span>战斗道具每回合限用 1 个，每种每场最多 2 次</span>'}
 else if(UI.bagT=='buff'){body=`<div class="cg"><div class="bf">${bl.map(r=>`<div class="row"><b>${r[0]}</b><span>${r[1]}</span><small>${r[2]}</small></div>`).join('')}</div></div>`;foot='<span>神龛祝福只在当前这一卷生效</span>'}
-else{foot='<span>弃用的材料不会在战斗中抽到，可随时免费恢复</span>';const card=mi=>{const s=G.coll[mi],ban=G.ban.includes(mi),st=MAT[mi].s0>G.lv?`<span class="tag b">暂存·需Lv${MAT[mi].s0}</span>`:ban?'<span class="tag">弃用</span>':`<span class="tag b">可抽取${s>G.lv?'·按'+G.lv+'★':''}</span>`;
+else{foot='<span>弃用的材料不会在战斗中抽到，可随时免费恢复</span>';const card=mi=>{const s=G.coll[mi],ban=G.ban.includes(mi),st=matLock(mi)?`<span class="tag b">暂存·需Lv${MAT[mi].s0}</span>`:ban?'<span class="tag">弃用</span>':`<span class="tag b">可抽取${s>G.lv?'·按'+G.lv+'★':''}</span>`;
 return mcard(mi,s,st+(ban?`<button class="btn g" data-a="unban" data-i="${mi}">恢复</button>`:`<button class="btn g" data-a="ban" data-i="${mi}">弃用10金</button>`))};body=bagMatHTML(L,card)}
 ovl(`<div class="ph">${tabs}<small>可抽取 ${nd} 种 · 抽取Lv${G.lv} · 金币 <span class="gold">${G.gold}</span></small></div><div class="pb">${body}</div><div class="pf">${foot}<button class="btn" data-a="x">关闭</button></div>`);$('ovl').querySelector('.pn').classList.add('fixh')}
 function rewardUI(r){ovl(`<div class="ph">胜利 <small>金币+${r.gold} · 经验+${r.exp}${r.up?` · <span class="gold">抽取Lv${G.lv}</span>`:''}</small></div><div class="pb rwb"><p class="rwt">选择一种新材料放入背包</p><div class="cg">${r.ch.map(mi=>mcard(mi,MAT[mi].s0,`<span></span><button class="btn" data-a="pickMat" data-i="${mi}">选择</button>`)).join('')||'<p style="text-align:center">暂时没有可获得的新材料</p>'}</div></div><div class="pf"><button class="btn g" data-a="skipMat">跳过（+10 金）</button></div>`)}
@@ -2512,15 +2528,15 @@ case 'wish':if(Math.random()<.5){G.coreMax+=5;G.core+=5;msg='愿望成真：核�
 case 'mat2':{const a=[newMat(cap)].filter(x=>x!=null);a.forEach(gain);const b=newMat(cap);if(b!=null){gain(b);a.push(b)}msg=a.length?'获得：'+a.map(i=>MAT[i].n).join('、'):'货物都是你已有的，商人退给你 35 金。';if(!a.length)G.gold+=35;break}
 case 'exp':{const up=addExp(40+10*G.m);msg=`抽取经验 +${40+10*G.m}${up?'，抽取等级提升至 Lv'+G.lv:''}。`;break}
 case 'gold':G.gold+=25;msg='金币 +25。';break;
-case 'star':{const L=owned().filter(mi=>G.coll[mi]<10&&!G.ban.includes(mi));if(L.length){const mi=pick(L);G.coll[mi]++;msg=`「${MAT[mi].n}」升至 ${G.coll[mi]}★。`}else msg='泉水毫无反应。';break}
+case 'star':{const L=owned().filter(mi=>G.coll[mi]<SMAX&&!G.ban.includes(mi));if(L.length){const mi=pick(L);G.coll[mi]++;msg=`「${MAT[mi].n}」升至 ${G.coll[mi]}★。`}else msg='泉水毫无反应。';break}
 case 'beast':{const a=MAT.filter(x=>x.s0<=cap&&!(x.i in G.coll)&&(x.f=='兽'||['狼人','兽人','妖狐','半人马','麒麟'].includes(x.r)));if(a.length){const mi=pick(a).i;gain(mi);msg=`灵兽留下了「${MAT[mi].n}」。`}else{G.gold+=20;msg='灵兽叼来 20 金。'}break}
 case 'g15':G.gold+=15;msg='金币 +15。';break;
 case 'pot':G.items.pot++;msg='找到一瓶回能药。';break;
 case 'bless':{const b=pick(BLESS);G.bless={n:b[0],d:b[1],e:b[2]};msg=`获得祝福「${b[0]}」：${b[1]}。`;break}}
 n.res=msg;save();mapHUD();resultUI(EVENTS[n.ev][0],`<p>${msg}</p>`)}
 function altarUI(){ovl(`<div class="ph">血祭坛 <small>核心 ${G.core}/${G.coreMax} · 献出 8 点核心，令一件材料 +1★</small></div><div class="pb">${upList((mi,s)=>`<span></span><button class="btn${G.core<=8?' no':''}" data-a="altarUp" data-i="${mi}">献祭</button>`)}</div><div class="pf"><button class="btn g" data-a="leave">离开</button></div>`)}
-function libraryUI(){const n=G.map.nodes[G.cur];if(!n.pick)n.pick=shuffle(owned().filter(mi=>G.coll[mi]<10)).slice(0,3);const ex=40+10*G.m;
-ovl(`<div class="ph">书阁</div><div class="pb"><div class="ch"><div class="chc" data-a="libExp"><b>悟道</b>抽取经验 +${ex}</div></div><p style="text-align:center">或参悟一件材料，免费 +1★：</p><div class="cg">${n.pick.map(mi=>mcard(mi,G.coll[mi],`<span></span><button class="btn" data-a="libUp" data-i="${mi}">参悟</button>`)).join('')}</div></div>`)}
+function libraryUI(){const n=G.map.nodes[G.cur];if(!n.pick)n.pick=shuffle(drawable().filter(mi=>G.coll[mi]<SMAX)).slice(0,3);const ex=40+10*G.m;
+ovl(`<div class="ph">书阁</div><div class="pb"><div class="ch"><div class="chc" data-a="libExp"><b>悟道</b>抽取经验 +${ex}</div></div><p style="text-align:center">${n.pick.length?'或参悟一件可抽取的材料，免费 +1★：':'没有可抽取又没满星的材料，这次只能悟道。'}</p><div class="cg">${n.pick.map(mi=>mcard(mi,G.coll[mi],`<span></span><button class="btn" data-a="libUp" data-i="${mi}">参悟</button>`)).join('')}</div></div>`)}
 function gambleUI(){const n=G.map.nodes[G.cur];n.left=n.left==null?3:n.left;
 ovl(`<div class="ph">赌坊 <small>金币 <span class="gold">${G.gold}</span> · 还能押 ${n.left} 次</small></div><div class="pb" style="text-align:center"><p>押注：45% 赢回双倍，55% 全输。</p><p class="big">${n.res||'&nbsp;'}</p><div class="ch">${[20,50,100].map(v=>`<button class="btn${G.gold<v||!n.left?' no':''}" data-a="bet" data-i="${v}">押 ${v}</button>`).join('')}</div></div><div class="pf"><button class="btn g" data-a="leave">离开</button></div>`,1)}
 function shrineUI(){const n=G.map.nodes[G.cur];if(!n.opt)n.opt=shuffle(BLESS.map((b,i)=>i)).slice(0,3);
@@ -2695,11 +2711,11 @@ if(t=='rule')return `<h3>符纸五位</h3><p>任何素材都能放进任何孔�
 <h3>交互从何而来</h3><p>每个种族、属性、职业、技能都带有「标签」（热、寒、湿、燥、刚、柔、明、冥、生、亡、速、重、蚀、诡、野、灵）。标签相同为契合，标签相反为相冲；所有交互都由标签推导，详见「标签」。</p><ul>
 <li><b>种族亲和</b>：种族 × 60 属性、${CLN.length} 职业、${SKL.length} 技能，契合为擅长，相冲为忌讳。</li><li><b>属性×技能</b>与<b>职业×技能</b>：决定技能威力（极弱 ×0.75 … 极强 ×1.25）。</li><li><b>职业精通</b>：每个职业精通 3 种属性，主属性匹配时技能威力 +10%。</li>
 <li><b>属性克制</b>：A 的标签压制 B 的标签时伤害 ×1.3，反之 ×0.8。</li><li><b>元素融合</b>：3600 种主副组合。</li><li><b>羁绊</b>：每个种族至少两条「种族 + 职业/属性」羁绊。</li><li><b>阵容共鸣</b>：同族、同属性、种族标签、职业组合、种族关系、阵型。</li><li><b>场景</b>：按标签影响所有属性、种族和技能。</li></ul>
-<h3>星级与背包</h3><ul><li>开局背包里有 20 种 1★ 材料（永久加成「博闻」每级再多 3 种）。每种材料最高 10★，越高加成越高，耗能也越高（1–3★ 耗 1，4–7★ 耗 2，8–10★ 耗 3；融合耗能是放进去的材料相加）。</li>
-<li>9★ 解锁第一个特技，10★ 解锁第二个；特技放在任何孔位都生效。</li>
+<h3>星级与背包</h3><ul><li>开局背包里有 20 种 1★ 材料（永久加成「博闻」每级再多 3 种）。每种材料最高 30★，越高加成越高，耗能也越高（1–3★ 耗 1，4–6★ 耗 2，7–9★ 耗 3，10★ 耗 4，11–20★ 耗 5，21–30★ 耗 6；融合耗能是放进去的材料相加）。</li>
+<li>9★ 解锁第一个特技，10★ 解锁第二个；20★「精通」：9★ 特技的数值 ×1.5；30★「极意」：10★ 特技的数值 ×1.5，并解锁第三个特技。特技放在任何孔位都生效。闪避、减伤最高算到 60%，再行动最高 60%。</li>
 <li>背包最多放 50 种材料；满了以后再拿到新材料，要选择丢掉一件旧的，或者放弃这件新的。</li><li>背包只记「有哪些、各几星」，不计数量。抽取等级由战斗经验提升，战斗中抽到的星级 = min(材料星级, 抽取等级)。初始星级高于抽取等级的材料先暂存。可以花 10 金弃用不想抽到的材料。</li>
-<li>战斗掉落最高为初始 4★ 的材料；初始 5★ 以上只能在材料铺买；升星在炼器炉、血祭坛或书阁。</li></ul>
-<h3>能量与战阵</h3><p>每场战斗开始抽 10 个材料气泡，之后每回合再抽 3 个，最多攒 20 个。能量上限 = 5 + 2×(回合-1) + 抽取等级/2，最高 20；每回合恢复 5 + 抽取等级/2。双方最多各 5 个单位，分前排 3 格、后排 2 格。前排有人时，近战攻击只能打前排；远程和法术可以打任意目标；刺客和「后排优先」的技能无视掩护。布阵时长按我方单位可拖动换位（不耗能量），双击可花 1 能量让它下场：普通召唤物拆回材料气泡，永恒和烙印召唤物回到背包。战斗中可以撤退：不算失败，核心回到进入战斗前，点位保留，但手里的材料和保存的伙伴会离开。胜利后可以从存活的召唤物里留下一半（至少 1 个；烙印召唤物自动带走，不占名额），带着剩余生命进入下一场。我方无人时敌人攻击核心，核心归零即失败，整局重来。</p>
+<li>战斗掉落的材料初始星级随卷数提高（每两卷 +1），最高 10★；初始 11★ 以上只能在材料铺买；升星在炼器炉、血祭坛或书阁。</li></ul>
+<h3>能量与战阵</h3><p>每场战斗开始抽 10 个材料气泡，之后每回合再抽 3 个，最多攒 20 个。能量上限 = 5 + 2×(回合-1) + 抽取等级/2，最高 20（抽取等级 10 级以后每级再 +1.5，30 级时最高 50）；每回合恢复 5 + 抽取等级/2。双方最多各 5 个单位，分前排 3 格、后排 2 格。前排有人时，近战攻击只能打前排；远程和法术可以打任意目标；刺客和「后排优先」的技能无视掩护。布阵时长按我方单位可拖动换位（不耗能量），双击可花 1 能量让它下场：普通召唤物拆回材料气泡，永恒和烙印召唤物回到背包。战斗中可以撤退：不算失败，核心回到进入战斗前，点位保留，但手里的材料和保存的伙伴会离开。胜利后可以从存活的召唤物里留下一半（至少 1 个；烙印召唤物自动带走，不占名额），带着剩余生命进入下一场。我方无人时敌人攻击核心，核心归零即失败，整局重来。</p>
 <h3>出手顺序与伤害</h3><ul><li><b>速度</b>：每回合敌我所有单位按速度从快到慢依次行动，同速时我方先手。屏幕上方的速度条就是本回合的顺序，点头像看详情。速度基础 100：种族带「速」+15、「野」+6、「重」−15、「刚」−6；职业带「速」+8、「重」−8，重甲 −8，远程 +4；主属性带「速」+6、「重」−6。范围 60–140，加速状态 ×1.25，迟缓 ×0.75。</li>
 <li><b>伤害</b>：攻击力 × 威力 × 克制，再按防御折算：防御等于攻击时伤害减半，防御越高越难打，但不会只掉 1 点。</li>
 <li><b>加成上限</b>：亲和、羁绊、元素融合、场景、天赋等构筑加成相加计算，最多 +80%、最少 −40%；战斗中的增益减益合计最多 ±50%。</li>
@@ -2738,9 +2754,9 @@ if(t=='team')return `<h3>同族</h3><p>场上 2 名同族：攻防 +10%；3 名�
 <h3>种族关系</h3><table><tr><th>种族</th><th>名称</th><th>效果（全队）</th></tr>${RPAIR.map(p=>`<tr><td>${p.a}+${p.b}</td><td>${p.n}</td><td class="l">${effTxt(p.e)}</td></tr>`).join('')}</table>
 <h3>阵型</h3><table><tr><th>阵型</th><th>条件</th><th>效果</th></tr>${FMN.map(f=>`<tr><td>${f.n}</td><td class="l">${f.d}</td><td class="l">${effTxt(f.e)}</td></tr>`).join('')}</table>`;
 if(t=='scene')return `<h3>场景</h3><p>战斗点位在地图上就能看到场景。场景对敌我双方同样生效。</p>${SC.map((s,i)=>`<div class="fi"><h5>${s.n} <small>${s.d}</small></h5><ul>${scDesc(i).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`;
-if(t=='body')return `<h3>身体</h3><p>第 5 卷之后，一个自称「缝衣人」的人会来找你：第一次相遇之后，每 5 卷必定再来一次（第 5 卷后每卷有 30% 概率首次遇见）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当回合行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 12；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>${b.t==5?'10★':'+'+BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
+if(t=='body')return `<h3>身体</h3><p>身体部位放进符纸时的星级 = 抽取等级 + 档位加成（可再生 +1，器官 +3，肢体 +4，首与躯 +5，最后一块 +10），最低 10★，最高 20★。</p><p>第 5 卷之后，一个自称「缝衣人」的人会来找你：第一次相遇之后，每 5 卷必定再来一次（第 5 卷后每卷有 30% 概率首次遇见）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当回合行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 12；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>${b.t==5?'10★':'+'+BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
 if(t=='sp')return `<h3>特技</h3><p>材料升到 9★ 解锁第一个特技，10★ 解锁第二个。主题取材料属性的两个标签（无元素则取「质」与化生种族的标签）。</p><table><tr><th>主题</th><th>特技</th></tr>${Object.entries(SPT).map(([k,v])=>`<tr><td>${k}</td><td class="l">${v.map(spTxt).join('；')}</td></tr>`).join('')}</table>`;
-if(t=='node')return `<h3>点位（${Object.keys(NTN).length} 种）</h3><table><tr><th>点位</th><th>说明</th></tr>${Object.entries(NTN).map(([k,v])=>`<tr><td>${v[1]}</td><td class="l">${NTD[k]}</td></tr>`).join('')}</table><p>宝箱和采集点不会无限堆：桌上（走没走过都算）加手里的同一种到 3 个以后，木盒里再开出这一种的机会减半，每多一个再减半，最低一成。奇遇、人物和其他点位不受限制。</p><h3>神龛祝福</h3><table>${BLESS.map(b=>`<tr><td>${b[0]}</td><td class="l">${b[1]}</td></tr>`).join('')}</table>`;
+if(t=='node')return `<h3>点位（${Object.keys(NTN).length} 种）</h3><table><tr><th>点位</th><th>说明</th></tr>${Object.entries(NTN).map(([k,v])=>`<tr><td>${v[1]}</td><td class="l">${NTD[k]}</td></tr>`).join('')}</table><p>宝箱和采集点不会无限堆：桌上（走没走过都算）加手里的同一种到 3 个以后，木盒里再开出这一种的机会减半，每多一个再减半，最低一成。奇遇、人物和其他点位不受限制。</p><h3>木盒与地图碎片</h3><ul><li>每卷开始时桌上只有起点，其余点位都封在木盒里。开一个木盒给 3 块碎片，拿 1 块拼到已有点位旁边的空位，另外两块消失。</li><li>木盒从哪来：第 1 卷开局有 3 个；打赢普通战斗得 2 个，精英、试炼、首领和高风险战斗得 3 个；上一卷没开完的会带到下一卷。</li><li>保底：每次战斗给的木盒里，有一个必定带战斗碎片。首领还没打过、桌上和手里又都没有战斗时，下一个木盒也必定有战斗碎片；首领打过以后不再保底。</li><li>首领碎片：地图拼得越满越容易开出；只剩最后一格时，木盒里只有首领。</li><li>木盒用完、桌上也没有能打的战斗，这一局就到此为止。</li><li>流派石碑、无名墓每卷最多各出现一次；高风险每卷 1–2 个。它们都是额外加进来的点位，不占别的点位的名额。</li></ul><h3>神龛祝福</h3><table>${BLESS.map(b=>`<tr><td>${b[0]}</td><td class="l">${b[1]}</td></tr>`).join('')}</table>`;
 if(t=='mat'){const L=MAT.filter(x=>md.dex.includes(x.i));return `<h3>素材图鉴 · 已发现 ${L.length}/${MAT.length}</h3><table><tr><th>素材</th><th>初始</th><th>当前</th><th>形</th><th>质</th><th>属性</th><th>化生</th><th>行动</th></tr>${L.map(x=>`<tr><td>${x.n}</td><td>${x.s0}★</td><td>${G&&G.coll[x.i]?G.coll[x.i]+'★':'—'}</td><td>${x.o}</td><td>${x.f}</td><td>${x.e>=0?ce(x.e):'—'}</td><td>${x.r}</td><td>${SKL[x.k].n}</td></tr>`).join('')}</table>`}
 return `<h3>战报</h3>${G?G.log.slice().reverse().map(l=>`<div class="lg">${l}</div>`).join(''):'<p class="dim">尚无</p>'}`}
 const SELK={aff:'aff',rxn:'rxn',ek:'ek',ck:'ck'};
@@ -2770,9 +2786,9 @@ buy(i){const mi=+i,p=priceOf(MAT[mi].s0),n=G.map.nodes[G.cur];if(G.gold<p)return
 reshop(){const n=G.map.nodes[G.cur];if(G.items.ref>0)G.items.ref--;else if(G.gold>=15)G.gold-=15;else return tip('金币不足');rollShop(n);save();shopUI()},
 buyItem(i){const n=G.map.nodes[G.cur],s=n.stock[+i],k=s[0],p=itemP(k);if(s[1]<1)return;if(G.gold<p)return tip('金币不足');G.gold-=p;s[1]--;spend(p);
 if(ITM[k]&&ITM[k].c=='i')tip(ITF[k]());else gainItem(k);save();reOvl(storeUI)},
-up(i){const mi=+i,s=G.coll[mi];if(s>=10)return;const c=upCost(s);if(G.gold<c)return tip('金币不足');G.gold-=c;G.coll[mi]++;save();tip(`${MAT[mi].n} 升至 ${G.coll[mi]}★${G.coll[mi]==9?' · 解锁 '+MAT[mi].sp9.n:G.coll[mi]==10?' · 解锁 '+MAT[mi].sp10.n:''}`);reOvl(forgeUI)},
-altarUp(i){const mi=+i;if(G.core<=8)return tip('核心不足');if(G.coll[mi]>=10)return;G.core-=8;G.coll[mi]++;tip(`${MAT[mi].n} 升至 ${G.coll[mi]}★`);leaveNode()},
-libExp(){const up=addExp(40+10*G.m);tip(up?`抽取等级提升至 Lv${G.lv}`:'抽取经验提升');leaveNode()},libUp(i){const mi=+i;G.coll[mi]=Math.min(10,G.coll[mi]+1);tip(`${MAT[mi].n} 升至 ${G.coll[mi]}★`);leaveNode()},
+up(i){const mi=+i,s=G.coll[mi];if(s>=SMAX)return;const c=upCost(s);if(G.gold<c)return tip('金币不足');G.gold-=c;G.coll[mi]++;save();tip(`${MAT[mi].n} 升至 ${G.coll[mi]}★${G.coll[mi]==9?' · 解锁 '+MAT[mi].sp9.n:G.coll[mi]==10?' · 解锁 '+MAT[mi].sp10.n:G.coll[mi]==20?' · 精通 '+MAT[mi].sp9.n:G.coll[mi]==30?' · 极意，解锁 '+MAT[mi].sp30.n:''}`);reOvl(forgeUI)},
+altarUp(i){const mi=+i;if(G.core<=8)return tip('核心不足');if(G.coll[mi]>=SMAX)return;G.core-=8;G.coll[mi]++;tip(`${MAT[mi].n} 升至 ${G.coll[mi]}★`);leaveNode()},
+libExp(){const up=addExp(40+10*G.m);tip(up?`抽取等级提升至 Lv${G.lv}`:'抽取经验提升');leaveNode()},libUp(i){const mi=+i;G.coll[mi]=Math.min(SMAX,G.coll[mi]+1);tip(`${MAT[mi].n} 升至 ${G.coll[mi]}★`);leaveNode()},
 bet(i){const n=G.map.nodes[G.cur],v=+i;if(!n.left)return tip('赌坊不再接你的注了');if(G.gold<v)return tip('金币不足');n.left--;if(G.lucky||Math.random()<.45){G.lucky=0;G.gold+=v;n.res=`赢了！+${v} 金`}else{G.gold-=v;n.res=`输了…… -${v} 金`}save();gambleUI()},
 bless(i){const b=BLESS[+i];G.bless={n:b[0],d:b[1],e:b[2]};tip(`获得祝福「${b[0]}」`);leaveNode()},
 evc(i){eventPick(+i)},
@@ -3105,7 +3121,7 @@ function tradeUI(n,k){if(!n.offer){n.offer=[];for(let i=0;i<6&&n.offer.length<3;
 if(!n.offer.length)return talk([L_(k||'merchant','d','哎呀，好东西你都有了。')]).then(leaveNode);
 ovl(`<div class="ph">${k?PSPEC[k].n:'行商'}的货 <small>选一种想要的</small></div><div class="pb"><div class="cg">${n.offer.map(mi=>mcard(mi,MAT[mi].s0,`<span></span><button class="btn" data-a="tradeA" data-i="${mi}">想要</button>`)).join('')}</div></div><div class="pf"><button class="btn g" data-a="tradeX">算了</button></div>`)}
 function tradeGive(want){const L=sortColl();ovl(`<div class="ph">拿什么换「${MAT[want].n}」 <small>交出去的材料会离开背包</small></div><div class="pb"><div class="cg">${L.map(mi=>mcard(mi,G.coll[mi],`<span></span><button class="btn g" data-a="tradeB" data-i="${mi}:${want}">交出</button>`)).join('')}</div></div><div class="pf"><button class="btn g" data-a="tradeX">算了</button></div>`)}
-function alchUI(t){const L=sortColl().filter(mi=>G.coll[mi]<10);ovl(`<div class="ph">${t||'炼金婆婆'} <small>免费升 1 星，只能选一件</small></div><div class="pb"><div class="cg">${L.map(mi=>mcard(mi,G.coll[mi],`<span>→ ${G.coll[mi]+1}★</span><button class="btn" data-a="alchA" data-i="${mi}">就它</button>`)).join('')}</div></div><div class="pf"><button class="btn g" data-a="alchX">算了</button></div>`)}
+function alchUI(t){const L=sortColl().filter(mi=>G.coll[mi]<SMAX);ovl(`<div class="ph">${t||'炼金婆婆'} <small>免费升 1 星，只能选一件</small></div><div class="pb"><div class="cg">${L.map(mi=>mcard(mi,G.coll[mi],`<span>→ ${G.coll[mi]+1}★</span><button class="btn" data-a="alchA" data-i="${mi}">就它</button>`)).join('')}</div></div><div class="pf"><button class="btn g" data-a="alchX">算了</button></div>`)}
 Object.assign(ACT,{tradeA(i){tradeGive(+i)},tradeX(){closeOvl();G.cur=null;refreshMap()},
 tradeB(v){const [give,want]=v.split(':').map(Number);if(drawable().filter(x=>x!=give).length<12)return tip('至少要保留 12 种可抽取的材料');delete G.coll[give];G.ban=G.ban.filter(x=>x!=give);gain(want);closeOvl();
  talk([L_('merchant','h','成交！合作愉快。'),L_(null,'n',`交出「${MAT[give].n}」，获得「${MAT[want].n}」`)]).then(leaveNode)},
@@ -3205,7 +3221,7 @@ function bodyDiag0(){const S=4,W=48,H=72,P=6,cv=document.createElement('canvas')
  return cv.toDataURL()}
 const SLOTN={b:'种',role:'职',main:'主',sub:'副',skill:'技'};
 function bodyUI(mode){UI.bodyMode=mode;const st=bodyState(),lv=G?G.lv:1,md=getMeta();
-const rows=[1,2,3,4,5].map(t=>`<h4>${BODYT[t]} <small>${t==5?'10★':'抽取等级 +'+BODYB[t]}</small></h4>${BODY.filter(b=>b.t==t).map(b=>{const s=bodyAvail(b.k),S=BSK[b.k];let act='';
+const rows=[1,2,3,4,5].map(t=>`<h4>${BODYT[t]} <small>抽取等级 +${BODYB[t]}（最低 10★，最高 20★）</small></h4>${BODY.filter(b=>b.t==t).map(b=>{const s=bodyAvail(b.k),S=BSK[b.k];let act='';
 if(s=='lock')act='<em class="lk">未解锁</em>';else if(s=='lost')act=mode=='view'?`<button class="pxb${(md.ec||0)<[0,0,30,50,80][b.t]?' no':''}" data-a="bodyFix" data-i="${b.k}">修复 ✦${[0,0,30,50,80][b.t]}</button>`:'<em class="lost">已祭献</em>';
 else if(s=='used')act=`<em>${b.k=='blood'?'核心上限已到底':Object.values((B&&B.sheet)||{}).some(x=>MAT[x.mi].body==b.k)?'已在符纸上':'本卷已用'}</em>`;
 else if(mode=='battle')act=`<span class="bput">${Object.keys(SLOTN).map(k=>`<button class="pxb" data-a="bodyPut" data-i="${b.k}:${k}">${SLOTN[k]}</button>`).join('')}${B&&B.P.some(u=>u.et&&!feedOK(u,b.mi,b.k))?`<button class="pxb" data-a="bodyFeed" data-i="${b.k}" style="color:#ff9aff">喂永恒</button>`:''}</span>`;else act='<em class="ok">可用</em>';
@@ -3306,7 +3322,7 @@ moth:{n:'蛾女',t:'蛾女',s:'bless',p:{sk:'#e8e0d0',hc:'#c8b898',hs:'long',hb:
 tide:{n:'潮汐之子',t:'潮汐之子',s:'star2',p:{sk:'#6a8a9a',rb:'#1e3a4a',tr:'#7fffd0',hat:'crown',iris:'#101010',fx:['tent','fish','gills'],gl:'#7fffd0'},
  a:[['n','父亲在海底做梦。'],['n','祂梦见你了。祂让我送你两件礼物。'],['me','n','条件。'],['n','……没有条件。只是祂想看你走得更深。']],o:['收下','拒绝'],r:'父亲在看着你。',x:'父亲会难过的。'}};
 const NCOST={cmax:['g',30],deal:['c',12],gamble:['g',20],study:['g',25],blood:['c',10]};
-function starUp(k){const out=[];for(let i=0;i<k;i++){const L=owned().filter(mi=>G.coll[mi]<10&&!G.ban.includes(mi));if(!L.length)break;const mi=pick(L);G.coll[mi]++;out.push(`「${MAT[mi].n}」升至 ${G.coll[mi]}★`)}return out.length?out:['没有可升星的材料']}
+function starUp(k){const out=[];for(let i=0;i<k;i++){const L=owned().filter(mi=>G.coll[mi]<SMAX&&!G.ban.includes(mi));if(!L.length)break;const mi=pick(L);G.coll[mi]++;out.push(`「${MAT[mi].n}」升至 ${G.coll[mi]}★`)}return out.length?out:['没有可升星的材料']}
 const NSVC={
  bless:()=>{const b=pick(BLESS);G.bless={n:b[0],d:b[1],e:b[2]};return [`获得祝福「${b[0]}」：${b[1]}`]},
  bounty:()=>{G.bounty={m:G.m,need:2,got:0};return ['接下悬赏：本卷击败 2 个精英，可得赏金与疗伤符']},
@@ -4020,7 +4036,7 @@ const BKG=[['入门',[['rule','合成之道'],['node','地图点位'],['log','�
 const BKT=Object.fromEntries(BKG.flatMap(([g,L])=>L.map(([k,n])=>[k,[g,n]])));
 /* 新页面 */
 function bookExtra(t){
- if(t=='foe')return `<h3>精英词缀（${AFX.length}）</h3><p>精英敌人带 1 个词缀，第 4 卷起带 2 个；第 6 卷起首领也会带 1 个。词缀写在敌人名字前面，单击敌人可以看到说明。</p><table><tr><th>词缀</th><th>效果</th></tr>${AFX.map(a=>`<tr><td>${a[0]}</td><td class="l">${a[1]}</td></tr>`).join('')}</table>
+ if(t=='foe')return `<h3>怪物强度</h3><ul><li>怪物的等级 = 卷数（精英 +1，首领 +2），没有上限；30 级起会带职业技能。</li><li>普通怪的魂重走一条折线：第 1 卷 40，前 10 卷每卷 +25，第 11–60 卷每卷 +45，60 卷以后每卷 +60。第 10 卷约 265，第 60 卷约 2515，第 100 卷约 4915。</li><li>精英大约是同卷普通怪的 1.5 倍，首领本体大约 2.7 倍。强度只看卷数，不看你的队伍。</li><li>怪物用的材料最高 10★；没被你带走的召唤物会出现在下一卷的丢弃站，强度是它自己原来的，不走这条折线。</li></ul><h3>精英词缀（${AFX.length}）</h3><p>精英敌人带 1 个词缀，第 4 卷起带 2 个；第 6 卷起首领也会带 1 个。词缀写在敌人名字前面，单击敌人可以看到说明。</p><table><tr><th>词缀</th><th>效果</th></tr>${AFX.map(a=>`<tr><td>${a[0]}</td><td class="l">${a[1]}</td></tr>`).join('')}</table>
 <h3>首领第二阶段</h3><p>首领生命第一次低于 50% 时狂化：攻击 +25%、速度 +15，驱散自身负面状态，获得 15% 生命的护盾，并在两回合内免疫控制。</p>
 <h3>不可名状之物（${ELD.size}）</h3><p>与它们交战会降低理智（每只 −2，单场最多 −6）。</p><p>${[...ELD].join('、')}</p>
 <h3>理智</h3><table><tr><th>理智</th><th>影响</th></tr><tr><td>60 以上</td><td class="l">正常</td></tr><tr><td>40–59</td><td class="l">主角偶尔胡言乱语</td></tr><tr><td>20–39</td><td class="l">变异率 +10%，核心受到的伤害 +15%</td></tr><tr><td>20 以下</td><td class="l">核心受到的伤害 +30%</td></tr></table><p>每进一卷理智 −3；部分奇遇选项会降低理智。灵泉 +10，安神香 +15。</p>`;
@@ -4365,6 +4381,68 @@ Object.assign(ACT,{stPick(k){UI.stAsk=0;stPickUI(k)},stBack(){stitchUI()},stDel(
   talk([L_(null,'n','针脚一针一针穿过皮肉和符纸。',1),L_(null,'n',`永恒召唤物「${u.n}」缝成了。它会在战斗中等你召唤。`)])}});
 
 STORY.pro[0].t='篝火烧到了底，四下只剩风声。';STORY.pro[1].t='二十种材料，一张旧符纸。足够了。';
+
+/* ================= 材料整理（在所有材料都生成之后跑一遍） =================
+   一、技能要和材料对得上：
+       · 武技（按「形」分的技能）只给同一种形的材料；
+       · 带属性的技能（金弹、暗矛、雪矢……）只给同属性、或名字里带那个字的材料；
+       · 种族不能忌这个技能。
+       原来对不上的先改正；没有任何材料带的技能，找对得上的材料改过去；同一个技能超过 4 种材料带的，把多出来的分给对得上、带得少的技能。
+       实在找不到对得上的材料，就新增材料（名字 = 前缀 + 属性 + 形对应的名词，种族、形、质照抄同属性的一件老材料）。
+   二、解锁星级：原来 1–6★ 的材料不动（前期和靠 1★ 材料解锁的流派都和以前一样）；原来 7–10★ 的按「原星级 → 各属性轮流」摊到 7–30★；
+       再给每个属性补 4 件高星材料，放在 7–30★ 里材料最少的那几级。
+   新材料一律排在最后，老材料的编号不变，旧存档不受影响。s0o = 原来的星级（怪物的配方池和旧存档判断用），新材料记 99，不进怪物的池子。 */
+(()=>{const t0=Date.now(),REQ=window.SKREQX||{},EN=EL.map(e=>e.n),M=()=>MAT.filter(m=>!m.body),CAPK=4,NEW=[];
+ MAT.forEach(m=>{m.s0o=m.s0;m.k0=m.k});
+ const cnt={};M().forEach(m=>cnt[m.k]=(cnt[m.k]||0)+1);
+ const afk=(m,x)=>{const r=RAI[m.r];return !(AFK[r]&&AFK[r][x]<0)};
+ const reqOK=(m,x)=>{const rq=REQ[SKL[x].n];if(!rq)return null;return (m.e>=0&&rq.includes(EN[m.e]))||[...m.n].some(c=>rq.includes(c))};
+ const formOK=(m,x)=>{const f=SKF2[SKL[x].n];return f?f==m.o:null};
+ /* 违和：形不对，或者要求的属性 / 字眼不沾边 */
+ const bad=(m,x)=>formOK(m,x)===false||reqOK(m,x)===false||!afk(m,x);
+ /* 对得上：没有违和，并且至少有一条正面的理由（同形的武技，或者属性 / 字眼对上） */
+ const acc=(m,x)=>!SKL[x].nw&&!bad(m,x)&&(formOK(m,x)===true||reqOK(m,x)===true);
+ const targets=SKL.map((s,x)=>x).filter(x=>!SKL[x].nw&&(SKF2[SKL[x].n]||REQ[SKL[x].n]));
+ const move=(m,x)=>{cnt[m.k]--;m.k=x;cnt[x]=(cnt[x]||0)+1};
+ const best=(m,lim)=>{let b=-1,bv=1e9;for(const x of targets){const c=cnt[x]||0;if(c>=lim||x==m.k||!acc(m,x))continue;const v=c*10-(m.e>=0?EKG[m.e][x]:0)-(SKL[x].cat==SKL[m.k].cat?.5:0);if(v<bv){bv=v;b=x}}return b};
+ /* 1 改正原来对不上的 */
+ M().forEach(m=>{if(!bad(m,m.k))return;const x=best(m,99);if(x>=0)move(m,x)});
+ /* 2 没人带的技能：找对得上、而且自己的技能不止一件材料带的材料 */
+ const orphan=()=>targets.filter(x=>!cnt[x]).concat(SKL.map((s,x)=>x).filter(x=>!cnt[x]&&!targets.includes(x)));
+ orphan().forEach(x=>{let b=null;M().forEach(m=>{if(cnt[m.k]<2||!acc(m,x))return;const v=cnt[m.k]*10+(m.sup?5:0)+(m.e>=0?EKG[m.e][x]:0);if(!b||v>b.v)b={m,v}});if(b)move(b.m,x)});
+ /* 3 超过 4 种材料带的技能：多出来的分出去（先动后补的 1★ 材料） */
+ {let guard=0;while(guard++<2000){const over=M().filter(m=>cnt[m.k]>CAPK).sort((a,b)=>cnt[b.k]-cnt[a.k]||(b.sup?1:0)-(a.sup?1:0)||b.i-a.i);let done=false;
+   for(const m of over){const x=best(m,CAPK);if(x>=0){move(m,x);done=true;break}}if(!done)break}}
+ /* 4 新增材料 */
+ const names=new Set(MAT.map(m=>m.n)),PREF=['玄','古','灵','天','真','秘','幽','苍','赤','寒'],
+  NOUN2={杖:'杖枝',刃:'刃锋',弦:'弓弦',盾:'盾壁',甲:'甲鳞',拳:'拳套',灯:'灯烛',典:'典卷',骨:'骨牙',无:'珠核晶髓',鞭:'鞭索',扇:'扇羽',枪:'枪戟',铃:'铃',笛:'笛箫',镜:'镜',珠:'珠',锤:'锤',镰:'镰',爪:'爪',弩:'弩',斧:'斧',轮:'轮',链:'链',伞:'伞',笔:'笔',琴:'琴',鼓:'鼓',钟:'钟',剑:'剑',棍:'棍',匕:'匕',矛:'矛',印:'印',符:'箓符',丝:'丝',杯:'杯',冠:'冠',翼:'翼',角:'角'};
+ let nseq=0;const mkName=(e,o)=>{const ns=NOUN2[o]||o,E=e>=0?EN[e]:'';for(let k=0;k<400;k++){const a=nseq+k,p=PREF[a%PREF.length],nn=ns[Math.floor(a/PREF.length)%ns.length],nm=p+E+nn;if(p==E||(nn==E&&ns.length>1))continue;if(!names.has(nm)){names.add(nm);nseq=a+1;return nm}}return null};
+ const add=(t,e,x)=>{const nm=mkName(e,t.o);if(!nm)return null;const T=e>=0?EL[e].t:null,m=Object.assign({},t,{i:MAT.length,n:nm,e,k:x,j:1,s0:7,s0o:99,nu:1});delete m.sup;delete m.pet;
+  if(T){const L9=SPT[T[0]],L10=SPT[T[1]==T[0]?RA[t.r].t[1]:T[1]]||SPT[T[1]];m.sp9=L9[(m.i*7)%3];m.sp10=L10[(m.i*7+1)%3];m.sp30=L9[((m.i*7)%3+1)%3]}
+  MAT.push(m);NEW.push(m);cnt[x]=(cnt[x]||0)+1;return m};
+ const elOf=x=>{const rq=REQ[SKL[x].n]||'';return EN.findIndex(n=>rq.includes(n)&&SKL[x].n.includes(n))};
+ const tmpl=(e,x,o)=>{const L=M().filter(m=>!m.nu&&(e<0||m.e===e)&&(!o||m.o===o)&&afk(m,x));return L.sort((a,b)=>(a.sup?1:0)-(b.sup?1:0)||a.i-b.i)};
+ /* 4a 还是没人带的技能 */
+ orphan().forEach(x=>{const s=SKL[x],f=SKF2[s.n],e=elOf(x);let t=null,E=e;
+  if(f){const L=tmpl(e>=0?e:-1,x,f);t=L[0]||tmpl(-1,x,f)[0];if(t)E=e>=0?e:t.e}else if(e>=0){t=tmpl(e,x)[0]}else{const rq=REQ[s.n]||'';const e2=EN.findIndex(n=>rq.includes(n));if(e2>=0){t=tmpl(e2,x)[0];E=e2}}
+  if(t)add(t,E,x)});
+ /* 4b 每个属性再补 4 件：技能取本属性里带得最少的那个，形轮着换 */
+ EL.forEach((El,e)=>{const base=M().filter(m=>!m.nu&&m.e===e);if(!base.length)return;const forms=[...new Set(base.map(m=>m.o))];
+  for(let q=0;q<4;q++){const own=targets.filter(x=>elOf(x)===e).sort((a,b)=>(cnt[a]||0)-(cnt[b]||0)||a-b);let ok=false;
+   for(const x of own){const o=forms[q%forms.length],L=tmpl(e,x,o),t=L[0]||tmpl(e,x)[0];if(t&&(cnt[x]||0)<CAPK){if(add(t,e,x)){ok=true;break}}}
+   if(!ok)break}});
+ /* 5 解锁星级 */
+ {const L=MAT.filter(m=>!m.body&&!m.nu&&m.s0>=7),ord={},c2={};
+  L.slice().sort((a,b)=>a.s0-b.s0||a.i-b.i).forEach(m=>{const k=m.s0+':'+m.e;ord[m.i]=c2[k]=(c2[k]||0)+1});
+  L.sort((a,b)=>a.s0o-b.s0o||ord[a.i]-ord[b.i]||a.e-b.e||a.i-b.i);const N=L.length;L.forEach((m,r)=>{m.s0=7+Math.floor(r*24/N)});
+  const per={};for(let s=7;s<=30;s++)per[s]=0;L.forEach(m=>per[m.s0]++);
+  NEW.forEach((m,r)=>{let b=7;for(let s=7;s<=30;s++)if(per[s]<per[b])b=s;/* 同一属性的新材料错开 */m.s0=b;per[b]++})}
+ try{window.__S30={ms:Date.now()-t0,add:NEW.length}}catch(e){}})();
+/* 读档后马上记下「当时已经能抽」的材料 */
+{const _c=contGame;contGame=function(){const r=_c.apply(this,arguments);try{gfFix()}catch(e){}return r}}
+/* 永恒会成长：每一局开始时，永恒召唤物身上的材料升到「冒险中解锁过的最高星级」（身体部位那一格不变）。烙印不成长。 */
+function etGrow(){try{const md=getMeta();if(!md.et||!md.et.length)return 0;let n=0;md.et.forEach(e=>{Object.values(e.sh||{}).forEach(x=>{if(!x||x.mi==null||!MAT[x.mi]||MAT[x.mi].body||x.body)return;const u=Math.min(SMAX,unlockStar(x.mi)||0);if(u>(x.star||1)){x.star=u;n++}})});if(n)setMeta(md);return n}catch(e){return 0}}
+{const _n=newRun;newRun=function(){const r=_n.apply(this,arguments);try{etGrow()}catch(e){}return r}}
 /* ================= 高风险点位 · 后期流派石碑（第 11 批） ================= */
 NTN.risk=['险','高风险',0xe02020];NTN.school=['派','流派石碑',0x5de0c8];
 NTD.risk='高风险点位：风险很大，收益也很大。进入前请看清代价。';NTD.school='流派石碑：改换为更稀有的「后期流派」。不会改变背包里的材料，只提高该属性出现的概率。';
@@ -4372,7 +4450,7 @@ const RISK={
  blood:{n:'血月斗场',d:'血红的月光下，几个强得反常的身影在等你。',r:'精英战：敌人生命 +40%、攻击 +20%',g:'胜利额外获得：1 件遗物、金币 +60',fight:'elite',mod:{h:1.4,a:1.2},win:()=>{const L=relPool(3);const out=['金币 +60'];G.gold+=60;if(L.length){const k=pick(L);addRel(k);out.unshift(`遗物「${RELS[k].n}」`)}return out}},
  curse:{n:'诅咒宝箱',d:'箱子上缠着发黑的符纸，里面有东西在敲。',r:'接下来 3 场战斗，敌人生命与攻击 +25%',g:'立刻获得：2 件精良以上道具、金币 +60',act:()=>{const a=[randItem(4,3),randItem(4,3)];a.forEach(k=>gainItem(k));G.gold+=60;G.curse=(G.curse||0)+3;return [...a.map(k=>`道具「${ITM[k].n}」`),'金币 +60','诅咒：接下来 3 场战斗敌人更强']}},
  rift:{n:'深渊裂隙',d:'地面裂开一道口子，底下有眼睛在眨。',r:'理智 −12；精英战：敌人自带「幻影」「再生」',g:'胜利额外获得：一件 5★ 以内的新材料、永恒合成 ✦5',fight:'elite',pre:()=>sanAdd(-12),mod:{afx:['幻影','再生']},win:()=>{const out=[];const mi=newMat(5);if(mi!=null){gain(mi);out.push(`材料「${MAT[mi].n}」`)}const md=getMeta();md.ec=(md.ec||0)+5;setMeta(md);out.push('永恒合成 ✦5');return out}},
- flesh:{n:'血肉祭台',d:'石台上刻着一行字：「割下一部分自己，换一部分力量。」',r:'核心上限 −25%（本局）',g:'3 件材料各升 2★',act:()=>{const c=Math.round(G.coreMax*.25);G.coreMax=Math.max(10,G.coreMax-c);G.core=Math.min(G.core,G.coreMax);const L=shuffle(owned().filter(mi=>G.coll[mi]<9&&!G.ban.includes(mi))).slice(0,3);L.forEach(mi=>G.coll[mi]=Math.min(10,G.coll[mi]+2));return [`核心上限 −${c}`,...L.map(mi=>`「${MAT[mi].n}」升至 ${G.coll[mi]}★`)]}},
+ flesh:{n:'血肉祭台',d:'石台上刻着一行字：「割下一部分自己，换一部分力量。」',r:'核心上限 −25%（本局）',g:'3 件材料各升 2★',act:()=>{const c=Math.round(G.coreMax*.25);G.coreMax=Math.max(10,G.coreMax-c);G.core=Math.min(G.core,G.coreMax);const L=shuffle(owned().filter(mi=>G.coll[mi]<SMAX-1&&!G.ban.includes(mi))).slice(0,3);L.forEach(mi=>G.coll[mi]=Math.min(SMAX,G.coll[mi]+2));return [`核心上限 −${c}`,...L.map(mi=>`「${MAT[mi].n}」升至 ${G.coll[mi]}★`)]}},
  wheel:{n:'命运轮盘',d:'一个没有脸的庄家转着轮盘，等你下注。',r:'一半概率：失去 40% 当前核心和一半金币',g:'一半概率：金币 +150、1 件稀有道具',act:()=>{if(Math.random()<.5){G.gold+=150;const k=randItem(4,4);gainItem(k);return ['轮盘停在金色：金币 +150',`道具「${ITM[k].n}」`]}const d=Math.round(G.core*.4),g=Math.floor(G.gold/2);G.core-=d;G.gold-=g;return [`轮盘停在黑色：核心 −${d}`,`金币 −${g}`]}},
  madlib:{n:'狂乱书库',d:'书架无限延伸，书页上的字在爬。',r:'理智 −25，疯狂 +1',g:'抽取经验 +220',act:()=>{sanAdd(-25);const md=getMeta();md.mad=(md.mad||0)+1;setMeta(md);addExp(220);return ['抽取经验 +220','理智 −25','疯狂 +1']}},
  twin:{n:'双生镜像',d:'镜子里走出来的，是比你更强的东西。',r:'精英战：敌人生命 +80%、攻击 +30%',g:'胜利额外获得：1 件遗物、2 次升星',fight:'elite',mod:{h:1.8,a:1.3},win:()=>{const L=relPool(4);const out=[];if(L.length){const k=pick(L);addRel(k);out.push(`遗物「${RELS[k].n}」`)}return out.concat(starUp(2))}},
@@ -4930,7 +5008,7 @@ uiHTML=function(u){const p=u.side=='p',T=TYI[u.ty]||TYI.m,els=[u.el&&u.el.g,u.se
 /* 战况栏：一行 */
 {const _rh=renderHUD;renderHUD=function(){const r=_rh.apply(this,arguments);try{const h=$('hud');const t=h.querySelector('.t'),sc=h.querySelector('.sc');if(t){const k=B.kind,c=NTN[k][2].toString(16).padStart(6,'0');t.innerHTML=`<span class="kb" style="--c:#${c}">${NTN[k][0]}</span> 卷${G.m} · 回合${B.t}${k=='trial'?'/4':''} · ${SC[B.sc].n}`}if(sc)sc.remove();const sy=h.querySelector('.sy');if(sy)sy.innerHTML=(B.syP||[]).map(s=>`<span class="rch g">✦${s.n}</span>`).join('')}catch(e){}return r}}
 /* 材料卡：图标 + 标签，特技只写名字 */
-mcard=function(mi,star,foot,extra){const m=MAT[mi],c=m.e>=0?ECS[m.e]:'#c8b890';return `<div class="mc mc2" style="--c:${c}"><div class="mn">${elIco(m.e)}${m.n}</div><div class="ms">${star}★<small><i class="eico"></i>${TIERC[star-1]}</small></div><div class="uch"><span class="rch">${m.o}</span><span class="rch">${m.f}</span><span class="rch">${m.r}</span></div><div class="mt">${skS(m.k)}</div>${m.sp9?`<div class="sp${star>=9?'':' off'}">9★ ${m.sp9.n}</div>`:''}${m.sp10?`<div class="sp${star>=10?'':' off'}">10★ ${m.sp10.n}</div>`:''}${extra||''}${foot?`<div class="ft2">${foot}</div>`:''}</div>`};
+mcard=function(mi,star,foot,extra){const m=MAT[mi],c=m.e>=0?ECS[m.e]:'#c8b890';return `<div class="mc mc2" style="--c:${c}"><div class="mn">${elIco(m.e)}${m.n}</div><div class="ms">${star}★<small><i class="eico"></i>${TIERC[star-1]}</small></div><div class="uch"><span class="rch">${m.o}</span><span class="rch">${m.f}</span><span class="rch">${m.r}</span></div><div class="mt">${skS(m.k)}</div>${m.sp9?`<div class="sp${star>=9?'':' off'}">9★ ${m.sp9.n}</div>`:''}${m.sp10?`<div class="sp${star>=10?'':' off'}">10★ ${m.sp10.n}</div>`:''}${spExtra(m,star,0)}${extra||''}${foot?`<div class="ft2">${foot}</div>`:''}</div>`};
 /* 环境事件提示更短 */
 {const _t=tip;tip=function(m){let s=String(m);s=s.replace('寒风：有人被冻住了','寒风').replace('浓雾：这一回合所有人更容易闪避','浓雾').replace('岩浆喷发！','岩浆喷发').replace('落雷！','落雷');return _t.call(this,s)}}
 /* ================= 地图碎片：只有战斗能拿到碎片，挨着拼，走进死路会迷失 ================= */
@@ -5329,13 +5407,17 @@ function swTag(v){return `<span class="swt" style="--sw:${swCol(v)}">魂重 <b>$
  const r=_v.apply(this,arguments);try{if(info&&G&&G.pendKeep)G.pendKeep.forEach((s,i)=>{if(info[i])Object.assign(s,info[i])})}catch(e){}return r}}
 function keepCard(u,i,on){const T=TYI[u.ty]||TYI.m,S=u.sk&&SKL[u.sk.i],C=S?CATI[S.cat]||CATI.off:null;let sd='';try{if(S){sd=skDesc(S);const tn=TGN[S.tg];if(tn&&sd.startsWith(tn+'：'))sd=sd.slice(tn.length+1)}}catch(e){}
  const els=[u.el,u.se].filter(g=>g!=null&&g>=0);
- return `<div class="mc kp kc2${on?' on':''}" data-a="keepT" data-i="${i}" style="--c:${u.c};--ec:${u.el!=null&&u.el>=0&&ECS[u.el]?ECS[u.el]:'#a89878'}">
+ const pic=kpPic(u);
+ return `<div class="mc kp kc2${pic?' kpx':''}${on?' on':''}" data-a="keepT" data-i="${i}" style="--c:${u.c};--ec:${u.el!=null&&u.el>=0&&ECS[u.el]?ECS[u.el]:'#a89878'}">${pic?`<div class="kpi"><img src="${pic}" alt=""></div><div class="kin">`:''}
  <div class="kh"><b class="mn">${u.n}</b></div>
  <div class="ks"><span>♥生命 <b>${Math.round(u.hp)}</b>/${u.mh}</span>${u.atk!=null?`<span>⚔攻击 <b>${u.atk}</b></span><span>⛨防御 <b>${u.def}</b></span>`:''}</div>
  <div class="kr">${u.race?`<span class="rch">${u.race}</span>`:''}${u.ro?`<span class="rch">${uiIco(T[0],T[1],T[2])}${u.ro}</span>`:''}${els.map(g=>`<span class="rch">${elIco(g)}${EL[g]?EL[g].n:''}</span>`).join('')}${u.lv?`<span class="lv">Lv${u.lv}</span>`:''}</div>
  <div class="kk">${S?`${uiIco(C[0],C[1],C[2])}<b>${S.n}</b><span class="dim">${TGN[S.tg]||''}</span>${sd?`<small>${sd}</small>`:''}`:'<span class="dim">本源术</span>'}</div>
  <div class="ksw">${u.sw!=null?swTag(u.sw):''}</div>
- <div class="ft2"><span class="dim">${u.pos<3?'前排':'后排'}</span>${on?'<span class="tag b">已选</span>':'<span class="tag">点选</span>'}</div></div>`}
+ <div class="ft2"><span class="dim">${u.pos<3?'前排':'后排'}</span>${on?'<span class="tag b">已选</span>':'<span class="tag">点选</span>'}</div>${pic?'</div>':''}</div>`}
+/* 模型小图：按配方缓存，同一个召唤物只渲染一次 */
+const KPU={};function kpPic(u){try{if(!V.unitShot||!u.sh)return '';const key=JSON.stringify([u.sh,u.ext&&u.ext.evo||0]);if(KPU[key]==null){const t=mkUnit(u.sh,'p',{ext:u.ext,lv:u.lv||1,cap:u.cap||9999});KPU[key]=V.unitShot(t)||''}return KPU[key]}catch(e){return ''}}
+{const st=document.createElement('style');st.textContent='.cg:has(>.kc2.kpx){--cw:26.5em}.kc2.kpx{flex-direction:row;gap:.6em;align-items:stretch}.kc2 .kpi{flex:none;width:7.6em;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 46% 7% at 50% 90%,#00000055,transparent 72%)}.kc2 .kpi img{width:100%;height:auto;display:block;pointer-events:none}.kc2 .kin{flex:1;min-width:0;display:flex;flex-direction:column;gap:.3em}';document.head.appendChild(st)}
 /* ================= 木盒：固定数量，换卷结转 ================= */
 boxGift=function(map,k,rk){boxFix(map);const n=(k=='elite'||k=='trial'||k=='boss'||rk)?3:2;const L=Array.from({length:n},()=>({b:0}));L[Math.floor(Math.random()*n)].b=1;map.boxL.unshift(...L);map.boxes=map.boxL.length;map.boxNew=(map.boxNew||0)+n;return n};
 {const _v=victory;victory=function(){const rk=!!(B&&B.rk);const r=_v.apply(this,arguments);try{if(G&&G.fragWin)G.fragWin.rk=rk}catch(e){}return r}}
@@ -7678,7 +7760,7 @@ function matIco(m,c){try{return pxIcon(MICO[m.o]||'gem',c&&c!='#ffffff'?c:'#f0f4
 mcard=function(mi,star,foot,extra){const m=MAT[mi],c=m.e>=0?ECS[m.e]:'#c8b890';
  return `<div class="mc mc2 mc3" style="--c:${c}"><div class="mhd"><i class="mico" style="background-image:url(${MIC.mat(mi)})"></i><div class="mhx"><div class="mn">${elIco(m.e)}${m.n}</div><div class="ms">${star}★<small><i class="eico"></i>${TIERC[star-1]}</small></div></div></div>`+
   `<div class="uch"><span class="rch">${m.o}</span><span class="rch">${m.f}</span><span class="rch">${m.r}</span></div><div class="mt"><em>技能</em>${skS(m.k)}</div>`+
-  `${m.sp9?`<div class="sp${star>=9?'':' off'}"><em>9★</em>${m.sp9.n}</div>`:''}${m.sp10?`<div class="sp${star>=10?'':' off'}"><em>10★</em>${m.sp10.n}</div>`:''}${extra||''}${foot?`<div class="ft2">${foot}</div>`:''}</div>`};
+  `${m.sp9?`<div class="sp${star>=9?'':' off'}"><em>9★</em>${m.sp9.n}</div>`:''}${m.sp10?`<div class="sp${star>=10?'':' off'}"><em>10★</em>${m.sp10.n}</div>`:''}${spExtra(m,star,1)}${extra||''}${foot?`<div class="ft2">${foot}</div>`:''}</div>`};
 /* 符咒气泡：取元素色，供符纸样式使用 */
 {const tag=el=>{if(el.dataset.ec||!B)return;const h=B.hand.find(x=>String(x.id)==el.dataset.id);if(!h)return;const d=MAT[h.mi];el.style.setProperty('--ec',d.e>=0?ECS[d.e]:'#c8b890');el.dataset.ec=1;const bb=el.querySelector('.bb');if(bb&&!bb.querySelector('.bico')){const i=document.createElement('span');i.className='bico';i.style.backgroundImage='url('+MIC.mat(h.mi)+')';bb.insertBefore(i,bb.firstChild)}};
  const hk=()=>{const z=document.getElementById('bz');if(!z)return setTimeout(hk,300);new MutationObserver(()=>z.querySelectorAll('.bub:not([data-ec])').forEach(tag)).observe(z,{childList:true})};hk()}
@@ -8063,7 +8145,7 @@ function brDie(u){if(u.et)return;brDrop([u.bid]);if(typeof tip=='function')setTi
 function brSpawn(e){const u=mkUnit(e.sh,'p',{ext:e.ext,lv:e.lv,xp:e.xp,cap:e.cap,br:1,bid:e.bid});u.hp=Math.max(1,Math.min(u.mh,Math.round((e.r!=null?e.r:1)*u.mh)));u.pos=freeSlot(B.P,u.ty);return u}
 const cwCost=(k,e)=>k=='et'?(e.br?12:10):8;
 /* 每种材料「在冒险中解锁到的最高星级」 */
-function unlockStar(mi){mi=+mi;const md=getMeta();if(!(md.dex||[]).some(x=>+x===mi))return 0;return Math.max(MAT[mi].s0,(md.dexS&&md.dexS[mi])||0)}
+function unlockStar(mi){mi=+mi;const md=getMeta();if(!(md.dex||[]).some(x=>+x===mi))return 0;/* 以冒险中实际带到过的星级为准；材料的初始星级后来调高了，不白送 */return (md.dexS&&md.dexS[mi])||Math.min(MAT[mi].s0,MAT[mi].s0o||MAT[mi].s0)}
 {const _s=save;save=function(){try{if(G&&G.coll&&(UI.mode=='battle'||UI.mode=='map')){const md=getMeta();md.dexS=md.dexS||{};let ch=0;for(const k in G.coll){const s=G.coll[k]|0;if(s>(md.dexS[k]||0)){md.dexS[k]=s;ch=1}}if(ch)setMeta(md)}}catch(e){}return _s.apply(this,arguments)}}
 /* mkUnit / etSummon / etSync 认识烙印 */
 {const _mu=mkUnit;mkUnit=function(sh,side,o){const u=_mu.apply(this,arguments);if(o&&o.br){u.br=1;if(o.bid)u.bid=o.bid}return u}}
@@ -8155,7 +8237,8 @@ function msCap(){const S=UI.ms;if(S.a==null||S.b==null)return 10;return Math.max
 {const _g=ACT.msGo;ACT.msGo=function(){if(UI.ms.k>msCap())return tip('目标星级超过了原料解锁到的星级');return _g.apply(this,arguments)}}
 /* ---------- 合成消耗随魂重：永恒合成、烙印合成都按魂重收 ✦ ---------- */
 function soulCost(w){return Math.max(1,Math.ceil(w/40))}
-function sheetSoul(sh,et){try{const u=mkUnit(JSON.parse(JSON.stringify(sh)),'p',{et:et?1:0});return soulW(u)}catch(e){return 40}}
+/* 魂重按 1 级时算：只看配方，不看在哪儿合、第几卷合。否则同一个配方在后面的卷里缝，会因为初始等级高而贵好几倍 */
+function sheetSoul(sh,et){try{const u=mkUnit(JSON.parse(JSON.stringify(sh)),'p',{et:et?1:0,lv:1});return soulW(u)}catch(e){return 40}}
 const costLine=(w,c,ec)=>`<span class="stcost">魂重 <b>${w}</b> · 消耗 <b class="${ec<c?'bd':''}">✦${c}</b> · 持有 ✦${ec}</span>`;
 function costPut(h){const pf=$('ovl').querySelector('.pf');if(!pf)return;const sp=pf.querySelector(':scope>span');if(sp)sp.outerHTML=h;else pf.insertAdjacentHTML('afterbegin',h)}
 /* 烙印：预览里显示，按魂重扣 */
@@ -8227,10 +8310,12 @@ BKG.push(['营地',[['camp','营地后方与残页'],['cw','合成物'],['msyn',
  <tr><td>开局</td><td class="l">被留下的在场上</td><td colspan="3" class="l">不在场上，留在背包里</td></tr>
  <tr><td>战斗中出场</td><td class="l">—</td><td>10 能量</td><td>8 能量</td><td>12 能量</td></tr>
  <tr><td>打赢之后</td><td class="l">存活的带走一半</td><td colspan="3" class="l">回到背包，等级和经验跨局保留</td></tr>
+ <tr><td>强度</td><td class="l">按配方</td><td class="l">三围 ×1.5，另有身体部位的专属技能</td><td class="l">按配方</td><td class="l">同永恒</td></tr>
+ <tr><td>成长</td><td class="l">—</td><td class="l">每局开始时，身上的材料升到已解锁的最高星级</td><td class="l">星级固定，不再成长</td><td class="l">同永恒</td></tr>
  <tr><td>双击下场（先确认，1 能量）</td><td class="l">拆回材料气泡</td><td colspan="3" class="l">回到背包，同一场还能再出场（要再付一次能量）</td></tr>
  <tr><td>丢弃</td><td class="l">没被带走的进下一卷丢弃站</td><td colspan="3" class="l">不能丢弃</td></tr>
  <tr><td>生命</td><td class="l">留下时保留剩余生命</td><td colspan="3" class="l">受的伤一直累积</td></tr></table>
- <h3>合成消耗</h3><p>永恒合成（缝合台或战斗中用身体部位）和烙印合成都要花永恒合成 ✦，按合成出来的魂重计算：<b>✦ = 魂重 ÷ 40，向上取整，至少 1</b>。比如魂重 80 花 ✦2，魂重 300 花 ✦8。缝合台和烙印合成台的预览里会显示魂重和消耗；战斗中 ✦ 不够时缝不出永恒召唤物。</p>
+ <h3>合成消耗</h3><p>永恒合成（缝合台或战斗中用身体部位）和烙印合成都要花永恒合成 ✦，按配方的魂重计算：<b>✦ = 魂重 ÷ 40，向上取整，至少 1</b>。魂重按这个召唤物 1 级时算，只看配方，和在哪里合、第几卷合没有关系。比如魂重 80 花 ✦2，魂重 300 花 ✦8。缝合台和烙印合成台的预览里会显示魂重和消耗；战斗中 ✦ 不够时缝不出永恒召唤物。</p>
  <h3>烙印</h3><ul><li>材料按「冒险中解锁到的最高星级」放入，做好后星级不再成长；等级照常提升。</li><li>每局只能烙印 1 个；造好炼神炉后不限次数。场上最多 5 个单位。</li>
  <li>场上合成：只要有一方带烙印，结果就带烙印。永恒召唤物做主体时，结果是「永恒 + 烙印」。</li><li>战后自动跟着你，不占「留下谁」的名额。</li></ul>
  <h3>永恒</h3><ul><li>每场的召唤数量不再限制为 2 个，只受场上 5 个单位的限制。</li><li>永恒召唤物阵亡会加深主角的疯狂（详见「身体」页）。</li></ul>
@@ -8760,7 +8845,7 @@ const bxOf=u=>u&&u.bx!=null?BX[u.bx]:null;
 const bxK=()=>DIF.k0+DIF.k*(G.m-1);
 function bxKey(node){if(G.m<=50)return BX[G.m]?G.m:null;if(node.bxk)return node.bxk;if(!G.bxBag||!G.bxBag.length)G.bxBag=shuffle(Object.keys(BX).map(Number).filter(k=>k<=48));return G.bxBag.pop()}
 function bxSheet(sh0,C){const es=sh0.b?sh0.b.star:1,sh=Object.assign({},sh0),ei=EL.findIndex(e=>e.n==C[1]);
- if(ei>=0){const L=MAT.filter(x=>x.e==ei&&!x.body),a=L.filter(x=>x.s0<=es);if(L.length){sh.main={mi:pick(a.length?a:L).i,star:es};delete sh.sub}}
+ if(ei>=0){const L=MAT.filter(x=>x.e==ei&&!x.body),a=L.filter(x=>(x.s0o||x.s0)<=es);if(L.length){sh.main={mi:pick(a.length?a:L).i,star:es};delete sh.sub}}
  const k=SKI[C[2][0]];if(k!=null){const L=MAT.filter(x=>x.k==k&&!x.body);if(L.length)sh.skill={mi:pick(L).i,star:es}}return sh}
 function bxMini(u,M,n){const E=B&&B.E&&B.E.includes(u)?B.E:u._E;if(!E)return;const es=Math.min(10,1+Math.floor((G.m-1)*DIF.es));for(let i=0;i<n;i++){if(M.max&&E.filter(x=>x.bxm==u.id&&x.hp>0).length>=M.max)return;
   const x=mkFoes([{sh:enemySheet(es),hm:DIF.fh*(M.hp||.25)*3,am:DIF.fa*.8}],B?B.sc:0,bxK())[0];if(!x)return;const p=freeSlot(E,x.ty);if(p<0)return;x.pos=p;x.n=M.nm;x.bxm=u.id;if(M.tc)x.bxT=1;E.push(x);if(B&&B.E===E){log(`${u.n} 召来了${M.nm}`);fxP(u,'召来'+M.nm,'#ffb060')}}}
@@ -10919,7 +11004,7 @@ const BK3=[
  ['入门',[['rule','合成之道',[['rule','合成之道']]],['log','战报',[['log','战报']]]]],
  ['材料',[['mat','素材',[['mat','素材']]],['elem','属性',[['elem','属性表'],['rxn','元素融合'],['ek','对技能']]],['tag','标签与特技',[['tag','标签'],['psv0','标签共鸣'],['sp','星级特技']]]]],
  ['召唤物',[['race','种族',[['race','种族表'],['psv2','种族被动'],['aff','种族亲和']]],['cls','职业',[['cls','职业谱'],['job','职业一览'],['psv3','职业被动'],['ck','对技能']]],
-   ['skill','技能',[['skill','全部技能'],['k2c','控制'],['k2a','增幅']]],['k2x','状态',[['k2x','状态联动'],['psv1','元素反应']]],['cw','合成物',[['cw','合成物'],['body','身体']]]]],
+   ['skill','技能',[['skill','技能']]],['k2x','状态',[['k2x','状态联动'],['psv1','元素反应']]],['cw','合成物',[['cw','合成物'],['body','身体']]]]],
  ['搭配',[['team','阵容共鸣',[['team','阵容'],['psv4','融合被动']]],['bond','羁绊',[['bond','羁绊']]],['rec','配方与进化',[['rec','配方与进化']]]]],
  ['冒险',[['node','地图',[['node','点位'],['ter','地格'],['scene','场景'],['mini','小游戏']]],['foe','敌人',[['foe','敌人'],['bx','首领特性']]],['item','道具与遗物',[['item','道具与遗物']]]]],
  ['营地',[['camp','营地',[['camp','后方与残页'],['msyn','材料合成']]]]]];
@@ -10927,7 +11012,9 @@ const BKP={};
 (()=>{const old=Object.assign({},BKT);BKG.length=0;for(const k in BKT)delete BKT[k];
  BK3.forEach(([g,P])=>{const L=[];P.forEach(([pk,pn,parts])=>{parts=parts.filter(([k])=>/^psv\d$/.test(k)||old[k]);if(!parts.length)return;L.push([parts[0][0],pn]);parts.forEach(([k,n])=>{BKT[k]=[g,parts.length>1?pn+' › '+n:pn];BKP[k]={g,pk:parts[0][0],pn,parts}})});if(L.length)BKG.push([g,L])});
  /* 以后再有人往魔书里加页，没在表里的先收进「其他」，不会丢 */
- const rest=Object.keys(old).filter(k=>!BKP[k]&&k!='psv');if(rest.length){BKG.push(['其他',rest.map(k=>[k,old[k][1]])]);rest.forEach(k=>{BKT[k]=['其他',old[k][1]];BKP[k]={g:'其他',pk:k,pn:old[k][1],parts:[[k,old[k][1]]]}})}})();
+ const rest=Object.keys(old).filter(k=>!BKP[k]&&k!='psv'&&k!='k2c'&&k!='k2a');if(rest.length){BKG.push(['其他',rest.map(k=>[k,old[k][1]])]);rest.forEach(k=>{BKT[k]=['其他',old[k][1]];BKP[k]={g:'其他',pk:k,pn:old[k][1],parts:[[k,old[k][1]]]}})}})();
+/* 旧的「控制」「增幅」页并进了技能页：留个别名，别处跳过来时落到技能页并带上筛选 */
+BKT.k2c=BKT.k2a=BKT.skill;
 UI.bkF=UI.bkF||{};UI.bkO=UI.bkO||{};const BKN=24,BKG_N=60;
 /* 哪一页的第几张表，按第几列出筛选项 */
 const BKFC={skill:{0:1},job:{0:2},mini:{0:1},psv2:{0:1},psv3:{0:1},psv4:{0:1}};
@@ -10937,9 +11024,9 @@ function dgSlots(){const S=[['乾','种族位','读「化生」','定种族：�
  return `<div class="dg dg5">${S.map(s=>`<div class="dgs"><b>${s[0]}</b><h6>${s[1]}</h6><p>${s[2]}</p><p class="to">${s[3]}</p>${s[4]?`<em>${s[4]}</em>`:''}</div>`).join('')}</div>`}
 function dgPairs(){const seen={},P=[];[...TAGS].forEach(t=>{if(seen[t])return;const o=TOPP[t];if(o){seen[t]=seen[o]=1;P.push(`<span class="pr"><i>${t}</i><u>⇄</u><i>${o}</i></span>`)}else P.push(`<span class="pr solo"><i>${t}</i></span>`)});
  return `<div class="dg dgpair">${P.join('')}</div><p class="dgn">成对的互为相反。标签相同 = 契合（+1），相反 = 相冲（−1）；相加为正就是擅长、加强，为负就是忌讳、削弱。</p>`}
-function dgStars(){return `<div class="dg dgstar">${[1,2,3,4,5,6,7,8,9,10].map(s=>`<span class="c${s<=3?1:s<=7?2:3}">${s}★${s>=9?'<small>特技</small>':''}</span>`).join('')}</div><div class="dglg"><span class="c1">1–3★ 耗能 1</span><span class="c2">4–7★ 耗能 2</span><span class="c3">8–10★ 耗能 3</span></div>`}
-function dgEnergy(){const lv=G&&G.lv?G.lv:1,up=Math.ceil(lv/2),rg=5+Math.floor(lv/2);return `<div class="dg dgen">${[1,2,3,4,5,6,7,8].map(r=>{const c=Math.min(20,5+2*(r-1)+up);return `<span><b style="height:${c*3}px">${c}</b><small>回合${r}</small></span>`}).join('')}</div>
- <p class="dgn">能量上限 = 5 + 2 ×（回合 − 1）+ 抽取等级 / 2，最高 20。每回合恢复 5 + 抽取等级 / 2（现在是 ${rg}）。图按抽取 Lv${lv} 画。</p>
+function dgStars(){return `<div class="dg dgstar">${[1,2,3,4,5,6,7,8,9,10].map(s=>`<span class="c${s<=3?1:s<=6?2:3}">${s}★${s>=9?'<small>特技</small>':''}</span>`).join('')}<span class="c3">11–20★<small>20★ 精通</small></span><span class="c3">21–30★<small>30★ 极意</small></span></div><div class="dglg"><span class="c1">1–3★ 耗能 1</span><span class="c2">4–6★ 耗能 2</span><span class="c3">7–9★ 耗能 3 · 10★ 耗能 4 · 11–20★ 耗能 5 · 21–30★ 耗能 6</span></div>`}
+function dgEnergy(){const lv=G&&G.lv?G.lv:1,up=Math.ceil(lv/2),rg=5+Math.floor(lv/2);return `<div class="dg dgen">${[1,2,3,4,5,6,7,8].map(r=>{const c=Math.min(enCap(),5+2*(r-1)+up);return `<span><b style="height:${Math.round(c*60/Math.max(20,enCap()))}px">${c}</b><small>回合${r}</small></span>`}).join('')}</div>
+ <p class="dgn">能量上限 = 5 + 2 ×（回合 − 1）+ 抽取等级 / 2，最高 20；抽取等级 10 级以后每级再 +1.5，30 级时最高 50（现在最高 ${enCap()}）。每回合恢复 5 + 抽取等级 / 2（现在是 ${rg}）。图按抽取 Lv${lv} 画。</p>
  <div class="dg dgflow"><span>开场抽 10 个气泡</span><u>→</u><span>每回合再抽 3 个</span><u>→</u><span>最多攒 20 个</span></div>`}
 function dgField(){const row=(cls,lab,n)=>`<div class="rw ${cls}"><small>${lab}</small>${'<i></i>'.repeat(n)}</div>`;
  return `<div class="dg dgfm">${row('e','敌方后排',2)}${row('e','敌方前排',3)}<div class="mid"><span><b>近战</b>前排有人时只能打前排</span><span><b>远程 · 法术</b>打任意目标</span><span><b>刺客 ·「后排优先」</b>无视掩护</span></div>${row('p','我方前排',3)}${row('p','我方后排',2)}</div>`}
@@ -10955,21 +11042,21 @@ function ruleHTML(){return `<h3>符纸五位</h3><p>同一件素材放进不同�
 <h3>交互从何而来</h3><p>种族、属性、职业、技能都带「标签」，一共 16 个。所有加成和减成都从标签推出来。</p>${dgPairs()}
 <table><tr><th>交互</th><th>怎么算</th></tr><tr><td>种族亲和</td><td class="l">种族对 60 属性、${CLN.length} 职业、${SKL.length} 技能：契合为擅长，相冲为忌讳</td></tr><tr><td>技能威力</td><td class="l">属性 × 技能、职业 × 技能：极弱 ×0.75 … 极强 ×1.25</td></tr><tr><td>职业精通</td><td class="l">每个职业精通 3 种属性，主属性对上时技能威力 +10%</td></tr>
 <tr><td>属性克制</td><td class="l">A 的标签压制 B 的标签：伤害 ×1.3，反过来 ×0.8</td></tr><tr><td>元素融合</td><td class="l">主副属性 3600 种组合</td></tr><tr><td>羁绊</td><td class="l">每个种族至少两条「种族 + 职业 / 属性」</td></tr><tr><td>阵容共鸣</td><td class="l">同族、同属性、种族标签、职业组合、种族关系、阵型</td></tr><tr><td>场景</td><td class="l">按标签影响所有属性、种族和技能</td></tr></table>
-<h3>星级与背包</h3>${dgStars()}<ul><li>9★ 解锁第一个特技，10★ 解锁第二个；特技放在任何孔位都生效。</li><li>开局背包里有 20 种 1★ 材料（永久加成「博闻」每级再多 3 种）。融合耗能 = 放进去的材料耗能相加。</li>
-<li>背包最多 50 种，只记「有哪些、各几星」，不计数量。满了再拿到新材料，要丢一件旧的，或者放弃新的。</li><li>战斗中抽到的星级 = min（材料星级，抽取等级）。初始星级高于抽取等级的材料先暂存。抽取等级靠战斗经验提升。</li>
-<li>花 10 金可以弃用不想抽到的材料。</li><li>战斗掉落最高是初始 4★ 的材料；初始 5★ 以上只能在材料铺买；升星在炼器炉、血祭坛或书阁。</li></ul>
+<h3>星级与背包</h3>${dgStars()}<ul><li>每种材料最高 30★。9★ 解锁第一个特技，10★ 解锁第二个；特技放在任何孔位都生效。</li><li>20★「精通」：9★ 特技的数值 ×1.5。30★「极意」：10★ 特技的数值 ×1.5，并解锁第三个特技。闪避、减伤最高算到 60%，再行动最高 60%。</li><li>炼器炉升星：10★ 以前每星贵 45%，10★ 以后每星只贵 8%。</li><li>开局背包里有 20 种 1★ 材料（永久加成「博闻」每级再多 3 种）。融合耗能 = 放进去的材料耗能相加。</li>
+<li>背包最多 50 种，只记「有哪些、各几星」，不计数量。满了再拿到新材料，要丢一件旧的，或者放弃新的。</li><li>战斗中抽到的星级 = min（材料星级，抽取等级）。初始星级高于抽取等级的材料先暂存。</li><li>材料的初始星级从 1★ 到 30★ 都有：1–6★ 的最多，7–30★ 每级约 26 种，所以抽取等级每升一级都有新材料能用。拿到材料时就是它的初始星级。材料铺最高卖到「抽取等级 + 1」★ 的材料（抽取 10 级以前是 1 + 卷数）。</li><li>技能和材料是对应的：按「形」分的武技只在同形的材料上，带属性的技能只在同属性或名字里带那个字的材料上；每个技能最多 4 种材料带。</li><li>抽取等级靠战斗经验提升，最高 30 级：升下一级要 17.5 × 等级² 的经验。</li>
+<li>花 10 金可以弃用不想抽到的材料。</li><li>战斗掉落的材料初始星级随卷数提高（每两卷 +1），最高 10★；初始 11★ 以上只能在材料铺买；升星在炼器炉、血祭坛或书阁。</li></ul>
 <h3>能量与战阵</h3>${dgEnergy()}${dgField()}<ul><li>双方最多各 5 个单位：前排 3 格，后排 2 格。</li><li>布阵时长按我方单位拖动换位，不耗能量。</li><li>双击我方单位，花 1 能量让它下场：普通召唤物拆回材料气泡，永恒和烙印召唤物回到背包。</li>
 <li>撤退不算失败：核心回到进入战斗前，点位保留，但手里的材料和保存的伙伴会离开。</li><li>胜利后从存活的召唤物里留下一半（至少 1 个；烙印召唤物自动带走，不占名额），带着剩余生命进入下一场。</li><li>我方无人时敌人攻击核心，核心归零即失败，整局重来。</li></ul>
 <h3>出手顺序与伤害</h3><p>每回合敌我所有单位按速度从快到慢行动，同速我方先手。屏幕上方的速度条就是本回合的顺序，点头像看详情。速度随等级慢慢涨（每级 +0.3），没有上限。</p>${dgSpeed()}${dgDamage()}
 <h3>细则</h3><p class="dgn">点标题展开。</p>
 ${fiB('增益与护盾',['全体增益持续 2 回合，单体与自身增益 3 回合；重复施放只刷新时间，不叠加。','护盾吸收一定伤害，最多持续 3 回合，最多为生命上限的 40%。','「减伤」：所受伤害 −20%。'])}
-${fiB('等级',['等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。','每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。','把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。','升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。','永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。','升到「召唤时的等级 + 10」：领悟该职业的<b>职业技能</b>（每 3 回合可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 10 级也越难升。'])}
+${fiB('战后、存档与成就',['打赢后，场上存活的普通召唤物可以带走一半（至少 1 个）进下一场，保留剩余生命、等级和经验；没带走的会出现在下一卷的丢弃站。永恒和烙印召唤物自动回背包，不占名额。','存档：游戏会自动保存。「设置 › 导出存档」生成一段存档码（永久进度 + 当前这一局 + 看过的剧情），「导入存档」粘贴存档码或选文件，会整份覆盖现在的进度，覆盖前自动留一份备份，可以恢复一次。','成就：在「设置」里查看，共 100 个。'])}${fiB('等级',['等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。','每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。','把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。','升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。','永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。','升到「召唤时的等级 + 10」：领悟该职业的<b>职业技能</b>（每 3 回合可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 10 级也越难升。'])}
 ${fiB('场上合成',['长按拖动一个召唤物（副）到另一个召唤物（主）身上；种族、职业、主属性都相同才能合成，花 1 能量。','两边的经验加在一起重新算等级；技能与副属性并入主体，最多额外 2 个技能、2 个副属性。领悟等级沿用主体的。','永恒合成物只能和永恒合成物合成，不限种族与属性；每个最多合成一次，并吸收对方 25% 的三围。'])}
 ${fiB('定位与本源术',['职业和副属性决定召唤物偏攻还是偏辅。','偏攻：攻击 +15%，生命 −10%，攻击技能 +15%。','偏辅：生命 +15%，攻击 −10%，治疗与增益 +25%。','没有技能可放时用主属性的本源术：偏辅的「X愈」在有队友受伤时治疗，其余是「X弹」单体攻击。'])}
 ${fiB('辅助技能什么时候放',['全体增益：只要有队友缺这个增益就放。','单体增益：轮流给缺的队友放，都有了才普攻。','自身增益：自己没有才放。','治疗：有队友生命低于 70% 才放。','减益：敌人身上没有才放。'])}`}
 function dgElem(){return `<div class="dg dgvs"><span class="a">克制方</span><u>×1.3 →</u><span class="b">被克方</span><u>← ×0.8</u><small>互相克制时，双方都是 ×1.3</small></div>
 <div class="dg dgex"><b>克制按常识来：</b><span>水 → 火</span><span>火 → 草木</span><span>雷 → 水、金属</span><span>酸 → 金、石</span></div>
-<p class="dgn">主属性加成随星级提高：1★ ×1.1，10★ ×1.55。同属性同调：场上 2 名 / 3 名同主属性时生效（见表最后一列）。</p>`}
+<p class="dgn">主属性加成随星级提高：1★ ×1.1，10★ ×1.55，30★ ×2.55。同属性同调：场上 2 名 / 3 名同主属性时生效（见表最后一列）。</p>`}
 function dgTeam(){const TK={铁三角:['m','r','c'],前卫后援:['m','|','rc','rc'],冲锋阵:['m','m','m'],箭阵:['r','r','r'],元素潮汐:['c','c','c'],双璧:['m','m']},NM={m:'近',r:'远',c:'法',rc:'远/法'};
  return `<div class="dg dgfmn">${FMN.map(f=>`<div class="fc"><h6>${f.n}</h6><div class="tk">${(TK[f.n]||[]).map(t=>t=='|'?'<u>+</u>':`<i class="${t}">${NM[t]}</i>`).join('')}</div><p>${f.d}</p><em>${bkFix(effTxt(f.e))}</em></div>`).join('')}</div>`}
 function dgKin(){return `<div class="dg dgkin"><div><span><i></i><i></i></span><b>2 名同族</b><em>攻防 +10%</em></div><div><span><i></i><i></i><i></i></span><b>3 名同族</b><em>攻防 +20%，再多一份种族天赋</em></div><div><span><i class="t"></i><i class="t"></i><i class="t"></i></span><b>3 名种族带同一标签</b><em>三人获得该标签的共鸣</em></div></div>`}
@@ -10978,7 +11065,14 @@ function dgKin(){return `<div class="dg dgkin"><div><span><i></i><i></i></span><
  if(m){const S=String(bookHTML('psv')||'').split(/(?=<h3>)/).filter(x=>x.trim());return S[+m[1]]||'<p class="dim">暂无内容</p>'}
  if(t=='rule'){try{return ruleHTML()}catch(e){console.warn('rule',e)}}
  return _bx.apply(this,arguments)}}
+/* 技能页：控制、增幅不再单独成页。它们本来就是攻击 / 辅助技能里的一部分，这里在「类别」里标出来，用筛选单独看 */
+function skillPage3(h){const rule=k=>{const x=String(bookExtra(k)||''),i=x.indexOf('<table');return (i>=0?x.slice(0,i):x).replace(/<h3>[\s\S]*?<\/h3>/,'')},K2N={c:'控制',a:'增幅'},P=h.split('<tr><td>');
+ if(P.length!=SKL.length+1)return h;
+ SKL.forEach((s,i)=>{if(!s.k2)return;let r=P[i+1];r=r.replace(/<\/td><td>(攻击|治疗|辅助)<\/td>/,(m,c)=>`</td><td>${c}·${K2N[s.k2]}</td>`);const j=r.lastIndexOf('</td></tr>');if(j>=0)r=r.slice(0,j)+`<br><small>材料：${MAT.filter(m=>m.k==s.i).map(m=>m.n).join('、')||'—'}</small>`+r.slice(j);P[i+1]=r});
+ h=P.join('<tr><td>');const t=h.indexOf('<table');
+ return h.slice(0,t)+`<p>「控制」和「增幅」不是另外两类技能，各 20 个：控制是带控制效果的技能（攻击、辅助各 10 个）；增幅是强化队友出手的技能（18 个辅助、2 个攻击）。所以增幅基本都算辅助，但辅助不都是增幅——护盾、振奋、减伤、净化这些只算辅助。点下面的筛选可以单独看。</p><div class="fi"><h5>控制怎么算</h5>${rule('k2c')}</div><div class="fi"><h5>增幅怎么算</h5>${rule('k2a')}</div>`+h.slice(t)}
 {const _bh=bookHTML;bookHTML=function(t){let h=_bh.apply(this,arguments);try{
+  if(t=='skill'&&h)h=skillPage3(h);
   if(t=='elem'&&h)h=h.replace(/<p>克制：[\s\S]*?<\/p>/,dgElem());
   if(t=='team'&&h){h=h.replace(/<h3>同族<\/h3><p>[\s\S]*?<\/p><h3>种族标签同调<\/h3><p>[\s\S]*?<\/p>/,'<h3>同族与同调</h3>'+dgKin());h=h.replace(/(<h3>阵型<\/h3>)\s*<table>[\s\S]*?<\/table>/,(a,b)=>b+dgTeam());h=bkFix(h)}
  }catch(e){console.warn('bk3 html',e)}return h}}
@@ -10986,7 +11080,7 @@ function dgKin(){return `<div class="dg dgkin"><div><span><i></i><i></i></span><
 function bkRows(t){return [...t.querySelectorAll('tr')].filter(r=>r.querySelector('td'))}
 function bkFoldApply(){const bc=$('book').querySelector('.bc');if(!bc)return;const q=(UI.bq||'').trim();bc.classList.toggle('srch',!!q);
  bc.querySelectorAll('table').forEach((t,ti)=>{if(t.classList.contains('mgt')||!t._bk)return;const key=UI.bk+':'+ti,col=t._bk.col,f=UI.bkF[key],open=!!UI.bkO[key]||!!q;let n=0;
-  bkRows(t).forEach(r=>{const ok=f==null||col==null||(r.children[col]&&r.children[col].textContent==f);r.classList.toggle('fo',!ok);r.classList.toggle('fx',ok&&!open&&n>=BKN);if(ok)n++});
+  bkRows(t).forEach(r=>{const ct=r.children[col]?r.children[col].textContent:'',ok=f==null||col==null||(UI.bk=='skill'?ct.split('·').includes(f):ct==f);r.classList.toggle('fo',!ok);r.classList.toggle('fx',ok&&!open&&n>=BKN);if(ok)n++});
   const mb=t._bk.more;if(mb){mb.style.display=(n>BKN&&!q)?'':'none';mb.textContent=UI.bkO[key]?'收起':`展开全部（共 ${n} 行，现在显示前 ${BKN} 行）`}
   const fl=t._bk.flt;if(fl)fl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.v||'')===(f==null?'':f)))})
  bc.querySelectorAll('.gks').forEach((g,gi)=>{if(!g._more)return;const key=UI.bk+':g'+gi,open=!!UI.bkO[key]||!!q,C=[...g.children];C.forEach((c,i)=>c.classList.toggle('fx',!open&&i>=BKG_N));g._more.style.display=q?'none':'';g._more.textContent=UI.bkO[key]?'收起':`展开全部（共 ${C.length} 个，现在显示前 ${BKG_N} 个）`})}
@@ -11002,12 +11096,12 @@ function bk3Decor(){const B_=$('book'),P=BKP[UI.bk],bc=B_.querySelector('.bc');i
  if(parts.length>1){const t=bc.querySelector('.bkt');if(t)t.insertAdjacentHTML('afterend',`<div class="bks">${parts.map(([k,n])=>`<button type="button" data-a="tab" data-i="${k}" class="${k==UI.bk?'on':''}">${n}</button>`).join('')}</div>`)}
  try{bkIcons(bc)}catch(e){console.warn('bkIcons',e)}
  bc.querySelectorAll('table').forEach((t,ti)=>{if(t.classList.contains('mgt'))return;const rows=bkRows(t),col=(BKFC[UI.bk]||{})[ti];if(rows.length<=BKN&&col==null)return;t._bk={col};
-  if(col!=null){const V=[];rows.forEach(r=>{const v=r.children[col]?r.children[col].textContent:'';if(v&&!V.includes(v))V.push(v)});if(V.length>1&&V.length<=14){const d=document.createElement('div');d.className='bkfl';d.innerHTML=`<button type="button" data-a="bkFlt" data-i="${ti}" data-v="">全部</button>`+V.map(v=>`<button type="button" data-a="bkFlt" data-i="${ti}" data-v="${v}">${v}</button>`).join('');t.parentNode.insertBefore(d,t);t._bk.flt=d}else t._bk.col=null}
+  if(col!=null){const V=[];rows.forEach(r=>{const v=r.children[col]?r.children[col].textContent:'';(UI.bk=='skill'?v.split('·'):[v]).forEach(x=>{if(x&&!V.includes(x))V.push(x)})});if(V.length>1&&V.length<=14){const d=document.createElement('div');d.className='bkfl';d.innerHTML=`<button type="button" data-a="bkFlt" data-i="${ti}" data-v="">全部</button>`+V.map(v=>`<button type="button" data-a="bkFlt" data-i="${ti}" data-v="${v}">${v}</button>`).join('');t.parentNode.insertBefore(d,t);t._bk.flt=d}else t._bk.col=null}
   if(rows.length>BKN){const b=document.createElement('button');b.type='button';b.className='bkmore';b.dataset.a='bkMore';b.dataset.i=ti;t.parentNode.insertBefore(b,t.nextSibling);t._bk.more=b}});
  bc.querySelectorAll('.gks').forEach((g,gi)=>{if(g.children.length<=BKG_N)return;const b=document.createElement('button');b.type='button';b.className='bkmore';b.dataset.a='bkMoreG';b.dataset.i=gi;g.parentNode.insertBefore(b,g.nextSibling);g._more=b});
  bc.querySelectorAll('.fi').forEach((f,i)=>{const h=f.querySelector('h5');if(!h||f.children.length<2)return;f.classList.add('cl');h.dataset.a='bkAcc';h.dataset.i=i});
  bkFoldApply()}
-{const _rb=renderBook;renderBook=function(){if(UI.bk=='psv')UI.bk='psv0';const r=_rb.apply(this,arguments);try{bk3Decor()}catch(e){console.warn('bk3',e)}return r}}
+{const _rb=renderBook;renderBook=function(){if(UI.bk=='psv')UI.bk='psv0';if(UI.bk=='k2c'||UI.bk=='k2a'){UI.bkF['skill:0']=UI.bk=='k2c'?'控制':'增幅';UI.bk='skill'}const r=_rb.apply(this,arguments);try{bk3Decor()}catch(e){console.warn('bk3',e)}return r}}
 {const _bf=bookFilter;bookFilter=function(){const r=_bf.apply(this,arguments);try{bkFoldApply()}catch(e){}return r}}
 Object.assign(ACT,{bkFlt(ti,el){const v=el&&el.dataset?el.dataset.v:'';UI.bkF[UI.bk+':'+ti]=v?v:null;bkFoldApply()},
  bkMore(ti){const key=UI.bk+':'+ti;UI.bkO[key]=!UI.bkO[key];bkFoldApply();if(!UI.bkO[key]){const t=$('book').querySelectorAll('.bc table')[+ti],pg=$('book').querySelector('.pg');if(t&&pg)pg.scrollTop=Math.max(0,pg.scrollTop+t.getBoundingClientRect().top-pg.getBoundingClientRect().top-60)}},
@@ -11051,6 +11145,76 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  const left=map.nodes.filter(n=>n.ph&&!n.done).length,hand=(map.hand||[]).length,box=map.boxes||0;
  const L=[];if(left)L.push(`桌上还有 ${left} 个点位没有探索，离开后作废。`);else L.push('桌上的点位都走完了。');if(hand)L.push(`手里还有 ${hand} 块碎片没放${hand>=2?`，离开后每两块换成 1 个木盒`:'，离开后作废'}。`);if(box)L.push(`没开的 ${box} 个木盒会带到下一卷。`);
  ovl(`<div class="ph">取下一卷</div><div class="pb">${L.map(x=>`<p style="margin:.3em 0">${x}</p>`).join('')}<p style="margin:.6em 0 0">确定前往第 ${G.m+1} 卷吗？</p></div><div class="pf"><button class="btn g" data-a="x">再看看</button><button class="btn" data-a="nextok">前往</button></div>`,1)}}
+
+/* ================= 存档导出 / 导入（设置里） =================
+   导出的是「永久进度 + 当前这一局 + 看过的剧情」，不带音量、画质这类跟设备走的设置。
+   导入会整份覆盖；覆盖前把现在的进度留一份备份（只留最近一份），可以在导入页恢复。 */
+const SAVK=()=>[MKEY,SKEY,'cr_story'],SAV_BAK='cr_bak';
+/* 导入写完以后到刷新之前，任何代码都不许再碰这几项，否则刚导入的会被当前这一局盖掉 */
+{const P=Storage.prototype,_s=P.setItem,_r=P.removeItem;
+ P.setItem=function(k){if(window.SAV_LOCK&&SAVK().includes(k))return;return _s.apply(this,arguments)};
+ P.removeItem=function(k){if(window.SAV_LOCK&&SAVK().includes(k))return;return _r.apply(this,arguments)}}
+function savPack(){const d={};SAVK().forEach(k=>{const v=localStorage.getItem(k);if(v!=null)d[k]=v});return{app:'coderune',fmt:1,t:Date.now(),d}}
+function savB64(bytes){let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s)}
+function savUnB64(t){const s=atob(t),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
+async function savPipe(bytes,T){const st=new Blob([bytes]).stream().pipeThrough(new T('gzip'));return new Uint8Array(await new Response(st).arrayBuffer())}
+async function savEnc(o){const raw=new TextEncoder().encode(JSON.stringify(o));
+ if(typeof CompressionStream!='undefined')try{return 'CR2.'+savB64(await savPipe(raw,CompressionStream))}catch(e){}
+ return 'CR1.'+savB64(raw)}
+async function savDec(txt){txt=String(txt||'').replace(/\s+/g,'');const m=txt.match(/CR([12])\.([A-Za-z0-9+/=]+)/);if(!m)throw '这不是存档码';
+ let b;try{b=savUnB64(m[2])}catch(e){throw '存档码不完整，可能没复制全'}
+ if(m[1]=='2'){if(typeof DecompressionStream=='undefined')throw '这个浏览器读不了这份存档，请换一个新一点的浏览器';try{b=await savPipe(b,DecompressionStream)}catch(e){throw '存档码不完整，可能没复制全'}}
+ let o;try{o=JSON.parse(new TextDecoder().decode(b))}catch(e){throw '存档码损坏了'}
+ if(!o||o.app!='coderune'||!o.d)throw '这不是这个游戏的存档';
+ let md=null;try{md=JSON.parse(o.d[MKEY]||'null')}catch(e){}
+ if(o.d[MKEY]!=null&&!(md&&md.dex))throw '存档里的永久进度读不出来';
+ return o}
+/* 一份存档的摘要：第几卷、最高纪录、永恒 / 烙印数量、导出时间 */
+function savInfo(o){let run=null,md=null;try{run=JSON.parse(o.d[SKEY]||'null')}catch(e){}try{md=JSON.parse(o.d[MKEY]||'null')}catch(e){}
+ const G_=run&&run.G,old=!!(G_&&G_.v!=7),L=[];
+ L.push(G_&&!old?`这一局：第 ${G_.m||1} 卷${run.B?'，正在战斗中':''}`:old?'这一局：版本太旧，读不进来（永久进度不受影响）':'这一局：没有进行中的一局');
+ if(md){L.push(`最高纪录：第 ${(md.best&&md.best.m)||0} 卷`);const e=(md.et||[]).length,b=(md.br||[]).length;if(e||b)L.push(`永恒 ${e} 个 · 烙印 ${b} 个`);L.push(`图鉴：${(md.dex||[]).length} 种材料`)}else L.push('永久进度：空');
+ const dt=new Date(o.t||0),p=n=>String(n).padStart(2,'0');L.push(`导出时间：${dt.getFullYear()}-${p(dt.getMonth()+1)}-${p(dt.getDate())} ${p(dt.getHours())}:${p(dt.getMinutes())}`);
+ return{L,old,m:G_&&!old?G_.m||1:0,stamp:`${dt.getFullYear()}${p(dt.getMonth()+1)}${p(dt.getDate())}-${p(dt.getHours())}${p(dt.getMinutes())}`}}
+function savApply(o){try{localStorage.setItem(SAV_BAK,JSON.stringify(savPack()))}catch(e){}
+ SAVK().forEach(k=>{try{if(o.d[k]!=null)localStorage.setItem(k,o.d[k]);else localStorage.removeItem(k)}catch(e){}});
+ window.SAV_LOCK=1;UI.lock=1;
+ ovl('<div class="ph">导入完成</div><div class="pb"><p style="text-align:center">正在重新载入……</p><p class="dim" style="text-align:center">如果一直停在这里，请手动刷新一次页面。</p></div>',1);
+ setTimeout(()=>{try{location.reload()}catch(e){}},500)}
+function savTA(){const t=$('ovl').querySelector('textarea');if(t)['pointerdown','touchstart','keydown','keyup','paste'].forEach(k=>t.addEventListener(k,e=>e.stopPropagation(),{passive:true}));return t}
+const SAVCSS='width:100%;box-sizing:border-box;height:5.2em;resize:none;font:inherit;font-size:.8em;line-height:1.25;word-break:break-all;background:#f6ead0;color:#3a2410;border:2px solid #6a4a2a;border-radius:2px;padding:.4em;user-select:text;-webkit-user-select:text';
+let SAVC=null;
+async function savOutUI(){const dead=!!UI.dead;try{if(G&&!dead)save()}catch(e){}
+ const o=savPack(),code=await savEnc(o),inf=savInfo(o);SAVC={code,inf};
+ ovl(`<div class="ph">导出存档</div><div class="pb"><p>${inf.L.slice(0,-1).join('<br>')}</p>${dead?'<p class="dim">这一局已经结束，导出的是倒下之前最后一次保存的进度。</p>':''}
+ <textarea readonly style="${SAVCSS}">${code}</textarea>
+ <p class="dim">把这段存档码存好。换设备、换网址，或者想回到这个时间点，都靠它导入。存档码共 ${code.length} 个字符。</p></div>
+ <div class="pf"><button class="btn g" data-a="setUI">返回</button>${savFramed()?'':'<button class="btn" data-a="savFile">存为文件</button>'}<button class="btn" data-a="savCopy">复制</button></div>`,1);savTA()}
+/* 嵌在别的页面里（比如 Claude 的预览框）时浏览器不让页面自己存文件，那里就只留「复制」 */
+function savFramed(){try{return window.top!==window.self}catch(e){return true}}
+function savInUI(msg){let bak=null;try{bak=JSON.parse(localStorage.getItem(SAV_BAK)||'null')}catch(e){}
+ ovl(`<div class="ph">导入存档</div><div class="pb"><p>把存档码粘贴到下面，或者选一个导出的文件。</p>
+ <textarea placeholder="CR2.……" style="${SAVCSS}"></textarea><input type="file" accept=".txt,text/plain" style="display:none">
+ ${msg?`<p class="bd">${msg}</p>`:''}<p class="dim">导入会整份覆盖现在的进度。覆盖前会自动留一份备份，只留最近一份。</p>
+ ${bak&&bak.d?`<p class="dim">有一份备份（${savInfo(bak).L.slice(-1)[0].replace('导出','备份')}）：<button class="btn g" data-a="savBak">恢复备份</button></p>`:''}</div>
+ <div class="pf"><button class="btn g" data-a="setUI">返回</button><button class="btn" data-a="savPick">选文件</button><button class="btn" data-a="savRead">读取</button></div>`,1);
+ savTA();const f=$('ovl').querySelector('input[type=file]');if(f)f.addEventListener('change',()=>{const x=f.files&&f.files[0];if(!x)return;const r=new FileReader();r.onload=()=>{const t=$('ovl').querySelector('textarea');if(t){t.value=String(r.result||'');ACT.savRead()}};r.onerror=()=>savInUI('这个文件读不出来');r.readAsText(x)})}
+function savAskUI(o,title){SAVC={imp:o};const inf=savInfo(o);
+ ovl(`<div class="ph">${title||'确认导入'}</div><div class="pb cfm"><p class="cfq">用这份存档覆盖现在的进度？</p><p>${inf.L.join('<br>')}</p><p class="dim">现在的进度（这一局和永久进度）会被整份换掉。换之前会留一份备份，可以在「导入存档」里恢复。</p></div>
+ <div class="pf"><span></span><button class="btn g" data-a="savIn">取消</button><button class="btn r" data-a="savDo">覆盖并导入</button></div>`,1)}
+Object.assign(ACT,{
+ savOut(){if(UI.mode=='battle'&&UI.lock)return tip('等这一轮结算完再导出');savOutUI().catch(()=>tip('导出失败'))},
+ savIn(){if(UI.mode=='battle'&&UI.lock)return tip('等这一轮结算完再导入');savInUI()},
+ savCopy(){if(!SAVC||!SAVC.code)return;const t=$('ovl').querySelector('textarea'),ok=()=>tip('存档码已复制'),no=()=>tip('没能自动复制：请长按文本框，全选后复制');
+  const old=()=>{try{t.focus();t.select();t.setSelectionRange(0,t.value.length);document.execCommand('copy')?ok():no()}catch(e){no()}};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(SAVC.code).then(ok,old);else old()}catch(e){old()}},
+ savFile(){if(!SAVC||!SAVC.code)return;try{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([SAVC.code],{type:'text/plain'}));a.href=u;a.download=`code-rune-save-${SAVC.inf.m?'v'+SAVC.inf.m+'-':''}${SAVC.inf.stamp}.txt`;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},800);tip('已交给浏览器下载；如果没有反应，请用「复制」')}catch(e){tip('这里存不了文件，请用「复制」')}},
+ savPick(){const f=$('ovl').querySelector('input[type=file]');if(f)f.click()},
+ savRead(){const t=$('ovl').querySelector('textarea'),v=t?t.value:'';if(!v.trim())return tip('先粘贴存档码，或者选一个文件');savDec(v).then(o=>savAskUI(o),e=>savInUI(typeof e=='string'?e:'存档码读不出来'))},
+ savBak(){let bak=null;try{bak=JSON.parse(localStorage.getItem(SAV_BAK)||'null')}catch(e){}if(!bak||!bak.d)return tip('没有备份');savAskUI(bak,'恢复备份')},
+ savDo(){if(!SAVC||!SAVC.imp)return;const o=SAVC.imp;SAVC=null;savApply(o)}});
+/* 设置面板里加一行 */
+{const _su=setUI;setUI=function(){const r=_su.apply(this,arguments);try{const p=$('ovl').querySelector('.setp');if(p&&!p.querySelector('[data-a=savOut]')){const d=document.createElement('div');d.className='sv sbtn';d.innerHTML='<button class="btn g" data-a="savOut">导出存档</button><button class="btn g" data-a="savIn">导入存档</button>';p.appendChild(d)}}catch(e){}return r}}
 /* ================= 3D：像素渲染管线 ================= */
 const PXF='"Fusion Pixel 12px Proportional SC",monospace';
 function init3D(){try{if(typeof THREE=='undefined')throw new Error('three.js 未加载');
@@ -12044,6 +12208,25 @@ document.head.insertAdjacentHTML('beforeend',`<style>#cineUI .bcard{position:abs
 #cineUI.eye .bar{animation:cineEye 1.5s ease-out both}@keyframes cineEye{from{height:51%}to{height:9%}}
 #cineUI.ink::after{content:'';position:absolute;inset:0;background:#efe6d0;animation:cineInk 1.3s ease-out both;pointer-events:none}@keyframes cineInk{0%{opacity:1}55%{opacity:.9}100%{opacity:0}}
 #cineUI.vig .cap{bottom:12%;font-size:1.25em;letter-spacing:.3em}</style>`);
+
+/* ================= 召唤物模型小图（战后「留下谁」用） ================= */
+{let R_=null,T_=0;const W=176,H=208;
+ V.unitShot=function(u){try{
+  if(!R_){const cv=document.createElement('canvas');cv.width=W;cv.height=H;R_=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});R_.setClearColor(0x000000,0)}
+  const S=new THREE.Scene();S.add(new THREE.HemisphereLight(0xfff0e0,0x4a4458,.95));const dl=new THREE.DirectionalLight(0xffffff,.95);dl.position.set(-3,6,5);S.add(dl);const fl=new THREE.DirectionalLight(0xffd9b0,.35);fl.position.set(4,2,3);S.add(fl);
+  const b=buildRace(u);b.R.rotation.y=.55;S.add(b.R);b.R.updateMatrixWorld(true);
+  const bx=new THREE.Box3().setFromObject(b.R),sz=bx.getSize(new THREE.Vector3()),ct=bx.getCenter(new THREE.Vector3());
+  const fov=30,asp=W/H,hh=Math.max(sz.y,.6)/2,hw=Math.max(sz.x,sz.z,.6)/2,t=Math.tan(fov*Math.PI/360),d=Math.max(hh/t,hw/(t*asp))*1.12+Math.max(sz.x,sz.z)/2;
+  const cam=new THREE.PerspectiveCamera(fov,asp,.1,80);cam.position.set(ct.x,ct.y+d*.16,ct.z+d);cam.lookAt(ct.x,ct.y,ct.z);
+  R_.clear();R_.render(S,cam);
+  /* 按实际画出来的轮廓裁一遍，小个子的（狐、符灵）也能撑满画面；最多放大 2.2 倍 */
+  const c2=document.createElement('canvas');c2.width=W;c2.height=H;const x=c2.getContext('2d');x.drawImage(R_.domElement,0,0);let url='';
+  try{const D=x.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(D[(j*W+i)*4+3]>24){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+   if(x1>=x0){const bw=x1-x0+1,bh=y1-y0+1,k=Math.min(2.2,(W-12)/bw,(H-14)/bh),o=document.createElement('canvas');o.width=W;o.height=H;const y=o.getContext('2d');y.imageSmoothingEnabled=k<1.25;y.drawImage(c2,x0,y0,bw,bh,Math.round((W-bw*k)/2),Math.round(H-8-bh*k),Math.round(bw*k),Math.round(bh*k));url=o.toDataURL('image/png')}}catch(e){}
+  if(!url)url=c2.toDataURL('image/png');
+  (b.mats||[]).forEach(m=>{try{(m[0]||m).dispose()}catch(e){}});
+  clearTimeout(T_);T_=setTimeout(()=>{try{R_.dispose();R_.forceContextLoss()}catch(e){}R_=null},4000);
+  return url}catch(e){return ''}}}
 /* ================= 桌面地图 ================= */
 const hemM=new THREE.HemisphereLight(0x8a7a9a,0x28180a,.55);scM.add(hemM);
 const keyM=new THREE.DirectionalLight(0xffe2b0,1.05);keyM.position.set(-9,16,8);keyM.castShadow=true;keyM.shadow.mapSize.set(2048,2048);Object.assign(keyM.shadow.camera,{left:-19,right:19,top:14,bottom:-14,near:1,far:46});keyM.shadow.bias=-.0005;scM.add(keyM);scM.add(keyM.target);
