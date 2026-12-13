@@ -792,9 +792,9 @@ const SKL=P(`斩,one,d 1,刚速
 const SKI={};SKL.forEach(s=>SKI[s.n]=s.i);
 const TGN={one:'单体',low:'最虚弱的敌人',all:'全体敌人',r2:'随机 2 次',r3:'随机 3 次',back:'后排优先',self:'自身',ally:'最虚弱的友军',allies:'全体友军'};
 function skDesc(s){const e=s.ef,a=[];if(e.hp)a.push(`消耗自身${Math.round(e.hp*100)}%生命`);if(e.d)a.push(`伤害×${e.d}`);if(e.tru)a.push('无视防御');if(e.pen)a.push(`穿透${Math.round(e.pen*100)}%`);if(e.ex)a.push(`对生命<35%者×${e.ex}`);
-if(e.h)a.push(`治疗×${e.h}`);if(e.s)a.push(`护盾×${e.s}`);if(e.ls)a.push(`吸血${Math.round(e.ls*100)}%`);if(e.drn)a.push(`以${Math.round(e.drn*100)}%伤害治疗全队`);if(e.po)a.push(`灼毒${e.po}回合`);if(e.bn)a.push(`灼烧${e.bn}回合`);
-if(e.sn)a.push(`${Math.round(e.sn*100)}%眩晕`);if(e.bl)a.push(`${Math.round(e.bl*100)}%致盲`);if(e.cs)a.push(`攻击-25%(${e.cs}回合)`);if(e.wk)a.push(`防御-30%(${e.wk}回合)`);if(e.mk)a.push(`易伤+25%(${e.mk}回合)`);
-if(e.ab)a.push(`攻击+25%(${e.ab}回合)`);if(e.db)a.push(`防御+30%(${e.db}回合)`);if(e.hs)a.push(`加速(${e.hs}回合)`);if(e.sl)a.push(`迟缓(${e.sl}回合)`);if(e.tc)a.push('嘲讽');if(e.cl)a.push('净化负面状态');if(e.en)a.push(`我方能量+${e.en}`);if(e.rec)a.push(`反噬${Math.round(e.rec*100)}%`);
+if(e.h)a.push(`治疗×${e.h}`);if(e.s)a.push(`护盾×${e.s}`);if(e.ls)a.push(`吸血${Math.round(e.ls*100)}%`);if(e.drn)a.push(`以${Math.round(e.drn*100)}%伤害治疗全队`);if(e.po)a.push(`灼毒${e.po}轮`);if(e.bn)a.push(`灼烧${e.bn}轮`);
+if(e.sn)a.push(`${Math.round(e.sn*100)}%眩晕`);if(e.bl)a.push(`${Math.round(e.bl*100)}%致盲`);if(e.cs)a.push(`攻击-25%(${e.cs}轮)`);if(e.wk)a.push(`防御-30%(${e.wk}轮)`);if(e.mk)a.push(`易伤+25%(${e.mk}轮)`);
+if(e.ab)a.push(`攻击+25%(${e.ab}轮)`);if(e.db)a.push(`防御+30%(${e.db}轮)`);if(e.hs)a.push(`加速(${e.hs}轮)`);if(e.sl)a.push(`迟缓(${e.sl}轮)`);if(e.tc)a.push('嘲讽');if(e.cl)a.push('净化负面状态');if(e.en)a.push(`我方能量+${e.en}`);if(e.rec)a.push(`反噬${Math.round(e.rec*100)}%`);
 return TGN[s.tg]+'：'+a.join('，')}
 const BASIC={n:'普攻',i:-1,tg:'one',ef:{d:1},t:[],cat:'off',pw:1};
 /* ================= 第四批：技能扩充到 800 ================= */
@@ -885,17 +885,17 @@ const K2T={jl:'水牢',icb:'冰封',ptr:'石化',slp:'沉睡',chm:'魅惑',fe:'�
 const K2D={jl:'困入水牢，无法行动',icb:'冰封，无法行动',ptr:'石化，无法行动但受伤-40%',slp:'沉睡，受伤即醒',chm:'魅惑，行动时倒戈攻击队友',fe:'恐惧，无法行动',bxl:'放逐，无法行动也无法被选中',vne:'缠绕，近战无法行动',sil:'封咒，只能用本源术',nh:'禁疗，无法被治疗',lk:'魂链，一人受伤其余分担25%',lag:'时滞，最后行动',pz:'麻痹，35%行动落空',gv:'重力，无法闪避'};
 {const _s=skDesc;skDesc=function(s){const e=s.ef;if(!e.x2)return _s(s);const a=[],T=TGN[s.tg],pr=e.p!=null?Math.round(e.p*100)+'%':'';const base=_s({tg:s.tg,ef:Object.assign({},e,{x2:0})});
  const b0=base.startsWith(T+'：')?base.slice(T.length+1):base;if(b0&&b0!='无效果'&&(e.d||e.s||e.cs||e.sl||e.en))a.push(b0);
- for(const k in K2T)if(e[k])a.push(`${pr}${K2D[k]}(${e[k]}回合)`);
- if(e.pull)a.push('把后排目标拉到前排');if(e.push)a.push('把前排目标击退到后排');if(e.dsp)a.push('驱散目标的护盾与增益');if(e.stl)a.push('偷走目标的护盾与增益');if(e.cut)a.push('清空首领的蓄力');
+ for(const k in K2T)if(e[k])a.push(`${pr}${K2D[k]}(${e[k]}轮)`);
+ if(e.pull)a.push('把躲在后面的目标往前拉一段');if(e.push)a.push('把站在前面的目标往后击退一段');if(e.dsp)a.push('驱散目标的护盾与增益');if(e.stl)a.push('偷走目标的护盾与增益');if(e.cut)a.push('清空首领的蓄力');
  if(e.mtg)a.push('其下一个技能目标数翻倍');if(e.ech)a.push('其下一个技能再放一次(50%)');if(e.pwb)a.push(`下一个技能威力+${Math.round(e.pwb*100)}%`);if(e.go)a.push('令其立刻再行动一次');
- if(e.dux)a.push(`施加的控制与减益多持续1回合(${e.dux}回合)`);if(e.spr)a.push('把目标身上的减益复制给其余敌人');if(e.det)a.push('引爆灼毒，立刻结算剩余伤害');
- if(e.pnb)a.push(`攻击穿透+50%(${e.pnb}回合)`);if(e.crb)a.push('其下一个伤害技能必定暴击');if(e.aoe)a.push('其下一个单体技能改为全体(60%)');if(e.lsb)a.push(`吸血+30%(${e.lsb}回合)`);
- if(e.tox)a.push(`攻击附带灼毒(${e.tox}回合)`);if(e.shx)a.push('现有护盾×1.5并延长2回合');if(e.bfx)a.push('现有增益延长2回合');if(e.cpy)a.push('借用其伤害技能释放一次(80%)');
- if(e.chg)a.push('蓄势：自己下一个技能威力+60%');if(e.dbb)a.push(`行动后30%再动一次(${e.dbb}回合)`);if(e.ctb)a.push(`对被控制的敌人伤害+40%(${e.ctb}回合)`);
+ if(e.dux)a.push(`施加的控制与减益多持续1轮(${e.dux}轮)`);if(e.spr)a.push('把目标身上的减益复制给其余敌人');if(e.det)a.push('引爆灼毒，立刻结算剩余伤害');
+ if(e.pnb)a.push(`攻击穿透+50%(${e.pnb}轮)`);if(e.crb)a.push('其下一个伤害技能必定暴击');if(e.aoe)a.push('其下一个单体技能改为全体(60%)');if(e.lsb)a.push(`吸血+30%(${e.lsb}轮)`);
+ if(e.tox)a.push(`攻击附带灼毒(${e.tox}轮)`);if(e.shx)a.push('现有护盾×1.5并延长2轮');if(e.bfx)a.push('现有增益延长2轮');if(e.cpy)a.push('借用其伤害技能释放一次(80%)');
+ if(e.chg)a.push('蓄势：自己下一个技能威力+60%');if(e.dbb)a.push(`行动后30%再动一次(${e.dbb}轮)`);if(e.ctb)a.push(`对被控制的敌人伤害+40%(${e.ctb}轮)`);
  return T+'：'+a.join('，')}}
 /* ================= 数据：种族（150） ================= */
-const TRD={h:'灵巧：画符总价 -1',l:'吸血：造成伤害的 20% 回复自身',u:'不朽：阵亡时回复 1 点能量',r:'再生：每回合回复 8% 生命',t:'荆棘：反弹所受伤害的 20%',v:'灵动：闪避 +20%',n:'强健：没有特效，但三围更高',g:'龙威：攻击 +15%',s:'石肤：所受伤害 -20%',k:'狂血：生命低于一半时攻击 +40%',m:'魅惑：攻击有 15% 使目标致盲',p:'毒体：攻击使目标灼毒（每回合 4% 生命）',c:'圣佑：每回合全体友军回复 5% 生命',e:'元素亲和：主属性加成更强',
-a:'坚甲：防御 +25%',q:'迅捷：15% 概率再行动一次',x:'暴戾：暴击率 +20%',z:'寒息：攻击 10% 眩晕目标',o:'涅槃：阵亡时以 30% 生命复活一次',w:'护体：开场获得 20% 生命的护盾',b:'穿刺：无视 30% 防御',y:'不屈：受致命伤时保留 1 点生命（一次）',d:'横扫：单体攻击溅射 20%',f:'炎体：攻击使目标灼烧（每回合 3% 生命），攻击 +5%'};
+const TRD={h:'灵巧：画符总价 -1',l:'吸血：造成伤害的 20% 回复自身',u:'不朽：阵亡时回复 1 点能量',r:'再生：每轮回复 8% 生命',t:'荆棘：反弹所受伤害的 20%',v:'灵动：闪避 +20%',n:'强健：没有特效，但三围更高',g:'龙威：攻击 +15%',s:'石肤：所受伤害 -20%',k:'狂血：生命低于一半时攻击 +40%',m:'魅惑：攻击有 15% 使目标致盲',p:'毒体：攻击使目标灼毒（每轮 4% 生命）',c:'圣佑：每轮全体友军回复 5% 生命',e:'元素亲和：主属性加成更强',
+a:'坚甲：防御 +25%',q:'迅捷：15% 概率再行动一次',x:'暴戾：暴击率 +20%',z:'寒息：攻击 10% 眩晕目标',o:'涅槃：阵亡时以 30% 生命复活一次',w:'护体：开场获得 20% 生命的护盾',b:'穿刺：无视 30% 防御',y:'不屈：受致命伤时保留 1 点生命（一次）',d:'横扫：单体攻击溅射 20%',f:'炎体：攻击使目标灼烧（每轮 3% 生命），攻击 +5%'};
 const TRF={l:{ls:.2},r:{rg:.08},t:{th:.2},v:{dg:.2},g:{am:.15},s:{dr:.2},k:{bsk:.4},m:{bln:.15},p:{brn:.04},c:{aura:.05},a:{df:.25},q:{dbl:.15},x:{cr:.2},z:{frz:.1},o:{rev:.3},w:{shd:.2},b:{pen:.3},y:{und:1},d:{spl:.2},f:{brn:.03,am:.05}};
 const RA={},RAL=[];P(`人类,20,5,2,chl,明生柔,h
 吸血鬼,24,8,3,chlw,冥生野,l
@@ -1311,7 +1311,20 @@ const EKG=EL.map(e=>SKL.map(s=>cl4(2+tsc(e.t,s.t))));
  set('金',PHY,4);set('铁',PHY,4);set('影',['刺'],4);set('光',['审判','天罚'],4);set('雷',['天罚'],4);set('火',['爆','爆裂','炎爆','焚'],4);
  set('水',['泉','潮涌','灵泉'],4);set('生',['再生','复苏','守护'],4);set('血',['吸','狂怒','血祭'],4);set('音',['振','治愈之歌','战歌','镇魂曲','战吼'],4);set('雪',['霜冻','冰封'],4);set('冰',['霜冻','冰封'],4);set('海',['潮涌'],4)})();
 const TYK={m:{one:1,low:1,back:0,r2:1,r3:0,all:-1,ally:-1,allies:-1,self:0},r:{one:1,low:0,back:1,r2:1,r3:1,all:0,ally:-1,allies:-1,self:-1},c:{one:0,low:0,back:0,r2:0,r3:1,all:1,ally:0,allies:1,self:-1}};
-const CKG=CLN.map(c=>{const C=CL[c];return SKL.map(s=>{let v=2+tsc(C.t,s.t)+(TYK[C.ty][s.tg]||0);if(s.cat=='heal'&&C.h>=1.5)v++;if(s.cat=='heal'&&C.h<=.5)v--;return cl4(v)})});
+/* 技能的「质」（和职业的 10 质是同一套）。按招式的意思归，不求均分；防守、鼓舞、神圣、幻术这几类跨两质。
+   规则：职业的质 = 技能的质 → 本行，威力升一档；其余不加不减，没有相克。（原来按「近战/远程/法术 × 打谁」加减的表不再用） */
+const SKQ={};`锐:斩 穿 裂 断 刺 处 破甲 穿刺 横扫 旋风斩 暗袭 弱点 贯通 趁虚 破法 钩锁 蓄势
+钝:眩 震荡 落石 地裂 震退 固盾 聚力 蓄势 盾 壁 铁壁 守护 嘲 重力场 石化凝视 献盾 战吼 号令
+投:连 风刃 狙击 乱射 投掷 标记 鹰眼 钩锁 连携 电网
+元:爆 雨 焚 炎爆 冰锥 霜冻 雷击 连锁闪电 龙卷 星陨 日炎 潮涌 冰封 雷霆 爆裂 天罚 冰棺 引爆 水牢 电网 泥沼 重力场 充能 风刃 共振
+灵:幻影 灵爆 吸能 镜像 魅惑 倾城 时滞 窃运 倍影 回响 群化 共振 神佑 灵泉 月华 归元 梦魇 放逐 镜咒 审判 天罚 圣光 标记 水牢 石化凝视 催眠曲 封咒 断念 破法 充能 振 战歌
+生:愈 泉 复苏 再生 治愈之歌 延寿 圣光 审判 神佑 灵泉 月华 归元 盾 壁 铁壁 守护 缠藤 催眠曲
+魂:咒 噬魂 诅咒 镇魂曲 鬼哭 魂链 延咒 封咒 断念 献祭 幻影 梦魇 放逐 镜咒 枯萎 吞噬
+兽:撕咬 猛扑 咆哮 战吼 狂怒 吞噬 振 战歌 号令 聚力 嘲 连携
+血:吸 血祭 饮血令 献盾 献祭 狂怒
+毒:毒 腐蚀 瘟疫 毒雾 扩散 淬毒 枯萎 缠藤 泥沼`.split('\n').forEach(l=>{const [q,L]=l.trim().split(':');L.split(' ').forEach(n=>{SKQ[n]=(SKQ[n]||'')+q})});
+/* 后来扩充的 720 个技能本来就按路数分了组，直接对到质上：元素魔法→元，防护→钝·生，治疗→生，幻术→灵，亡魂→魂，毒→毒，血契→血，锋刃武技→锐，重击武技→钝，射术→投 */const GQ2={mag:'元',def:'钝生',heal:'生',ill:'灵',soul:'魂',poi:'毒',blood:'血',cut:'锐',blunt:'钝',shot:'投'};const skQ=n=>SKQ[n]||GQ2[typeof SKG2!='undefined'?SKG2[n]:'']||'';
+const CKG=CLN.map(c=>{const C=CL[c];return SKL.map(s=>{let v=2+tsc(C.t,s.t)+(skQ(s[0]||s.n).includes(C.q)?1:0);if(s.cat=='heal'&&C.h>=1.5)v++;if(s.cat=='heal'&&C.h<=.5)v--;return cl4(v)})});
 const ekMul=(g,k)=>GR[EKG[g][k]],ckMul=(c,k)=>GR[CKG[CLI[c]][k]];
 /* 职业精通：最契合的 3 种属性 */
 const CEL={};CLN.forEach(c=>{CEL[c]=EL.map(e=>[e.i,tsc(CL[c].t,e.t)*1e6-hs(c+e.n)%1e6]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])});
@@ -1332,7 +1345,7 @@ for(const k in r.e){const v=r.e[k];if(k=='a')o.a=v;else if(k=='d')o.d=v;else if(
 /* 同属性共鸣（60 种） */
 const TEB=EL.map(e=>{const f=TFX[e.t[0]];return[f[0],f[1]*1.2,f[1]*2.4]});
 /* 9★ / 10★ 特效：16 标签 × 3 */
-const SPD={cr:'暴击率 +#%（暴击 ×1.8）',dr:'所受伤害 -#%',pen:'无视 #% 防御',rg:'每回合回复 #% 生命',mhp:'生命 +#%',aura:'每回合全体友军回复 #% 生命',spl:'单体攻击溅射 #% 给其他敌人',dg:'闪避 +#%',brn:'攻击使目标灼毒（每回合 #% 生命）',am:'攻击 +#%',rev:'阵亡时以 #% 生命复活一次',df:'防御 +#%',und:'受致命伤时保留 1 点生命（一次）',dbl:'#% 概率再行动一次',frz:'攻击 #% 眩晕目标',bln:'攻击 #% 致盲目标',shd:'开场获得 #% 生命的护盾',ls:'吸血 #%',bsk:'生命低于一半时攻击 +#%',th:'反弹 #% 伤害'};
+const SPD={cr:'暴击率 +#%（暴击 ×1.8）',dr:'所受伤害 -#%',pen:'无视 #% 防御',rg:'每轮回复 #% 生命',mhp:'生命 +#%',aura:'每轮全体友军回复 #% 生命',spl:'单体攻击溅射 #% 给其他敌人',dg:'闪避 +#%',brn:'攻击使目标灼毒（每轮 #% 生命）',am:'攻击 +#%',rev:'阵亡时以 #% 生命复活一次',df:'防御 +#%',und:'受致命伤时保留 1 点生命（一次）',dbl:'#% 概率再行动一次',frz:'攻击 #% 眩晕目标',bln:'攻击 #% 致盲目标',shd:'开场获得 #% 生命的护盾',ls:'吸血 #%',bsk:'生命低于一半时攻击 +#%',th:'反弹 #% 伤害'};
 const SPT={};`热:燎原 brn .06,炽烈 am .3,涅槃 rev .4
 寒:冰封 frz .15,寒甲 dr .2,霜心 df .3
 湿:甘霖 aura .07,潮汐 spl .3,柔水 dg .15
@@ -1659,12 +1672,12 @@ const SC=[
 {n:'森林',ks:{H:.1,p:.15,a:-.05},d:'古木参天',bg:0x0e1c12,amb:0x9fd090,ai:.85,di:.75,pt:'leaf',el:{1:.25,10:.1,5:.05,3:-.1},ty:{m:.05},ra:[['树精',1.1,1,.08,0,0,'万木之心'],['精灵',1.15,1,0,.15,0,'林间游影'],['狼人',1.1,1,0,0,0,'狩猎'],['机兵',.9,1,0,0,0,'丛林阻滞'],['兽人',1.1,1,0,0,0,'丛林之王'],['蛛妖',1.1,1,0,0,0,'林中蛛网'],['半人马',1.05,1,0,0,0,'林道'],['妖狐',1.05,1,0,0,0,'林狐'],['巨人',.9,1,0,0,0,'林木掣肘']]}];
 const NTN={fight:['战','普通战斗',0xc24a3a],elite:['精','精英战斗',0xa03ad0],boss:['首','本卷首领',0xff3a1a],trial:['试','试炼',0xff9a2a],heal:['泉','灵泉',0x3ac07a],shop:['铺','材料铺',0xe0a830],store:['杂','杂货铺',0x3a8ad0],forge:['炉','炼器炉',0xff6a2a],
 chest:['箱','宝箱',0xf2c94c],event:['奇','奇遇',0x5de0c8],altar:['祭','血祭坛',0xb3261e],library:['阁','书阁',0x8a6ad0],gamble:['赌','赌坊',0xd0a020],shrine:['龛','神龛',0xff7ad9],npc:['人','人物',0xffb070]};
-const NTD={fight:'普通敌人 2–3 名。',elite:'精英敌人：更强，奖励更好。',boss:'本卷首领：必须击败，才能从卷轴桶取下一卷。',trial:'试炼：必须在 4 回合内获胜，奖励 ×1.5；超时则试炼失败，没有奖励，但核心不受额外惩罚。',
+const NTD={fight:'普通敌人 2–3 名。',elite:'精英敌人：更强，奖励更好。',boss:'本卷首领：必须击败，才能从卷轴桶取下一卷。',trial:'试炼：必须在 4 轮内获胜（也就是两次结束回合），奖励 ×1.5；超时则试炼失败，没有奖励，但核心不受额外惩罚。',
 heal:'灵泉：回复核心，或提升核心上限。',shop:'材料铺：出售新材料，初始 5★ 以上的材料只能在这里买到。离开后关闭。',store:'杂货铺：出售道具。离开后关闭。',forge:'炼器炉：花金币为收藏中的材料升星。离开后熄灭。',
 chest:'宝箱：打开看看里面有什么。',event:'奇遇：遇到一件怪事，你的选择会带来不同结果。',altar:'血祭坛：献出 8 点核心，令一件材料免费升 1★。',library:'书阁：研读典籍获得抽取经验，或参悟一件材料免费升 1★。',
 gamble:'赌坊：押上金币，赢了翻倍，输了全无。最多押 3 次。',shrine:'神龛：选择一种祝福，在本卷剩余的战斗中生效。',npc:'人物：一位旅人在此停留，可以上前交谈。每个人能提供的帮助都不一样。'};
 const NPCK=['merchant','alchemist','rival','spirit','hunter','seer','bard','crone'];
-const BLESS=[['战意','本卷战斗中我方攻击 +15%',{am:.15}],['坚守','本卷战斗中我方防御 +25%',{df:.25}],['灵涌','本卷战斗中每回合能量 +1',{en:1}],['护佑','本卷战斗中我方开场护盾 +15% 生命',{shd:.15}],['回春','本卷战斗中我方每回合回复 4% 生命',{rg:.04}],['锐眼','本卷战斗中我方暴击率 +15%',{cr:.15}]];
+const BLESS=[['战意','本卷战斗中我方攻击 +15%',{am:.15}],['坚守','本卷战斗中我方防御 +25%',{df:.25}],['灵涌','本卷战斗中每回合能量 +1',{en:1}],['护佑','本卷战斗中我方开场护盾 +15% 生命',{shd:.15}],['回春','本卷战斗中我方每轮回复 4% 生命',{rg:.04}],['锐眼','本卷战斗中我方暴击率 +15%',{cr:.15}]];
 const EVENTS=[
 ['受伤的旅人','路边有个受伤的旅人向你求助。',[['给他 20 金','g',-20,'mat'],['离开','none']]],
 ['古井','一口长满青苔的古井，据说能实现愿望。',[['投入 10 金许愿','g',-10,'wish'],['离开','none']]],
@@ -1770,7 +1783,7 @@ const MADL=['……祂在符纸背面看着我。','Ph\'nglui……不，我什�
 let G=null,B=null,fxT=0,FX={};
 const UI={mode:'menu',sel:0,open:false,lock:0,bk:'rule'};
 const V={sync(){},reset(){},resize(){},setScene(){},clear(){},mapShow(){},mapNext(cb){cb()},mapPick(){return null},mapRefresh(){},mapFocus(){}};const fxNo=()=>{};
-let fx=fxNo,fxH=fxNo,fxS=fxNo,fxCore=fxNo,fxP=fxNo,fxQ=fxNo,vflash=fxNo;
+let fx=fxNo,fxH=fxNo,fxS=fxNo,fxCore=fxNo,fxP=fxNo,fxQ=fxNo,vflash=fxNo,fxMv=fxNo;
 const SPF=['cr','dr','pen','rg','mhp','aura','spl','dg','brn','am','rev','df','und','dbl','frz','bln','shd','ls','bsk','th','slw','csc','wkc','bld','enr','cln','spdB','rxb','exe','bkd'];
 function log(m){if(!G)return;G.log.push(m);if(G.log.length>160)G.log.splice(0,G.log.length-160)}
 const sm=s=>1+.12*(s-1);
@@ -1894,7 +1907,7 @@ function dmgTo(x,d){const ab=Math.min(x.sh,d);x.sh-=ab;x.hp-=d-ab;if(x.hp<=0&&x.
 function hurt(u,x,k,pw){if(x.hp<=0)return 0;const ef=k.ef||{};
 if(x.dg>0&&Math.random()<Math.min(.6,x.dg)){log(`${x.n} 闪避了 ${u.n} 的攻击`);fxP(x,'闪避','#bfe8ff');return 0}
 const r=u.el&&x.el?rel(u.el,x.el):1,cr=u.cr>0&&Math.random()<u.cr,tru=u.tru||ef.tru,raw=eAtk(u)*pw*r*(cr?1.8:1);
-const RX=elemRx(u,x),df_=eDef(x)*(1-Math.min(.9,u.pen+(ef.pen||0)));let d=tru||raw<=0?raw:raw*raw/(raw+df_);d=Math.max(1,Math.round(Math.min(hitCap(x),d*(1-Math.min(.6,x.dr))*(x.mk>0?1.25:1)*(x.db>0?.8:1)*RX.m*(u.exe&&x.hp<x.mh*.35?1+u.exe:1)*(u.bkd&&x.pos>=3?1+u.bkd:1))));
+const RX=elemRx(u,x),df_=eDef(x)*(1-Math.min(.9,u.pen+(ef.pen||0)));let d=tru||raw<=0?raw:raw*raw/(raw+df_);d=Math.max(1,Math.round(Math.min(hitCap(x),d*(1-Math.min(.6,x.dr))*(x.mk>0?1.25:1)*(x.db>0?.8:1)*RX.m*(u.exe&&x.hp<x.mh*.35?1+u.exe:1)*(u.bkd&&rowBack(x)?1+u.bkd:1))));
 dmgTo(x,d);if(x.bsp)x.chg=Math.min(100,(x.chg||0)+10);log(`${u.n}「${k.n}」→ ${x.n} -${d}${cr?'（暴击）':''}${r>1?'（克制）':r<1?'（被克）':''}`);fx(u,x,d,r,k,cr);if(RX.fx)RX.fx(d);onHitX(u,x,d);pfire(u,'hit',x);pfire(x,'hurt',u);if(x.hp<=0)pfire(u,'kill',x);else if(x.hp<x.mh*.3)pfire(x,'low');
 if(x.hp>0){if(u.bk||(u.bln&&Math.random()<u.bln))x.bl=2;
 if(u.frz&&Math.random()<u.frz&&stun(x))fxP(x,'眩晕','#ffe680');
@@ -1913,6 +1926,28 @@ if(ef.h)heal(x,(3+eAtk(u)*.6*ef.h*pw)*u.hm);
 if(ef.s){x.sh=Math.min(Math.round(x.mh*.4),Math.max(x.sh,Math.round((3+eDef(u)*1.5*ef.s*pw)*(.5+u.hm*.5))));x.shT=du}
 if(ef.ab)x.ab=Math.max(x.ab,du);if(ef.db)x.db=Math.max(x.db,du);if(ef.hs)x.hs=Math.max(x.hs,du);
 if(ef.cl&&(x.po||x.cs||x.wk||x.mk||x.bl||x.sn)){x.po=x.cs=x.wk=x.mk=x.bl=x.sn=0;fxP(x,'净化','#bfffe0')}}
+/* ================= 自由走位 =================
+   单位在场上有自己的坐标（fx,fz；我方在 z>0 一侧）。召唤时落在前排/后排的落位点上，开打后走到哪站到哪。
+   · 近战：走到目标身边再打，打的是离自己最近的那几个敌人
+   · 远程物理（弓）：够得着就原地射，够不着往前走到射程内；被贴脸会往后撤一步
+   · 法术：原地施法
+   "后排"不再看格子：身前（朝对面的方向）还有队友挡着，就算后排。 */
+let FTK=1;/* 演出时间压缩：结束回合时把整条时间线压到 FTS 倍长，两轮叠成几秒钟的混战 */const FTS=.5;const FSX=[-3.3,0,3.3,-1.65,1.65],FSZ=[2.1,2.1,2.1,4.5,4.5],FBX=5.5,FBZ=5.9,FRND=2,FSTAG=170;
+const fRad=u=>u&&u.boss?.95:.62,fCl=(v,a)=>Math.max(-a,Math.min(a,v));
+function fLive(){return B?[...B.P,...B.E].filter(o=>o.hp>0):[]}
+function fFree(u,x,z){x=fCl(x,FBX);z=fCl(z,FBZ);const all=fLive().filter(o=>o!==u&&o.fx!=null);for(let it=0;it<10;it++){let mv=0;for(const o of all){const dx=x-o.fx,dz=z-o.fz,d=Math.hypot(dx,dz),need=fRad(u)+fRad(o);if(d<need-.02){const a=d>1e-3?Math.atan2(dz,dx):(u.id*2.4+it);x=fCl(o.fx+Math.cos(a)*need,FBX);z=fCl(o.fz+Math.sin(a)*need,FBZ);mv=1}}if(!mv)break}return[x,z]}
+function fInit(u){if(!u||u.fx!=null&&u.fz!=null)return u;const L=B?(u.side=='p'?B.P:B.E):[];let i=u.pos!=null&&u.pos>=0?u.pos:Math.max(0,L.indexOf(u));const k=Math.floor(i/5);i=i%5;const sg=u.side=='p'?1:-1;const p=fFree(u,FSX[i]+k*.9,(FSZ[i]+k*.5)*sg);u.fx=p[0];u.fz=p[1];return u}
+function fSlotXZ(u){const i=(u.pos!=null&&u.pos>=0?u.pos:0)%5;return[FSX[i],FSZ[i]*(u.side=='p'?1:-1)]}
+function fAtSlot(u){if(u.fx==null)return true;const p=fSlotXZ(u);return Math.hypot(u.fx-p[0],u.fz-p[1])<.5}
+function fDist(a,b){fInit(a);fInit(b);return Math.hypot(a.fx-b.fx,a.fz-b.fz)}
+function fNear(u,L){let b=null,bd=1e9;L.forEach(x=>{if(x===u||x.hp<=0)return;const d=fDist(u,x);if(d<bd){bd=d;b=x}});return b}
+function fKind(u){return u.ty=='m'?'melee':u.ty=='c'?'cast':'shoot'}
+const fFwd=u=>{fInit(u);return u.side=='p'?-u.fz:u.fz};
+function rowBack(u){if(!B||!u)return false;const L=(u.side=='p'?B.P:B.E).filter(o=>o!==u&&o.hp>0);if(!L.includes(u)&&!(u.side=='p'?B.P:B.E).includes(u))return u.pos>=3;const f=fFwd(u);return L.some(o=>fFwd(o)-f>=1.2)}
+function fGo(u,x,z){fInit(u);const p=fFree(u,x,z);if(Math.hypot(p[0]-u.fx,p[1]-u.fz)<.3)return false;const ox=u.fx,oz=u.fz;u.fx=p[0];u.fz=p[1];fxMv(u,p[0],p[1],ox,oz);return true}
+function fStep(u,x){if(!B||!x||x===u||u.hp<=0)return;fInit(u);fInit(x);const k=fKind(u),dx=u.fx-x.fx,dz=u.fz-x.fz,d=Math.hypot(dx,dz)||.01,rr=fRad(u)+fRad(x);
+ if(k=='melee'){const want=rr+.28;if(d<=want+.4)return;fGo(u,x.fx+dx/d*want,x.fz+dz/d*want)}
+ else if(k=='shoot'){const RG=6.4;if(d>RG){fGo(u,x.fx+dx/d*(RG-.5),x.fz+dz/d*(RG-.5))}else{const n=fNear(u,(u.side=='p'?B.E:B.P).filter(o=>o.hp>0));if(n){const dn=fDist(u,n);if(dn<2){const ax=(u.fx-n.fx)/(dn||.01),az=(u.fz-n.fz)/(dn||.01),bk=u.side=='p'?1:-1;fGo(u,u.fx+ax*1.3,u.fz+az*.9+bk*1.1)}}}}}
 function act(u,A,F,again){if(u.hp<=0)return;
 if(u.sn>0){u.sn--;log(`${u.n} 眩晕中`);fxP(u,'眩晕中','#ffe680');return}
 if(u.bl>0){u.bl--;if(Math.random()<.4){log(`${u.n} 被致盲，行动落空`);fxP(u,'致盲落空','#aab');return}}
@@ -1921,17 +1956,17 @@ const tg=F.filter(x=>x.hp>0),tt=tg.filter(x=>x.tc),al=A.filter(x=>x.hp>0),low=()
 let bt=null;if(!spc){const C=chooseSk(u,al,tg);k=C.k;bt=C.bt||null}if(u.bsp&&!spc)u.chg=Math.min(100,(u.chg||0)+25);
 const ef=k.ef;let T=k.tg;if(T=='all'&&u.na)T='one';
 const foe=['one','low','back','all','r2','r3'].includes(T);
-const cov=()=>{if(u.ty=='m'&&!u.na){const fr=tg.filter(x=>x.pos<3);if(fr.length)return fr}return tg};
+const near_=L=>{if(u.ty=='m'&&!u.na&&L.length){const dm=Math.min(...L.map(x=>fDist(u,x)));return L.filter(x=>fDist(u,x)<=dm+1.1)}return L};const cov=()=>near_(tg);let mvd=0;
 const one=()=>{if(tt.length)return tt[0];return cov().slice().sort((a,b)=>a.hp-b.hp)[0]};
-if(foe&&!tg.length){if(u.side=='e'){const n=T=='r2'?2:T=='r3'?3:1,d=Math.max(1,Math.round(eAtk(u)*(ef.d||.6)*n*k.pw*(T=='all'?1.4:1)*.6));const d2=Math.round(d*(typeof sanTier=='function'?[1,1,1.15,1.3][sanTier()]:1));G.core-=d2;fxCore(u,d2);log(`${u.n} 冲击核心 -${d2}`)}return}
+if(foe&&!tg.length){if(u.side=='e'){fInit(u);if(u.fz<FBZ-1.2)fGo(u,u.fx,FBZ-.9);const n=T=='r2'?2:T=='r3'?3:1,d=Math.max(1,Math.round(eAtk(u)*(ef.d||.6)*n*k.pw*(T=='all'?1.4:1)*.6));const d2=Math.round(d*(typeof sanTier=='function'?[1,1,1.15,1.3][sanTier()]:1));G.core-=d2;fxCore(u,d2);log(`${u.n} 冲击核心 -${d2}`)}return}
 if(ef.hp){const c=Math.round(u.mh*ef.hp);u.hp=Math.max(1,u.hp-c);fxQ(u,c,'#d0203a')}
-let tot=0;const hit=x=>{if(!x||x.hp<=0)return;let pw=(ef.d||0)*k.pw;if(ef.ex&&x.hp<x.mh*.35)pw*=ef.ex;let d=0;if(ef.d){d=hurt(u,x,k,pw);tot+=d;if(d&&T=='one'&&u.spl>0)tg.filter(o=>o!==x&&o.hp>0).forEach(o=>{const sd=Math.max(1,Math.round(d*u.spl));dmgTo(o,sd);fxQ(o,sd,'#ffb060')})}
+let tot=0;const hit=x=>{if(!x||x.hp<=0)return;if(!mvd){mvd=1;fStep(u,T=='all'&&u.ty=='m'?(fNear(u,tg)||x):x)}let pw=(ef.d||0)*k.pw;if(ef.ex&&x.hp<x.mh*.35)pw*=ef.ex;let d=0;if(ef.d){d=hurt(u,x,k,pw);tot+=d;if(d&&T=='one'&&u.spl>0)tg.filter(o=>o!==x&&o.hp>0).forEach(o=>{const sd=Math.max(1,Math.round(d*u.spl));dmgTo(o,sd);fxQ(o,sd,'#ffb060')})}
 if(!ef.d||d)debuff(u,x,ef,k.pw)};
 if(T=='one')hit(one());
 else if(T=='low')hit(tt.length?tt[0]:cov().slice().sort((a,b)=>a.hp/a.mh-b.hp/b.mh)[0]);
-else if(T=='back'){const bk=tg.filter(x=>x.pos>=3);hit(tt.length?tt[0]:(bk.length?bk:tg).slice().sort((a,b)=>a.hp-b.hp)[0])}
+else if(T=='back'){const bk=tg.filter(x=>rowBack(x));hit(tt.length?tt[0]:(bk.length?bk:tg).slice().sort((a,b)=>a.hp-b.hp)[0])}
 else if(T=='all')tg.forEach(hit);
-else if(T=='r2'||T=='r3'){for(let i=0;i<(T=='r2'?2:3);i++){const L=F.filter(x=>x.hp>0);if(!L.length)break;hit(tt.length&&tt[0].hp>0?tt[0]:pick(u.ty=='m'&&!u.na&&L.some(x=>x.pos<3)?L.filter(x=>x.pos<3):L))}}
+else if(T=='r2'||T=='r3'){for(let i=0;i<(T=='r2'?2:3);i++){const L=F.filter(x=>x.hp>0);if(!L.length)break;hit(tt.length&&tt[0].hp>0?tt[0]:pick(near_(L)))}}
 else if(T=='ally'){const x=bt&&bt.hp>0?bt:low();buff(u,x,ef,k.pw,T);if(ef.s)fxS(u,x,'d')}
 else if(T=='allies'){al.forEach(x=>buff(u,x,ef,k.pw,T));if(ef.s||ef.db)fxS(u,u,'w');else if(ef.ab)fxS(u,u,'r')}
 else if(T=='self'){if(ef.tc){u.tc=1;u.sh=Math.min(Math.round(u.mh*.4),Math.max(u.sh,Math.round(3+eDef(u)*2*(ef.s||1)*k.pw)));u.shT=3;fxS(u,u,'t')}else{buff(u,u,ef,k.pw,T);fxS(u,u,ef.ab?'r':'w')}}
@@ -1954,14 +1989,14 @@ function dlacks(x,ef){return (ef.po&&!(x.po>0))||(ef.cs&&!(x.cs>0))||(ef.wk&&!(x
 function pickSup(u,k,al,tg){if(k.cat=='heal'){const hurtL=al.filter(x=>x.hp<x.mh*.7);if(!hurtL.length&&!(k.ef.cl&&al.some(x=>lacks(x,{cl:1}))))return false;return null}
  if(k.cat!='sup')return null;const T=k.tg,ef=k.ef;
  if(T=='self')return lacks(u,ef)?null:false;
- if(T=='ally'){const c=al.filter(x=>lacks(x,ef));if(!c.length)return false;return c.sort((a,b)=>(a.pos<3?0:1)-(b.pos<3?0:1)||eAtk(b)-eAtk(a))[0]}
+ if(T=='ally'){const c=al.filter(x=>lacks(x,ef));if(!c.length)return false;return c.sort((a,b)=>(rowBack(a)?1:0)-(rowBack(b)?1:0)||eAtk(b)-eAtk(a))[0]}
  if(T=='allies')return al.some(x=>lacks(x,ef))?null:false;
  return tg.some(x=>dlacks(x,ef))?null:false}
-function battleRound(){B.syP=applySyn(B.P);B.syE=applySyn(B.E);tick();clean();if(!B.E.length)return 'win';
-if(B.t==1&&typeof hasRel=='function'&&hasRel('dawn'))B.P.forEach(u=>u.ab=Math.max(u.ab,1));const Q=actOrder();B.ord=[];for(const u of Q){if(u.hp<=0||!(B.P.includes(u)||B.E.includes(u)))continue;u.tc=0;B.ord.push({id:u.id,t:fxT});if(u.side=='p')act(u,B.P,B.E);else act(u,B.E,B.P);clean();if(!B.E.length||G.core<=0)break}
+function battleRound(){B.rn=(B.rn||0)+1;B.syP=applySyn(B.P);B.syE=applySyn(B.E);tick();clean();if(!B.E.length)return 'win';
+if(B.rn==1&&typeof hasRel=='function'&&hasRel('dawn'))B.P.forEach(u=>u.ab=Math.max(u.ab,1));const Q=actOrder();B.ord=[];[...B.P,...B.E].forEach(fInit);let tEnd_=fxT;/* 各单位的出手在时间上叠着放（前一个刚动，后一个就跟上），看上去是一场混战而不是排队 */for(const u of Q){if(u.hp<=0||!(B.P.includes(u)||B.E.includes(u)))continue;u.tc=0;const t0_=fxT;B.ord.push({id:u.id,t:fxT});if(u.side=='p')act(u,B.P,B.E);else act(u,B.E,B.P);clean();tEnd_=Math.max(tEnd_,fxT);fxT=Math.min(fxT,t0_+FSTAG);if(!B.E.length||G.core<=0)break}fxT=Math.max(fxT,tEnd_);
 if(G.core<=0&&G.items.doll>0){G.items.doll--;G.core=1;log('替身人偶碎裂，替你承受了致命一击')}if(typeof hasRel=='function'&&hasRel('oath')&&!B.oathU&&G.core>0&&G.core<G.coreMax*.3){B.oathU=1;G.core=Math.min(G.coreMax,G.core+20);log('血之誓约：核心回复 20')}
 [...B.P,...B.E].forEach(u=>{['cs','ab','wk','mk','db','hs','sl','ci','ccd'].forEach(q=>u[q]=Math.max(0,(u[q]||0)-1));if(u.shT>0&&--u.shT==0)u.sh=0});
-if(G.core<=0)return 'lose';if(!B.E.length)return 'win';if(B.kind=='trial'&&B.t>=4)return 'timeout';return ''}
+if(G.core<=0)return 'lose';if(!B.E.length)return 'win';if(B.kind=='trial'&&B.rn>=4)return 'timeout';return ''}
 function startBattle(ni){const n=G.map.nodes[ni],kind=n.bk||n.t;B={ni,kind,sc:n.sc,t:0,en:0,mx:0,hand:[],sheet:{},P:[],E:[],bench:[],syP:[],syE:[],core0:G.core};B.E=genEnemies(kind,n.sc,n);if(typeof hasRel=='function'&&hasRel('abyss'))B.E.forEach(u=>{u.mh=Math.max(1,Math.round(u.mh*.92));u.hp=Math.min(u.hp,u.mh)});B.syE=applySyn(B.E);
 (G.keep||[]).forEach(k=>{const u=mkUnit(k.sh,'p',{ext:k.ext,lv:k.lv,xp:k.xp,cap:k.cap});u.hp=Math.max(1,Math.min(u.mh,(k.r!=null?k.r*u.mh:k.hp)+u.mh*.15*PU('keep')));u.pos=B.P.some(x=>x.pos==k.pos)?freeSlot(B.P,u.ty):k.pos;u.kept=1;u.kc=k.kc||0;B.P.push(u)});G.keep=[];
 log(`—— 第 ${G.m} 卷 · ${NTN[n.t][1]} · ${SC[n.sc].n} ——`)}
@@ -2081,8 +2116,8 @@ function mkUnit(sheet,side,o){o=o||{};const ext=Object.assign({xsk:[],xsub:[]},o
  const l0=o.lv||(lvInit(sheet,ext)+(side=='p'&&typeof hasRel=='function'&&hasRel('pact')?2:0)+(ext.pure||0)+(ext.evo?2:0));
  u.cap=o.cap||(l0+LV_MILE);if(o.et)u.et=1;if(o.eid)u.eid=o.eid;if(o.fz)u.fz=1;setLv(u,l0);u.xp=Math.max(0,Math.min(XPN(u.lv)-1,o.xp||0));u.hp=u.mh;return u}
 /* ================= 第三批：被动 · 共鸣 · 元素反应 ================= */
-/* 被动格式：名|标签|触发|效果|描述 ；触发：stat 常驻 / start 开场 / turn 回合开始 / hit 命中 / hurt 受击 / kill 击杀 / low 首次濒危 / ally 队友阵亡 / cast 放技能后 / die 阵亡时 */
-const PSV_RACE=`烈血|热|kill|ab 2|击杀后攻击提升 2 回合
+/* 被动格式：名|标签|触发|效果|描述 ；触发：stat 常驻 / start 开场 / turn 每轮开始 / hit 命中 / hurt 受击 / kill 击杀 / low 首次濒危 / ally 队友阵亡 / cast 放技能后 / die 阵亡时 */
+const PSV_RACE=`烈血|热|kill|ab 2|击杀后攻击提升 2 轮
 炎躯|热|hurt|po .3|受击时 30% 使攻击者灼烧
 余烬|热|low|h .25,ab 2|首次生命低于 30%：回复 25% 并振奋
 焚心|热|hit|xd .03|攻击附带目标 3% 生命上限的真实伤害
@@ -2090,14 +2125,14 @@ const PSV_RACE=`烈血|热|kill|ab 2|击杀后攻击提升 2 回合
 冰心|寒|hurt|sl .35|受击时 35% 使攻击者迟缓
 凛冬|寒|hit|sl .25|攻击 25% 使目标迟缓
 冻骨|寒|stat|dr .1|所受伤害 −10%
-潮生|湿|turn|h .04|每回合回复 4% 生命
+潮生|湿|turn|h .04|每轮回复 4% 生命
 润泽|湿|cast|ha .08|放技能后为最虚弱的队友回复 8%
 水遁|湿|stat|dg .1|闪避 +10%
 浸蚀|湿|hit|mk .25|攻击 25% 使目标易伤
 狂风|燥|stat|cr .12|暴击 +12%
 沙暴|燥|hit|bl .2|攻击 20% 致盲目标
 裂土|燥|hit|wk .25|攻击 25% 使目标破防
-燥怒|燥|hurt|ab 1,p .5|受击时 50% 振奋 1 回合
+燥怒|燥|hurt|ab 1,p .5|受击时 50% 振奋 1 轮
 铁骨|刚|stat|df .12|防御 +12%
 反甲|刚|stat|th .15|反弹 15% 所受伤害
 不屈|刚|low|s .3|首次生命低于 30%：获得 30% 护盾
@@ -2106,26 +2141,26 @@ const PSV_RACE=`烈血|热|kill|ab 2|击杀后攻击提升 2 回合
 回春|柔|ally|h .2|队友阵亡时回复 20% 生命
 吸纳|柔|stat|ls .1|吸血 10%
 绕指|柔|hurt|cs .3|受击时 30% 使攻击者虚弱
-圣辉|明|turn|cl 1|回合开始驱散自身减益
+圣辉|明|turn|cl 1|每轮开始驱散自身减益
 光耀|明|hit|bl .2|攻击 20% 致盲目标
-祝圣|明|start|aba 1|开场全队振奋 1 回合
+祝圣|明|start|aba 1|开场全队振奋 1 轮
 辉护|明|low|s .35|首次生命低于 30%：获得 35% 护盾
 夜行|冥|stat|dg .12|闪避 +12%
 诅言|冥|hit|cs .25|攻击 25% 使目标虚弱
 暗噬|冥|kill|h .2|击杀后回复 20% 生命
-夜啼|冥|ally|ab 2,hs 2|队友阵亡时振奋并加速 2 回合
-再生|生|turn|h .05|每回合回复 5% 生命
+夜啼|冥|ally|ab 2,hs 2|队友阵亡时振奋并加速 2 轮
+再生|生|turn|h .05|每轮回复 5% 生命
 生机|生|low|h .35|首次生命低于 30%：回复 35%
-繁茂|生|turn|ha .03|每回合为最虚弱的队友回复 3%
+繁茂|生|turn|ha .03|每轮为最虚弱的队友回复 3%
 蓬勃|生|stat|mhp .1|生命 +10%
 不死|亡|stat|und 1|致命伤时保留 1 点生命（一次）
 腐血|亡|hit|po .3|攻击 30% 使目标中毒
 尸爆|亡|die|boom .6|阵亡时对全体敌人造成攻击 60% 的伤害
-冥寿|亡|ally|ab 2|队友阵亡时振奋 2 回合
+冥寿|亡|ally|ab 2|队友阵亡时振奋 2 轮
 疾风|速|stat|spdB 15|速度 +15
-先机|速|start|hs 2|开场加速 2 回合
+先机|速|start|hs 2|开场加速 2 轮
 连影|速|stat|dbl .1|10% 概率连动
-闪击|速|kill|hs 2|击杀后加速 2 回合
+闪击|速|kill|hs 2|击杀后加速 2 轮
 重锤|重|hit|sn .12|攻击 12% 眩晕目标
 磐石|重|stat|df .15|防御 +15%
 山岳|重|hurt|s .06,p .5|受击时 50% 获得 6% 护盾
@@ -2139,10 +2174,10 @@ const PSV_RACE=`烈血|热|kill|ab 2|击杀后攻击提升 2 回合
 诈死|诡|low|hs 2,s .2|首次生命低于 30%：加速并获得 20% 护盾
 窃能|诡|kill|en 1|击杀后能量 +1
 嗜血|野|stat|ls .12|吸血 12%
-狂暴|野|low|ab 3|首次生命低于 30%：振奋 3 回合
+狂暴|野|low|ab 3|首次生命低于 30%：振奋 3 轮
 撕裂|野|hit|bld .3|攻击 30% 使目标流血
 猎杀|野|stat|exe .3|对生命低于 35% 的目标伤害 +30%
-灵涌|灵|turn|en .25|每回合 25% 能量 +1
+灵涌|灵|turn|en .25|每轮 25% 能量 +1
 灵盾|灵|start|s .15|开场获得 15% 护盾
 通灵|灵|cast|h .06|放技能后回复 6% 生命
 灵视|灵|stat|cr .08,dg .06|暴击 +8%、闪避 +6%`;
@@ -2156,11 +2191,11 @@ const PSV_CLS=`杖|法力回响|cast|en .2|放技能后 20% 能量 +1
 枪|突刺|stat|pen .2|无视 20% 防御
 锤|重击|hit|sn .1|攻击 10% 眩晕目标
 镜|反射|stat|th .15|反弹 15% 所受伤害
-铃|清心|turn|cl 1,p .5|回合开始 50% 驱散自身减益
+铃|清心|turn|cl 1,p .5|每轮开始 50% 驱散自身减益
 鞭|缠缚|hit|sl .25|攻击 25% 使目标迟缓
-扇|疾扇|start|hs 2|开场加速 2 回合
-珠|聚能|turn|en .15|每回合 15% 能量 +1
-笛|余音|turn|ha .03|每回合为最虚弱的队友回复 3%
+扇|疾扇|start|hs 2|开场加速 2 轮
+珠|聚能|turn|en .15|每轮 15% 能量 +1
+笛|余音|turn|ha .03|每轮为最虚弱的队友回复 3%
 甲|铁壁|stat|dr .12|所受伤害 −12%
 镰|收割|kill|h .15|击杀后回复 15% 生命
 爪|撕扯|hit|bld .3|攻击 30% 使目标流血
@@ -2170,20 +2205,20 @@ const PSV_CLS=`杖|法力回响|cast|en .2|放技能后 20% 能量 +1
 链|锁链|hit|sl .3|攻击 30% 使目标迟缓
 伞|遮蔽|start|s .15|开场获得 15% 护盾
 笔|符篆|hit|cs .25|攻击 25% 使目标虚弱
-琴|鸣奏|turn|ha .03|每回合为最虚弱的队友回复 3%
-鼓|战鼓|start|aba 1|开场全队振奋 1 回合
+琴|鸣奏|turn|ha .03|每轮为最虚弱的队友回复 3%
+鼓|战鼓|start|aba 1|开场全队振奋 1 轮
 钟|震魂|hit|sn .1|攻击 10% 眩晕目标
 剑|剑意|stat|cr .1,pen .1|暴击 +10%、无视 10% 防御
 棍|横扫|stat|spl .2|单体攻击溅射 20%
 匕|背刺|stat|bkd .2|对后排伤害 +20%
 矛|投矛|stat|pen .15|无视 15% 防御
-灯|灯明|turn|cl 1,p .6|回合开始 60% 驱散自身减益
+灯|灯明|turn|cl 1,p .6|每轮开始 60% 驱散自身减益
 印|封印|hit|cs .25|攻击 25% 使目标虚弱
 符|符力|cast|en .15|放技能后 15% 能量 +1
 骨|骨刺|stat|th .12|反弹 12% 所受伤害
 丝|缠丝|hit|sl .3|攻击 30% 使目标迟缓
 杯|圣杯|cast|ha .08|放技能后为最虚弱的队友回复 8%
-冠|王威|start|aba 1|开场全队振奋 1 回合
+冠|王威|start|aba 1|开场全队振奋 1 轮
 翼|振翅|stat|dg .12|闪避 +12%
 角|冲撞|hit|sn .1|攻击 10% 眩晕目标`;
 const PSV_FUS=`热湿|蒸腾|hit|mk .3|攻击 30% 使目标易伤
@@ -2192,13 +2227,13 @@ const PSV_FUS=`热湿|蒸腾|hit|mk .3|攻击 30% 使目标易伤
 寒湿|冰封|hit|sl .35|攻击 35% 使目标迟缓
 寒刚|冰甲|start|s .2|开场获得 20% 护盾
 寒速|冰刃|stat|cr .1|暴击 +10%
-湿生|甘霖|turn|ha .04|每回合为最虚弱的队友回复 4%
+湿生|甘霖|turn|ha .04|每轮为最虚弱的队友回复 4%
 湿速|激流|stat|spdB 10|速度 +10
 燥速|疾沙|hit|bl .2|攻击 20% 致盲目标
 刚重|山岳|stat|df .15|防御 +15%
-柔生|春风|turn|h .04|每回合回复 4% 生命
+柔生|春风|turn|h .04|每轮回复 4% 生命
 明生|圣愈|cast|ha .08|放技能后为最虚弱的队友回复 8%
-明灵|星辉|turn|en .2|每回合 20% 能量 +1
+明灵|星辉|turn|en .2|每轮 20% 能量 +1
 冥亡|冥河|stat|und 1|致命伤时保留 1 点生命（一次）
 冥诡|暗影|stat|dg .12|闪避 +12%
 蚀湿|毒沼|hit|po .4|攻击 40% 使目标中毒
@@ -2215,9 +2250,9 @@ const _rp={};function racePsv(r){if(_rp[r]!=null)return _rp[r];const R_=RA[r];if
 function fusPsv(m,subs){if(!m||!EL[m.g])return null;const A=EL[m.g].t;for(const s of subs){if(!s||!EL[s.g])continue;const S=EL[s.g].t;for(const id of PSV_F){const [a,b]=PSVD[id].ab;if((A.includes(a)&&S.includes(b))||(A.includes(b)&&S.includes(a)))return id}}return null}
 /* 标签共鸣：种族 / 职业 / 主属性 / 技能 四个部位，同一标签出现在 2/3/4 个部位 → Ⅰ/Ⅱ/Ⅲ 级 */
 const RESN={热:['炽燃','攻击附带灼烧',[{brn:.015},{brn:.025},{brn:.035}]],寒:['霜寒','攻击概率迟缓',[{slw:.2},{slw:.3},{slw:.45}]],湿:['潮汐','元素反应伤害提高',[{rxb:.15},{rxb:.25},{rxb:.4}]],燥:['燥烈','暴击提高',[{cr:.06},{cr:.1},{cr:.15}]],
- 刚:['坚钢','反弹伤害',[{th:.08},{th:.14},{th:.2}]],柔:['柔水','吸血',[{ls:.06},{ls:.1},{ls:.15}]],明:['圣明','回合开始概率驱散减益',[{cln:.3},{cln:.6},{cln:1}]],冥:['幽冥','攻击概率虚弱',[{csc:.2},{csc:.3},{csc:.45}]],
- 生:['生生','每回合回血',[{rg:.03},{rg:.05},{rg:.07}]],亡:['死生','阵亡后复生',[{rev:.15},{rev:.3},{rev:.5}]],速:['迅捷','速度提高',[{spdB:8},{spdB:15},{spdB:22}]],重:['千钧','攻击概率眩晕',[{frz:.08},{frz:.12},{frz:.18}]],
- 蚀:['蚀骨','攻击概率破防',[{wkc:.2},{wkc:.3},{wkc:.45}]],诡:['诡影','闪避提高',[{dg:.06},{dg:.1},{dg:.15}]],野:['狂野','攻击概率流血',[{bld:.2},{bld:.3},{bld:.45}]],灵:['灵通','每回合概率回能',[{enr:.15},{enr:.25},{enr:.35}]]};
+ 刚:['坚钢','反弹伤害',[{th:.08},{th:.14},{th:.2}]],柔:['柔水','吸血',[{ls:.06},{ls:.1},{ls:.15}]],明:['圣明','每轮开始概率驱散减益',[{cln:.3},{cln:.6},{cln:1}]],冥:['幽冥','攻击概率虚弱',[{csc:.2},{csc:.3},{csc:.45}]],
+ 生:['生生','每轮回血',[{rg:.03},{rg:.05},{rg:.07}]],亡:['死生','阵亡后复生',[{rev:.15},{rev:.3},{rev:.5}]],速:['迅捷','速度提高',[{spdB:8},{spdB:15},{spdB:22}]],重:['千钧','攻击概率眩晕',[{frz:.08},{frz:.12},{frz:.18}]],
+ 蚀:['蚀骨','攻击概率破防',[{wkc:.2},{wkc:.3},{wkc:.45}]],诡:['诡影','闪避提高',[{dg:.06},{dg:.1},{dg:.15}]],野:['狂野','攻击概率流血',[{bld:.2},{bld:.3},{bld:.45}]],灵:['灵通','每轮概率回能',[{enr:.15},{enr:.25},{enr:.35}]]};
 const ROMAN=['','Ⅰ','Ⅱ','Ⅲ'];
 function psvBuild(R0,ro,m,subs,k,xid){const parts=[R0.t||[],ro?ro.t||[]:[],m&&EL[m.g]?EL[m.g].t:[],k&&SKL[k.i]?SKL[k.i].t:[]],cnt={};
  parts.forEach(P=>[...new Set(P)].forEach(t=>cnt[t]=(cnt[t]||0)+1));
@@ -2301,7 +2336,7 @@ $('mhint').textContent=G.boss?'首领已击败 · 点右上角卷轴桶取下一
 const MAPN=['青石','幽林','赤原','雪岭','雷泽','冥川','龙脊','星渊','沙海','云阙'];
 function showMap(anim){closeOvl();setMode('map');mapHUD();V.mapShow(anim);save();if(G.pend)setTimeout(postWin,anim?1200:0)}
 function refreshMap(){mapHUD();V.mapRefresh();save()}
-const raFx=r=>[r[1]!=1?`攻击${pct(r[1]-1)}`:'',r[2]!=1?`防御${pct(r[2]-1)}`:'',r[3]>0?`每回合回复${pct(r[3]).slice(1)}生命`:r[3]<0?`每回合损失${pct(-r[3]).slice(1)}生命`:'',r[4]?`闪避${pct(r[4])}`:'',r[5]?`吸血${pct(r[5])}`:''].filter(Boolean).join('，');
+const raFx=r=>[r[1]!=1?`攻击${pct(r[1]-1)}`:'',r[2]!=1?`防御${pct(r[2]-1)}`:'',r[3]>0?`每轮回复${pct(r[3]).slice(1)}生命`:r[3]<0?`每轮损失${pct(-r[3]).slice(1)}生命`:'',r[4]?`闪避${pct(r[4])}`:'',r[5]?`吸血${pct(r[5])}`:''].filter(Boolean).join('，');
 function scDesc(i){const s=SC[i],E=Object.entries(s.el).map(([g,v])=>[+g,v]).filter(([g,v])=>Math.round(v*100)).sort((a,b)=>b[1]-a[1]),up=E.filter(x=>x[1]>0),dn=E.filter(x=>x[1]<0);
 return [up.length?`属性攻击提升：${up.map(([g,v])=>GB[g]+pct(v)).join(' ')}`:'',dn.length?`属性攻击降低：${dn.map(([g,v])=>GB[g]+pct(v)).join(' ')}`:'',
 Object.keys(s.tg).length?`带标签的种族攻击与技能威力：${Object.entries(s.tg).map(([t,v])=>`「${t}」${pct(v/2)}`).join(' ')}`:'',Object.keys(s.ty).length?`职业类型攻击：${Object.entries(s.ty).map(([k,v])=>TY[k]+pct(v)).join(' ')}`:'',
@@ -2549,7 +2584,7 @@ const g=G;talk([L_('me','n',pick(STORY.lose))]).then(()=>settleUI(g))}
 
 /* 战斗界面 */
 function enterBattle(resume){closeOvl();setMode('battle');V.reset();V.setScene(B.sc);UI.sel=0;UI.lock=0;bubEls.forEach(e=>e.remove());bubEls.clear();setPaper(false,true);
-if(!resume){turnStart();banner(SC[B.sc].n,`${NTN[B.kind][1]} · ${SC[B.sc].d}${B.kind=='trial'?' · 4 回合内获胜':''}`)}else banner(`第 ${B.t} 回合`,'继续战斗');
+if(!resume){turnStart();banner(SC[B.sc].n,`${NTN[B.kind][1]} · ${SC[B.sc].d}${B.kind=='trial'?' · 4 轮内获胜（两次结束回合）':''}`)}else banner(`第 ${B.t} 回合`,'继续战斗');
 B.syP=applySyn(B.P);B.syE=applySyn(B.E);save();render();setTimeout(()=>{if(!UI.lock&&UI.mode=='battle')setPaper(true)},1000)}
 function bpos(k){const fs=FS(),bs=fs*4.6,L=k<10,j=L?k:k-10,c=j%3,r=Math.floor(j/3),jx=((k*37)%7-3)*fs*.06,jy=((k*53)%7-3)*fs*.06;
 const x=fs*.8+bs*.55+c*bs*1.03+(r%2?bs*.18:0)+jx,y=(L?Math.max(GH*.3,fs*8.6):Math.max(GH*.24,fs*7.8))+r*bs*.98+jy;return[L?x:GW-x,y]}
@@ -2588,7 +2623,7 @@ function spdHi(id){const d=$('spd');if(!d)return;d.querySelectorAll('.sc').forEa
 const uFind=id=>B&&[...B.P,...B.E,...(B.bench||[])].find(u=>u.id==id);
 function uiShow(id){UI.ui=id;UI.uiH='';uiRender();V.relab&&V.relab()}
 function uiHide(){if(!UI.ui)return;UI.ui=0;UI.uiH='';const d=$('uinfo');if(d)d.className='px hide';V.relab&&V.relab()}
-function uiHTML(u){const p=u.side=='p',r=RA[u.race],S=u.sk&&SKL[u.sk.i],pos=u.pos==null?'':u.pos<3?'前排':'后排';
+function uiHTML(u){const p=u.side=='p',r=RA[u.race],S=u.sk&&SKL[u.sk.i],pos=u.pos==null?'':(B&&(B.P.includes(u)||B.E.includes(u))?!rowBack(u):u.pos<3)?'前排':'后排';
 const st=[u.tc&&'嘲讽',u.sh>0&&`护盾 ${Math.round(u.sh)}`,u.bl>0&&`致盲 ${u.bl}`,u.cs>0&&`诅咒 ${u.cs}`,u.po>0&&`中毒 ${u.po}`,u.sn>0&&`眩晕 ${u.sn}`,u.ab>0&&`振奋 ${u.ab}`].filter(Boolean);
 const bon=[u.rxn&&'融合·'+u.rxn,...(u.res||[]).map(r=>'共鸣·'+RESN[r.t][0]+ROMAN[r.tier]),...(u.psv||[]).map(id=>'被动·'+PSVD[id].n),u.emk&&u.emkT>0&&'印记·'+u.emk,u.scn&&'场景·「'+u.scn+'」',...(u.bnd||[]).map(b=>'羁绊·'+b),...(u.sps||[]).map(s=>'特技·'+s)].filter(Boolean);
 return `<div class="uh"><b>${u.n}</b><span>${p?'我方':'敌方'}${pos?' · '+pos:''} · ${TY[u.ty]}${u.et?' · 永恒':''}</span><a class="ux" data-a="uiX">×</a></div>
@@ -2621,7 +2656,7 @@ function tryFieldFuse(sub,main){const fr=hasRel('ring');if(B.en<1&&!fr)return ti
  UI.lock=1;ask([L_(null,'n',`把 ${sub.n}（Lv${sub.lv}）合成进 ${main.n}（Lv${main.lv}）？合成后 Lv${nl}，技能与副属性合并${main.et?'，并吸收它 25% 的三围':''}。`)],['合成（1 能量）','取消']).then(c=>{UI.lock=0;if(c!=0||!B)return render();
   const i=B.P.indexOf(main);if(i<0||!B.P.includes(sub))return render();if(!fr)B.en--;let u=fieldFuse(main,sub);B.P[i]=u;B.P=B.P.filter(x=>x!==sub);u=evoCheck(u);if(UI.ui==sub.id||UI.ui==main.id)uiHide();
   const ns=u.sks.slice(1).map(k=>k.n.split('·').pop());fxP(u,'合成！','#ff80ff');fxT=0;log(`✦ 场上合成：${sub.n} → ${u.n}，Lv${u.lv}`);tip(`合成完成：${u.n} Lv${u.lv}${ns.length?' · 额外技能 '+ns.join('、'):''}`);if(u.et)etSync([u]);B.syP=applySyn(B.P);save();render()})}
-function recall(id){if(UI.lock||!B)return;const i=B.P.findIndex(u=>u.id==id);if(i<0)return;if(B.en<1)return tip('撤回需要 1 点能量');B.en--;const u=B.P.splice(i,1)[0];u.dieAt=null;u.rec=1;B.bench.push(u);B.syP=applySyn(B.P);tip(`撤回 ${u.n}（-1 能量）`);render()}
+function recall(id){if(UI.lock||!B)return;const i=B.P.findIndex(u=>u.id==id);if(i<0)return;if(B.en<1)return tip('撤回需要 1 点能量');B.en--;const u=B.P.splice(i,1)[0];u.dieAt=null;u.rec=1;u.fx=u.fz=null;B.bench.push(u);B.syP=applySyn(B.P);tip(`撤回 ${u.n}（-1 能量）`);render()}
 function deploy(id){const i=B.bench.findIndex(u=>u.id==id);if(i<0)return;if(B.P.length>=MAXU)return tip('场上已满 5 个单位');if(B.en<1)return tip('重新上阵需要 1 点能量');B.en--;const u=B.bench.splice(i,1)[0];u.rec=0;u.pos=freeSlot(B.P,u.ty);B.P.push(u);B.syP=applySyn(B.P);render()}
 function fuse(){const sh=B.sheet,co=cost(sh);if(!Object.keys(sh).length)return tip('符纸上还没有素材');if(!sh.b)return tip('种族位还空着：没有种族，无法召唤');if(B.P.length>=MAXU)return tip('场上已满 5 个单位，双击我方单位可让它下场');if(B.en<co)return tip(`能量不足（需要 ${co}）`);
 B.en-=co;UI.sel=0;const c=calc(sh,B.sc,'p',{}),SX=synthExt(sh);if(B.cat){G.items[B.cat]=Math.max(0,(G.items[B.cat]||0)-1);B.cat=null}UI.lock=1;renderHUD();renderBubbles();
@@ -2639,7 +2674,7 @@ const gv=g>=0?EV[g]:-1;fz.className='e'+(g>=0?gv:'n');fz.innerHTML=h;if(gv==6)vf
 setTimeout(()=>{pp.classList.remove('fusing');pp.classList.add('burn')},1080);
 setTimeout(()=>{fz.className='';fz.innerHTML='';setPaper(false,true);done()},1480)}
 function endTurn(){if(UI.lock||!B)return;UI.lock=1;UI.sel=0;setPaper(false);render();
-setTimeout(()=>{fxT=0;const Q0=$('spd').innerHTML;const r=battleRound();const ord=(B&&B.ord)||[];render();if(Q0)$('spd').innerHTML=Q0;ord.forEach(o=>setTimeout(()=>spdHi(o.id),o.t));const T=fxT+600;fxT=0;
+setTimeout(()=>{fxT=0;const Q0=$('spd').innerHTML;let r='';const ord=[];const _st=window.setTimeout;FTK=FTS;window.setTimeout=function(f,t){const a=[].slice.call(arguments,2);return _st.apply(window,[f,(t||0)*FTS].concat(a))};try{/* 一次「结束回合」连打 FRND 个小回合：谁先倒光就提前停 */for(let k_=0;k_<FRND;k_++){if(B)B.sub=k_;r=battleRound();((B&&B.ord)||[]).forEach(o=>ord.push(o));if(r||!B)break;if(k_<FRND-1)fxT+=640}if(B)B.sub=null;render();if(Q0)$('spd').innerHTML=Q0;ord.forEach(o=>setTimeout(()=>spdHi(o.id),o.t))}finally{window.setTimeout=_st}const T=fxT*FTS+600;FTK=1;fxT=0;
 setTimeout(()=>{if(r=='lose')return defeat();if(r=='win')return victory();if(r=='timeout')return trialFail();turnStart();save();UI.lock=0;render();banner(`第 ${B.t} 回合`,'');
 setTimeout(()=>{if(!UI.lock&&UI.mode=='battle')setPaper(true)},420)},T)},480)}
 function victory(){etSync([...B.P,...B.bench]);const boss=B.kind=='boss',rival=B.rival,S=[...B.P,...B.bench].filter(u=>u.hp>0&&u.sheet&&!u.et&&!u.br).map(u=>({n:u.n,hp:Math.round(u.hp),mh:u.mh,r:u.hp/u.mh,lv:u.lv,xp:u.xp||0,cap:u.cap,ext:u.ext,sh:u.sheet,pos:u.pos,c:u.el?ECS[u.el.g]:'#c8b890'}));
@@ -2652,7 +2687,7 @@ G.pend=r;G.pendKeep=S.length?S:null;B=null;save();banner(boss?'首领陨落':'�
 setTimeout(()=>{UI.lock=0;const seq=[];if(boss)seq.push(()=>storyPost());if(drops.length)seq.push(()=>talk([L_(null,'n','战利品：'+drops.join('、'))]));if(boss)seq.push(()=>relicPick(3,G.m>=4?3:2));if(rival)seq.push(()=>talk([L_('rival','d','……哼，这次算你厉害。'),L_('rival','h','材料拿去！下次我可不会输。',1),L_(null,'n','额外获得 30 金币')]));
 if(bt)seq.push(()=>talk([L_('hunter','h','干得漂亮，这是赏金。'),L_(null,'n',`获得 ${bt} 金币、疗伤符 ×1`)]));seq.reduce((p,f)=>p.then(f),Promise.resolve()).then(()=>{save();postWin()})},1100)}
 function postWin(){if(!G.pend)return;if(G.pendKeep)keepUI(G.pendKeep,()=>rewardUI(G.pend));else rewardUI(G.pend)}
-function trialFail(){G.map.nodes[B.ni].done=1;st('nd');B=null;save();banner('试炼失败','未能在 4 回合内获胜');setTimeout(()=>{UI.lock=0;showMap(false)},1600)}
+function trialFail(){G.map.nodes[B.ni].done=1;st('nd');B=null;save();banner('试炼失败','未能在 4 轮内获胜');setTimeout(()=>{UI.lock=0;showMap(false)},1600)}
 
 /* 拖放 */
 let drag=null;
@@ -2715,20 +2750,20 @@ if(t=='rule')return `<h3>符纸五位</h3><p>任何素材都能放进任何孔�
 <li>9★ 解锁第一个特技，10★ 解锁第二个；20★「精通」：9★ 特技的数值 ×1.5；30★「极意」：10★ 特技的数值 ×1.5，并解锁第三个特技。特技放在任何孔位都生效。闪避、减伤最高算到 60%，再行动最高 60%。</li>
 <li>背包最多放 50 种材料；满了以后再拿到新材料，要选择丢掉一件旧的，或者放弃这件新的。</li><li>背包只记「有哪些、各几星」，不计数量。抽取等级由战斗经验提升，战斗中抽到的星级 = min(材料星级, 抽取等级)。初始星级高于抽取等级的材料先暂存。可以花 10 金弃用不想抽到的材料。</li>
 <li>战斗掉落的材料初始星级随卷数提高（每两卷 +1），最高 10★；初始 11★ 以上只能在材料铺买；升星在炼器炉、血祭坛或书阁。</li></ul>
-<h3>能量与战阵</h3><p>每场战斗开始抽 10 个材料气泡，之后每回合再抽 3 个，最多攒 20 个。能量上限 = 5 + 2×(回合-1) + 抽取等级/2，最高 20（抽取等级 10 级以后每级再 +1.5，30 级时最高 50）；每回合恢复 5 + 抽取等级/2。双方最多各 5 个单位，分前排 3 格、后排 2 格。前排有人时，近战攻击只能打前排；远程和法术可以打任意目标；刺客和「后排优先」的技能无视掩护。布阵时长按我方单位可拖动换位（不耗能量），双击可花 1 能量让它下场：普通召唤物拆回材料气泡，永恒和烙印召唤物回到背包。战斗中可以撤退：不算失败，核心回到进入战斗前，点位保留，但手里的材料和保存的伙伴会离开。胜利后可以从存活的召唤物里留下一半（至少 1 个；烙印召唤物自动带走，不占名额），带着剩余生命进入下一场。我方无人时敌人攻击核心，核心归零即失败，整局重来。</p>
-<h3>出手顺序与伤害</h3><ul><li><b>速度</b>：每回合敌我所有单位按速度从快到慢依次行动，同速时我方先手。屏幕上方的速度条就是本回合的顺序，点头像看详情。速度基础 100：种族带「速」+15、「野」+6、「重」−15、「刚」−6；职业带「速」+8、「重」−8，重甲 −8，远程 +4；主属性带「速」+6、「重」−6。范围 60–140，加速状态 ×1.25，迟缓 ×0.75。</li>
+<h3>能量与战阵</h3><p>每场战斗开始抽 10 个材料气泡，之后每回合再抽 3 个，最多攒 20 个。能量上限 = 5 + 2×(回合-1) + 抽取等级/2，最高 20（抽取等级 10 级以后每级再 +1.5，30 级时最高 50）；每回合恢复 5 + 抽取等级/2。战场是方形的，双方各占一半，最多各 5 个单位。我方召唤时落在召唤区（前排 3 个落位、后排 2 个落位），点「结束回合」后连打 2 轮，每轮所有单位按速度各出手一次，打完留在原地。技能和状态的持续时间都按「轮」算。近战会走到最近的敌人身边再打；远程够得着就原地射，被贴脸会后撤；法术原地施法，打任意目标；「后排优先」的技能专打躲在别人身后的。布阵时长按我方单位可以拖回召唤区的落位（不耗能量），双击可花 1 能量让它下场：普通召唤物拆回材料气泡，永恒和烙印召唤物回到背包。战斗中可以撤退：不算失败，核心回到进入战斗前，点位保留，但手里的材料和保存的伙伴会离开。胜利后可以从存活的召唤物里留下一半（至少 1 个；烙印召唤物自动带走，不占名额），带着剩余生命进入下一场。我方无人时敌人攻击核心，核心归零即失败，整局重来。</p>
+<h3>出手顺序与伤害</h3><ul><li><b>速度</b>：每一轮敌我所有单位按速度从快到慢依次行动（一次结束回合连打 2 轮），同速时我方先手。屏幕上方的速度条就是每一轮的顺序，点头像看详情。速度基础 100：种族带「速」+15、「野」+6、「重」−15、「刚」−6；职业带「速」+8、「重」−8，重甲 −8，远程 +4；主属性带「速」+6、「重」−6。范围 60–140，加速状态 ×1.25，迟缓 ×0.75。</li>
 <li><b>伤害</b>：攻击力 × 威力 × 克制，再按防御折算：防御等于攻击时伤害减半，防御越高越难打，但不会只掉 1 点。</li>
 <li><b>加成上限</b>：亲和、羁绊、元素融合、场景、天赋等构筑加成相加计算，最多 +80%、最少 −40%；战斗中的增益减益合计最多 ±50%。</li>
-<li><b>防秒杀</b>：首领每次最多掉 25% 生命，精英 50%，我方召唤物 60%。被眩晕后获得 1 回合控制免疫；首领受控概率减半。</li>
-<li><b>增益</b>：全体增益持续 2 回合，单体与自身增益 3 回合，重复施放只刷新时间不叠加。护盾吸收一定伤害、最多持续 3 回合，最多为生命上限的 40%。「减伤」：所受伤害 −20%。</li>
-<li><b>等级</b>：等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。升到「召唤时的等级 + 10」：领悟该职业的<b>职业技能</b>（每 3 回合可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 10 级也越难升。</li>
+<li><b>防秒杀</b>：首领每次最多掉 25% 生命，精英 50%，我方召唤物 60%。被眩晕后获得 1 轮控制免疫；首领受控概率减半。</li>
+<li><b>增益</b>：全体增益持续 2 轮，单体与自身增益 3 轮，重复施放只刷新时间不叠加。护盾吸收一定伤害、最多持续 3 轮，最多为生命上限的 40%。「减伤」：所受伤害 −20%。</li>
+<li><b>等级</b>：等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。升到「召唤时的等级 + 10」：领悟该职业的<b>职业技能</b>（每 3 轮可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 10 级也越难升。</li>
 <li><b>场上合成</b>：长按拖动一个召唤物（副）到另一个召唤物（主）身上，种族、职业、主属性都相同即可合成（1 能量）：两边的经验加在一起重新算等级，技能与副属性并入主体（最多额外 2 个技能、2 个副属性）。永恒合成物只能和永恒合成物合成，不限种族与属性，每个最多合成一次，并吸收对方 25% 的三围。</li>
 <li><b>定位与本源术</b>：职业和副属性决定召唤物偏攻还是偏辅。偏攻：攻击 +15%、生命 −10%、攻击技能 +15%；偏辅：生命 +15%、攻击 −10%、治疗与增益 +25%。没有技能可放时使用主属性的本源术：偏辅的「X愈」在有队友受伤时治疗，其余为「X弹」单体攻击。</li>
 <li><b>辅助技能会看情况</b>：全体增益——只要有队友缺这个增益就放；单体增益——轮流给缺的队友放，都有了才普攻；自身增益——自己没有才放；治疗——有队友生命低于 70% 才放；减益——敌人身上没有才放。</li></ul>`;
 if(t=='rec')return recBook();
-if(t=='psv'){const TRN={stat:'常驻',start:'开场',turn:'回合开始',hit:'命中时',hurt:'受击时',kill:'击杀时',low:'首次濒危',ally:'队友阵亡',cast:'放技能后',die:'阵亡时'},row=id=>{const P=PSVD[id];return `<tr><td>${P.n}</td><td>${TRN[P.tr]}</td><td class="l">${P.d}</td></tr>`};
+if(t=='psv'){const TRN={stat:'常驻',start:'开场',turn:'每轮开始',hit:'命中时',hurt:'受击时',kill:'击杀时',low:'首次濒危',ally:'队友阵亡',cast:'放技能后',die:'阵亡时'},row=id=>{const P=PSVD[id];return `<tr><td>${P.n}</td><td>${TRN[P.tr]}</td><td class="l">${P.d}</td></tr>`};
 return `<h3>标签共鸣</h3><p>种族、职业、主属性、核心技能四个部位里，同一个标签出现在 2 / 3 / 4 个部位，就获得该标签的 Ⅰ / Ⅱ / Ⅲ 级共鸣（每个召唤物最多 2 个）。</p><table><tr><th>标签</th><th>共鸣</th><th>效果</th><th>Ⅰ / Ⅱ / Ⅲ</th></tr>${Object.entries(RESN).map(([t,r])=>`<tr><td>${t}</td><td>${r[0]}</td><td class="l">${r[1]}</td><td>${r[2].map(e=>Object.values(e)[0]).map(v=>v<1?Math.round(v*100)+'%':v).join(' / ')}</td></tr>`).join('')}</table>
-<h3>元素反应</h3><p>带属性的攻击会在目标身上留下 2 回合的「印记」：热燥→灼，寒→冰，湿柔→潮，速灵→电，重刚→震，蚀冥亡诡野→蚀，明生→光。另一种印记打上去时触发反应并消耗印记。</p><table><tr><th>印记</th><th>反应</th><th>效果</th></tr>${[['潮+电','感电','伤害 ×1.5，35% 眩晕'],['潮+冰','冻结','伤害 ×1.2，眩晕'],['潮+灼','蒸发','伤害 ×1.6'],['冰+灼','融化','伤害 ×1.6'],['灼+电','爆燃','伤害 ×1.3，波及其他敌人 25%'],['冰+震','碎冰','伤害 ×1.4，破防'],['震+电','雷震','伤害 ×1.3，迟缓'],['蚀→光','净蚀','伤害 ×1.4'],['光→蚀','侵染','伤害 ×1.2，虚弱并中毒'],['灼+蚀','腐焰','伤害 ×1.3，中毒']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="l">${r[2]}</td></tr>`).join('')}</table>
+<h3>元素反应</h3><p>带属性的攻击会在目标身上留下 2 轮的「印记」：热燥→灼，寒→冰，湿柔→潮，速灵→电，重刚→震，蚀冥亡诡野→蚀，明生→光。另一种印记打上去时触发反应并消耗印记。</p><table><tr><th>印记</th><th>反应</th><th>效果</th></tr>${[['潮+电','感电','伤害 ×1.5，35% 眩晕'],['潮+冰','冻结','伤害 ×1.2，眩晕'],['潮+灼','蒸发','伤害 ×1.6'],['冰+灼','融化','伤害 ×1.6'],['灼+电','爆燃','伤害 ×1.3，波及其他敌人 25%'],['冰+震','碎冰','伤害 ×1.4，破防'],['震+电','雷震','伤害 ×1.3，迟缓'],['蚀→光','净蚀','伤害 ×1.4'],['光→蚀','侵染','伤害 ×1.2，虚弱并中毒'],['灼+蚀','腐焰','伤害 ×1.3，中毒']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="l">${r[2]}</td></tr>`).join('')}</table>
 <h3>种族被动（${PSV_R.length}）</h3><p>按种族标签分配，每个种族一个。</p><table><tr><th>被动</th><th>触发</th><th>效果</th></tr>${PSV_R.map(row).join('')}</table>
 <h3>职业被动（${Object.keys(PSV_C).length}）</h3><p>按职业的「形」分配。</p><table><tr><th>被动</th><th>触发</th><th>效果</th></tr>${Object.values(PSV_C).map(row).join('')}</table>
 <h3>融合被动（${PSV_F.length}）</h3><p>主属性与副属性的标签组合满足条件时获得。</p><table><tr><th>被动</th><th>触发</th><th>效果</th></tr>${PSV_F.map(id=>{const P=PSVD[id];return `<tr><td>${P.n}<small> ${P.ab.join('+')}</small></td><td>${TRN[P.tr]}</td><td class="l">${P.d}</td></tr>`}).join('')}</table>`}
@@ -2747,14 +2782,14 @@ if(t=='elem')return `<h3>属性（60）</h3><p>克制：按常识设定，比如
 if(t=='rxn'){const a=UI.bs.rxn;return `<h3>元素融合（主属性 + 副属性）</h3><p>60 种属性两两组合共 3600 种融合；主副顺序不同，反应也不同。主属性的第一标签决定主效果，副属性的标签追加效果；标签相反时激化（攻击上升、生命下降），相同时共鸣（生命上升）。副属性无元素时淬体，生命提升。</p>${selBox('rxn',EL.map(e=>'主属性：'+e.n))}
 <table><tr><th>主+副</th><th>反应</th><th>效果</th></tr>${EL.map(b=>{const r=rxOf(a,b.i);return `<tr><td>${ce(a)}+${ce(b.i)}</td><td>${r.n}</td><td class="l">${effTxt(r.e)}</td></tr>`}).join('')}</table>`}
 if(t=='ek'){const g=UI.bs.ek;return `<h3>属性 × 技能</h3><p>主属性对技能威力的倍率：极弱 ×0.75，弱 ×0.88，强 ×1.12，极强 ×1.25。</p>${selBox('ek',EL.map(e=>e.n+'（'+e.t.join('')+'）'))}<div class="gks">${SKL.map(s=>gchip(s.n,EKG[g][s.i])).join('')}</div>`}
-if(t=='ck'){const c=UI.bs.ck;return `<h3>职业 × 技能</h3><p>职业对技能威力的倍率（标签契合、类型擅长时更强）。</p>${selBox('ck',CLN.map(n=>n+'（'+TY[CL[n].ty]+'）'))}<div class="gks">${SKL.map(s=>gchip(s.n,CKG[c][s.i])).join('')}</div>`}
-if(t=='skill')return `<h3>技能（${SKL.length}）</h3><p>技能位素材每高一星，威力 +12%；再乘以属性、职业、种族、场景的加持。威力加成相加计算，范围 ×0.6–×1.8。治疗与辅助技能会看情况释放（见「合成之道 · 出手顺序与伤害」）。</p><table><tr><th>技能</th><th>类别</th><th>标签</th><th>效果</th></tr>${SKL.map(s=>`<tr><td>${s.n}</td><td>${{off:'攻击',heal:'治疗',sup:'辅助'}[s.cat]}</td><td>${tgs(s.t)}</td><td class="l">${skDesc(s)}</td></tr>`).join('')}</table>`;
+if(t=='ck'){const c=UI.bs.ck;return `<h3>职业 × 技能</h3><p>职业对技能威力的倍率。看两样：标签契合，以及<b>质</b>——技能也有质，和职业的质相同就是本行，威力升一档；质不同不加不减，没有相克。近战、远程、法术只决定它站在哪、怎么走位，不影响威力。</p><p class="dgn">${FAM.split('').map(q=>`<b>${q}</b>：${(L=>L.slice(0,14).join('、')+(L.length>14?' 等 '+L.length+' 个':''))(SKL.filter(s=>skQ(s.n).includes(q)).map(s=>s.n))}`).join('<br>')}</p>${selBox('ck',CLN.map(n=>n+'（'+TY[CL[n].ty]+'）'))}<div class="gks">${SKL.map(s=>gchip(s.n,CKG[c][s.i])).join('')}</div>`}
+if(t=='skill')return `<h3>技能（${SKL.length}）</h3><p>技能位素材每高一星，威力 +12%；再乘以属性、职业、种族、场景的加持。威力加成相加计算，范围 ×0.6–×1.8。治疗与辅助技能会看情况释放（见「合成之道 · 出手顺序与伤害」）。</p><table><tr><th>技能</th><th>类别</th><th>质</th><th>标签</th><th>效果</th></tr>${SKL.map(s=>`<tr><td>${s.n}</td><td>${{off:'攻击',heal:'治疗',sup:'辅助'}[s.cat]}</td><td>${skQ(s.n).split('').join('·')}</td><td>${tgs(s.t)}</td><td class="l">${skDesc(s)}</td></tr>`).join('')}</table>`;
 if(t=='bond')return `<h3>羁绊（${BOND.length}）</h3><p>种族位 + 职业或主属性匹配即激活。</p><table><tr><th>组合</th><th>羁绊</th><th>效果</th></tr>${BOND.map(b=>`<tr><td>${b.r}+${b.w}</td><td>${b.n}</td><td class="l">${effTxt(b.e)}</td></tr>`).join('')}</table>`;
 if(t=='team')return `<h3>同族</h3><p>场上 2 名同族：攻防 +10%；3 名同族：攻防 +20%，并额外获得一份种族天赋。</p><h3>种族标签同调</h3><p>三名存活单位的种族带有同一标签时，三人获得该标签的共鸣（见「标签」）。</p><h3>职业组合</h3><table><tr><th>名称</th><th>需要</th><th>效果（全队）</th></tr>${CMB.map(c=>`<tr><td>${c.n}</td><td>${c.q.map(x=>x=='*'?'任意':x=='*m'?'任意近战':x).join('+')}</td><td class="l">${effTxt(c.e)}</td></tr>`).join('')}</table>
 <h3>种族关系</h3><table><tr><th>种族</th><th>名称</th><th>效果（全队）</th></tr>${RPAIR.map(p=>`<tr><td>${p.a}+${p.b}</td><td>${p.n}</td><td class="l">${effTxt(p.e)}</td></tr>`).join('')}</table>
 <h3>阵型</h3><table><tr><th>阵型</th><th>条件</th><th>效果</th></tr>${FMN.map(f=>`<tr><td>${f.n}</td><td class="l">${f.d}</td><td class="l">${effTxt(f.e)}</td></tr>`).join('')}</table>`;
 if(t=='scene')return `<h3>场景</h3><p>战斗点位在地图上就能看到场景。场景对敌我双方同样生效。</p>${SC.map((s,i)=>`<div class="fi"><h5>${s.n} <small>${s.d}</small></h5><ul>${scDesc(i).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`;
-if(t=='body')return `<h3>身体</h3><p>身体部位放进符纸时的星级 = 抽取等级 + 档位加成（可再生 +1，器官 +3，肢体 +4，首与躯 +5，最后一块 +10），最低 10★，最高 20★。</p><p>第 6 卷起，一个自称「缝衣人」的人会来找你：这一局还没见过他时，第 6、7 卷各有 30% 的概率来，第 8 卷起一定来；见过之后，每 5 卷再来一次。轮到他来的那一卷，木盒里一定有他的碎片，不拿的话每个木盒都会再出现，直到你拿了为止（无名医者也一样）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留；「见没见过」每一局重新算。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当回合行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 12；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>+${BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
+if(t=='body')return `<h3>身体</h3><p>身体部位放进符纸时的星级 = 抽取等级 + 档位加成（可再生 +1，器官 +3，肢体 +4，首与躯 +5，最后一块 +10），最低 10★，最高 20★。</p><p>第 6 卷起，一个自称「缝衣人」的人会来找你：这一局还没见过他时，第 6、7 卷各有 30% 的概率来，第 8 卷起一定来；见过之后，每 5 卷再来一次。轮到他来的那一卷，木盒里一定有他的碎片，不拿的话每个木盒都会再出现，直到你拿了为止（无名医者也一样）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留；「见没见过」每一局重新算。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当轮行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 12；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>+${BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
 if(t=='sp')return `<h3>特技</h3><p>材料升到 9★ 解锁第一个特技，10★ 解锁第二个。主题取材料属性的两个标签（无元素则取「质」与化生种族的标签）。</p><table><tr><th>主题</th><th>特技</th></tr>${Object.entries(SPT).map(([k,v])=>`<tr><td>${k}</td><td class="l">${v.map(spTxt).join('；')}</td></tr>`).join('')}</table>`;
 if(t=='node')return `<h3>点位（${Object.keys(NTN).length} 种）</h3><table><tr><th>点位</th><th>说明</th></tr>${Object.entries(NTN).map(([k,v])=>`<tr><td>${v[1]}</td><td class="l">${NTD[k]}</td></tr>`).join('')}</table><p>宝箱和采集点不会无限堆：桌上（走没走过都算）加手里的同一种到 3 个以后，木盒里再开出这一种的机会减半，每多一个再减半，最低一成。奇遇、人物和其他点位不受限制。</p><h3>木盒与地图碎片</h3><ul><li>每卷开始时桌上只有起点，其余点位都封在木盒里。开一个木盒给 3 块碎片，拿 1 块拼到已有点位旁边的空位，另外两块消失。</li><li>木盒从哪来：第 1 卷开局有 3 个；打赢普通战斗得 2 个，精英、试炼、首领和高风险战斗得 3 个；上一卷没开完的会带到下一卷。</li><li>保底：每次战斗给的木盒里，有一个必定带战斗碎片。首领还没打过、桌上和手里又都没有战斗时，下一个木盒也必定有战斗碎片；首领打过以后不再保底。</li><li>首领碎片：地图拼得越满越容易开出；只剩最后一格时，木盒里只有首领。</li><li>木盒用完、桌上也没有能打的战斗，这一局就到此为止。</li><li>流派石碑、无名墓每卷最多各出现一次；高风险每卷 1–2 个。复活台两卷最多出现一次，而且要「阵亡名册」上有名字才会出现（打过至少 3 场、后来战死的召唤物会被记上去）。它们都是额外加进来的点位，不占别的点位的名额。</li></ul><h3>神龛祝福</h3><table>${BLESS.map(b=>`<tr><td>${b[0]}</td><td class="l">${b[1]}</td></tr>`).join('')}</table>`;
 if(t=='mat'){const L=MAT.filter(x=>md.dex.includes(x.i));return `<h3>素材图鉴 · 已发现 ${L.length}/${MAT.length}</h3><table><tr><th>素材</th><th>初始</th><th>当前</th><th>形</th><th>质</th><th>属性</th><th>化生</th><th>行动</th></tr>${L.map(x=>`<tr><td>${x.n}</td><td>${x.s0}★</td><td>${G&&G.coll[x.i]?G.coll[x.i]+'★':'—'}</td><td>${x.o}</td><td>${x.f}</td><td>${x.e>=0?ce(x.e):'—'}</td><td>${x.r}</td><td>${SKL[x.k].n}</td></tr>`).join('')}</table>`}
@@ -3159,7 +3194,7 @@ c.sps.forEach(sp=>src.push(['g','特技·'+spTxt(sp)]));
 /* 对敌 */const E=B.E.filter(e=>e.hp>0);let vs='<p class="dim">没有主属性：不克制，也不会被克制</p>';
 if(c.m){const win=E.filter(e=>e.el&&RELM[c.m.g][e.el.g]>1),lose=E.filter(e=>e.el&&RELM[c.m.g][e.el.g]<1),hurt=E.filter(e=>e.el&&RELM[e.el.g][c.m.g]>1);
 vs=`<p><span class="g">克制（伤害×1.3）</span>：${win.map(e=>e.n).join('、')||'无'}</p><p><span class="b">被抵抗（伤害×0.8）</span>：${lose.map(e=>e.n).join('、')||'无'}</p><p><span class="b">会被克制</span>：${hurt.map(e=>e.n).join('、')||'无'}</p>`}
-if(c.ty=='m'){const fr=E.filter(e=>e.pos<3);vs+=`<p>近战只能打敌方前排${fr.length?'：'+fr.map(e=>e.n).join('、'):'（敌方前排已空，可打任意目标）'}</p>`}
+if(c.ty=='m'){vs+=`<p>近战会走到离自己最近的敌人身边再打</p>`}else if(c.ty=='r'){vs+=`<p>远程够得着就原地射，被贴脸会往后撤一步</p>`}else if(c.ty=='c'){vs+=`<p>法术原地施法，打任意目标</p>`}
 /* 阵容变化 */const live=B.P.filter(u=>u.hp>0),ps={hp:1,race:c.R0.n,el:c.m&&{g:c.m.g},ro:c.ro&&{n:c.ro.n},ty:c.ty,rt:c.R0.t},bef=synList(live).map(s=>s.n),aft=synList([...live,ps]).map(s=>s.n),nw=aft.filter(n=>!bef.includes(n)),keep=aft.filter(n=>bef.includes(n));
 const tm=`<p>场上 ${live.length} → ${Math.min(MAXU,live.length+1)} / ${MAXU}</p><p><span class="g">新触发</span>：${nw.join('、')||'无'}</p>${keep.length?`<p>保持：${keep.join('、')}</p>`:''}`;
 /* 空孔位 */const miss=SLOTS.filter(([k])=>!sh[k]).map(([k,n])=>`<li>${n}位为空：${{b:'化生为人类',role:'按「无」形判定职业',main:'没有主属性（若副属性有元素则顶上）',sub:'没有属性反应',skill:'只会普通攻击'}[k]}</li>`).join('');
@@ -3407,16 +3442,16 @@ elix|万灵药|4|b|全体召唤物回复 40% 生命|110|pot|#ffd54a
 shd|护盾卷|2|b|全体召唤物获得 20% 生命的护盾|50|scroll|#88ccff
 shd2|金刚符|4|b|全体召唤物获得 35% 生命的护盾|110|tal|#ffd54a
 bell|净化铃|2|b|驱散全体召唤物的负面状态|45|bell|#bfffe0
-sand|加速沙|2|b|全体召唤物加速 2 回合|50|jar|#e0c080
-blood|战血|2|b|全体召唤物振奋 2 回合|55|pot|#d0203a
+sand|加速沙|2|b|全体召唤物加速 2 轮|50|jar|#e0c080
+blood|战血|2|b|全体召唤物振奋 2 轮|55|pot|#d0203a
 taunt|挑衅旗|2|b|前排最健壮的召唤物嘲讽并获得护盾|40|flag|#ff9a40
 fire|火油瓶|1|b|对全体敌人造成少量伤害并灼烧|35|pot|#ff6a2a
 bomb|雷火弹|3|b|对全体敌人造成大量伤害|80|bomb|#b06bff
 nail|定身钉|3|b|眩晕生命最高的敌人（首领有一半概率抵抗）|70|nail|#c0c0c8
-smoke|烟雾弹|2|b|全体敌人致盲 2 回合|50|bomb|#9a90a0
-frost|冰霜瓶|2|b|全体敌人迟缓 2 回合|45|pot|#9be8ff
-mark|猎人印记|2|b|全体敌人易伤 2 回合|50|scroll|#ff5a36
-curse|诅咒人偶|3|b|全体敌人虚弱并破防 2 回合|75|doll|#8a45c0
+smoke|烟雾弹|2|b|全体敌人致盲 2 轮|50|bomb|#9a90a0
+frost|冰霜瓶|2|b|全体敌人迟缓 2 轮|45|pot|#9be8ff
+mark|猎人印记|2|b|全体敌人易伤 2 轮|50|scroll|#ff5a36
+curse|诅咒人偶|3|b|全体敌人虚弱并破防 2 轮|75|doll|#8a45c0
 totem|不死图腾|5|b|全体召唤物获得一次「受致命伤保留 1 点生命」|0|tal|#ff80ff
 hour|时之砂|5|b|能量 +4，并额外抽 3 个材料|0|jar|#e0d0a0
 lv1|升级卷轴|2|b|等级最低的召唤物 +1 级（不耗能量）|50|scroll|#ffd54a
@@ -3649,7 +3684,7 @@ const ITF={pot:()=>{B.en+=4;return '能量 +4'},pot2:()=>{B.en+=7;return '能量
 salve:()=>{const u=bLow();if(!u)return null;heal(u,u.mh*.35);return `${u.n} 回复生命`},elix:()=>{const L=bP();if(!L.length)return null;L.forEach(u=>heal(u,u.mh*.4));return '全体回复 40% 生命'},
 shd:()=>{const L=bP();if(!L.length)return null;L.forEach(u=>{u.sh=Math.max(u.sh,Math.round(u.mh*.2));u.shT=3});return '全体获得护盾'},shd2:()=>{const L=bP();if(!L.length)return null;L.forEach(u=>{u.sh=Math.max(u.sh,Math.round(u.mh*.35));u.shT=3});return '全体获得护盾'},
 bell:()=>{bP().forEach(u=>{u.po=u.cs=u.wk=u.mk=u.bl=u.sn=u.sl=0});return '负面状态已驱散'},sand:()=>{bP().forEach(u=>u.hs=Math.max(u.hs||0,2));return '全体加速'},blood:()=>{bP().forEach(u=>u.ab=Math.max(u.ab,2));return '全体振奋'},
-taunt:()=>{const L=bP().filter(u=>u.pos<3).sort((a,b)=>b.hp-a.hp);const u=L[0]||bP()[0];if(!u)return null;u.tc=1;u.sh=Math.max(u.sh,Math.round(u.mh*.3));u.shT=3;return `${u.n} 嘲讽`},
+taunt:()=>{const L=bP().filter(u=>!rowBack(u)).sort((a,b)=>b.hp-a.hp);const u=L[0]||bP()[0];if(!u)return null;u.tc=1;u.sh=Math.max(u.sh,Math.round(u.mh*.3));u.shT=3;return `${u.n} 嘲讽`},
 fire:()=>{const L=bE();if(!L.length)return null;L.forEach(x=>{dmgTo(x,8+3*G.m);x.po=Math.max(x.po,2);x.pd=Math.max(x.pd,Math.round(x.mh*.04));fxQ(x,8+3*G.m,'#ff6a2a')});clean();return '全体灼烧'},
 bomb:()=>{const L=bE();if(!L.length)return null;const d=18+6*G.m;L.forEach(x=>{dmgTo(x,Math.min(d,Math.round(x.mh*(x.boss?.2:.5))));fxQ(x,d,'#b06bff')});clean();return '雷火轰鸣'},
 nail:()=>{const x=bE().sort((a,b)=>b.hp-a.hp)[0];if(!x)return null;return stun(x)?`${x.n} 被定身`:`${x.n} 抵抗了定身`},
@@ -3688,13 +3723,13 @@ seed|生命之种|1|所有召唤物生命 +10%|mhp .1
 eye|鹰眼|1|所有召唤物暴击 +8%|cr .08
 boot|羽毛靴|1|所有召唤物闪避 +6%|dg .06
 vamp|吸血獠牙|2|所有召唤物吸血 +8%|ls .08
-moss|苔藓护符|1|所有召唤物每回合回复 3% 生命|rg .03
+moss|苔藓护符|1|所有召唤物每轮回复 3% 生命|rg .03
 wind|疾风之羽|1|所有召唤物速度 +8|spdB 8
 spike|破甲钉|2|所有召唤物无视 15% 防御|pen .15
 thorn|荆棘王冠|2|所有召唤物反弹 10% 伤害|th .1
 frostm|寒铁徽记|2|所有召唤物攻击 8% 冻结目标|frz .08
 venom|毒腺|1|所有召唤物攻击使目标灼毒|brn .02
-halo|圣徽|2|每回合全体友军回复 2% 生命|aura .02
+halo|圣徽|2|每轮全体友军回复 2% 生命|aura .02
 heart|不屈之心|3|所有召唤物受致命伤时保留 1 点生命（每场一次）|und 1
 scale|沉睡者之鳞|3|所有召唤物所受伤害 −6%|dr .06
 crys|能量水晶|3|每回合能量 +1|
@@ -3710,7 +3745,7 @@ pact|古老契约|2|召唤物初始等级 +2|
 angel|守护天使|1|核心上限 +15（获得时）|
 altar|祭坛碎片|2|每击败一个精英，核心上限 +3|
 oath|血之誓约|2|每场战斗中核心首次低于 30% 时回复 20|
-dawn|破晓之钟|1|每回合开始时，全体召唤物振奋 1 回合（仅首回合）|
+dawn|破晓之钟|1|每场战斗的第一轮，全体召唤物振奋 1 轮|
 abyss|深渊之眼|3|所有敌人生命 −8%|`.split('\n').forEach(l=>{const [k,n,q,d,e]=l.split('|');RELS[k]={k,n,q:+q,d,e:e?pEf(e.replace(' ',' ')):null}});
 const hasRel=k=>!!(G&&G.rel&&G.rel.includes(k));
 function relF(F){if(!G||!G.rel)return;G.rel.forEach(k=>{const e=RELS[k]&&RELS[k].e;if(e)for(const kk in e)F[kk]=(F[kk]||0)+e[kk]})}
@@ -3851,13 +3886,13 @@ NTN.mini=['采','采集点',0x7ac04a];NTD.mini='采集点：玩一个小游戏�
 const RECS=`天狐|九尾狐|火||am .12,cr .1|狐火：攻击 +12%，暴击 +10%
 雷霆龙骑|龙裔|雷|枪|am .1,pen .2|雷枪：攻击 +10%，无视 20% 防御
 冥河摆渡人|冥使|水||ls .15,dr .1|渡魂：吸血 15%，所受伤害 −10%
-圣剑使|天使|光|剑|am .1,aura .03|圣光庇护：攻击 +10%，每回合全队回复 3%
+圣剑使|天使|光|剑|am .1,aura .03|圣光庇护：攻击 +10%，每轮全队回复 3%
 霜之女王|雪妖|冰|冠|frz .15,df .15|永冬：攻击 15% 冻结，防御 +15%
 熔岩君主|熔岩巨人|熔||brn .04,mhp .15|熔心：攻击灼毒，生命 +15%
 血族亲王|吸血鬼|血||ls .25,am .08|血宴：吸血 25%，攻击 +8%
-森之守护|树人|木|盾|rg .06,df .2|根深：每回合回复 6%，防御 +20%
+森之守护|树人|木|盾|rg .06,df .2|根深：每轮回复 6%，防御 +20%
 雷鸣之鹰|雷鹰|雷||cr .15,dg .1|疾雷：暴击 +15%，闪避 +10%
-父神之仆|深潜者|海||mhp .2,rg .04|潮汐：生命 +20%，每回合回复 4%
+父神之仆|深潜者|海||mhp .2,rg .04|潮汐：生命 +20%，每轮回复 4%
 黄衣之王|黄衣信徒|暗|典|am .15,bln .2|黄印：攻击 +15%，攻击 20% 致盲
 星之子|星之精|星||am .1,dg .12|星辉：攻击 +10%，闪避 +12%
 九幽冥凰|凤凰|魂||rev .4,am .08|冥火涅槃：阵亡时以 40% 生命复活，攻击 +8%
@@ -3866,7 +3901,7 @@ const RECS=`天狐|九尾狐|火||am .12,cr .1|狐火：攻击 +12%，暴击 +10
 机关神将|机兵|铁|锤|df .2,th .15|铁躯：防御 +20%，反弹 15%
 千面魔|画皮|幻||dg .15,bln .15|千面：闪避 +15%，攻击 15% 致盲
 噬星魔|噬星者|虚||am .15,ls .1|吞星：攻击 +15%，吸血 10%
-白泽圣兽|白泽|律||aura .04,df .1|知万物：每回合全队回复 4%，防御 +10%
+白泽圣兽|白泽|律||aura .04,df .1|知万物：每轮全队回复 4%，防御 +10%
 修罗|夜叉|血|刃|am .2,bsk .3|修罗道：攻击 +20%，低血时再 +30%`.split('\n').map((l,i)=>{const [n,r,e,f,ef,d]=l.split('|');return{i,k:'rc'+i,n,r,e,f,ef:pEf(ef),d}});
 RECS.forEach(r=>{PSVD[r.k]={id:r.k,n:r.n,t:'',tr:'stat',e:r.ef,p:1,d:r.d}});
 function recOf(sh){if(!sh.b||!sh.main)return null;const r=MAT[sh.b.mi].r,e=MAT[sh.main.mi].e,f=sh.role?MAT[sh.role.mi].o:'';return RECS.find(x=>x.r==r&&GB[e]==x.e&&(!x.f||x.f==f))||null}
@@ -3897,7 +3932,7 @@ function recBook(){const md=getMeta(),K=md.rec||[],H=md.recH||[];return `<h3>传
 <h3>熟练度</h3><p>同一种材料累计合成 ${MASTT.join(' / ')} 次，升到熟练 Ⅰ / Ⅱ / Ⅲ，之后用到它的召唤物三围 +3% / +6% / +10%（多种材料可叠加，最多 +25%）。熟练度永久保留。</p>`}
 /* ================= 第九批：精英词缀 · 首领阶段 · 理智 · 新手引导 · 音效 ================= */
 /* —— 精英词缀 —— */
-const AFX=[['坚韧','生命 +30%',u=>{u.mh=Math.round(u.mh*1.3);u.hp=u.mh}],['狂暴','攻击 +25%',u=>{u.atk*=1.25}],['迅捷','速度 +20',u=>{u.spd=(u.spd||100)+20}],['再生','每回合回复 5%',u=>{u.rg=(u.rg||0)+.05}],
+const AFX=[['坚韧','生命 +30%',u=>{u.mh=Math.round(u.mh*1.3);u.hp=u.mh}],['狂暴','攻击 +25%',u=>{u.atk*=1.25}],['迅捷','速度 +20',u=>{u.spd=(u.spd||100)+20}],['再生','每轮回复 5%',u=>{u.rg=(u.rg||0)+.05}],
  ['反射','反弹 20% 伤害',u=>{u.th=(u.th||0)+.2}],['嗜血','吸血 20%',u=>{u.ls=(u.ls||0)+.2}],['护盾','开场 25% 护盾',u=>{u.sh=Math.round(u.mh*.25);u.shT=3}],['坚甲','所受伤害 −15%',u=>{u.dr=(u.dr||0)+.15}],
  ['幻影','闪避 +15%',u=>{u.dg=(u.dg||0)+.15}],['剧毒','攻击灼毒',u=>{u.brn=(u.brn||0)+.03}]];
 function applyAffix(E,kind){const n=kind=='elite'?(G.m>=4?2:1):kind=='boss'?(G.m>=6?1:0):0;if(!n)return;E.forEach(u=>{u.afx=[];shuffle(AFX.slice()).slice(0,n).forEach(([nm,d,f])=>{f(u);u.afx.push(nm)});u.n=u.afx.join('·')+'·'+u.n})}
@@ -3911,7 +3946,7 @@ const san=()=>G?(G.san==null?100:G.san):100;
 function sanAdd(v,why){if(!G)return;const o=san();G.san=Math.max(0,Math.min(100,o+v));if(v<0&&Math.floor(o/20)!=Math.floor(G.san/20))setTimeout(()=>tip(`理智 ${G.san}${G.san<40?' · 你开始看见不该看见的东西':''}`),200);if(typeof mapHUD=='function'&&UI.mode=='map')mapHUD()}
 const sanTier=()=>{const s=san();return s<20?3:s<40?2:s<60?1:0};
 /* —— 新手引导：前三场战斗 —— */
-const TUT=[[L_(null,'n','【引导 1/3】两侧的圆形气泡是材料，把它们拖进下方符纸的孔位。'),L_(null,'n','「种族」位必须放材料，否则无法召唤；职业、属性、技能位决定它的能力。'),L_(null,'n','上方的预测面板会告诉你合成结果。放好后点「融合」，消耗能量召唤。'),L_(null,'n','召唤完点右下角「结束回合」，双方按速度依次出手。顶部的速度条就是出手顺序。')],
+const TUT=[[L_(null,'n','【引导 1/3】两侧的圆形气泡是材料，把它们拖进下方符纸的孔位。'),L_(null,'n','「种族」位必须放材料，否则无法召唤；职业、属性、技能位决定它的能力。'),L_(null,'n','上方的预测面板会告诉你合成结果。放好后点「融合」，消耗能量召唤。'),L_(null,'n','召唤完点右下角「结束回合」，双方自己走上去开打，连打两轮。顶部的速度条就是出手顺序。')],
 [L_(null,'n','【引导 2/3】把材料气泡拖到场上召唤物身上可以给它升级——材料要和它属性相同（无属性召唤物用无属性材料）。'),L_(null,'n','长按召唤物，拖到同种族、同主属性的召唤物身上，可以把两个合成为一个更强的（职业沿用被合成的那只，技能和副属性叠加）。')],
 [L_(null,'n','【引导 3/3】背包里的战斗道具每回合能用一个。符纸右下的「催化」可以放入催化剂，改变这一次合成。'),L_(null,'n','单击任意单位，可以在屏幕上方查看它的详细信息。特定的种族与属性组合，会合成出传说召唤物。')]];
 function tutBattle(){const md=getMeta(),t=md.tut||0;if(t>=TUT.length)return;md.tut=t+1;setMeta(md);setTimeout(()=>{if(UI.mode=='battle'&&B)talk(TUT[t])},1600)}
@@ -4040,7 +4075,7 @@ const BKT=Object.fromEntries(BKG.flatMap(([g,L])=>L.map(([k,n])=>[k,[g,n]])));
 /* 新页面 */
 function bookExtra(t){
  if(t=='foe')return `<h3>怪物强度</h3><ul><li>怪物的等级 = 卷数（精英 +1，首领 +2），没有上限；30 级起会带职业技能。</li><li>普通怪的魂重走一条折线：第 1 卷 40，前 10 卷每卷 +25，第 11–60 卷每卷 +45，60 卷以后每卷 +60。第 10 卷约 265，第 60 卷约 2515，第 100 卷约 4915。</li><li>精英大约是同卷普通怪的 1.5 倍，首领本体大约 2.7 倍。强度只看卷数，不看你的队伍。</li><li>怪物用的材料最高 10★；没被你带走的召唤物会出现在下一卷的丢弃站，强度是它自己原来的，不走这条折线。</li></ul><h3>精英词缀（${AFX.length}）</h3><p>精英敌人带 1 个词缀，第 4 卷起带 2 个；第 6 卷起首领也会带 1 个。词缀写在敌人名字前面，单击敌人可以看到说明。</p><table><tr><th>词缀</th><th>效果</th></tr>${AFX.map(a=>`<tr><td>${a[0]}</td><td class="l">${a[1]}</td></tr>`).join('')}</table>
-<h3>首领第二阶段</h3><p>首领生命第一次低于 50% 时狂化：攻击 +25%、速度 +15，驱散自身负面状态，获得 15% 生命的护盾，并在两回合内免疫控制。</p>
+<h3>首领第二阶段</h3><p>首领生命第一次低于 50% 时狂化：攻击 +25%、速度 +15，驱散自身负面状态，获得 15% 生命的护盾，并在两轮内免疫控制。</p>
 <h3>不可名状之物（${ELD.size}）</h3><p>与它们交战会降低理智（每只 −2，单场最多 −6）。</p><p>${[...ELD].join('、')}</p>
 <h3>理智</h3><table><tr><th>理智</th><th>影响</th></tr><tr><td>60 以上</td><td class="l">正常</td></tr><tr><td>40–59</td><td class="l">主角偶尔胡言乱语</td></tr><tr><td>20–39</td><td class="l">变异率 +10%，核心受到的伤害 +15%</td></tr><tr><td>20 以下</td><td class="l">核心受到的伤害 +30%</td></tr></table><p>每进一卷理智 −3；部分奇遇选项会降低理智。灵泉 +10，安神香 +15。</p>`;
  if(t=='item'){const C={b:'战斗',m:'地图',i:'即时',c:'合成催化',s:'身体',t:'工具'};return `<h3>道具（${Object.keys(ITM).length}）</h3><p>5 个品质：${[1,2,3,4,5].map(q=>`<span style="color:${ITQC[q]}">${ITQ[q]}</span>`).join(' · ')}。战斗道具每回合限用 1 个，每种每场最多 2 次。传说道具只能从首领、宝箱、小游戏等处获得。</p>
@@ -4079,7 +4114,7 @@ function nodeInfoHTML(n){const t=n.t,m=G.m,L=[];
   const st=Math.min(5,({fight:1,trial:2,elite:2,boss:3})[kind]+Math.floor((m-1)/3));L.push(`<div class="nrow"><b>难度</b><span class="stars">${stars(st)}</span></div>`);
   L.push(`<div class="nrow"><b>敌人</b><span>${kind=='boss'?'？？？（首领）':foes.map(f=>f.sh&&f.sh.b?MAT[f.sh.b.mi].r:'?').join('、')}<small> ×${foes.length||'?'}</small></span></div>`);
   if(kind=='elite')L.push(`<div class="nrow"><b>词缀</b><span>每个精英 ${m>=4?2:1} 个</span></div>`);if(kind=='boss')L.push(`<div class="nrow"><b>阶段</b><span>生命低于一半时狂化${m>=6?'，带 1 个词缀':''}</span></div>`);
-  if(kind=='trial')L.push(`<div class="nrow"><b>限时</b><span>4 回合内获胜，奖励 ×1.5</span></div>`);
+  if(kind=='trial')L.push(`<div class="nrow"><b>限时</b><span>4 轮内获胜（两次结束回合），奖励 ×1.5</span></div>`);
   L.push(`<div class="nrow"><b>奖励</b><span>金币、经验、新材料三选一${kind=='elite'?'，可能掉落道具或遗物':kind=='boss'?'，遗物三选一、高品质道具':''}</span></div>`)}
  else if(t=='npc'&&n.npc){const k=n.npc,P=PSPEC[k];L.push(`<div class="nnpc"><canvas class="npor" data-k="${k}" width="${PW}" height="${PH}"></canvas><div><b>${P?P.n:k}</b><span>${NPX[k]?NPCS[k]+' · '+NSV[NPX[k].s]:NSV0[k]||NPCS[k]||''}</span></div></div>`)}
  else if(t=='mini'&&n.mg!=null){const g=MG[n.mg],tk=mgTool(g.c);L.push(`<div class="nrow"><b>小游戏</b><span>${g.n}</span></div><div class="nrow"><b>玩法</b><span>${MGC[g.c][0]} · ${MGE[g.e]}</span></div><div class="nrow"><b>难度</b><span class="stars">${stars(Math.max(1,Math.min(5,Math.round(g.d*2))))}</span></div><div class="nrow"><b>失败</b><span class="${g.p!='none'?'bd':''}">${{none:'无惩罚',hurt:'核心受伤',fight:'惊动怪物，进入战斗'}[g.p]}</span></div>${tk?`<div class="nrow"><b>工具</b><span>${ITM[tk].n}</span></div>`:''}`)}
@@ -4103,7 +4138,7 @@ const TUTS=[
   {t:'这是符纸。「种族」位必须放材料，否则无法召唤；职业、属性、技能位决定它的能力。',pre:()=>tutPaper(),h:()=>[tutEl('#paper',4)],ring:()=>tutEl('#paper .sl[data-k=b]',3)},
   {t:'预测面板会告诉你合成结果。放好后点「融合」，消耗能量召唤。',pre:()=>tutPaper(),h:()=>[tutEl('#pred',4),tutEl('#paper [data-a=fuse]',4)],ring:()=>tutEl('#paper [data-a=fuse]',4)},
   {t:'不想用符纸时，点下方的「符咒盒」可以收起或展开它。',h:()=>[tutEl('#box',6)]},
-  {t:'召唤完点「结束回合」，双方按速度依次出手。顶部的速度条就是出手顺序。',h:()=>[tutEl('#endBtn',6),tutEl('#spd',4)],ring:()=>tutEl('#endBtn',6)}],
+  {t:'召唤完点「结束回合」，双方自己走上去开打，连打两轮。顶部的速度条就是出手顺序。',h:()=>[tutEl('#endBtn',6),tutEl('#spd',4)],ring:()=>tutEl('#endBtn',6)}],
  [{t:'把材料气泡拖到场上召唤物身上可以给它升级。材料要和它属性相同，无属性召唤物用无属性材料。',pre:()=>tutPaper(0),h:()=>[...tutBubs(),...tutUnits('p')]},
   {t:'长按召唤物，拖到同种族、同主属性的召唤物身上，可以把两个合成为一个更强的（职业沿用被合成的那只，技能和副属性叠加）。',pre:()=>tutPaper(0),h:()=>tutUnits('p')}],
  [{t:'背包里的战斗道具每回合能用一个。',h:()=>[tutEl('#bagBtn',6)]},
@@ -4814,7 +4849,7 @@ V.envTick=(now,dt)=>{const t=now/1000;ENVG.ani.forEach(a=>{switch(a.t){
  case'zap':{const f=Math.random()<.04;a.o.material.emissiveIntensity=f?4:1.4+Math.sin(t*7+a.p)*.4;a.L.intensity=f?3:.8;break}}})};
 /* —— 环境事件 —— */
 const DARKE=EL.findIndex(e=>e.n=='暗');
-const ENVD={晴天:'晴天：每回合双方回复少量生命',阴天:'',夜晚:'夜晚：暗属性单位攻击 +15%',雨天:'雨天：火属性攻击 −20%，水属性 +20%',雪原:'雪原：寒风会冻住随机单位',雷暴:'雷暴：随时可能落雷',迷雾:'迷雾：浓雾时所有人更容易闪避',火山:'火山：岩浆会周期性喷发',墓地:'墓地：亡魂会随机侵扰',森林:'森林：藤蔓会缠住随机单位'};
+const ENVD={晴天:'晴天：每轮双方回复少量生命',阴天:'',夜晚:'夜晚：暗属性单位攻击 +15%',雨天:'雨天：火属性攻击 −20%，水属性 +20%',雪原:'雪原：寒风会冻住随机单位',雷暴:'雷暴：随时可能落雷',迷雾:'迷雾：浓雾时所有人更容易闪避',火山:'火山：岩浆会周期性喷发',墓地:'墓地：亡魂会随机侵扰',森林:'森林：藤蔓会缠住随机单位'};
 {const _mk=mkUnit;mkUnit=function(){const u=_mk.apply(this,arguments);try{if(B&&B.sc!=null&&u&&u.el){const n=SC[B.sc].n;if(n=='雨天'){if(u.el.g==3)u.atk*=.8;else if(u.el.g==2)u.atk*=1.2}else if(n=='夜晚'&&u.el.g==DARKE)u.atk*=1.15}}catch(e){}return u}}
 function envEvent(){if(!B||B.sc==null)return;const n=SC[B.sc].n,all=[...B.P,...B.E].filter(u=>u.hp>0),t=B.t;if(!all.length)return;let msg=null;const rnd=k=>shuffle(all.slice()).slice(0,k),hit=(u,f,col)=>{const d=Math.max(0,Math.min(u.hp-1,Math.round(u.mh*f)));u.hp-=d;try{fxQ(u,d,col)}catch(e){}return d};
  if(B.fogD){all.forEach(u=>{u.dg=Math.max(0,(u.dg||0)-.15)});B.fogD=0}
@@ -4999,7 +5034,7 @@ predHTML=function(){const sh=B.sheet,ks=Object.keys(sh);if(!ks.length)return `<d
  let scb='';try{if(B.sc!=null&&SC[B.sc]){const S_=SC[B.sc],rows=[],pc=v=>(v>0?'+':'')+Math.round(v*100)+'%',RW2=(cl,t,d)=>`<div class="prw psl"><span class="rch ${cl}">${t}</span><span>${d}</span></div>`;
  if(c.m&&S_.el[c.m.g])rows.push(RW2(S_.el[c.m.g]>0?'g':'b',EL[c.m.g].n+'属性',`${S_.n}中${EL[c.m.g].n}属性${S_.el[c.m.g]>0?'增强':'减弱'}：攻击 ${pc(S_.el[c.m.g])}`));
  if(S_.ty&&S_.ty[c.ty])rows.push(RW2(S_.ty[c.ty]>0?'g':'b',(TYI[c.ty]||TYI.m)[2],`${S_.n}对${(TYI[c.ty]||TYI.m)[2]}${S_.ty[c.ty]>0?'有利':'不利'}：攻击 ${pc(S_.ty[c.ty])}`));
- const re=scRace(S_,c.R0.n);if(re){const L=[];if(re[1]!=1)L.push('攻击 '+pc(re[1]-1));if(re[2]!=1)L.push('防御 '+pc(re[2]-1));if(re[3])L.push('每回合再生 '+pc(re[3]));if(re[4])L.push('闪避 '+pc(re[4]));if(re[5])L.push('吸血 '+pc(re[5]));const good=(re[1]-1)+(re[2]-1)+re[3]*3+re[4]+re[5]>=0;if(L.length)rows.push(RW2(good?'g':'b',re[6],`${c.R0.n}·${L.join('，')}`))}
+ const re=scRace(S_,c.R0.n);if(re){const L=[];if(re[1]!=1)L.push('攻击 '+pc(re[1]-1));if(re[2]!=1)L.push('防御 '+pc(re[2]-1));if(re[3])L.push('每轮再生 '+pc(re[3]));if(re[4])L.push('闪避 '+pc(re[4]));if(re[5])L.push('吸血 '+pc(re[5]));const good=(re[1]-1)+(re[2]-1)+re[3]*3+re[4]+re[5]>=0;if(L.length)rows.push(RW2(good?'g':'b',re[6],`${c.R0.n}·${L.join('，')}`))}
  scb=`<div class="prw">${PT('场景buff')}<span class="dim">${S_.n} · ${S_.d||''}</span></div>`+(rows.join('')||'<div class="prw psl"><span class="dim">此召唤物不受场景影响</span></div>')}}catch(e){}
  let syn='';try{const live=B.P.filter(u=>u.hp>0),ps={hp:1,race:c.R0.n,el:c.m&&{g:c.m.g},ro:c.ro&&{n:c.ro.n},ty:c.ty,rt:c.R0.t},bef=synList(live).map(s=>s.n),nw=synList([...live,ps]).filter(s=>!bef.includes(s.n));if(nw.length)syn=`<div class="prw">${PT('新增共鸣')}</div>`+nw.map(s=>`<div class="prw psl"><span class="rch g">✦${s.n}</span><span>全队${effTxt(s.e)}</span></div>`).join('')}catch(e){}
  const tags=[],tds=[];(c.tags||[]).forEach(t=>{const d=tagDesc(t);if(d)tds.push(`<div class="prw psl"><span class="rch g">${t.replace(/^被动·|^共鸣·/,'')}</span><span>${d}</span></div>`);else tags.push(`<div class="prw psl"><span class="rch ${t[0]=='忌'||t.startsWith('不擅')?'b':'g'}">${t}</span><span>${featDesc(t)}</span></div>`)});if(c.rx&&c.rx.x){try{const r=rxOf(c.m.g,c.s?c.s.g:c.m.g);tags.push(`<div class="prw psl"><span class="rch g">${elIco(c.m.g)}${c.s?elIco(c.s.g):''}${r.n}</span><span>属性反应：${effTxt(r.e)}</span></div>`)}catch(e){}}
@@ -5031,7 +5066,7 @@ uiHTML=function(u){const p=u.side=='p',T=TYI[u.ty]||TYI.m,els=[u.el&&u.el.g,u.se
  <div class="hpb"><b style="width:${Math.max(0,Math.min(1,u.hp/u.mh))*100}%"></b></div><p class="ust">♥${Math.max(0,Math.round(u.hp))}/${u.mh}　⚔${eAtk(u).toFixed(0)}　⛨${eDef(u).toFixed(0)}　${uiIco('feather','#eef2ff','速度')}${eSpd(u)}</p>
  <div class="uch"><span class="rch">${u.race}</span>${u.ro?`<span class="rch">${u.ro.n}</span>`:''}${u.et?'<span class="rch g">永恒</span>':''}${u.br?'<span class="rch g">烙印</span>':''}${afx}${ST.join('')}</div><div class="uch">${sk}${cs}${bs}</div>${bon?`<div class="uch">${bon}</div>`:''}`};
 /* 战况栏：一行 */
-{const _rh=renderHUD;renderHUD=function(){const r=_rh.apply(this,arguments);try{const h=$('hud');const t=h.querySelector('.t'),sc=h.querySelector('.sc');if(t){const k=B.kind,c=NTN[k][2].toString(16).padStart(6,'0');t.innerHTML=`<span class="kb" style="--c:#${c}">${NTN[k][0]}</span> 卷${G.m} · 回合${B.t}${k=='trial'?'/4':''} · ${SC[B.sc].n}`}if(sc)sc.remove();const sy=h.querySelector('.sy');if(sy)sy.innerHTML=(B.syP||[]).map(s=>`<span class="rch g">✦${s.n}</span>`).join('')}catch(e){}return r}}
+{const _rh=renderHUD;renderHUD=function(){const r=_rh.apply(this,arguments);try{const h=$('hud');const t=h.querySelector('.t'),sc=h.querySelector('.sc');if(t){const k=B.kind,c=NTN[k][2].toString(16).padStart(6,'0');t.innerHTML=`<span class="kb" style="--c:#${c}">${NTN[k][0]}</span> 卷${G.m} · 回合${B.t}${k=='trial'?'/2':''} · ${SC[B.sc].n}`}if(sc)sc.remove();const sy=h.querySelector('.sy');if(sy)sy.innerHTML=(B.syP||[]).map(s=>`<span class="rch g">✦${s.n}</span>`).join('')}catch(e){}return r}}
 /* 材料卡：图标 + 标签，特技只写名字 */
 mcard=function(mi,star,foot,extra){const m=MAT[mi],c=m.e>=0?ECS[m.e]:'#c8b890';return `<div class="mc mc2" style="--c:${c}"><div class="mn">${elIco(m.e)}${m.n}</div><div class="ms">${star}★<small><i class="eico"></i>${TIERC[star-1]}</small></div><div class="uch"><span class="rch">${m.o}</span><span class="rch">${m.f}</span><span class="rch">${m.r}</span></div><div class="mt">${skS(m.k)}</div>${m.sp9?`<div class="sp${star>=9?'':' off'}">9★ ${m.sp9.n}</div>`:''}${m.sp10?`<div class="sp${star>=10?'':' off'}">10★ ${m.sp10.n}</div>`:''}${spExtra(m,star,0)}${extra||''}${foot?`<div class="ft2">${foot}</div>`:''}</div>`};
 /* 环境事件提示更短 */
@@ -6004,18 +6039,62 @@ function make(u,V,EC){const key=[u.race,u.ro&&u.ro.w,u.ro&&u.ro.ty,u.el?u.el.g:-
 function clear(){CACHE.clear()}
 /* 动作（替代旧 animRig） */
 /* 动作：待机时全身都在动（呼吸带着肩、重心左右换、头慢半拍跟着转）；出手分三段——先往后收、再猛地送出去、然后带着余势收回来；挨打时上身后仰、头甩一下 */
-function anim(m,now){const r=m.rig,t=now/1000+m.ph,at=m.lg?Math.max(0,Math.min(1,(now-m.lg.t)/(m.lg.d||320))):0;
+function anim(m,now){const r=m.rig,t=now/1000+m.ph,ac=m.ac&&now>=m.ac.t&&now-m.ac.t<m.ac.d?m.ac:null,at=ac?0:m.lg?Math.max(0,Math.min(1,(now-m.lg.t)/(m.lg.d||320))):0;
+ if(r.R){if(r.ry0==null)r.ry0=r.R.rotation.y;r.R.rotation.y=r.ry0;if(ac)r.sA=1;else if(r.sA){if(r.s0)r.R.scale.setScalar(r.s0);r.sA=0}else r.s0=r.R.scale.x}
  const wd=at>0&&at<.34?Math.sin(Math.min(1,at/.22)*1.5708)*(at<.22?1:Math.max(0,1-(at-.22)/.12)):0,st=at<=.22?0:at<.46?1-Math.pow(1-(at-.22)/.24,3):(()=>{const u=(at-.46)/.54;return 1-u*u*(3-2*u)})(),sw=st-.38*wd;
- const hk=m.kb&&m.kb.t?Math.max(0,1-(now-m.kb.t)/320):0,hq=hk*hk,br=Math.sin(t*1.7),sh=Math.sin(t*.85),id=1-Math.min(1,Math.abs(sw)*2);
- r.arms.forEach((a,i)=>{const s_=i?1:-1;a.a.rotation.x=(r.zombie?-1.2:0)+Math.sin(t*1.6+i*2.1)*.1*id-(i==1?sw*1.9:sw*.45)-hq*.7;a.a.rotation.z=s_*(.07+br*.03+hq*.35+(i==1?0:Math.max(0,sw)*.25));a.b.rotation.x=-.4+Math.sin(t*1.6+i*2.1+1)*.09*id-(i==1?Math.max(0,sw)*.5-wd*.6:wd*.2)});
+ const hk=m.kb&&m.kb.t?Math.max(0,1-(now-m.kb.t)/320):0,hq=hk*hk,br=Math.sin(t*1.7),sh=Math.sin(t*.85);
+ const kd=m.u&&typeof fKind=='function'?fKind(m.u):'melee',sp=kd!='melee'&&r.arms.length>=2,sw0=sw,wd0=wd,en=at>0&&at<1?Math.sin(Math.PI*Math.min(1,at*1.25)):0;if(kd!='melee'){/* 远程和法术不往前扑 */}
+ const id=1-Math.min(1,Math.abs(sw)*2);
+ if(sp&&en>0){const pull=at<.3?at/.3:Math.max(0,1-(at-.3)/.07);r.arms.forEach((a,i)=>{const s_=i?1:-1;
+   if(kd=='shoot'){/* 举弓：前手平伸，后手拉弦到脸边，松手 */a.a.rotation.x=i==0?-1.5*en:-1.25*en;a.a.rotation.z=s_*(.07+(i==0?.05:.3)*en);a.b.rotation.x=i==0?-.12:-.4-1.5*pull*en}
+   else{/* 施法：双臂举过头顶，指尖张开，落下时往前一送 */const up=at<.45?Math.sin(at/.45*1.5708):Math.max(0,1-(at-.45)/.4);a.a.rotation.x=-2.5*up+(at>.45?-.9*Math.sin(Math.min(1,(at-.45)/.3)*3.1416):0);a.a.rotation.z=s_*(.07+.55*up);a.b.rotation.x=-.25-.5*(1-up)*en}})}
+ else r.arms.forEach((a,i)=>{const s_=i?1:-1;a.a.rotation.x=(r.zombie?-1.2:0)+Math.sin(t*1.6+i*2.1)*.1*id-(i==1?sw*1.9:sw*.45)-hq*.7;a.a.rotation.z=s_*(.07+br*.03+hq*.35+(i==1?0:Math.max(0,sw)*.25));a.b.rotation.x=-.4+Math.sin(t*1.6+i*2.1+1)*.09*id-(i==1?Math.max(0,sw)*.5-wd*.6:wd*.2)});
  if(r.k=='Q'||r.k=='C'||r.k=='I')r.legs.forEach((l,i)=>{l.a.rotation.x=Math.sin(t*2+i*1.6)*.05+(i<2?-sw*.45:sw*.25)+hq*(i<2?.2:-.15)});
  else if(r.legs)r.legs.forEach((l,i)=>{if(!l||!l.a)return;const s_=i%2?1:-1;l.a.rotation.x=s_*sh*.035*id+(i%2?sw*.22:-sw*.3)-hq*.12*s_;l.a.rotation.z=-sh*.02*id});
  if(r.head){r.head.rotation.y=Math.sin(t*.7-.6)*.17*id+Math.sin(t*.23)*.06;r.head.rotation.x=Math.sin(t*1.1-.4)*.05-(r.k=='Q'?sw*.35:sw*.1)-hq*.4;r.head.rotation.z=Math.sin(t*.85-.9)*.04+hq*.2*Math.sin(now/40)}
- if(r.torso){r.torso.rotation.x=br*.025+sw*.2-hq*.3;r.torso.rotation.y=Math.sin(t*.85+.5)*.05*id-sw*.25;r.torso.rotation.z=sh*.025*id}
+ if(r.torso){if(sp&&en>0){r.torso.rotation.x=kd=='cast'?-.14*en:.04*en;r.torso.rotation.y=kd=='shoot'?.5*en:0;r.torso.rotation.z=0}else{r.torso.rotation.x=br*.025+sw*.2-hq*.3;r.torso.rotation.y=Math.sin(t*.85+.5)*.05*id-sw*.25;r.torso.rotation.z=sh*.025*id}}
  r.wings.forEach(([w,s])=>{w.rotation.z=s*(Math.sin(t*(r.k=='B'?6:3))*.3+.15+Math.max(0,sw)*.5+hq*.4);w.rotation.y=-s*(.15+wd*.25)});
  r.tY.forEach((n,i)=>{n.rotation.y=Math.sin(t*2-i*.6)*.22+sw*.15});r.tZ.forEach((n,i)=>{n.rotation.z=Math.sin(t*1.8-i*.5)*.16;n.rotation.x=Math.cos(t*1.5-i*.4)*.1-hq*.2});
  if(r.float)m.body.position.y=.18+Math.sin(t*1.8)*.06+Math.max(0,sw)*.05;else m.body.position.y=(br*.5+.5)*.022+Math.max(0,st)*(1-st)*.16;
- if(r.R){r.R.rotation.z=-Math.sin(now/700+m.ph)*.03+sh*.018*id+hq*.06*Math.sin(now/35);r.R.rotation.x=br*.01+sw*.06-hq*.16;r.R.position.z=sw*.22-hq*.08}r.spin.forEach((o,i)=>{o.rotation.y=t*(i%2?.8:-.8)})}
+ if(r.R){r.R.rotation.z=-Math.sin(now/700+m.ph)*.03+sh*.018*id+hq*.06*Math.sin(now/35);r.R.rotation.x=br*.01+sw*.06-hq*.16;r.R.position.z=sw*.22-hq*.08}r.spin.forEach((o,i)=>{o.rotation.y=t*(i%2?.8:-.8)+(kd=='cast'?en*3:0)});
+ if(kd=='cast'&&!sp&&en>0){/* 没有手的施法者：整个身子往上一浮、头往后仰 */m.body.position.y+=.14*en;if(r.head)r.head.rotation.x-=.3*en}
+ if(kd=='shoot'&&!sp&&en>0&&r.R){/* 没有手的远程：先往后一缩，再把东西吐/甩出去 */r.R.position.z=-.16*Math.sin(Math.min(1,at/.3)*1.5708)*(at<.3?1:Math.max(0,1-(at-.3)/.15))+(at>.3?.14*Math.sin(Math.min(1,(at-.3)/.3)*3.1416):0)}
+ /* ================= 出手动作 =================
+    不管放的是什么技能，动作跟职业手里的家伙走；没有手的按骨架用身子出招。
+    每个动作分三段：蓄力 W（0→1→0）、挥出再收回 S（0→1→0）、整段的起落 E。 */
+ if(ac){const p=(now-ac.t)/ac.d,W=p<.34?Math.sin(p/.34*1.5708):Math.max(0,1-(p-.34)/.12),S=p<.34?0:p<.48?1-Math.pow(1-(p-.34)/.14,3):(q=>1-q*q*(3-2*q))((p-.48)/.52),E=Math.sin(3.1416*Math.min(1,p*1.12)),
+   bp=(a,b)=>p<a||p>b?0:Math.sin((p-a)/(b-a)*3.1416),w=ac.w||'',K=r.k,A=r.arms,mel=ac.k=='melee',
+   arm=(i,x,z,b)=>{const a=A[i];if(!a)return;a.a.rotation.x=x;a.a.rotation.z=(i?1:-1)*(.07+z);if(b!=null)a.b.rotation.x=b},
+   tor=(x,y)=>{if(r.torso){r.torso.rotation.x=x;r.torso.rotation.y=y}},fw=z=>{if(r.R)r.R.position.z+=z},up=y=>{m.body.position.y+=y},pit=x=>{if(r.R)r.R.rotation.x+=x},
+   sc=(x,y)=>{if(r.R&&r.s0)r.R.scale.set(r.s0*x,r.s0*y,r.s0*x)};
+  if(A.length>=2){
+   if(w=='bw'){/* 弓弩：前手平伸，后手拉到脸边，松手 */const pull=p<.4?p/.4:Math.max(0,1-(p-.4)/.06);arm(0,-1.5*E,.05*E,-.1);arm(1,-1.25*E,.3*E,-.4-1.5*pull*E);tor(.03*E,.5*E);fw(-.05*W+.04*S)}
+   else if(w=='st'){/* 杖：高举过头，再往前一指 */arm(1,-2.6*W-1.35*S,.15*W,-.2*W);arm(0,-.85*E,.5*E,-.3);tor(-.15*W+.12*S,0);up(.04*W)}
+   else if(w=='bk'){/* 典籍：一手托书，一手在书页上划，低头念完猛一抬头 */arm(1,-1.15*E,.05,-.9*E);arm(0,-1.25*E,.15+.25*Math.sin(p*20)*E,-.5*E);tor(.08*E,0);if(r.head)r.head.rotation.x+=.28*W-.3*S}
+   else if(w=='sp'){/* 长兵：收到腰后，拧身直刺 */arm(1,.55*W-1.5*S,.1,-1.4*W-.05*S);arm(0,-.4*W-.9*S,.25*S,-.5);tor(.05*W+.2*S,-.5*W+.45*S);fw(-.08*W+.3*S)}
+   else if(w=='ax'||w=='tt'){/* 重器：双手举过头顶，沉身砸下 */arm(1,-2.9*W-.4*S,.1,-.5*W);arm(0,-2.9*W-.4*S,.1,-.5*W);tor(-.28*W+.5*S,0);up(.05*W-.08*S);fw(.14*S)}
+   else if(w=='dg'||w=='fs'){/* 匕首、拳：左右两下连击 */const j1=bp(.14,.42),j2=bp(.46,.8);arm(1,-1.55*j1+.3*j2,.05,-1.3*(1-j1));arm(0,-1.55*j2+.3*j1,.05,-1.3*(1-j2));tor(.12*(j1+j2),.45*j1-.45*j2);fw(.2*Math.max(j1,j2))}
+   else if(w=='sh'){/* 盾：缩身蓄力，顶盾撞出去 */arm(1,-.9*W-1.3*S,.5*W,-.9*W);arm(0,.3*W-.5*S,.2,-.6);tor(-.1*W+.32*S,.3*W-.2*S);up(-.05*W);fw(-.1*W+.34*S)}
+   else if(w=='sw'){/* 剑：举到肩后，拧腰斜劈 */arm(1,-2.7*W-.55*S,.35*W,-.9*W-.1*S);arm(0,.4*W-.35*S,.2*W,-.5);tor(-.12*W+.28*S,-.55*W+.5*S);fw(.18*S)}
+   else{/* 空手：双爪扬起往下抓 */arm(1,-2.3*W-.5*S,.5*W,-.7*W);arm(0,-1.9*W-.5*S,.5*W,-.7*W);tor(-.1*W+.3*S,0);fw(.2*S)}
+   if(K=='C'){/* 半人马：前蹄扬起 */pit(-.28*S);r.legs.forEach((l,i)=>{if(i<2&&l&&l.a)l.a.rotation.x=-1.0*S})}
+   if(r.float)up(.06*W)}
+  else if(K=='Q'||K=='C'){/* 四足：近身是伏低再扑咬；远程和法术是昂头长嚎／喷吐 */if(mel){fw(-.16*W+.36*S);pit(.14*W-.3*S);r.legs.forEach((l,i)=>{if(l&&l.a)l.a.rotation.x=i<2?.3*W-1.15*S:-.2*W+.4*S});if(r.head)r.head.rotation.x+=-.3*W+.6*S;r.tY.forEach(n=>{n.rotation.y+=.4*S})}else{if(r.head)r.head.rotation.x+=-.65*W+.35*S;up(.05*E);fw(-.1*W+.1*S);pit(-.1*W)}}
+  else if(K=='I'){/* 多足：近身是前肢张开再往下扎；否则翘起腹部喷射 */if(mel){r.legs.forEach((l,i)=>{if(i<2&&l&&l.a){l.a.rotation.z+=(i?1:-1)*.5*W;l.a.rotation.x=.45*W-1.3*S}});up(-.04*S);fw(-.06*W+.22*S);pit(.12*S)}else{pit(-.35*E);up(.05*E);fw(-.08*W+.08*S)}}
+  else if(K=='B'){/* 鸟、翼龙：近身是腾起再俯冲抓；否则张开双翼往前扇 */if(mel){up(.42*W-.12*S);pit(-.25*W+.7*S);fw(-.1*W+.38*S);r.wings.forEach(([wg,s_])=>{wg.rotation.z=s_*(.15+1.05*W-.45*S)});r.legs.forEach(l=>{if(l&&l.a)l.a.rotation.x=-.9*S})}else{up(.22*E);r.wings.forEach(([wg,s_])=>{wg.rotation.z=s_*(.15+1.2*W-.3*S);wg.rotation.y=-s_*(.15+1.3*S)});pit(-.15*W+.2*S)}}
+  else if(K=='S'){/* 长龙：身子盘紧，近身是甩头咬出去；否则昂首吐息 */r.tY.forEach((n,i)=>{n.rotation.y+=Math.sin(i*1.3+1)*(.6*W-.25*S)});if(mel){fw(-.22*W+.42*S);if(r.head)r.head.rotation.x+=-.3*W+.45*S;up(.1*W)}else{up(.18*E);fw(-.12*W+.1*S);if(r.head)r.head.rotation.x+=-.4*W+.15*S}}
+  else if(r.tZ.length){/* 触手类：近身是触手扬起抽下去；否则触手张开 */r.tZ.forEach((n,i)=>{if(mel){n.rotation.x=.9*W-1.5*S;n.rotation.z+=(i%2?1:-1)*.3*W}else n.rotation.z+=(i%2?1:-1)*.7*E});up(mel?.12*W:.15*E);fw(mel?.2*S:0);sc(1+.08*W-.05*S,1-.1*W+.12*S)}
+  else if(r.spin.length||r.float){/* 眼、晶核、器物、无手的魂：转速拉高、鼓胀蓄能，再一缩撞出去／放出去 */r.spin.forEach(o=>{o.rotation.y+=W*4+S*7});sc(1+.16*W-.12*S,1+.16*W-.12*S);up(.1*W);fw(mel?-.08*W+.32*S:-.08*W+.1*S)}
+  else{/* 史莱姆、鲸这类一整团的：压扁、弹起、砸下去；远程和法术是鼓起来再喷 */const hop=bp(.3,.62);if(mel){sc(1+.24*W-.1*S,1-.3*W+.34*S);up(.26*hop);fw(-.08*W+.34*S)}else{sc(1+.2*W-.14*S,1+.12*W-.1*S);fw(-.1*W+.12*S)}}}
+ const mv=m.mv,mp=mv?(now-mv.t)/mv.d:-1,wk=mp>0&&mp<1?Math.min(1,mp*6,(1-mp)*6):0;
+ if(wk>0){const c=now/1000,K=r.k,nl=r.legs.filter(l=>l&&l.a).length;
+  if(r.float){/* 漂浮：身子前倾着滑过去，触须往后拖 */if(r.R)r.R.rotation.x+=.24*wk;m.body.position.y+=.05*wk*Math.sin(c*8);r.tZ.forEach(n=>{n.rotation.x+=.5*wk});r.tY.forEach((n,i)=>{n.rotation.y+=Math.sin(c*7-i*.8)*.25*wk})}
+  else if(K=='B'){/* 扇翅飞：离地、前倾、翅膀扇得又大又快 */m.body.position.y+=.3*wk+Math.sin(c*14)*.04*wk;if(r.R)r.R.rotation.x+=.3*wk;r.wings.forEach(([w,s_])=>{w.rotation.z=s_*(Math.sin(c*16)*.75+.2)*wk+w.rotation.z*(1-wk)});r.legs.forEach(l=>{if(l&&l.a)l.a.rotation.x+=.6*wk})}
+  else if(K=='I'){/* 多足爬：腿分两组快速交替，身子压低左右晃 */r.legs.forEach((l,i)=>{if(l&&l.a){l.a.rotation.x+=Math.sin(c*20+(i%2?3.1416:0))*.38*wk;l.a.rotation.z+=Math.cos(c*20+(i%2?3.1416:0))*.12*wk}});m.body.position.y+=-.03*wk+Math.sin(c*20)*.012*wk;if(r.R)r.R.rotation.z+=Math.sin(c*10)*.05*wk;r.tZ.forEach((n,i)=>{n.rotation.z+=Math.sin(c*9-i*.9)*.3*wk})}
+  else if(K=='Q'||K=='C'){/* 四足跑：前后腿成对一收一蹬，身子起伏，头跟着点 */r.legs.forEach((l,i)=>{if(l&&l.a)l.a.rotation.x+=Math.sin(c*12+(i<2?0:3.1416)+(i%2?.5:0))*.6*wk});m.body.position.y+=Math.abs(Math.sin(c*12))*.09*wk;if(r.R)r.R.rotation.x+=Math.sin(c*12+.6)*.07*wk;if(r.head)r.head.rotation.x+=Math.sin(c*12)*.1*wk;r.tY.forEach((n,i)=>{n.rotation.y+=Math.sin(c*8-i*.6)*.2*wk});r.wings.forEach(([w,s_])=>{w.rotation.z+=s_*.25*wk})}
+  else if(K=='S'){/* 长龙游：整条身子一节一节地摆，上下起伏 */r.tY.forEach((n,i)=>{n.rotation.y+=Math.sin(c*9-i*.9)*.42*wk});m.body.position.y+=Math.sin(c*5)*.08*wk+.06*wk;if(r.R)r.R.rotation.y+=Math.sin(c*9)*.12*wk}
+  else if(nl<2){/* 蠕动滑行：有尾节的左右扭着走，没有的一蹦一蹦 */if(r.tY.length){r.tY.forEach((n,i)=>{n.rotation.y+=Math.sin(c*10-i*.9)*.45*wk});if(r.torso)r.torso.rotation.y+=Math.sin(c*10+1)*.14*wk;if(r.R)r.R.rotation.x+=.1*wk}else{const hp=Math.abs(Math.sin(c*9));m.body.position.y+=hp*.22*wk;if(r.R)r.R.rotation.x+=(.12-hp*.2)*wk}r.tZ.forEach((n,i)=>{n.rotation.x+=Math.sin(c*9-i)*.3*wk})}
+  else{/* 两足走：腿一前一后，手臂反着摆，上身前倾，一步一颠；僵尸拖着步子左右晃 */const f=r.zombie?6:11,a_=r.zombie?.35:.62;r.legs.forEach((l,i)=>{if(l&&l.a)l.a.rotation.x+=Math.sin(c*f+(i%2?3.1416:0))*a_*wk});if(!r.zombie&&!(sp&&en>0))r.arms.forEach((a,i)=>{a.a.rotation.x+=Math.sin(c*f+(i%2?0:3.1416))*.5*wk;a.b.rotation.x-=.35*wk});if(r.torso){r.torso.rotation.x+=(r.zombie?.05:.13)*wk;r.torso.rotation.z+=(r.zombie?Math.sin(c*f)*.12:0)*wk}m.body.position.y+=Math.abs(Math.sin(c*f))*.05*wk;r.wings.forEach(([w,s_])=>{w.rotation.z+=s_*.2*wk});r.tY.forEach((n,i)=>{n.rotation.y+=Math.sin(c*f-i*.6)*.2*wk})}}}
 return{make,anim,clear,skelOf,SKEL}})();
 /* ================= 体素场景：主角、营地、战斗场地与场景生物 ================= */
 const VXS=(()=>{const {hx,mix,mul,h3,vn,fbm,len,S,C,KEY,store,Md,BE,BS,B2}=VX;
@@ -6528,12 +6607,12 @@ function battle(name){const B3=V.B3;if(!B3)return;const sc=B3.sc;if(CUR){sc.remo
  const cf=BC[name]||BC['森林'],g=new THREE.Group();TGT=g;for(const k in ROCKTOP)delete ROCKTOP[k];const t0=performance.now();
  const SLX=[-3.3,0,3.3,-1.65,1.65],SLZ=[2.1,2.1,2.1,4.5,4.5];const E=(x,z,dy)=>[x,.035+(dy||0),z];
  VX.begin();
- ground(17,.07,(x,z,y)=>{const d=Math.hypot(x,z),n=fbm(x*1.5,y,z*1.5);if(d<7.7){const tx=Math.floor(x/.56+(Math.floor(z/.56)%2?.5:0)),tz=Math.floor(z/.56);const gx=Math.abs(((x/.56+(Math.floor(z/.56)%2?.5:0))%1+1)%1-.5)>.43||Math.abs((((z/.56)%1)+1)%1-.5)>.43;
-   if(Math.abs(d-6.9)<.07||Math.abs(d-4.0)<.05)return [.62,.46,.2];if(gx)return cf.grout(x,z,n);return cf.tile(x,z,n,tx,tz)}
-  if(d<8.0)return cf.rim(x,z,n);return cf.outer(x,z,n)});
+ ground(17,.07,(x,z,y)=>{/* 方形场地：边长 12.6 的正方形石板地；金线＝外框 + 中线；我方半场画出召唤区（前排、后排两条） */const ax=Math.abs(x),az=Math.abs(z),d=Math.max(ax,az)*(7.7/6.3),n=fbm(x*1.5,y,z*1.5);if(d<7.7){const tx=Math.floor(x/.56+(Math.floor(z/.56)%2?.5:0)),tz=Math.floor(z/.56);const gx=Math.abs(((x/.56+(Math.floor(z/.56)%2?.5:0))%1+1)%1-.5)>.43||Math.abs((((z/.56)%1)+1)%1-.5)>.43;
+   if(Math.abs(Math.max(ax,az)-5.95)<.06||(az<.05&&ax<5.95))return [.62,.46,.2];if(z>.9&&z<5.7&&ax<4.9&&(Math.abs(z-.95)<.04||Math.abs(z-5.65)<.04||Math.abs(z-3.3)<.04||Math.abs(ax-4.85)<.04))return [.3,.5,.8];if(gx)return cf.grout(x,z,n);return cf.tile(x,z,n,tx,tz)}
+  if(d<8.0)return cf.rim(x,z,n);return cf.outer(x,z,n)});const inSq_=(x,z)=>Math.max(Math.abs(x),Math.abs(z))<6.7;
  if(cf.grass){const G=cf.grass,st=store(.07),N=GRN(G.n);for(let i=0;i<N;i++){const a=h3(i,1,9)*6.283,r=8.1+h3(i,3,9)*8.5,x=Math.cos(a)*r,z=Math.sin(a)*r,ix=Math.round(x/.07),iz=Math.round(z/.07),tall=1+Math.floor(h3(i,5,9)*(G.h||3));
-   const oc=cf.outer(x,z,.5);if(oc&&oc.m)continue;const fl=h3(i,8,9)<G.fl,gc=mix(hx(G.a),hx(G.b),h3(i,7,9)),fc2=hx([0xe8d84a,0xd84a6a,0xf0f0f0,0x8a6ad8][i%4]);for(let t=1;t<=tall;t++)st.m.set(KEY(ix,t,iz),[t==tall&&fl?fc2:gc,'s'])}}
- const pads=[];for(let i=0;i<5;i++){pads.push([SLX[i],SLZ[i]]);pads.push([SLX[i],-SLZ[i]])}
+   if(inSq_(x,z))continue;const oc=cf.outer(x,z,.5);if(oc&&oc.m)continue;const fl=h3(i,8,9)<G.fl,gc=mix(hx(G.a),hx(G.b),h3(i,7,9)),fc2=hx([0xe8d84a,0xd84a6a,0xf0f0f0,0x8a6ad8][i%4]);for(let t=1;t<=tall;t++)st.m.set(KEY(ix,t,iz),[t==tall&&fl?fc2:gc,'s'])}}
+ const pads=[];for(let i=0;i<5;i++){pads.push([SLX[i],SLZ[i]])}/* 只有我方召唤区有落位石台；对面不画 */
  pads.forEach(([x,z])=>{const m=new Md([x,0,z],Math.PI/8,.035);const oct=q=>{let d=0;for(let k=0;k<8;k++){const a=k/8*6.283;d=Math.max(d,q[0]*Math.cos(a)+q[2]*Math.sin(a))}return d};
   m.add(q=>Math.max(oct(q)-.8,Math.abs(q[1]-.06)-.06),[-.85,0,-.85,.85,.14,.85],q=>{const o=oct(q),r=Math.hypot(q[0],q[2]);if(o>.74)return mul(hx(0xc89a40),.85+.3*fbm(q[0]*20,0,q[2]*20));if(o>.7)return hx(0x5a4a2a);
    if(q[1]>.1&&Math.abs(r-.5)<.02)return z>0?[.35,.6,.95]:[.95,.35,.25];if(q[1]>.1&&Math.abs(r-.32)<.012)return hx(0x4a4654);if(q[1]>.1&&r<.3&&Math.abs(Math.sin(Math.atan2(q[0],q[2])*6))<.12&&r>.12)return hx(0x4a4654);
@@ -8698,13 +8777,13 @@ function ccApply(u,x,key,n,L){if(!x||x.hp<=0)return false;const hard=key in CCH;
  if(hard){if(x.ci>0){fxP(x,'免控','#cfd8e0');return false}if(x.boss){if(Math.random()<.5){fxP(x,'抵抗','#cfd8e0');return false}n=1}}else if(x.boss)n=Math.max(1,n-1);
  if(u&&u.dux>0)n++;x[key]=Math.max(x[key]||0,n);if(hard)x.ci=n+2;L.push(K2T[key]);log(`${x.n} 陷入「${K2T[key]}」`);kfx('cc',x,key,u);return true}
 function k2Clear(x){let c=0;K2DEC.slice(0,14).forEach(k=>{if(x[k]>0){x[k]=0;kfx('off',x,k);c++}});return c}
-function k2Move(x,front){const L=k2Side(x),w=front?[1,0,2]:[3,4],p=w.find(q=>!L.some(o=>o!==x&&o.hp>0&&o.pos==q));if(p==null)return false;x.pos=p;return true}
+function k2Move(x,front){/* 自由走位后：拉近＝往对面拖 2.4，击退＝往自己底线推 2.4 */fInit(x);const sg=x.side=='p'?-1:1,ox=x.fx,oz=x.fz,p=fFree(x,x.fx,fCl(x.fz+(front?sg:-sg)*2.4,FBZ));if(Math.hypot(p[0]-ox,p[1]-oz)<.6)return false;x.fx=p[0];x.fz=p[1];fxMv(x,p[0],p[1],ox,oz);return true}
 const k2Tags=(u,k)=>{const S=new Set(),s=k&&k.i>=0?SKL[k.i]:null,kn=(k&&k.n)||'';if(s)s.t.forEach(t=>S.add(t));if(u.el&&EL[u.el.g])EL[u.el.g].t.forEach(t=>S.add(t));
  if(/雷|电|磁/.test(kn+(u.el?u.el.n:'')))S.add('电');if((s&&SKG2[s.n]=='blunt')||/震|锤|落石|地裂|崩/.test(kn))S.add('重');return S};
 /* —— 减益侧：控制、位移、驱散、扩散、引爆 —— */
 {const _d=debuff;debuff=function(u,x,ef,pw){if(K2A.hit&&x&&!K2A.hit.includes(x))K2A.hit.push(x);_d.apply(this,arguments);if(!x||x.hp<=0||!ef.x2)return;const L=[],pr=ef.p==null?1:ef.p;
  for(const k in CCH)if(ef[k]&&Math.random()<pr)ccApply(u,x,k,ef[k],L);for(const k in CCS)if(ef[k]&&Math.random()<pr)ccApply(u,x,k,ef[k],L);
- if(ef.pull&&x.pos>=3&&k2Move(x,1)){L.push('拉近');kfx('hook',u,x)}if(ef.push&&x.pos<3&&k2Move(x,0)){L.push('击退');kfx('push',u,x)}
+ if(ef.pull&&rowBack(x)&&k2Move(x,1)){L.push('拉近');kfx('hook',u,x)}if(ef.push&&!rowBack(x)&&k2Move(x,0)){L.push('击退');kfx('push',u,x)}
  if(ef.dsp&&(x.sh>0||x.ab>0||x.db>0||x.hs>0||x.tc)){x.sh=0;x.shT=0;x.ab=x.db=x.hs=0;x.tc=0;AMP1.concat(AMPT).forEach(k=>x[k]=0);L.push('驱散');kfx('dsp',x)}
  if(ef.stl){let got=0;['ab','db','hs'].forEach(k=>{if(x[k]>0){u[k]=Math.max(u[k]||0,x[k]);x[k]=0;got++}});if(x.sh>0){u.sh=Math.min(Math.round(u.mh*.4),u.sh+x.sh);u.shT=Math.max(u.shT||0,2);x.sh=0;got++}if(got){L.push('窃取');kfx('stl',u,x)}}
  if(ef.cut){if(x.chg>0){x.chg=0;L.push('断念')}kfx('cut',x)}
@@ -8725,7 +8804,7 @@ const k2Tags=(u,k)=>{const S=new Set(),s=k&&k.i>=0?SKL[k.i]:null,kn=(k&&k.n)||''
  return !!((ef.mtg&&!x.mtg)||(ef.ech&&!x.ech)||(ef.pwb&&!(x.pwb>0))||(ef.crb&&!x.crb)||(ef.aoe&&!x.aoe)||AMPT.some(k=>ef[k]&&!(x[k]>0))||(ef.shx&&x.sh>0&&x.sh<x.mh*.55)||(ef.bfx&&(x.ab==1||x.db==1||x.hs==1||x.shT==1))||ef.go||ef.cpy||(ef.en&&B&&B.en<B.mx))}}
 {const _d=dlacks;dlacks=function(x,ef){if(_d(x,ef))return true;if(!ef.x2||x.bxl>0)return false;
  for(const k in CCH)if(ef[k]&&!(x.ci>0)&&!isCC(x))return true;for(const k in CCS)if(ef[k]&&!(x[k]>0))return true;
- return !!((ef.dsp&&(x.sh>0||x.ab>0||x.db>0||x.hs>0||x.tc))||(ef.stl&&(x.sh>0||x.ab>0||x.db>0||x.hs>0))||(ef.cut&&x.chg>=50)||(ef.spr&&k2DebN(x)>=2&&k2Side(x).length>1)||(ef.pull&&x.pos>=3)||(ef.push&&x.pos<3))}}
+ return !!((ef.dsp&&(x.sh>0||x.ab>0||x.db>0||x.hs>0||x.tc))||(ef.stl&&(x.sh>0||x.ab>0||x.db>0||x.hs>0))||(ef.cut&&x.chg>=50)||(ef.spr&&k2DebN(x)>=2&&k2Side(x).length>1)||(ef.pull&&rowBack(x))||(ef.push&&!rowBack(x)))}}
 {const _p=pickSup;pickSup=function(u,k,al,tg){const ef=k.ef;if(!ef.x2||k.cat!='sup')return _p.apply(this,arguments);
  const hasOff=x=>!(x.sks&&x.sks.length)||x.sks.some(q=>q&&q.cat=='off');
  if(k.tg=='ally'){const c=al.filter(x=>x!==u&&!isCC(x)&&hasOff(x)&&lacks(x,ef));if(!c.length)return false;return c.sort((a,b)=>eAtk(b)-eAtk(a))[0]}
@@ -8794,19 +8873,19 @@ const k2Tags=(u,k)=>{const S=new Set(),s=k&&k.i>=0?SKL[k.i]:null,kn=(k&&k.n)||''
 /* —— 魔书：控制 · 增幅 · 联动 —— */
 BKG.push(['控制与增幅',[['k2c','控制技能'],['k2a','增幅技能'],['k2x','状态联动']]]);[['k2c','控制技能'],['k2a','增幅技能'],['k2x','状态联动']].forEach(([k,n])=>BKT[k]=['控制与增幅',n]);
 {const _bx=bookExtra;bookExtra=function(t){const tb=k2=>`<table><tr><th>技能</th><th>标签</th><th>效果</th><th>哪些材料带</th></tr>${SKL.filter(s=>s.k2==k2).map(s=>`<tr><td>${s.n}</td><td>${s.t.join('')}</td><td class="l">${skDesc(s)}</td><td class="l">${MAT.filter(m=>m.k==s.i).map(m=>m.n).join('、')||'—'}</td></tr>`).join('')}</table>`;
- if(t=='k2c')return `<h3>控制技能（20）</h3><p>控制分两种。<b>硬控</b>让目标这回合动不了：水牢、冰封、石化、沉睡、魅惑、恐惧、放逐。<b>软控</b>只是添麻烦：缠绕、封咒、禁疗、魂链、时滞、麻痹、重力。</p>
- <ul><li>硬控结束后，目标有 2 回合「免控」，这期间硬控和眩晕都无效。</li><li>首领有一半概率抵抗硬控，中了也只持续 1 回合；软控对首领少 1 回合。</li><li>被硬控的单位无法闪避。带「净化」的技能可以解掉友军身上的控制。</li><li>放逐中的单位不会被任何技能选中，敌我都一样。</li></ul>${tb('c')}`;
- if(t=='k2a')return `<h3>增幅技能（20）</h3><p>增幅技能自己不怎么打人，它让别人的技能变强。倍影、回响、聚力、鹰眼、群化是<b>一次性</b>的，挂在友军身上，等他下一次出手时用掉；其余按回合计。</p>
+ if(t=='k2c')return `<h3>控制技能（20）</h3><p>控制分两种。<b>硬控</b>让目标这一轮动不了：水牢、冰封、石化、沉睡、魅惑、恐惧、放逐。<b>软控</b>只是添麻烦：缠绕、封咒、禁疗、魂链、时滞、麻痹、重力。</p>
+ <ul><li>硬控结束后，目标有 2 轮「免控」，这期间硬控和眩晕都无效。</li><li>首领有一半概率抵抗硬控，中了也只持续 1 轮；软控对首领少 1 轮。</li><li>被硬控的单位无法闪避。带「净化」的技能可以解掉友军身上的控制。</li><li>放逐中的单位不会被任何技能选中，敌我都一样。</li></ul>${tb('c')}`;
+ if(t=='k2a')return `<h3>增幅技能（20）</h3><p>增幅技能自己不怎么打人，它让别人的技能变强。倍影、回响、聚力、鹰眼、群化是<b>一次性</b>的，挂在友军身上，等他下一次出手时用掉；其余按轮计。</p>
  <ul><li><b>倍影</b>：单体技能改打 2 个不同目标，随机 2/3 次的翻成 4/6 次，全体技能再放一遍（50%）。</li><li><b>回响</b>：技能原样再放一次，威力 50%。和倍影同时有，就一共放三次。</li><li><b>号令</b>：被点到的友军立刻再行动一次。<b>镜咒</b>：施法者借那名友军的伤害技能打一次。</li><li>增幅不会给只会增幅的单位自己用——队里得有能出手的人。</li></ul>${tb('a')}`;
  if(t=='k2x')return `<h3>状态联动</h3><p>目标身上带着某个状态时，用对应性质的攻击打它，会触发联动。看的是这次攻击的技能标签和出手者的主属性标签。</p>
  <table><tr><th>目标状态</th><th>打上去的</th><th>联动</th><th>效果</th></tr>
- <tr><td>水牢</td><td>寒</td><td>冰牢</td><td class="l">水牢冻成冰封，多 1 回合，这一击 ×1.2</td></tr><tr><td>水牢</td><td>雷 / 电 / 磁</td><td>感电</td><td class="l">这一击 ×1.5</td></tr>
- <tr><td>冰封</td><td>重 / 刚</td><td>碎冰</td><td class="l">这一击 ×1.6，冰封解除</td></tr><tr><td>冰封</td><td>热</td><td>融化</td><td class="l">冰封解除，目标易伤 2 回合</td></tr>
+ <tr><td>水牢</td><td>寒</td><td>冰牢</td><td class="l">水牢冻成冰封，多 1 轮，这一击 ×1.2</td></tr><tr><td>水牢</td><td>雷 / 电 / 磁</td><td>感电</td><td class="l">这一击 ×1.5</td></tr>
+ <tr><td>冰封</td><td>重 / 刚</td><td>碎冰</td><td class="l">这一击 ×1.6，冰封解除</td></tr><tr><td>冰封</td><td>热</td><td>融化</td><td class="l">冰封解除，目标易伤 2 轮</td></tr>
  <tr><td>石化</td><td>重</td><td>崩解</td><td class="l">这一击 ×1.8，石化解除</td></tr><tr><td>沉睡</td><td>冥 / 诡</td><td>梦魇</td><td class="l">这一击 ×1.5，而且不会把它打醒</td></tr>
- <tr><td>缠绕</td><td>热</td><td>焚藤</td><td class="l">缠绕烧掉，目标灼烧 3 回合</td></tr><tr><td>缠绕</td><td>蚀</td><td>毒藤</td><td class="l">灼毒加深（每回合一次）</td></tr>
+ <tr><td>缠绕</td><td>热</td><td>焚藤</td><td class="l">缠绕烧掉，目标灼烧 3 轮</td></tr><tr><td>缠绕</td><td>蚀</td><td>毒藤</td><td class="l">灼毒加深（每轮一次）</td></tr>
  <tr><td>恐惧</td><td>野</td><td>追猎</td><td class="l">这一击 ×1.4</td></tr><tr><td>重力</td><td>重</td><td>坠压</td><td class="l">这一击 ×1.3</td></tr>
- <tr><td>麻痹</td><td>湿</td><td>导电</td><td class="l">麻痹传给其余敌人 1 回合</td></tr><tr><td>灼毒 / 灼烧</td><td>燥</td><td>助燃</td><td class="l">多烧 1 回合，每回合伤害 ×1.3（每回合一次）</td></tr>
- <tr><td>封咒</td><td>明 / 灵</td><td>噬法</td><td class="l">我方回 1 点能量（每回合一次）</td></tr><tr><td>魂链</td><td>亡 / 冥</td><td>—</td><td class="l">分担的伤害从 25% 变成 50%</td></tr></table>
+ <tr><td>麻痹</td><td>湿</td><td>导电</td><td class="l">麻痹传给其余敌人 1 轮</td></tr><tr><td>灼毒 / 灼烧</td><td>燥</td><td>助燃</td><td class="l">多烧 1 轮，每轮伤害 ×1.3（每轮一次）</td></tr>
+ <tr><td>封咒</td><td>明 / 灵</td><td>噬法</td><td class="l">我方回 1 点能量（每轮一次）</td></tr><tr><td>魂链</td><td>亡 / 冥</td><td>—</td><td class="l">分担的伤害从 25% 变成 50%</td></tr></table>
  <p>「重」除了看标签，钝器类武技和名字里带震、锤、落石、地裂的技能也算。</p>`;
  return _bx(t)}}
 /* ================= 符箓坊：按图纸打造符纸，每局出发前选一张带走 ================= */
@@ -8856,57 +8935,57 @@ function fuSlotSync(){const on=UI.mode=='battle'&&G&&G.fu&&FUK[G.fu]&&FUK[G.fu].
 {const _bx=bookExtra;bookExtra=function(t){const h=_bx(t);if(t!='camp')return h;return h+`<h3>符箓坊</h3><p>首领会掉符纸的图纸。带回符箓坊，条件够了就能打造；打造不消耗材料，只看图鉴里有多少种材料解锁到了要求的星级。每局出发前选一张带走，敌人不会因此变强。</p>
  <table><tr><th>符纸</th><th>效果</th><th>图纸</th><th>打造条件</th></tr><tr><td>旧符纸</td><td class="l">没有额外效果</td><td>—</td><td>—</td></tr>${FUP.map(p=>`<tr><td>${p.n}</td><td class="l">${p.d}</td><td class="l">累计第 ${p.runs} 次出发起，击败第 ${p.vol} 卷首领</td><td class="l">${p.need[0]} 种材料解锁到 ${p.need[1]}★</td></tr>`).join('')}</table>`}}
 /* ================= 首领特性：50 卷每个首领一套主属性、招牌技能和专属机制；50 卷之后从特性池里洗牌抽 ================= */
-/* [名, 主属性, 招牌技能, 特性名, 说明, 配置]  配置：st 开场属性 inc 每回合成长 cc/db 每 N 回合上状态 [间隔,状态,回合,对象,人数] sh 每 N 回合护盾 mini 随从 fn 专属逻辑 up 归来加成 */
+/* [名, 主属性, 招牌技能, 特性名, 说明, 配置]  配置：st 开场属性 inc 每轮成长 cc/db 每 N 轮上状态 [间隔,状态,轮,对象,人数] sh 每 N 轮护盾 mini 随从 fn 专属逻辑 up 归来加成 */
 const BX={
 1:['石魁','石',['落石','铁壁'],'磐岩','单次受到的伤害不超过最大生命的 15%',{st:{bxCap:.15}}],
-2:['木魅','木',['缠藤','再生'],'蔓生','每回合回复 4% 生命；每 3 回合缠住我方攻击最高的单位',{st:{rg:.04},cc:[[3,'vne',2,'atk',1]]}],
-3:['焰狮王','火',['炎爆','战吼'],'燎原','攻击附带灼烧；每回合攻击 +6%',{st:{brn:.05},inc:{atk:.06}}],
-4:['霜后','冰',['冰棺','霜冻'],'永冬','每 3 回合冰封我方攻击最高的单位 1 回合',{cc:[[3,'icb',1,'atk',1]]}],
-5:['雷蛟','雷',['连锁闪电','电网'],'迅雷','每逢第 3 回合必定连动一次',{fn:'dbl3'}],
-6:['冥渡者','暗',['噬魂','放逐'],'摆渡','每 3 回合把我方生命最低的单位放逐 1 回合',{cc:[[3,'bxl',1,'low',1]]}],
+2:['木魅','木',['缠藤','再生'],'蔓生','每轮回复 4% 生命；每 3 轮缠住我方攻击最高的单位',{st:{rg:.04},cc:[[3,'vne',2,'atk',1]]}],
+3:['焰狮王','火',['炎爆','战吼'],'燎原','攻击附带灼烧；每轮攻击 +6%',{st:{brn:.05},inc:{atk:.06}}],
+4:['霜后','冰',['冰棺','霜冻'],'永冬','每 3 轮冰封我方攻击最高的单位 1 轮',{cc:[[3,'icb',1,'atk',1]]}],
+5:['雷蛟','雷',['连锁闪电','电网'],'迅雷','每逢第 3 轮必定连动一次',{fn:'dbl3'}],
+6:['冥渡者','暗',['噬魂','放逐'],'摆渡','每 3 轮把我方生命最低的单位放逐 1 轮',{cc:[[3,'bxl',1,'low',1]]}],
 7:['龙骸','骨',['吞噬','咆哮'],'不朽骸','第一次倒下时以 40% 生命复生',{st:{rev:.4}}],
-8:['星眸','星',['星陨','标记'],'注视','每回合让我方攻击最高的单位易伤',{db:[[1,'mk',1,'atk',1]]}],
-9:['沙皇蝎','沙',['毒','穿刺'],'流沙','每 2 回合让我方全体迟缓',{db:[[2,'sl',2,'all']]}],
+8:['星眸','星',['星陨','标记'],'注视','每轮让我方攻击最高的单位易伤',{db:[[1,'mk',1,'atk',1]]}],
+9:['沙皇蝎','沙',['毒','穿刺'],'流沙','每 2 轮让我方全体迟缓',{db:[[2,'sl',2,'all']]}],
 10:['云上君','云',['龙卷','风刃'],'腾云','闪避 35%',{st:{dg:.35}}],
 11:['千缝婆','血',['吸','血祭'],'千缝','我方每倒下一个单位，她的最大生命 +15% 并补上这部分',{fn:'sew'}],
 12:['皮影班主','影',['暗袭','镜像'],'牵丝','开场带 2 个皮影；每有一个皮影在场，班主受伤 −30%',{mini:{n:2,nm:'皮影',hp:.3,tc:1},fn:'guard',g:[.3,0]}],
-13:['骨瓷匠','骨',['破甲','骨刺'],'釉面','受伤 −40%；但一回合内掉血超过 15% 就会釉裂，破防 2 回合',{st:{dr:.4},fn:'glaze'}],
-14:['饮墨者','墨',['吸能','毒雾'],'饮墨','每回合喝掉我方 1 点能量',{fn:'steal'}],
-15:['结发新娘','花',['缠藤','魅惑'],'结发','每 2 回合把我方全体用魂链连在一起 2 回合',{cc:[[2,'lk',2,'all']]}],
-16:['百舌吏','音',['封咒','咆哮'],'缄口令','每 3 回合封住我方全体的技能 1 回合',{cc:[[3,'sil',1,'all']]}],
-17:['守眼人','光',['石化凝视','审判'],'凝视','每 3 回合石化我方攻击最高的单位',{cc:[[3,'ptr',2,'atk',1]]}],
-18:['息壤','土',['地裂','再生'],'息壤','每回合最大生命 +6%，并回复等量生命',{inc:{mh:.06}}],
+13:['骨瓷匠','骨',['破甲','骨刺'],'釉面','受伤 −40%；但一轮内掉血超过 15% 就会釉裂，破防 2 轮',{st:{dr:.4},fn:'glaze'}],
+14:['饮墨者','墨',['吸能','毒雾'],'饮墨','每次结束回合喝掉我方 1 点能量',{fn:'steal'}],
+15:['结发新娘','花',['缠藤','魅惑'],'结发','每 2 轮把我方全体用魂链连在一起 2 轮',{cc:[[2,'lk',2,'all']]}],
+16:['百舌吏','音',['封咒','咆哮'],'缄口令','每 3 轮封住我方全体的技能 1 轮',{cc:[[3,'sil',1,'all']]}],
+17:['守眼人','光',['石化凝视','审判'],'凝视','每 3 轮石化我方攻击最高的单位',{cc:[[3,'ptr',2,'atk',1]]}],
+18:['息壤','土',['地裂','再生'],'息壤','每轮最大生命 +6%，并回复等量生命',{inc:{mh:.06}}],
 19:['无心匠','铁',['铁壁','落石'],'无心','免疫一切控制和减益',{fn:'immune'}],
 20:['自缝者','血',['血祭','复苏'],'自缝','生命第一次低于 30% 时，把自己缝回 60% 并清掉减益',{fn:'selfheal'}],
-21:['钟楼更夫','时',['时滞','震荡'],'报更','每 3 回合敲钟：我方全体时滞 2 回合，自己加速',{cc:[[3,'lag',2,'all']],fn:'bell'}],
-22:['假面班主','幻',['幻影','镜像'],'假面','第一回合学走我方攻击最高者的技能',{fn:'mirror'}],
-23:['蚁王','土',['乱射','连携'],'蚁群','每 2 回合召来一只工蚁（最多 3 只）',{mini:{every:2,max:3,nm:'工蚁',hp:.22}}],
-24:['连体守桥人','铜',['守护','横扫'],'连体','带一个孪生体；一方倒下 2 回合后，会被另一方拉起来（40% 生命）',{mini:{n:1,nm:'孪生体',hp:.6},fn:'twin'}],
-25:['百口先生','音',['诅咒','咆哮'],'众口','每回合随机给我方一个单位虚弱、致盲或易伤',{fn:'mouths'}],
+21:['钟楼更夫','时',['时滞','震荡'],'报更','每 3 轮敲钟：我方全体时滞 2 轮，自己加速',{cc:[[3,'lag',2,'all']],fn:'bell'}],
+22:['假面班主','幻',['幻影','镜像'],'假面','第一轮学走我方攻击最高者的技能',{fn:'mirror'}],
+23:['蚁王','土',['乱射','连携'],'蚁群','每 2 轮召来一只工蚁（最多 3 只）',{mini:{every:2,max:3,nm:'工蚁',hp:.22}}],
+24:['连体守桥人','铜',['守护','横扫'],'连体','带一个孪生体；一方倒下 2 轮后，会被另一方拉起来（40% 生命）',{mini:{n:1,nm:'孪生体',hp:.6},fn:'twin'}],
+25:['百口先生','音',['诅咒','咆哮'],'众口','每轮随机给我方一个单位虚弱、致盲或易伤',{fn:'mouths'}],
 26:['无名军','铁',['战歌','横扫'],'军阵','开场带 3 名士卒；每有一名士卒在场，首领受伤 −15%、攻击 +10%',{mini:{n:3,nm:'士卒',hp:.25},fn:'guard',g:[.15,.1]}],
-27:['千杯主','蜜',['醉舞','泉'],'千杯','每回合饮一杯：回复 6% 生命、攻击 +5%，但有 25% 喝花了眼',{fn:'drink'}],
-28:['牧影人','影',['暗袭','倾城'],'牧影','每 3 回合魅惑我方攻击最高的单位 1 回合',{cc:[[3,'chm',1,'atk',1]]}],
-29:['领唱','音',['催眠曲','治愈之歌'],'合唱','每 3 回合让我方两个单位沉睡',{cc:[[3,'slp',2,'rnd',2]]}],
+27:['千杯主','蜜',['醉舞','泉'],'千杯','每轮饮一杯：回复 6% 生命、攻击 +5%，但有 25% 喝花了眼',{fn:'drink'}],
+28:['牧影人','影',['暗袭','倾城'],'牧影','每 3 轮魅惑我方攻击最高的单位 1 轮',{cc:[[3,'chm',1,'atk',1]]}],
+29:['领唱','音',['催眠曲','治愈之歌'],'合唱','每 3 轮让我方两个单位沉睡',{cc:[[3,'slp',2,'rnd',2]]}],
 30:['万合之身','混',['吞噬','横扫'],'万合','我方每倒下一个单位，它夺走那个单位 30% 的攻击',{fn:'devour'}],
-31:['砚中君','墨',['咒','扩散'],'泼墨','每 2 回合让我方全体致盲',{db:[[2,'bl',1,'all']]}],
-32:['执律者','律',['审判','破法'],'律令','单数回合我方全体禁疗；双数回合驱散我方全体的增益和护盾',{fn:'law'}],
-33:['蠹鱼王','腐',['腐蚀','窃运'],'蛀蚀','每回合蛀掉我方一个单位身上的增益和护盾，自己回复 8%',{fn:'moth'}],
-34:['颠倒相','幻',['幻影','镜像'],'颠倒','每 2 回合把我方前排和后排对调',{fn:'swap'}],
-35:['霜后','冰',['冰棺','霜冻','冰封'],'永冬·极','每 2 回合冰封我方两个单位；被冰封的单位每回合失去 8% 生命',{cc:[[2,'icb',1,'atk',2]],fn:'frost',up:1.15}],
-36:['掷签人','符',['标记','弱点'],'掷签','每回合抽一签：上签自己振奋加护盾，凶签让我方一人易伤禁疗，下签自己破防',{fn:'lot'}],
-37:['时蚀','时',['时滞','潮涌'],'时蚀','我方的增益和护盾流逝得快一倍；第 6 回合起我方全体每回合失去 6% 生命',{fn:'erode'}],
-38:['留白','空',['放逐','暗袭'],'留白','每 3 回合隐去 1 回合，无法被选中；回来时清掉减益并带着护盾',{fn:'fade'}],
-39:['星眸','星',['星陨','标记','天罚'],'注视·极','每回合让我方攻击最高的两个单位易伤并禁疗',{db:[[1,'mk',1,'atk',2],[1,'nh',1,'atk',2]],up:1.15}],
-40:['执笔者','墨',['封咒','断念'],'改写','每 3 回合改写我方攻击最高者：封咒并虚弱 2 回合',{cc:[[3,'sil',2,'atk',1]],db:[[3,'cs',2,'atk',1]]}],
-41:['负山者','石',['落石','震退'],'负山','开场受伤 −50%，每回合少 8%（山在往下掉）；每 3 回合压下重力',{st:{dr:.5},cc:[[3,'gv',2,'all']],fn:'mount'}],
-42:['冥渡者','暗',['噬魂','放逐','鬼哭'],'摆渡·极','每 2 回合放逐我方两个单位；被放逐的单位回来时失去 15% 生命',{cc:[[2,'bxl',1,'low',2]],fn:'ferry',up:1.15}],
-43:['吞昼','月',['梦魇','暗袭'],'吞昼','每回合让我方全体致盲',{db:[[1,'bl',1,'all']]}],
-44:['点名人','咒',['诅咒','处'],'点名','每 2 回合点一个名：那个单位易伤、禁疗 3 回合',{db:[[2,'mk',3,'rnd',1]],cc:[[2,'nh',3,'rnd',1]]}],
+31:['砚中君','墨',['咒','扩散'],'泼墨','每 2 轮让我方全体致盲',{db:[[2,'bl',1,'all']]}],
+32:['执律者','律',['审判','破法'],'律令','单数轮我方全体禁疗；双数轮驱散我方全体的增益和护盾',{fn:'law'}],
+33:['蠹鱼王','腐',['腐蚀','窃运'],'蛀蚀','每轮蛀掉我方一个单位身上的增益和护盾，自己回复 8%',{fn:'moth'}],
+34:['颠倒相','幻',['幻影','镜像'],'颠倒','每 2 轮把我方全员拉回召唤区，前排和后排的落位对调',{fn:'swap'}],
+35:['霜后','冰',['冰棺','霜冻','冰封'],'永冬·极','每 2 轮冰封我方两个单位；被冰封的单位每轮失去 8% 生命',{cc:[[2,'icb',1,'atk',2]],fn:'frost',up:1.15}],
+36:['掷签人','符',['标记','弱点'],'掷签','每轮抽一签：上签自己振奋加护盾，凶签让我方一人易伤禁疗，下签自己破防',{fn:'lot'}],
+37:['时蚀','时',['时滞','潮涌'],'时蚀','我方的增益和护盾流逝得快一倍；第 6 轮起我方全体每轮失去 6% 生命',{fn:'erode'}],
+38:['留白','空',['放逐','暗袭'],'留白','每 3 轮隐去 1 轮，无法被选中；回来时清掉减益并带着护盾',{fn:'fade'}],
+39:['星眸','星',['星陨','标记','天罚'],'注视·极','每轮让我方攻击最高的两个单位易伤并禁疗',{db:[[1,'mk',1,'atk',2],[1,'nh',1,'atk',2]],up:1.15}],
+40:['执笔者','墨',['封咒','断念'],'改写','每 3 轮改写我方攻击最高者：封咒并虚弱 2 轮',{cc:[[3,'sil',2,'atk',1]],db:[[3,'cs',2,'atk',1]]}],
+41:['负山者','石',['落石','震退'],'负山','开场受伤 −50%，每轮少 8%（山在往下掉）；每 3 轮压下重力',{st:{dr:.5},cc:[[3,'gv',2,'all']],fn:'mount'}],
+42:['冥渡者','暗',['噬魂','放逐','鬼哭'],'摆渡·极','每 2 轮放逐我方两个单位；被放逐的单位回来时失去 15% 生命',{cc:[[2,'bxl',1,'low',2]],fn:'ferry',up:1.15}],
+43:['吞昼','月',['梦魇','暗袭'],'吞昼','每轮让我方全体致盲',{db:[[1,'bl',1,'all']]}],
+44:['点名人','咒',['诅咒','处'],'点名','每 2 轮点一个名：那个单位易伤、禁疗 3 轮',{db:[[2,'mk',3,'rnd',1]],cc:[[2,'nh',3,'rnd',1]]}],
 45:['龙骸','骨',['吞噬','咆哮','鬼哭'],'不朽骸·极','会复生两次，每次 50% 生命',{st:{rev:.5},fn:'rev2',up:1.15}],
 46:['忆主','梦',['噬魂','梦魇'],'追忆','我方倒下的单位会变成半数属性的残影，站到它那边',{fn:'memory'}],
 47:['送行人','死',['处','镇魂曲'],'送行','我方每倒下一个单位，核心额外 −6',{fn:'escort'}],
-48:['石魁','石',['落石','铁壁','地裂'],'磐岩·极','单次受到的伤害不超过最大生命的 8%；每 3 回合给自己一层厚盾',{st:{bxCap:.08},sh:[3,.2],up:1.15}],
-50:['原初之符','灵',['天罚','归元','诅咒'],'原初','每回合换一种手段：冰封、易伤、放逐、时滞、封咒轮着来；第一次倒下时以 50% 生命复生',{st:{rev:.5},fn:'rotate',up:1.1}]};
+48:['石魁','石',['落石','铁壁','地裂'],'磐岩·极','单次受到的伤害不超过最大生命的 8%；每 3 轮给自己一层厚盾',{st:{bxCap:.08},sh:[3,.2],up:1.15}],
+50:['原初之符','灵',['天罚','归元','诅咒'],'原初','每轮换一种手段：冰封、易伤、放逐、时滞、封咒轮着来；第一次倒下时以 50% 生命复生',{st:{rev:.5},fn:'rotate',up:1.1}]};
 const bxOf=u=>u&&u.bx!=null?BX[u.bx]:null;
 const bxK=()=>DIF.k0+DIF.k*(G.m-1);
 function bxKey(node){if(G.m<=50)return BX[G.m]?G.m:null;if(node.bxk)return node.bxk;if(!G.bxBag||!G.bxBag.length)G.bxBag=shuffle(Object.keys(BX).map(Number).filter(k=>k<=48));return G.bxBag.pop()}
@@ -8938,7 +9017,7 @@ function bxInit(E,C,key){const u=E.find(x=>x.boss);if(!u)return;u.bx=key;u._E=E;
 const bxClr=u=>{['po','cs','wk','mk','bl','sn','sl'].forEach(k=>u[k]=0);if(typeof k2Clear=='function')k2Clear(u)};
 const BXF={
  dbl3:{rd:(u,C,t)=>{u.dbl=t%3==0?1:0}},
- steal:{rd:u=>{if(B.en>0){B.en--;fxP(u,'饮墨：能量 −1','#7a7ab0');log(`${u.n} 喝掉了 1 点能量`)}}},
+ steal:{rd:u=>{if(B.sub>0)return;if(B.en>0){B.en--;fxP(u,'饮墨：能量 −1','#7a7ab0');log(`${u.n} 喝掉了 1 点能量`)}}},
  immune:{rd:u=>{bxClr(u);u.ci=9}},
  selfheal:{rd:u=>{if(!u.bxU&&u.hp<u.mh*.3){u.bxU=1;u.hp=Math.round(u.mh*.6);bxClr(u);fxP(u,'自缝','#d0203a');log(`${u.n} 把自己缝了回去`)}}},
  bell:{rd:(u,C,t)=>{if(t%3==0)u.hs=Math.max(u.hs||0,2)}},
@@ -8949,7 +9028,7 @@ const BXF={
  drink:{rd:u=>{heal(u,u.mh*.06);u.atk*=1.05;if(Math.random()<.25){u.bl=1;fxP(u,'喝花了眼','#ffd98a')}}},
  law:{rd:(u,C,t,P)=>{if(t%2)P.forEach(x=>x.nh=Math.max(x.nh||0,1));else P.forEach(x=>{x.sh=0;x.shT=0;x.ab=x.db=x.hs=0});fxP(u,t%2?'律令：禁疗':'律令：驱散','#ffe9a0')}},
  moth:{rd:(u,C,t,P)=>{const L=P.filter(x=>x.sh>0||x.ab>0||x.db>0||x.hs>0);if(!L.length)return;const x=pick(L);x.sh=0;x.shT=0;x.ab=x.db=x.hs=0;heal(u,u.mh*.08);fxP(x,'被蛀空','#a4d321')}},
- swap:{rd:(u,C,t)=>{if(t%2)return;const mp={0:3,1:4,3:0,4:1};B.P.forEach(x=>{if(mp[x.pos]!=null)x.pos=mp[x.pos]});fxP(u,'颠倒','#ff9ae0');log(`${u.n} 把前后排对调了`)}},
+ swap:{rd:(u,C,t)=>{if(t%2)return;const mp={0:3,1:4,3:0,4:1};B.P.forEach(x=>{if(mp[x.pos]!=null)x.pos=mp[x.pos];x.fx=x.fz=null});B.P.forEach(fInit);fxP(u,'颠倒','#ff9ae0');log(`${u.n} 把前后排对调了`)}},
  frost:{rd:(u,C,t,P)=>{B.P.forEach(x=>{if(x.hp>0&&x.icb>0){const d=Math.max(1,Math.round(x.mh*.08));dmgTo(x,d);fxQ(x,d,'#bfeaff')}})}},
  lot:{rd:(u,C,t,P)=>{const r=Math.random();if(r<.3){u.ab=Math.max(u.ab||0,2);u.sh=Math.max(u.sh,Math.round(u.mh*.1));u.shT=2;fxP(u,'上签','#ffd54a')}else if(r<.55&&P.length){const x=pick(P);x.mk=Math.max(x.mk||0,2);x.nh=Math.max(x.nh||0,2);fxP(x,'凶签','#d0203a')}else if(r<.8)fxP(u,'中签','#cfd8e0');else{u.wk=Math.max(u.wk||0,1);fxP(u,'下签','#9aa')}}},
  erode:{rd:(u,C,t,P)=>{P.forEach(x=>{['ab','db','hs'].forEach(k=>{if(x[k]>0)x[k]--});if(x.shT>1)x.shT--;if(t>=6){const d=Math.max(1,Math.round(x.mh*.06));dmgTo(x,d);fxQ(x,d,'#e0d0a0')}})}},
@@ -8962,9 +9041,9 @@ const BXF={
  devour:{pd:(u,x)=>{u.atk+=x.atk*.3;u.atk0=u.atk;fxP(u,'万合','#ff80ff')}},
  escort:{pd:(u,x)=>{G.core-=6;fxP(u,'送行：核心 −6','#ff4040');log(`${u.n} 送了 ${x.n} 一程，核心 −6`)}},
  memory:{pd:(u,x)=>{try{if(!x.sheet)return;const g=mk(calc(x.sheet,B.sc,'e'),'e'),p=freeSlot(B.E,g.ty);if(p<0)return;g.mh=Math.max(1,Math.round(x.mh*.5));g.hp=g.mh;g.atk=x.atk*.5;g.def=x.def*.5;g.pos=p;g.n='残影·'+String(x.n).split('·').pop();g.bxm=u.id;B.E.push(g);log(`${x.n} 的残影站到了 ${u.n} 那边`)}catch(e){console.warn(e)}}},
- twin:{ed:(u,x)=>{if(x.bxm==u.id||x===u)B.bxTw={at:B.t+2,boss:x===u?1:0}},
+ twin:{ed:(u,x)=>{if(x.bxm==u.id||x===u)B.bxTw={at:(B.rn||B.t)+2,boss:x===u?1:0}},
   rd:(u,C,t)=>{const T=B.bxTw;if(!T||t<T.at||T.boss)return;B.bxTw=null;if(B.E.some(x=>x.bxm==u.id&&x.hp>0))return;bxMini(u,C[5].mini,1);const x=B.E.find(q=>q.bxm==u.id&&q.hp>0);if(x){x.hp=Math.round(x.mh*.4);fxP(x,'被拉了起来','#ffd54a')}}}};
-function bxRound(u){const C=bxOf(u);if(!C||u.hp<=0)return;const cf=C[5]||{},t=B.t,P=B.P.filter(x=>x.hp>0&&!(x.bxl>0)),top=(f,n)=>P.slice().sort(f).slice(0,n||1);
+function bxRound(u){const C=bxOf(u);if(!C||u.hp<=0)return;const cf=C[5]||{},t=B.rn||B.t,P=B.P.filter(x=>x.hp>0&&!(x.bxl>0)),top=(f,n)=>P.slice().sort(f).slice(0,n||1);
  const who=(w,n)=>w=='all'?P:w=='atk'?top((a,b)=>eAtk(b)-eAtk(a),n):w=='low'?top((a,b)=>a.hp/a.mh-b.hp/b.mh,n):shuffle(P.slice()).slice(0,n||1);
  if(cf.inc){if(cf.inc.atk)u.atk*=1+cf.inc.atk;if(cf.inc.mh){const d=Math.round(u.mh*cf.inc.mh);u.mh+=d;u.hp+=d}}
  let said=0;(cf.cc||[]).forEach(([ev,key,dur,w,n])=>{if(t%ev)return;const L=[];who(w,n).forEach(x=>ccApply(u,x,key,dur,L));if(L.length&&!said){said=1;fxP(u,C[3],'#ffb060');log(`${u.n}「${C[3]}」`)}});
@@ -8977,9 +9056,9 @@ function bxRound(u){const C=bxOf(u);if(!C||u.hp<=0)return;const cf=C[5]||{},t=B.
 {const _c=clean;clean=function(){const P0=B?B.P.slice():[],E0=B?B.E.slice():[];const r=_c.apply(this,arguments);try{if(B){const bs=E0.filter(x=>x.boss&&x.bx!=null);
   P0.forEach(x=>{if(B.P.includes(x))return;bs.forEach(u=>{if(u.hp<=0||!B.E.includes(u))return;const F=BXF[(bxOf(u)[5]||{}).fn];if(F&&F.pd)F.pd(u,x)})});
   E0.forEach(x=>{if(B.E.includes(x))return;bs.forEach(u=>{const F=BXF[(bxOf(u)[5]||{}).fn];if(F&&F.ed)F.ed(u,x)})});
-  /* 连体：首领先倒下、孪生体还在，2 回合后把首领拉回来 */
+  /* 连体：首领先倒下、孪生体还在，2 轮后把首领拉回来 */
   const T=B.bxTw;if(T&&T.boss&&!T.u){const u=E0.find(x=>x.boss&&x.bx!=null&&!B.E.includes(x));if(u)T.u=u}}}catch(e){console.warn('bxClean',e)}return r}}
-{const _r=battleRound;battleRound=function(){try{const T=B&&B.bxTw;if(T&&T.boss&&T.u&&B.t>=T.at){B.bxTw=null;if(B.E.some(x=>x.bxm==T.u.id&&x.hp>0)){const u=T.u,p=freeSlot(B.E,u.ty);if(p>=0){u.pos=p;u.hp=Math.round(u.mh*.4);u.po=0;u.dieAt=null;B.E.push(u);log(`${u.n} 被孪生体拉了起来`);fxP(u,'被拉了起来','#ffd54a')}}}}catch(e){console.warn(e)}return _r.apply(this,arguments)}}
+{const _r=battleRound;battleRound=function(){try{const T=B&&B.bxTw;if(T&&T.boss&&T.u&&(B.rn||B.t)>=T.at){B.bxTw=null;if(B.E.some(x=>x.bxm==T.u.id&&x.hp>0)){const u=T.u,p=freeSlot(B.E,u.ty);if(p>=0){u.pos=p;u.hp=Math.round(u.mh*.4);u.po=0;u.dieAt=null;B.E.push(u);log(`${u.n} 被孪生体拉了起来`);fxP(u,'被拉了起来','#ffd54a')}}}}catch(e){console.warn(e)}return _r.apply(this,arguments)}}
 /* 魔书：首领 */
 BKG.push(['首领',[['bx','首领特性']]]);BKT.bx=['首领','首领特性'];
 {const _bx=bookExtra;bookExtra=function(t){if(t!='bx')return _bx(t);const md=getMeta(),far=(md.best&&md.best.m)||0;return `<h3>首领特性</h3><p>每一卷的首领有自己的主属性、招牌技能和一条特性。开战时会提示，点首领也能看到。打到过的卷才会显示在这里。前 50 卷每个首领的种族是定下来的（见下表），对话里的立绘就是照战斗里那个模型画的。第 50 卷之后，首领的模样随机，特性从这张表里洗牌抽，一轮抽完才会重复。</p>
@@ -11110,12 +11189,12 @@ function dgEnergy(){const lv=G&&G.lv?G.lv:1,up=Math.ceil(lv/2),rg=5+Math.floor(l
  <p class="dgn">能量上限 = 5 + 2 ×（回合 − 1）+ 抽取等级 / 2，最高 20；抽取等级 10 级以后每级再 +1.5，30 级时最高 50（现在最高 ${enCap()}）。每回合恢复 5 + 抽取等级 / 2（现在是 ${rg}）。图按抽取 Lv${lv} 画。</p>
  <div class="dg dgflow"><span>开场抽 10 个气泡</span><u>→</u><span>每回合再抽 3 个</span><u>→</u><span>最多攒 20 个</span></div>`}
 function dgField(){const row=(cls,lab,n)=>`<div class="rw ${cls}"><small>${lab}</small>${'<i></i>'.repeat(n)}</div>`;
- return `<div class="dg dgfm">${row('e','敌方后排',2)}${row('e','敌方前排',3)}<div class="mid"><span><b>近战</b>前排有人时只能打前排</span><span><b>远程 · 法术</b>打任意目标</span><span><b>刺客 ·「后排优先」</b>无视掩护</span></div>${row('p','我方前排',3)}${row('p','我方后排',2)}</div>`}
+ return `<div class="dg dgfm">${row('e','敌方半场 · 开打后自由走动',5)}<div class="mid"><span><b>近战</b>走到最近的敌人身边再打</span><span><b>远程</b>够得着就原地射，被贴脸会后撤</span><span><b>法术</b>原地施法，打任意目标</span><span><b>「后排优先」</b>专打躲在别人身后的</span></div>${row('p','我方召唤区 · 前排落位',3)}${row('p','我方召唤区 · 后排落位',2)}</div>`}
 function dgSpeed(){const G_=[['种族',[['速','+15'],['野','+6'],['重','−15'],['刚','−6']]],['职业',[['速','+8'],['重','−8'],['重甲','−8'],['远程','+4']]],['主属性',[['速','+6'],['重','−6']]],['状态',[['加速','×1.25'],['迟缓','×0.75']]],['等级',[['每升一级','+0.3']]]];
  return `<div class="dg dgspd"><div class="sbar"><i style="left:0">60</i><i class="m" style="left:50%">基础 100</i><i style="left:100%">140</i></div>${G_.map(([n,L])=>`<div class="ln"><small>${n}</small>${L.map(([a,b])=>`<span class="${b[0]=='+'||b=='×1.25'?'up':'dn'}">${a} ${b}</span>`).join('')}</div>`).join('')}</div>`}
 function dgDamage(){return `<div class="dg dgflow"><span>攻击力</span><u>×</u><span>威力</span><u>×</u><span>克制</span><u>→</u><span>按防御折算</span><u>→</u><span class="hot">伤害</span></div><p class="dgn">防御等于攻击时伤害减半。防御再高，也不会只掉 1 点。</p>
  <div class="dg dgcap"><small>一次最多掉多少生命（防秒杀）</small>${[['首领',25],['精英',50],['我方召唤物',60]].map(([n,v])=>`<div><span>${n}</span><b><i style="width:${v}%"></i></b><em>${v}%</em></div>`).join('')}</div>
- <div class="dg dgchip"><span>构筑加成合计 −40% ～ +80%</span><span>战斗中增减益合计 ±50%</span><span>眩晕后 1 回合免控</span><span>首领受控概率减半</span></div>`}
+ <div class="dg dgchip"><span>构筑加成合计 −40% ～ +80%</span><span>战斗中增减益合计 ±50%</span><span>眩晕后 1 轮免控</span><span>首领受控概率减半</span></div>`}
 const fiB=(t,L)=>`<div class="fi"><h5>${t}</h5><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 function ruleHTML(){return `<h3>符纸五位</h3><p>同一件素材放进不同的孔位，作用完全不同。</p>${dgSlots()}
 <div class="dg dgex"><b>树枝（形·杖）放职业位，主属性位放：</b><span>水 → 水法师</span><span>石头 → 投石手</span><span>木头 → 战士</span><span>圣水 → 牧师</span><span>骸骨 → 死灵师</span></div>
@@ -11126,12 +11205,12 @@ function ruleHTML(){return `<h3>符纸五位</h3><p>同一件素材放进不同�
 <h3>星级与背包</h3>${dgStars()}<ul><li>每种材料最高 30★。9★ 解锁第一个特技，10★ 解锁第二个；特技放在任何孔位都生效。</li><li>20★「精通」：9★ 特技的数值 ×1.5。30★「极意」：10★ 特技的数值 ×1.5，并解锁第三个特技。闪避、减伤最高算到 60%，再行动最高 60%。</li><li>炼器炉升星：10★ 以前每星贵 45%，10★ 以后每星只贵 8%。</li><li>开局背包里有 20 种 1★ 材料（永久加成「博闻」每级再多 3 种）。融合耗能 = 放进去的材料耗能相加。</li>
 <li>背包最多 50 种，只记「有哪些、各几星」，不计数量。满了再拿到新材料，要丢一件旧的，或者放弃新的。</li><li>战斗中抽到的星级 = min（材料星级，抽取等级）。初始星级高于抽取等级的材料先暂存。</li><li>材料的初始星级从 1★ 到 30★ 都有：1–6★ 的最多，7–30★ 每级约 26 种，所以抽取等级每升一级都有新材料能用。拿到材料时就是它的初始星级。材料铺最高卖到「抽取等级 + 1」★ 的材料（抽取 10 级以前是 1 + 卷数）。</li><li>技能和材料是对应的：按「形」分的武技只在同形的材料上，带属性的技能只在同属性或名字里带那个字的材料上；每个技能最多 4 种材料带。</li><li>抽取等级靠战斗经验提升，最高 30 级：升下一级要 17.5 × 等级² 的经验。</li>
 <li>花 10 金可以弃用不想抽到的材料。</li><li>战斗掉落的材料初始星级随卷数提高（每两卷 +1），最高 10★；初始 11★ 以上只能在材料铺买；升星在炼器炉、血祭坛或书阁。</li></ul>
-<h3>能量与战阵</h3>${dgEnergy()}${dgField()}<ul><li>双方最多各 5 个单位：前排 3 格，后排 2 格。</li><li>布阵时长按我方单位拖动换位，不耗能量。</li><li>双击我方单位，花 1 能量让它下场：普通召唤物拆回材料气泡，永恒和烙印召唤物回到背包。</li>
+<h3>能量与战阵</h3>${dgEnergy()}${dgField()}<ul><li>战场是方形的，双方各占一半。双方最多各 5 个单位。我方召唤时落在召唤区：前排 3 个落位、后排 2 个落位（近战默认落前排，远程和法术落后排）。</li><li>点「结束回合」后<b>连打 2 轮</b>：每一轮敌我所有单位按速度各出手一次，有一方倒光就提前停。打完以后大家留在原地，下一回合接着打。</li><li><b>近战</b>会走到离自己最近的敌人身边再打，所以站在前面的先挨打；<b>远程</b>够得着就原地射，够不着往前走到射程里，被贴脸会往后撤一步；<b>法术</b>原地施法，打任意目标。</li><li><b>后排</b>不看落位，看站位：朝敌人的方向上，身前还有队友挡着，就算后排。「后排优先」的技能、对后排的加伤、拉近和击退，都按这个算。</li><li><b>回合和轮</b>：一回合 = 你布置一次 + 连打 2 轮。技能和状态的持续时间、「每轮」生效的效果（灼毒、回复、职业技能的间隔）都按轮算；能量、抽材料、道具限用按回合算。</li><li>布阵时长按我方单位，拖到召唤区的落位上，它就回到那个落位，不耗能量。</li><li>双击我方单位，花 1 能量让它下场：普通召唤物拆回材料气泡，永恒和烙印召唤物回到背包。</li>
 <li>撤退不算失败：核心回到进入战斗前，点位保留，但手里的材料和保存的伙伴会离开。</li><li>胜利后从存活的召唤物里留下一半（至少 1 个；烙印召唤物自动带走，不占名额），带着剩余生命进入下一场。</li><li><b>复活台</b>：召唤物从召唤那一场算起，连续打到第 3 场以后战死，会被记进「阵亡名册」（只在这一局有效，最多 8 个；永恒和烙印不算）。名册上有名字时，地图里会多出一块「复活台」碎片，两卷最多一次。在那里选一只，花金币（40 + 12×卷数 + 4×它的等级）带回来：掉 1 级，满血，其余不变，下一场开局就在场上。</li><li>我方无人时敌人攻击核心，核心归零即失败，整局重来。</li></ul>
-<h3>出手顺序与伤害</h3><p>每回合敌我所有单位按速度从快到慢行动，同速我方先手。屏幕上方的速度条就是本回合的顺序，点头像看详情。速度随等级慢慢涨（每级 +0.3），没有上限。</p>${dgSpeed()}${dgDamage()}<ul><li><b>连动</b>：带「连动」的单位出手后有概率立刻再行动一次（概率最高 60%，每回合最多多动一次）。第二次会换一个能放的技能。战报里记作「连动，再行动一次」。</li><li><b>反伤</b>：打带「反伤」的单位，自己会按打出的伤害吃一个比例的反弹（按打出的数算，不是按对方实际掉的血算；多个来源叠加）。反伤不走护盾，也不触发不屈，但分三档：出手的人生命在 20% 以上，最多被打到剩 20%；已经低于 20%，最多被打到剩 5%；已经低于 5%，直接死亡。所以残血去打带反伤的单位仍然有风险。真实伤害不会被反伤。</li></ul>
+<h3>出手顺序与伤害</h3><p>每一轮敌我所有单位按速度从快到慢行动，同速我方先手。屏幕上方的速度条就是每一轮的顺序，点头像看详情。速度随等级慢慢涨（每级 +0.3），没有上限。</p>${dgSpeed()}${dgDamage()}<ul><li><b>连动</b>：带「连动」的单位出手后有概率立刻再行动一次（概率最高 60%，每轮最多多动一次）。第二次会换一个能放的技能。战报里记作「连动，再行动一次」。</li><li><b>反伤</b>：打带「反伤」的单位，自己会按打出的伤害吃一个比例的反弹（按打出的数算，不是按对方实际掉的血算；多个来源叠加）。反伤不走护盾，也不触发不屈，但分三档：出手的人生命在 20% 以上，最多被打到剩 20%；已经低于 20%，最多被打到剩 5%；已经低于 5%，直接死亡。所以残血去打带反伤的单位仍然有风险。真实伤害不会被反伤。</li></ul>
 <h3>细则</h3><p class="dgn">点标题展开。</p>
-${fiB('增益与护盾',['全体增益持续 2 回合，单体与自身增益 3 回合；重复施放只刷新时间，不叠加。','护盾吸收一定伤害，最多持续 3 回合，最多为生命上限的 40%。','「减伤」：所受伤害 −20%。'])}
-${fiB('战后、存档与成就',['打赢后，场上存活的普通召唤物可以带走一半（至少 1 个）进下一场，保留剩余生命、等级和经验；没带走的会出现在下一卷的丢弃站。永恒和烙印召唤物自动回背包，不占名额。','存档：游戏会自动保存。「设置 › 导出存档」生成一段存档码（永久进度 + 当前这一局 + 看过的剧情），「导入存档」粘贴存档码或选文件，会整份覆盖现在的进度，覆盖前自动留一份备份，可以恢复一次。','成就：在「设置」里查看，共 100 个。'])}${fiB('等级',['等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。','每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。','把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。','升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。','永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。','升到「召唤时的等级 + 10」：领悟该职业的<b>职业技能</b>（每 3 回合可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 10 级也越难升。'])}
+${fiB('增益与护盾',['全体增益持续 2 轮，单体与自身增益 3 轮；重复施放只刷新时间，不叠加。','护盾吸收一定伤害，最多持续 3 轮，最多为生命上限的 40%。','「减伤」：所受伤害 −20%。'])}
+${fiB('战后、存档与成就',['打赢后，场上存活的普通召唤物可以带走一半（至少 1 个）进下一场，保留剩余生命、等级和经验；没带走的会出现在下一卷的丢弃站。永恒和烙印召唤物自动回背包，不占名额。','存档：游戏会自动保存。「设置 › 导出存档」生成一段存档码（永久进度 + 当前这一局 + 看过的剧情），「导入存档」粘贴存档码或选文件，会整份覆盖现在的进度，覆盖前自动留一份备份，可以恢复一次。','成就：在「设置」里查看，共 100 个。'])}${fiB('等级',['等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。','每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。','把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。','升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。','永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。','升到「召唤时的等级 + 10」：领悟该职业的<b>职业技能</b>（每 3 轮可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 10 级也越难升。'])}
 ${fiB('场上合成',['长按拖动一个召唤物（副）到另一个召唤物（主）身上；种族、职业、主属性都相同才能合成，花 1 能量。','两边的经验加在一起重新算等级；技能与副属性并入主体，最多额外 2 个技能、2 个副属性。领悟等级沿用主体的。','永恒合成物只能和永恒合成物合成，不限种族与属性；每个最多合成一次，并吸收对方 25% 的三围。'])}
 ${fiB('定位与本源术',['职业和副属性决定召唤物偏攻还是偏辅。','偏攻：攻击 +15%，生命 −10%，攻击技能 +15%。','偏辅：生命 +15%，攻击 −10%，治疗与增益 +25%。','没有技能可放时用主属性的本源术：偏辅的「X愈」在有队友受伤时治疗，其余是「X弹」单体攻击。'])}
 ${fiB('辅助技能什么时候放',['全体增益：只要有队友缺这个增益就放。','单体增益：轮流给缺的队友放，都有了才普攻。','自身增益：自己没有才放。','治疗：有队友生命低于 70% 才放。','减益：敌人身上没有才放。'])}`}
@@ -11315,8 +11394,8 @@ TUTS.length=0;TUTS.push(
   {t:'预测面板会提前告诉你：会合成出什么、魂重（综合强度）多少、要花多少能量。',pre:()=>tutPaper(),h:()=>[tutEl('#pred',4)]},
   {t:'放好以后点「融合」，它就出现在场上了。能量够的话，一回合可以召唤好几只。',pre:()=>tutPaper(),h:()=>[tutEl('#paper [data-a=fuse]',4)],ring:()=>tutEl('#paper [data-a=fuse]',4)},
   {t:'符纸挡住视线的时候，点下方的「符咒盒」可以收起或展开它。',h:()=>[tutEl('#box',6)]},
-  {t:'这一回合不想再做什么了，就点「结束回合」。之后双方按速度轮流出手，不用你操作。',pre:()=>tutPaper(0),h:()=>[tutEl('#endBtn',6)],ring:()=>tutEl('#endBtn',6)},
-  {t:'顶部的速度条就是这一回合的出手顺序，排在前面的先动。点头像能看是谁。',h:()=>[tutEl('#spd',4)]}],
+  {t:'这一回合不想再做什么了，就点「结束回合」。之后双方自己走上去开打，不用你操作。一回合打两轮：每一轮，场上所有单位按速度各出手一次。技能上写的「持续 2 轮」，说的就是这个轮。',pre:()=>tutPaper(0),h:()=>[tutEl('#endBtn',6)],ring:()=>tutEl('#endBtn',6)},
+  {t:'顶部的速度条是每一轮的出手顺序，排在前面的先动。点头像能看是谁。',h:()=>[tutEl('#spd',4)]}],
  [{t:'第二课：把场上的召唤物养大。用不上的材料不用浪费——把气泡拖到自己的召唤物身上，就是喂给它。',h:()=>{tutPaper(0);return [...tutBubs(),...tutUnits('p')]}},
   {t:'喂材料涨经验，星级越高的材料给得越多，经验够了就升级；每升一级，血量、攻击、防御、速度都会涨。材料要和它同属性才喂得进去。',h:U('p')},
   {t:'升到「出生等级 +10」是一道坎：它会觉醒职业技能，并且自动进化一次。',h:U('p')},
@@ -11446,6 +11525,8 @@ window.TUTM=TUTM}
   document.head.insertAdjacentHTML('beforeend','<style>.crisp .kpi img{image-rendering:auto}.crisp #game button,.crisp #game .pn,.crisp #game .bagb{image-rendering:pixelated}</style>')}
  ACT.crispT=()=>{try{localStorage.setItem('cr_crisp',ON?'0':'1')}catch(e){}try{save()}catch(e){}tip(ON?'清晰模式已关，正在重新载入…':'清晰模式已开，正在重新载入…');setTimeout(()=>location.reload(),500)};
  {const _su=setUI;setUI=function(){const r=_su.apply(this,arguments);try{const p=$('ovl').querySelector('.setp');if(p&&!p.querySelector('[data-a=crispT]')){const d=document.createElement('div');d.className='sv sbtn';d.innerHTML=`<button class="btn g" data-a="crispT">清晰模式：${ON?'开':'关'}</button>`;p.appendChild(d)}}catch(e){}return r}}}
+/* 画风试用已撤掉（2026-12-13）：这里只负责把以前留下的开关记录清掉，别的什么都不做。 */
+try{localStorage.removeItem('cr_ink')}catch(e){}
 /* ================= 3D：像素渲染管线 ================= */
 const PXF='"Fusion Pixel 12px Proportional SC",monospace';
 function init3D(){try{if(typeof THREE=='undefined')throw new Error('three.js 未加载');
@@ -11628,17 +11709,21 @@ function shieldB(b,c){const m=BMm(new THREE.SphereGeometry(1.3,20,16),c||0x66b3f
 const clearAll=()=>{for(const id in M){sc.remove(M[id].g);disp(M[id].g);ov.remove(M[id].lab);disp(M[id].lab);delete M[id]}};
 V.reset=()=>{clearAll();fxT=0};V.clear=clearAll;
 const scrOf=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(cam);const X_=(v.x+1)/2*GW,Y_=(1-v.y)/2*GH;return ROT?[innerWidth-Y_,X_]:[X_,Y_]};V.uPos=id=>{const m=M[id];return m?scrOf(m.cx,1,m.cz):null};V.sPos=p=>scrOf(SLX[p],0,SLZ[p]);
+/* 走位演出：到点了才让模型走过去（规则那边一口气算完，这里按时间线一步步放） */
+const MV0={},MVP={};
+fxMv=(u,x,z,ox,oz)=>{const t=fxT,d=Math.hypot(x-ox,z-oz),dur=Math.max(200,Math.min(560,d*105));fxT+=Math.round(dur*.9/FTK);MVP[u.id]=performance.now()+t*FTK+dur+80;if(!M[u.id]&&!MV0[u.id])MV0[u.id]=[ox,oz];
+ setTimeout(()=>{const a=M[u.id];if(!a)return;const n=performance.now();a.mv={t:n,d:dur,x0:a.cx,z0:a.cz,x1:x,z1:z};a.tx=x;a.tz=z;if(Math.hypot(x-a.cx,z-a.cz)>.05)a.fa=Math.atan2(x-a.cx,z-a.cz)},t)};
 V.sync=()=>{if(!B)return;const live=[...B.P,...B.E],now=performance.now();
-live.forEach(u=>{let m=M[u.id];const L=u.side=='p'?B.P:B.E,i=u.pos!=null&&u.pos>=0?u.pos:L.indexOf(u),tz=SLZ[i]*(u.side=='p'?1:-1),tx=SLX[i];
-if(!m){m=M[u.id]=build(u);m.t0=now+fxT+300;m.cx=tx;m.cz=tz;sc.add(m.g);m.g.visible=false;const px=tx,g=u.el?u.el.g:-1,g2=u.se?u.se.g:-1;setTimeout(()=>summonE(px,tz,g,g2),fxT)}
-m.dying=0;m.db=0;m.u=u;m.tx=tx;m.tz=tz});
-for(const id in M){const m=M[id];if(!live.includes(m.u)&&!m.dying)m.dying=now+(m.u.dieAt!=null?m.u.dieAt+450:0)}
+live.forEach(u=>{let m=M[u.id];fInit(u);const m0=MV0[u.id],busy=(MVP[u.id]||0)>now;let tx=u.fx,tz=u.fz;if(!m&&m0){tx=m0[0];tz=m0[1]}delete MV0[u.id];
+if(!m){m=M[u.id]=build(u);m.t0=now+fxT*FTK+300;m.cx=tx;m.cz=tz;sc.add(m.g);m.g.visible=false;const px=tx,g=u.el?u.el.g:-1,g2=u.se?u.se.g:-1;setTimeout(()=>summonE(px,tz,g,g2),fxT)}
+m.dying=0;m.db=0;m.u=u;if(!busy||m.tx==null){m.tx=tx;m.tz=tz}});
+for(const id in M){const m=M[id];if(!live.includes(m.u)&&!m.dying)m.dying=now+(m.u.dieAt!=null?m.u.dieAt*FTK+450:0)}
 setTimeout(()=>{for(const id in M){const m=M[id];m.hv=Math.max(0,m.u.hp);if(m.ch<m.hv)m.ch=m.hv;lab(m)}},fxT+30)};
 fx=(u,x,d,r,k,crit)=>{const kt=k.v||'s',g=u.el?u.el.g:-1,cu=kt=='c',big=kt=='S'||crit,c=cu?0x9a4fd0:kt=='p'?0xa4d321:kt=='b'?0xd0203a:g>=0?EC[g]:0xffe08a,melee=u.ty=='m'&&'sSbxzfe'.includes(kt);
 const cont=(kt=='a'||kt=='c'||kt=='f')&&FX.u===u&&FX.end===fxT;let t=fxT;
 if(cont)t=FX.ts+130*(++FX.n);else{FX={u,ts:fxT,n:0};fxT+=big?820:640;FX.end=fxT}
-setTimeout(()=>{const a=M[u.id],b=M[x.id];if(!a||!b)return;const dx=b.cx-a.cx,dz=b.cz-a.cz,L=Math.hypot(dx,dz)||1;let hitAt;
-if(melee){a.gl=performance.now();a.lg={t:a.gl,dx:dx-dx/L*1.4,dz:dz-dz/L*1.4,d:440};hitAt=220}
+setTimeout(()=>{const a=M[u.id],b=M[x.id];if(!a||!b)return;const dx=b.cx-a.cx,dz=b.cz-a.cz,L=Math.hypot(dx,dz)||1;let hitAt;if(a!==b)a.fa=Math.atan2(dx,dz);const lk=Math.min(1.4,L*.62);
+if(melee){a.gl=performance.now();a.lg={t:a.gl,dx:dx-dx/L*lk,dz:dz-dz/L*lk,d:440};hitAt=220}
 else{if(!cont){a.gl=performance.now();a.lg={t:a.gl+100,dx:dx*.1,dz:dz*.1,d:300};ring(a.cx,a.cz,c);if(big)ring(a.cx,a.cz,0xffffff)}const fly=big?360:260;setTimeout(()=>shotE(a,b,c,fly,cu?9:kt=='p'?10:g,big),150);hitAt=160+fly}
 setTimeout(()=>{const n=performance.now();b.fl=n;b.kb={t:n,dx:dx/L,dz:dz/L};b.hv=Math.max(0,b.hv-d);b.cd=n+250;
 pop(b,'-'+d+(crit?' 暴击!':r>1?' 克制!':'')+(cu?' 诅咒':''),crit?'#ffe040':r>1?'#ffb347':r<1?'#9aa':'#ff5a5a');
@@ -11651,7 +11736,7 @@ else if(k=='w'){Object.values(M).filter(m=>m.u.side==u.side).forEach(m=>{shieldB
 else if(k=='r'){Object.values(M).filter(m=>m.u.side==u.side).forEach(m=>{ring(m.cx,m.cz,0xffd54a);burst(m.cx,m.cz,0xffd54a,8,{sp:1,up:3,g:-2});lab(m)});pop(a,'振奋!','#ffd54a')}
 else{ring(a.cx,a.cz,0xff6040);setTimeout(()=>ring(a.cx,a.cz,0xffaa40),120);pop(a,'嘲讽!','#ffb060');shake=Math.max(shake,.5);a.gl=performance.now();lab(a)}},t)};
 fxP=(u,txt,col)=>{const t=fxT;fxT+=260;setTimeout(()=>{const a=M[u.id];if(a){pop(a,txt,col);lab(a)}},t)};
-fxCore=(u,d)=>{const t=fxT;fxT+=480;setTimeout(()=>{const a=M[u.id];if(a)a.lg={t:performance.now(),dx:0,dz:(7-a.cz)*.85,d:400};setTimeout(()=>{shake=1;flash();pop({cx:0,cz:6},'核心 -'+d,'#ff4040');burst(0,6,0xff4040,20,{sp:3,up:2})},200)},t)};
+fxCore=(u,d)=>{const t=fxT;fxT+=480;setTimeout(()=>{const a=M[u.id];if(a){a.fa=0;a.lg={t:performance.now(),dx:0,dz:(7-a.cz)*.85,d:400}}setTimeout(()=>{shake=1;flash();pop({cx:0,cz:6},'核心 -'+d,'#ff4040');burst(0,6,0xff4040,20,{sp:3,up:2})},200)},t)};
 /* ================= 模型 2.0：骨架大类 + 部件拼装 + 像素材质 ================= */
 /* 骨架：H 人形 · C 人马 · N 人身蛇尾 · Q 四足 · B 鸟 · S 蛇/龙 · I 虫/甲壳 · G 灵体 · M 软体 */
 const RV={};`人类:H|1|skin|e8c4a0|5a4a6a|hum|hs-4a3020
@@ -12015,7 +12100,7 @@ r.setScissorTest(false);const o=document.createElement('canvas');o.width=w;o.hei
 {const _bR=buildRace;buildRace=function(u,O){try{return VXM.make(u,RV[u.race]||RV['人类'],EC)}catch(e){console.warn('vx unit',u&&u.race,e);return _bR(u,O)}}}
 {const _aR=animRig;animRig=function(m,now){if(m.rig&&m.rig.vx)return VXM.anim(m,now);return _aR(m,now)}}
 sc.children.slice().forEach(o=>{if((o.isMesh||o.isGroup)&&!RINGS.p.includes(o)&&!RINGS.e.includes(o))o.visible=false});torches.forEach(L=>sc.remove(L));torches.length=0;
-[...RINGS.p,...RINGS.e].forEach(r=>{if(r)r.position.y=.135});
+[...RINGS.p,...RINGS.e].forEach(r=>{if(r)r.position.y=.135});RINGS.e.forEach(r=>{if(r)r.visible=false});
 rd.shadowMap.type=THREE.PCFSoftShadowMap;
 /* 写实后处理：HDR → 泛光（三级）→ ACES → 伽马 → 暗角 + 颗粒 */
 const VP={w:0,h:0,lv:-1,rs:null,r1:null,t1:null,r2:null,t2:null,r3:null,t3:null,blk:null};
@@ -12331,6 +12416,22 @@ window.NFX={_M:()=>M,
  heal(nm,k){if(nm in CACHE.heal)return CACHE.heal[nm];const r=mk(HEAL,HITEM,nm,f=>f,EXH);if(!r)return CACHE.heal[nm]=null;const col=r.col,t=r.t;return CACHE.heal[nm]=b=>t(b,col!=null?col:0x6fe28a)},
  /* 自检用：某个名字会走哪一套 */
  which(nm,cat){const [col,suf]=split(nm),T=cat=='heal'?HEAL:cat=='def'?DEF:OFF,I=cat=='heal'?HITEM:cat=='def'?DITEM:ITEM;if(KFXH.CORE[nm]||KFXH.CORES[nm]||KFXH.COREH[nm])return 'core';if((cat=='heal'?EXH:cat=='def'?EXD:EXO)[nm])return 'X:'+nm;if(suf&&T[suf])return 'S:'+suf;for(const [ch] of I)if(nm.includes(ch))return 'I:'+ch;if(cat=='def'&&/守|架|圈|护|抡|持|举|亮|上/.test(nm))return 'I:守';return ''}}}
+
+/* ===== 出手动作 + 兵器特效：包在最外层，哪种技能特效都会先走这里 ===== */
+try{const flat=(geo,c,x,y,z,ry)=>{const m=BMm(geo,c);m.rotation.order='YXZ';m.rotation.y=ry;m.rotation.x=-Math.PI/2;m.position.set(x,y,z);try{m.material.side=THREE.DoubleSide}catch(e){}return m};
+ const arcE=(x,z,th,c,r0,ms)=>{const m=flat(new THREE.RingGeometry(r0*.7,r0,20,1,-1.15,2.3),c,x,.95,z,th-1.1);tw(m,ms||230,(o,p)=>{o.rotation.y=th-1.1+p*2.2;o.scale.setScalar(.85+p*.4);o.material.opacity=1-p*p})};
+ const stabE=(x,z,th,c)=>{const m=flat(new THREE.PlaneGeometry(1.7,.11),c,x,.9,z,th);tw(m,200,(o,p)=>{o.scale.x=.3+p*1.1;o.material.opacity=1-p})};
+ const castE=(x,z,c)=>{const a=flat(new THREE.RingGeometry(.8,.88,6),c,x,.13,z,0),b=flat(new THREE.RingGeometry(.5,.54,24),c,x,.13,z,0);tw(a,520,(o,p)=>{o.rotation.y=p*2.4;o.material.opacity=Math.sin(p*3.1416)});tw(b,520,(o,p)=>{o.rotation.y=-p*3;o.scale.setScalar(.6+p*.6);o.material.opacity=Math.sin(p*3.1416)*.8})};
+ const _fx0=fx;fx=function(u,x,d,r,k,crit){const t=fxT;
+  try{setTimeout(()=>{try{const a=M[u.id],b=M[x.id];if(!a||!b||a===b)return;const n=performance.now();if(a.ac&&n-a.ac.t<160)return;
+    const kd=typeof fKind=='function'?fKind(u):'melee',w=u.ro?u.ro.w:'',dx=b.cx-a.cx,dz=b.cz-a.cz,L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,g=u.el?u.el.g:-1,c=g>=0?EC[g]:0xffe08a,arms=a.rig&&a.rig.arms?a.rig.arms.length:0,K=a.rig?a.rig.k:'',th=Math.atan2(-uz,ux);
+    a.ac={t:n,d:560,k:kd,w};a.fa=Math.atan2(dx,dz);
+    if(arms>=2?(w=='st'||w=='bk'):kd=='cast')castE(a.cx,a.cz,c);
+    setTimeout(()=>{try{const px=a.cx+ux*.8,pz=a.cz+uz*.8;
+      if(arms>=2){if(w=='sw'||w=='')arcE(px,pz,th,c,.8);else if(w=='ax'||w=='tt'){arcE(px,pz,th,c,1,260);if(kd=='melee')ring(b.cx,b.cz,c)}else if(w=='dg'){arcE(px,pz,th,c,.55,170);setTimeout(()=>arcE(px,pz,th+.5,c,.55,170),150)}else if(w=='sp')stabE(a.cx+ux*1.1,a.cz+uz*1.1,th,c);else if(w=='fs'||w=='sh'){if(kd=='melee')ring(b.cx,b.cz,c);else ring(px,pz,c)}}
+      else if(kd=='melee'){if(K=='B'){arcE(px,pz,th+.3,c,.5,170);arcE(px,pz,th-.3,c,.5,170)}else if(K=='Q'||K=='C'||K=='S'||K=='I')slash(b.cx,b.cz,0xffffff);else if(a.rig&&a.rig.tZ&&a.rig.tZ.length)arcE(px,pz,th,c,.9,240);else ring(b.cx,b.cz,c)}
+    }catch(e){}},205)}catch(e){}},t)}catch(e){}
+  return _fx0.apply(this,arguments)};window.ACTFX=1}catch(e){console.warn('act fx',e)}
 /* ================= 过场动画：一只大手把篝火点亮。开场（第一次完整、之后短版）与真结局（大手一侧的视角） ================= */
 const CINE={on:0};window.CINE=CINE;
 const cineOK=()=>!!window.CINE_FORCE||!navigator.webdriver;
@@ -12979,7 +13080,7 @@ V.relab=()=>Object.values(M).forEach(m=>{if(!m.dying)lab(m)});
 const unitAt=(cx,cy,all)=>{rayAt(cx,cy);const L=Object.values(M).filter(m=>(all||m.u.side=='p')&&!m.dying&&m.g.visible);const h=ray.intersectObjects(L.map(m=>m.g),true)[0];if(h){let o=h.object;while(o&&!o.userData.id)o=o.parent;if(o)return o.userData.id}
  /* 没点中模型时：按屏幕距离找最近的单位（模型很瘦，手指容易点空） */
  let best=null,bd=Math.max(34,Math.min(GW,GH)*.075);const v=new THREE.Vector3();for(const m of L){const bb=new THREE.Box3().setFromObject(m.g);if(bb.isEmpty())continue;for(const t of [.25,.6]){v.set((bb.min.x+bb.max.x)/2,bb.min.y+(bb.max.y-bb.min.y)*t,(bb.min.z+bb.max.z)/2).project(cam);const x=(v.x+1)/2*GW,y=(1-v.y)/2*GH,d=Math.hypot(x-cx,y-cy);if(d<bd){bd=d;best=m}}}return best?(best.g.userData.id||best.u.id):null};
-const slotAt=(cx,cy)=>{rayAt(cx,cy);if(!ray.ray.intersectPlane(gpl,gpt))return -1;let b=-1,bd=2.2;SLX.forEach((x,p)=>{const d=Math.hypot(gpt.x-x,gpt.z-SLZ[p]);if(d<bd){bd=d;b=p}});return b};
+const slotAt=(cx,cy)=>{rayAt(cx,cy);if(!ray.ray.intersectPlane(gpl,gpt))return -1;if(LP&&B){let bu=null,b2=1.15;B.P.forEach(o=>{if(o.id==LP.id)return;const m=M[o.id];if(!m||fAtSlot(o))return;const d=Math.hypot(gpt.x-m.cx,gpt.z-m.cz);if(d<b2){b2=d;bu=o}});if(bu)return bu.pos}let b=-1,bd=2.2;SLX.forEach((x,p)=>{const d=Math.hypot(gpt.x-x,gpt.z-SLZ[p]);if(d<bd){bd=d;b=p}});return b};
 const ringHi=p=>{const me=LP&&B&&B.P.find(x=>x.id==LP.id);RINGS.p.forEach((r,i)=>{let c=r.userData.c0;if(LP&&LP.on){const o=B.P.find(x=>x.pos==i&&x!==me);c=o&&fuseOK(me,o)=='ok'?(i==p?0xff80ff:0xb050c0):(i==p?0xfff3a0:0x7fd0ff)}r.material.color.setHex(c)})};
 V.unitAt=(x,y)=>unitAt(x,y);
 V.unitRect=id=>{const m=M[id];if(!m||!m.g.visible||m.dying)return null;const bb=new THREE.Box3().setFromObject(m.g);if(bb.isEmpty())return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const v=new THREE.Vector3();for(let i=0;i<8;i++){v.set(i&1?bb.max.x:bb.min.x,i&2?bb.max.y:bb.min.y,i&4?bb.max.z:bb.min.z).project(cam);const x=(v.x+1)/2*GW,y=(1-v.y)/2*GH;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}return {x:x0,y:y0,w:x1-x0,h:y1-y0}};
@@ -12989,7 +13090,7 @@ LP={id,x:e.clientX,y:e.clientY,on:0,tm:setTimeout(()=>{if(!LP||UI.lock||!B)retur
 addEventListener('pointermove',e=>{if(!LP)return;if(!LP.on){if(Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>10){clearTimeout(LP.tm);if(UI.lock||!B){LP=null;return}LP.on=1;const m0=M[LP.id];if(m0)m0.drag=1;ringHi(-1)}else return}
 const m=M[LP.id];rayAt(e.clientX,e.clientY);if(m&&ray.ray.intersectPlane(gpl,gpt)){m.tx=gpt.x;m.tz=gpt.z}ringHi(slotAt(e.clientX,e.clientY))});
 addEventListener('pointerup',e=>{if(!LP)return;const L=LP;LP=null;clearTimeout(L.tm);const m=M[L.id];if(m)m.drag=0;ringHi(-1);if(!B||UI.mode!='battle')return;
-if(L.on){const u=B.P.find(x=>x.id==L.id),p=slotAt(e.clientX,e.clientY);if(u&&p>=0&&p!=u.pos&&!UI.lock){const o=B.P.find(x=>x.pos==p);if(o&&fuseOK(u,o)=='ok'){V.sync();render();tryFieldFuse(u,o);return}if(o)o.pos=u.pos;u.pos=p;save();tip(`${u.n} 移到${p<3?'前排':'后排'}`)}V.sync();render();return}
+if(L.on){const u=B.P.find(x=>x.id==L.id),p=slotAt(e.clientX,e.clientY);if(u&&p>=0&&(p!=u.pos||!fAtSlot(u))&&!UI.lock){const o=B.P.find(x=>x.pos==p&&x!==u);if(o&&fuseOK(u,o)=='ok'){V.sync();render();tryFieldFuse(u,o);return}/* 拖到落位点＝回到那个落位；原来占着这个落位、且还站在落位上的队友换到你的落位，已经走开的队友不动 */if(o){const at=fAtSlot(o);o.pos=u.pos;if(at)o.fx=o.fz=null}u.pos=p;u.fx=u.fz=null;const m_=M[u.id];if(m_)m_.fa=Math.PI;save();tip(`${u.n} 移到${p<3?'前排':'后排'}`)}V.sync();render();return}
 const now=performance.now();if(LT.id==L.id&&now-LT.t<380){LT={id:0,t:0};uiHide();recall(L.id)}else{LT={id:L.id,t:now};uiShow(L.id)}});
 addEventListener('pointercancel',()=>{if(LP){clearTimeout(LP.tm);const m=M[LP.id];if(m)m.drag=0;LP=null;ringHi(-1);V.sync()}});
 function mapTick(now,dt){if(roll.s!=roll.to){const p=Math.min(1,(now-roll.t0)/roll.d),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;roll.s=roll.from+(roll.to-roll.from)*e;setRoll(roll.s);if(p>=1){roll.s=roll.to;const cb=roll.cb;roll.cb=null;if(cb)cb()}}
@@ -13001,7 +13102,8 @@ const rdy=G&&G.boss;bL.intensity=rdy?1.4+Math.sin(now/250)*.6:0;bScrolls.forEach
 const k=Math.max(1,1.95/camM.aspect),base=new THREE.Vector3(Math.sin(now/7000)*.3,17*k,4.6*k);let tgt=new THREE.Vector3(0,0,.6);
 if(foc&&foc.out){const q=Math.max(0,1-(now-foc.t0)/500);const p=foc.p0*q*q;base.lerp(new THREE.Vector3(foc.x,7,foc.z+2.2),p);tgt.lerp(new THREE.Vector3(foc.x,0,foc.z),Math.sqrt(p));if(q<=0)foc=null}else if(foc){const p=Math.min(1,(now-foc.t0)/600);base.lerp(new THREE.Vector3(foc.x,7,foc.z+2.2),p*p);tgt.lerp(new THREE.Vector3(foc.x,0,foc.z),p)}camM.position.copy(base);camM.lookAt(tgt)}
 function battleTick(now,dt){for(const id in M){const m=M[id];if(now<m.t0){m.g.visible=false;m.lab.visible=false;continue}m.g.visible=true;m.lab.visible=true;
-m.cx+=(m.tx-m.cx)*.15;m.cz+=(m.tz-m.cz)*.15;let ox=0,oz=0;
+if(m.mv&&!m.drag){const p_=(now-m.mv.t)/m.mv.d;if(p_>=1){m.cx=m.mv.x1;m.cz=m.mv.z1;m.mv=null}else if(p_>0){const e_=p_<.5?2*p_*p_:1-Math.pow(-2*p_+2,2)/2;m.cx=m.mv.x0+(m.mv.x1-m.mv.x0)*e_;m.cz=m.mv.z0+(m.mv.z1-m.mv.z0)*e_}}else{m.cx+=(m.tx-m.cx)*.15;m.cz+=(m.tz-m.cz)*.15}
+if(m.fa==null)m.fa=m.u.side=='p'?Math.PI:0;{let d_=m.fa-m.g.rotation.y;d_=Math.atan2(Math.sin(d_),Math.cos(d_));m.g.rotation.y+=d_*Math.min(1,dt*10)}let ox=0,oz=0;
 if(m.lg){const p=(now-m.lg.t)/(m.lg.d||320);if(p>=1)m.lg=null;else if(p>0){const o=Math.sin(p*Math.PI);ox=m.lg.dx*o;oz=m.lg.dz*o}}
 if(m.kb){const p=(now-m.kb.t)/350;if(p>=1)m.kb=null;else{const o=Math.sin(p*Math.PI)*.6;ox+=m.kb.dx*o;oz+=m.kb.dz*o}}
 const fp=m.fl?(now-m.fl)/300:1;m.g.position.set(m.cx+ox+(fp<1?Math.sin(now/15)*.1*(1-fp):0),m.drag?.7:0,m.cz+oz);if(m.drag){m.cx=m.tx;m.cz=m.tz}
