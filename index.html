@@ -1567,7 +1567,7 @@ W.forEach((w,i)=>{const T=w.e>=0?EL[w.e].t:[FAMT[w.f],RA[w.r].t[0]],L9=SPT[T[0]]
 MAT.push({i,n:w.n,s0:w.s0,o:w.o,f:w.f,e:w.e,r:w.r,k:w.k,j:w.j,sp9:L9[(i*7)%3],sp10:L10[(i*7+1)%3],sp30:L9[((i*7)%3+1)%3]})});
 })();
 /* 星级、抽取等级上限都是 30。耗能：1–3★ 1，4–6★ 2，7–9★ 3，10★ 4，11–20★ 5，21–30★ 6 */
-const SMAX=30,DLMAX=30,TIERC=[1,1,1,2,2,2,3,3,3,4,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6];
+const SMAX=30,DLMAX=30,/* 2026-12 降造价：1–5★ 1 点，6–10★ 2 点，11–20★ 3 点，21–30★ 4 点（原来是 1/2/3/4/5/6 六档）。每一档的最后一级，首回合能量正好够造一只五孔满配。 */TIERC=[1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4];
 const PU=k=>(typeof G!='undefined'&&G&&G.pu&&G.pu[k])||0,itemP=k=>Math.max(1,Math.round(ITEMS[k][2]*(1-.05*PU('shop'))*(typeof relD=='function'?relD():1)*(typeof terPriceK=='function'?terPriceK():1)));
 const priceOf=s0=>Math.max(5,Math.round(25*Math.pow(1.55,Math.min(s0,10)-1)*Math.pow(1.08,Math.max(0,s0-10))*(1-.05*PU('shop'))*(typeof terPriceK=='function'?terPriceK():1)/5)*5),upCost=s=>Math.round(20*Math.pow(1.45,Math.min(s,10)-1)*Math.pow(1.08,Math.max(0,s-10))*(1-.08*PU('forge'))/5)*5;
 /* 抽取经验：升下一级要 17.5 × 等级²。LVX[L] = 从 1 级升到 L+1 级的累计经验 */
@@ -11184,7 +11184,7 @@ function dgSlots(){const S=[['乾','种族位','读「化生」','定种族：�
  return `<div class="dg dg5">${S.map(s=>`<div class="dgs"><b>${s[0]}</b><h6>${s[1]}</h6><p>${s[2]}</p><p class="to">${s[3]}</p>${s[4]?`<em>${s[4]}</em>`:''}</div>`).join('')}</div>`}
 function dgPairs(){const seen={},P=[];[...TAGS].forEach(t=>{if(seen[t])return;const o=TOPP[t];if(o){seen[t]=seen[o]=1;P.push(`<span class="pr"><i>${t}</i><u>⇄</u><i>${o}</i></span>`)}else P.push(`<span class="pr solo"><i>${t}</i></span>`)});
  return `<div class="dg dgpair">${P.join('')}</div><p class="dgn">成对的互为相反。标签相同 = 契合（+1），相反 = 相冲（−1）；相加为正就是擅长、加强，为负就是忌讳、削弱。</p>`}
-function dgStars(){return `<div class="dg dgstar">${[1,2,3,4,5,6,7,8,9,10].map(s=>`<span class="c${s<=3?1:s<=6?2:3}">${s}★${s>=9?'<small>特技</small>':''}</span>`).join('')}<span class="c3">11–20★<small>20★ 精通</small></span><span class="c3">21–30★<small>30★ 极意</small></span></div><div class="dglg"><span class="c1">1–3★ 耗能 1</span><span class="c2">4–6★ 耗能 2</span><span class="c3">7–9★ 耗能 3 · 10★ 耗能 4 · 11–20★ 耗能 5 · 21–30★ 耗能 6</span></div>`}
+function dgStars(){return `<div class="dg dgstar">${[1,2,3,4,5,6,7,8,9,10].map(s=>`<span class="c${s<=5?1:2}">${s}★${s>=9?'<small>特技</small>':''}</span>`).join('')}<span class="c3">11–20★<small>20★ 精通</small></span><span class="c3">21–30★<small>30★ 极意</small></span></div><div class="dglg"><span class="c1">1–5★ 耗能 1</span><span class="c2">6–10★ 耗能 2</span><span class="c3">11–20★ 耗能 3 · 21–30★ 耗能 4</span></div>`}
 function dgEnergy(){const lv=G&&G.lv?G.lv:1,up=Math.ceil(lv/2),rg=5+Math.floor(lv/2);return `<div class="dg dgen">${[1,2,3,4,5,6,7,8].map(r=>{const c=Math.min(enCap(),5+2*(r-1)+up);return `<span><b style="height:${Math.round(c*60/Math.max(20,enCap()))}px">${c}</b><small>回合${r}</small></span>`}).join('')}</div>
  <p class="dgn">能量上限 = 5 + 2 ×（回合 − 1）+ 抽取等级 / 2，最高 20；抽取等级 10 级以后每级再 +1.5，30 级时最高 50（现在最高 ${enCap()}）。每回合恢复 5 + 抽取等级 / 2（现在是 ${rg}）。图按抽取 Lv${lv} 画。</p>
  <div class="dg dgflow"><span>开场抽 10 个气泡</span><u>→</u><span>每回合再抽 3 个</span><u>→</u><span>最多攒 20 个</span></div>`}
