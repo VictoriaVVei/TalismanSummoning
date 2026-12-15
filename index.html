@@ -1345,7 +1345,7 @@ for(const k in r.e){const v=r.e[k];if(k=='a')o.a=v;else if(k=='d')o.d=v;else if(
 /* 同属性共鸣（60 种） */
 const TEB=EL.map(e=>{const f=TFX[e.t[0]];return[f[0],f[1]*1.2,f[1]*2.4]});
 /* 9★ / 10★ 特效：16 标签 × 3 */
-const SPD={cr:'暴击率 +#%（暴击 ×1.8）',dr:'所受伤害 -#%',pen:'无视 #% 防御',rg:'每轮回复 #% 生命',mhp:'生命 +#%',aura:'每轮全体友军回复 #% 生命',spl:'单体攻击溅射 #% 给其他敌人',dg:'闪避 +#%',brn:'攻击使目标灼毒（每轮 #% 生命）',am:'攻击 +#%',rev:'阵亡时以 #% 生命复活一次',df:'防御 +#%',und:'受致命伤时保留 1 点生命（一次）',dbl:'#% 概率再行动一次',frz:'攻击 #% 眩晕目标',bln:'攻击 #% 致盲目标',shd:'开场获得 #% 生命的护盾',ls:'吸血 #%',bsk:'生命低于一半时攻击 +#%',th:'反弹 #% 伤害'};
+const SPD={cr:'暴击率 +#%（暴击 ×1.8 起，最高 ×3.0）',cd:'暴击伤害倍率 +#%（×1.8 起算）',dr:'所受伤害 -#%',pen:'无视 #% 防御',rg:'每轮回复 #% 生命',mhp:'生命 +#%',aura:'每轮全体友军回复 #% 生命',spl:'单体攻击溅射 #% 给其他敌人',dg:'闪避 +#%',brn:'攻击使目标灼毒（每轮 #% 生命）',am:'攻击 +#%',rev:'阵亡时以 #% 生命复活一次',df:'防御 +#%',und:'受致命伤时保留 1 点生命（一次）',dbl:'#% 概率再行动一次',frz:'攻击 #% 眩晕目标',bln:'攻击 #% 致盲目标',shd:'开场获得 #% 生命的护盾',ls:'吸血 #%',bsk:'生命低于一半时攻击 +#%',th:'反弹 #% 伤害'};
 const SPT={};`热:燎原 brn .06,炽烈 am .3,涅槃 rev .4
 寒:冰封 frz .15,寒甲 dr .2,霜心 df .3
 湿:甘霖 aura .07,潮汐 spl .3,柔水 dg .15
@@ -1677,7 +1677,7 @@ heal:'灵泉：回复核心，或提升核心上限。',shop:'材料铺：出售
 chest:'宝箱：打开看看里面有什么。',event:'奇遇：遇到一件怪事，你的选择会带来不同结果。',altar:'血祭坛：献出 8 点核心，令一件材料免费升 1★。',library:'书阁：研读典籍获得抽取经验，或参悟一件材料免费升 1★。',
 gamble:'赌坊：押上金币，赢了翻倍，输了全无。最多押 3 次。',shrine:'神龛：选择一种祝福，在本卷剩余的战斗中生效。',npc:'人物：一位旅人在此停留，可以上前交谈。每个人能提供的帮助都不一样。'};
 const NPCK=['merchant','alchemist','rival','spirit','hunter','seer','bard','crone'];
-const BLESS=[['战意','本卷战斗中我方攻击 +15%',{am:.15}],['坚守','本卷战斗中我方防御 +25%',{df:.25}],['灵涌','本卷战斗中每回合能量 +1',{en:1}],['护佑','本卷战斗中我方开场护盾 +15% 生命',{shd:.15}],['回春','本卷战斗中我方每轮回复 4% 生命',{rg:.04}],['锐眼','本卷战斗中我方暴击率 +15%',{cr:.15}]];
+const BLESS=[['战意','本卷战斗中我方攻击 +15%',{am:.15}],['坚守','本卷战斗中我方防御 +25%',{df:.25}],['灵涌','本卷战斗中每回合能量 +1',{en:1}],['护佑','本卷战斗中我方开场护盾 +15% 生命',{shd:.15}],['回春','本卷战斗中我方每轮回复 4% 生命',{rg:.04}],['锐眼','本卷战斗中我方暴击率 +15%',{cr:.15}],['锋芒','本卷战斗中我方暴击伤害 +0.3（×1.8 → ×2.1）',{cd:.3}]];
 const EVENTS=[
 ['受伤的旅人','路边有个受伤的旅人向你求助。',[['给他 20 金','g',-20,'mat'],['离开','none']]],
 ['古井','一口长满青苔的古井，据说能实现愿望。',[['投入 10 金许愿','g',-10,'wish'],['离开','none']]],
@@ -1784,7 +1784,7 @@ let G=null,B=null,fxT=0,FX={};
 const UI={mode:'menu',sel:0,open:false,lock:0,bk:'rule'};
 const V={sync(){},reset(){},resize(){},setScene(){},clear(){},mapShow(){},mapNext(cb){cb()},mapPick(){return null},mapRefresh(){},mapFocus(){}};const fxNo=()=>{};
 let fx=fxNo,fxH=fxNo,fxS=fxNo,fxCore=fxNo,fxP=fxNo,fxQ=fxNo,vflash=fxNo,fxMv=fxNo;
-const SPF=['cr','dr','pen','rg','mhp','aura','spl','dg','brn','am','rev','df','und','dbl','frz','bln','shd','ls','bsk','th','slw','csc','wkc','bld','enr','cln','spdB','rxb','exe','bkd'];
+const SPF=['cr','dr','pen','rg','mhp','aura','spl','dg','brn','am','rev','df','und','dbl','frz','bln','shd','ls','bsk','th','slw','csc','wkc','bld','enr','cln','spdB','rxb','exe','bkd','cd'];
 function log(m){if(!G)return;G.log.push(m);if(G.log.length>160)G.log.splice(0,G.log.length-160)}
 const sm=s=>1+.12*(s-1);
 function bondsOf(race,ro,m){return BOND.filter(b=>b.r==race&&((ro&&b.w==ro.n)||(m&&b.w==m.n)))}
@@ -1904,9 +1904,16 @@ function stun(x){if(x.hp<=0)return false;if(x.ci>0||(x.boss&&Math.random()<.5))r
 function hitCap(x){if(x.side=='p')return x.mh*.6;if(x.boss)return x.mh*.25;if(B&&(B.kind=='elite'||B.kind=='trial'))return x.mh*.5;return 1e9}
 function heal(x,n){n=Math.round(n);if(n<=0||x.hp<=0)return 0;n=Math.min(n,x.mh-x.hp);if(n<=0)return 0;x.hp+=n;fxH(x,n);return n}
 function dmgTo(x,d){const ab=Math.min(x.sh,d);x.sh-=ab;x.hp-=d-ab;if(x.hp<=0&&x.und>0&&(x.uu||0)<Math.min(2,Math.max(1,Math.round(x.und)))){x.hp=1;x.uu=(x.uu||0)+1;log(`${x.n} 不屈，保留 1 点生命`);fxP(x,'不屈','#ffd54a')}}
+/* 暴击伤害：基础 ×1.8，下面每满足一条 +0.2，再加上祝福和遗物给的，封顶 ×3.0
+   ① 自己是「锐」质职业（刀剑匕首这类利器，暴击更狠）——常驻
+   ② 自己有「振奋」
+   ③ 目标被「标记」（弱点暴露）
+   ④ 目标「眩晕」中（躲不开要害） */
+function critSrc(u,x){const L=[];try{const c=u.ro&&typeof CLI!='undefined'&&CL[CLI[u.ro.n]];if(c&&c.q=='锐')L.push(['锐质职业',.2,1])}catch(e){}if(u.ab>0)L.push(['振奋',.2,1]);if(u.cd>0)L.push(['祝福·遗物',u.cd,1]);if(x){if(x.mk>0)L.push(['目标被标记',.2,1]);if(x.sn>0)L.push(['目标眩晕',.2,1])}return L}
+function critMul(u,x){return Math.min(3,1.8+critSrc(u,x).reduce((s,e)=>s+e[1],0))}
 function hurt(u,x,k,pw){if(x.hp<=0)return 0;const ef=k.ef||{};
 if(x.dg>0&&Math.random()<Math.min(.6,x.dg)){log(`${x.n} 闪避了 ${u.n} 的攻击`);fxP(x,'闪避','#bfe8ff');return 0}
-const r=u.el&&x.el?rel(u.el,x.el):1,cr=u.cr>0&&Math.random()<u.cr,tru=u.tru||ef.tru,raw=eAtk(u)*pw*r*(cr?1.8:1);
+const r=u.el&&x.el?rel(u.el,x.el):1,cr=u.cr>0&&Math.random()<u.cr,tru=u.tru||ef.tru,raw=eAtk(u)*pw*r*(cr?critMul(u,x):1);
 const RX=elemRx(u,x),df_=eDef(x)*(1-Math.min(.9,u.pen+(ef.pen||0)));let d=tru||raw<=0?raw:raw*raw/(raw+df_);d=Math.max(1,Math.round(Math.min(hitCap(x),d*(1-Math.min(.6,x.dr))*(x.mk>0?1.25:1)*(x.db>0?.8:1)*RX.m*(u.exe&&x.hp<x.mh*.35?1+u.exe:1)*(u.bkd&&rowBack(x)?1+u.bkd:1))));
 dmgTo(x,d);if(x.bsp)x.chg=Math.min(100,(x.chg||0)+10);log(`${u.n}「${k.n}」→ ${x.n} -${d}${cr?'（暴击）':''}${r>1?'（克制）':r<1?'（被克）':''}`);fx(u,x,d,r,k,cr);if(RX.fx)RX.fx(d);onHitX(u,x,d);pfire(u,'hit',x);pfire(x,'hurt',u);if(x.hp<=0)pfire(u,'kill',x);else if(x.hp<x.mh*.3)pfire(x,'low');
 if(x.hp>0){if(u.bk||(u.bln&&Math.random()<u.bln))x.bl=2;
@@ -2839,7 +2846,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
 /* 触屏滚动：自己实现，横竖屏（画面旋转）都能用 */
 let TS=null,TSK=0,TSmoved=0;
 const tDelta=(x,y)=>ROT?[y,-x]:[x,y];
-document.addEventListener('touchstart',e=>{cancelAnimationFrame(TSK);const el=e.target.closest('.pb,.pg,#book .tabs');if(!el||e.touches.length>1){TS=null;return}const t=e.touches[0];TSmoved=0;TS={el,x:t.clientX,y:t.clientY,vx:0,vy:0,t:performance.now()}},{passive:true});
+/* 先找手指下面最近的、真能滚的那一层（面板里嵌套的列表也能滚），找不到再退回 .pb/.pg */
+const tScr=t=>{for(let e=t;e&&e!==document.body;e=e.parentElement){if(e.nodeType!==1)continue;const c=getComputedStyle(e);if((/(auto|scroll)/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+1)||(/(auto|scroll)/.test(c.overflowX)&&e.scrollWidth>e.clientWidth+1))return e;if(e.id=='ovl'||e.id=='game')break}return t.closest('.pb,.pg,#book .tabs')};
+document.addEventListener('touchstart',e=>{cancelAnimationFrame(TSK);const el=tScr(e.target);if(!el||e.touches.length>1){TS=null;return}const t=e.touches[0];TSmoved=0;TS={el,x:t.clientX,y:t.clientY,vx:0,vy:0,t:performance.now()}},{passive:true});
 document.addEventListener('touchmove',e=>{e.preventDefault();if(!TS)return;const t=e.touches[0],[dx,dy]=tDelta(t.clientX-TS.x,t.clientY-TS.y),now=performance.now(),dt=Math.max(1,now-TS.t);
 if(Math.abs(dx)+Math.abs(dy)>2)TSmoved=1;TS.el.scrollTop-=dy;TS.el.scrollLeft-=dx;TS.vx=dx/dt;TS.vy=dy/dt;TS.x=t.clientX;TS.y=t.clientY;TS.t=now},{passive:false});
 document.addEventListener('touchend',()=>{if(!TS)return;const el=TS.el;let vx=TS.vx*16,vy=TS.vy*16;TS=null;if(performance.now()-0>0){const step=()=>{if(Math.abs(vx)<.4&&Math.abs(vy)<.4)return;el.scrollTop-=vy;el.scrollLeft-=vx;vx*=.94;vy*=.94;TSK=requestAnimationFrame(step)};TSK=requestAnimationFrame(step)}},{passive:true});
@@ -3721,6 +3730,8 @@ const RELS={};`fang|狼牙项链|1|所有召唤物攻击 +8%|am .08
 shell|龟甲|1|所有召唤物防御 +12%|df .12
 seed|生命之种|1|所有召唤物生命 +10%|mhp .1
 eye|鹰眼|1|所有召唤物暴击 +8%|cr .08
+whet|淬锋石|2|所有召唤物暴击伤害 +0.2（×1.8 → ×2.0）|cd .2
+exec|处刑人的秤|3|所有召唤物暴击伤害 +0.4（×1.8 → ×2.2）|cd .4
 boot|羽毛靴|1|所有召唤物闪避 +6%|dg .06
 vamp|吸血獠牙|2|所有召唤物吸血 +8%|ls .08
 moss|苔藓护符|1|所有召唤物每轮回复 3% 生命|rg .03
@@ -6038,7 +6049,7 @@ function make(u,V,EC){const key=[u.race,u.ro&&u.ro.w,u.ro&&u.ro.ty,u.el?u.el.g:-
  ['s','m','k','l','w','g'].forEach(k=>mats.push([um[k],V.c1,0]));
  const rig={vx:1,k:r.k,arms:r.arms.map(([a,b])=>({a:G[a],b:G[b]})).filter(a=>a.a&&a.b),legs:r.legs.map(n=>({a:G[n]})).filter(l=>l.a),wings:r.wings.map(([n,s])=>[G[n],s]).filter(x=>x[0]),tY:r.tY.map(n=>G[n]).filter(Boolean),tZ:r.tZ.map(n=>G[n]).filter(Boolean),spin:r.spin.map(n=>G[n]).filter(Boolean),float:r.float,zombie:r.zombie,head:G.head||G.head0||null,torso:G.torso||null,R:root};
  if(r.big&&G.obj)G.obj.scale.setScalar(r.big);const sc=Math.max(.75,Math.min(1.35,V.sc))*(u.boss?1.3:1);root.scale.setScalar(sc);root.position.y=.14;return{R:root,mats,rig,top:ent.top*sc}}
-function clear(){CACHE.clear()}
+function clear(){/* 换画质时把旧模型的显存一起放掉，不然来回切几次手机就会爆显存 */const dz=o=>{if(!o)return;if(o.isBufferGeometry){o.dispose();return}if(Array.isArray(o)){o.forEach(dz);return}if(typeof o=='object')for(const k in o){const x=o[k];if(x&&(x.isBufferGeometry||Array.isArray(x)))dz(x)}};try{CACHE.forEach(e=>dz(e.baked))}catch(e){}CACHE.clear()}
 /* 动作（替代旧 animRig） */
 /* 动作：待机时全身都在动（呼吸带着肩、重心左右换、头慢半拍跟着转）；出手分三段——先往后收、再猛地送出去、然后带着余势收回来；挨打时上身后仰、头甩一下 */
 /* 2026-12 发力层：所有骨架通用，叠在各自的出招动作上。
@@ -6052,7 +6063,23 @@ function force(m,now){const r=m.rig,R=r&&r.R;if(!R)return;const ac=m.ac&&now>=m.
  if(kd=='melee'){lean=-.24*wind+.34*hit+.07*rec;sy=1-.1*wind+.07*hit*(p<.5?1:0)-.03*jit;sxz=1+.06*wind-.03*hit;dy=.1*Math.sin(Math.max(0,Math.min(1,(p-.3)/.2))*3.1416)*big+.012*jit}
  else if(kd=='shoot'){lean=-.1*wind-.2*hit*(p<.54?1:Math.max(0,1-(p-.54)/.2))+.05*rec;sy=1-.05*wind+.03*jit;sxz=1+.03*wind;dy=-.02*wind}
  else{lean=-.1*wind+.2*hit+.05*rec;dy=.14*wind*big-.05*hit;sy=1+.07*wind-.12*hit*(p<.56?1:0)+.04*rec;sxz=1-.03*wind+.07*hit*(p<.56?1:0)}
- const yw=R.rotation.y,d={rx:lean*Math.cos(yw),rz:-lean*Math.sin(yw),py:dy,sy,sxz};R.rotation.x+=d.rx;R.rotation.z+=d.rz;R.position.y+=d.py;R.scale.y*=sy;R.scale.x*=sxz;R.scale.z*=sxz;r.fd=d}
+ /* —— 各骨架自己的发力方式（叠在上面的通用量上）——
+    四足：后腿蹲低、前身压下 → 扑出去一道抛物线，落地一压
+    鸟：先拔高后仰 → 一头扎下去 → 掠过拉起
+    多足：前身扬起 → 连扎两下
+    长龙：身子往后盘、头左右一晃 → 整条弹出去再缩回
+    漂浮/旋转体：发抖蓄能、鼓胀 → 直线撞出去再弹回
+    一整团的：压成饼 → 弹起拉长 → 砸下摊开
+    两足：拧腰后撤半步 → 踏步送肩，腰拧回来；远程是开弓时侧身，放手后肩一震 */
+ let fz=0,ry=0;const K=r.k,mel=kd=='melee',arc=Math.sin(Math.max(0,Math.min(1,(p-.3)/.24))*3.1416),land=p>.54&&p<.7?Math.sin((p-.54)/.16*3.1416):0,blob=!r.legs||!r.legs.length;
+ if(K=='Q'||K=='C'){if(mel){lean+=.16*wind-.1*hit;dy+=.2*arc*big-.05*wind;fz=-.14*wind+.42*hit;sy*=1-.08*land;sxz*=1+.05*land}else{lean-=.12*wind;fz=-.1*wind+.08*hit;dy-=.03*wind}}
+ else if(K=='B'){if(mel){dy+=.3*wind-.22*hit+.16*Math.max(0,rec);lean+=-.2*wind+.5*hit;fz=-.1*wind+.5*hit}else{dy+=.2*wind;lean-=.15*wind;fz=-.12*hit}}
+ else if(K=='I'){const jab=p>.3&&p<.6?Math.abs(Math.sin((p-.3)/.3*6.2832)):0;lean+=-.3*wind+.4*jab*(mel?1:.4);dy+=.06*wind-.04*jab;fz=-.06*wind+(mel?.24:.06)*jab}
+ else if(K=='S'){ry=Math.sin(p*18)*.22*wind;fz=-.24*wind+(mel?.6:.2)*hit;dy+=.08*wind;lean+=-.1*wind+.15*hit}
+ else if(r.float||(r.spin&&r.spin.length)){const sh_=Math.sin(now*.11)*wind;ry=sh_*.08;sxz*=1+.1*wind-.08*hit;sy*=1+.1*wind-.06*hit;fz=-.1*wind+(mel?.5:.14)*hit;dy+=.03*sh_}
+ else if(K!='H'&&blob){sy*=1-.22*wind+.3*arc-.2*land;sxz*=1+.16*wind-.1*arc+.14*land;dy+=.22*arc*big;fz=mel?-.08*wind+.36*hit:-.1*wind+.1*hit}
+ else{ry=mel?(-.4*wind+.5*hit+.12*rec):(.45*wind-.2*hit*(p<.6?1:0));fz=mel?-.1*wind+.26*hit:-.05*wind-.07*hit*(p<.6?1:0);dy-=mel?.04*wind+.03*land:.02*wind}
+ const yw=R.rotation.y,d={rx:lean*Math.cos(yw),rz:-lean*Math.sin(yw),py:dy,sy,sxz,ry,fx:fz*Math.sin(yw),fzz:fz*Math.cos(yw)};R.rotation.x+=d.rx;R.rotation.z+=d.rz;R.position.y+=d.py;R.position.x+=d.fx;R.position.z+=d.fzz;R.scale.y*=sy;R.scale.x*=sxz;R.scale.z*=sxz;R.rotation.y+=ry;r.fd=d}
 /* 2026-12 链式层（学的是另一个项目开场的触手）：尾巴、长身子、触手、翅膀、头都当成一条链——
    ① 逐节传递：每一节比上一节晚一拍，波从根传到尖，越往尖幅度越大，两层不同快慢的波叠在一起；
    ② 抽搐：隔一阵突然高频抖一下，很快衰减；
@@ -6061,12 +6088,18 @@ function chain(m,now){const r=m.rig;if(!r)return;const t=now/1000+m.ph,dt=Math.m
  const ac=m.ac&&now>=m.ac.t&&now-m.ac.t<m.ac.d?m.ac:null,p=ac?(now-ac.t)/ac.d:0,add=(n,k,v)=>{const u=n.userData,o=u['_c'+k]||0;n.rotation[k]+=v-o;u['_c'+k]=v};
  /* 鞭：第 i 节在 p 时刻的甩动量。蓄力阶段整条往后（负），之后一个正的尖峰沿着链往外走 */
  const whip=(i,n)=>{if(!ac)return 0;const s=(i+1)/n,pw=p-.3-s*.12,wind=p<.3?Math.sin(p/.3*1.5708):Math.max(0,1-(p-.3)/.08);return -.5*wind*s+(pw>0?Math.sin(Math.min(1,pw/.14)*3.1416)*1.1*s*Math.max(0,1-pw*1.6)+Math.sin(pw*22)*.25*s*Math.exp(-pw*6):0)};
- const nY=r.tY.length;r.tY.forEach((n,i)=>{const s=(i+1)/nY;n.rotation.y+=Math.sin(t*1.1-i*.9+m.ph)*.2*s+Math.sin(t*2.9-i*1.5)*.07*s+tw*Math.sin(i*1.8+t*32)*.3*s+whip(i,nY)*.55;add(n,'x',Math.cos(t*.8-i*.7)*.09*s+tw*Math.cos(i*2+t*27)*.12*s+whip(i,nY)*.25)});
- const nZ=r.tZ.length;r.tZ.forEach((n,i)=>{const s=.55+.45*((i%3)/2),k=i%2?1:-1;n.rotation.z+=Math.sin(t*1.1-i*.9+m.ph)*.14*s+Math.sin(t*2.6-i*1.3)*.06+tw*Math.sin(i*1.8+t*32)*.28;n.rotation.x+=Math.cos(t*.8-i*.7)*.1*s+tw*Math.cos(i*2.2+t*28)*.2+whip(i,Math.max(1,nZ))*.5;add(n,'y',k*(Math.sin(t*.6-i*.8)*.12+whip(i,Math.max(1,nZ))*.2))});
+ /* 列表里的节如果是一节套一节（父子关系），就按「这条链上的第几节」来排拍子，每条链各有自己的相位；否则退回按列表顺序 */
+ const info=k=>{let c=r['_ci'+k];if(c&&c.n==r[k].length)return c;const L=r[k],d=[],a=[];let m=0,na=0;L.forEach((n,i)=>{const pi=L.indexOf(n.parent);if(pi>=0&&pi<i){d[i]=d[pi]+1;a[i]=a[pi]}else{d[i]=0;a[i]=na++}if(d[i]>m)m=d[i]});c=r['_ci'+k]={n:L.length,d,a,m,flat:m==0};return c};
+ const nY=r.tY.length,cY=info('tY');r.tY.forEach((n,i0)=>{const dp=cY.flat?i0:cY.d[i0],N=cY.flat?nY:cY.m+1,i=dp+(cY.flat?0:cY.a[i0]*1.7),s=(dp+1)/N;n.rotation.y+=Math.sin(t*1.1-i*.9+m.ph)*.2*s+Math.sin(t*2.9-i*1.5)*.07*s+tw*Math.sin(i*1.8+t*32)*.3*s+whip(dp,N)*.55;add(n,'x',Math.cos(t*.8-i*.7)*.09*s+tw*Math.cos(i*2+t*27)*.12*s+whip(dp,N)*.25)});
+ const nZ=r.tZ.length,cZ=info('tZ');r.tZ.forEach((n,i0)=>{const dp=cZ.flat?i0%3:cZ.d[i0],NZ=cZ.flat?3:cZ.m+1,arm=cZ.flat?i0:cZ.a[i0],i=dp*1.1+arm*1.7,s=.45+.55*(dp+1)/NZ,k=arm%2?1:-1;n.rotation.z+=Math.sin(t*1.1-i*.9+m.ph)*.14*s+Math.sin(t*2.6-i*1.3)*.06+tw*Math.sin(i*1.8+t*32)*.28;n.rotation.x+=Math.cos(t*.8-i*.7)*.1*s+tw*Math.cos(i*2.2+t*28)*.2+whip(dp,NZ)*.5;add(n,'y',k*(Math.sin(t*.6-i*.8)*.12+whip(dp,NZ)*.2))});
+ /* 站着时重心慢慢左右换；走动时身子前倾、随步子一沉一浮 */
+ if(r.R&&!ac){const mv=m.mv&&now>=m.mv.t&&now<m.mv.t+m.mv.d;add(r.R,'z',mv?Math.sin(t*9)*.03:Math.sin(t*.7+m.ph)*.022);add(r.R,'x',mv?.07+Math.abs(Math.sin(t*9))*.03:Math.sin(t*.5+m.ph*2)*.012)}else if(r.R){add(r.R,'z',0);add(r.R,'x',0)}
+ /* 呼吸：躯干很轻地一胀一缩 */
+ if(r.torso){const b=1+Math.sin(t*1.5)*.014,o=r._bs||1;r.torso.scale.x*=b/o;r.torso.scale.z*=b/o;r._bs=b}
  r.wings.forEach(([w,s],i)=>{w.rotation.z+=s*(Math.sin(t*1.3-i*.7)*.05+tw*Math.sin(t*30+i)*.14);w.rotation.y+=-s*(Math.sin(t*.9-i*.5)*.06);add(w,'x',Math.sin(t*1.7-i*.6)*.05+(ac?-.2*Math.sin(Math.min(1,p/.3)*1.5708)*(p<.3?1:Math.max(0,1-(p-.3)/.2)):0))});
  if(r.head){const h=r.head;h.rotation.y+=tw*Math.sin(t*26)*.07;if(ac){const wind=p<.3?Math.sin(p/.3*1.5708):Math.max(0,1-(p-.3)/.1),lag=p>.36?Math.sin(Math.min(1,(p-.36)/.2)*3.1416)*(1-Math.min(1,(p-.36)/.5)):0;h.rotation.x+=-.12*wind+.2*lag}}
  if(r.k=='I'||r.k=='Q'||r.k=='C')r.legs.forEach((l,i)=>{if(l&&l.a)l.a.rotation.x+=Math.sin(t*3.2-i*1.1)*.03+tw*Math.sin(t*34+i*2)*.06})}
-function anim(m,now){const r0=m.rig,R0=r0&&r0.R,d=r0&&r0.fd;if(d&&R0){R0.rotation.x-=d.rx;R0.rotation.z-=d.rz;R0.position.y-=d.py;R0.scale.y/=d.sy;R0.scale.x/=d.sxz;R0.scale.z/=d.sxz;r0.fd=null}anim0(m,now);try{chain(m,now)}catch(e){if(!window._chE){window._chE=1;console.warn('chain',e)}}try{force(m,now)}catch(e){}}
+function anim(m,now){const r0=m.rig,R0=r0&&r0.R,d=r0&&r0.fd;if(d&&R0){R0.rotation.y-=d.ry||0;R0.position.x-=d.fx||0;R0.position.z-=d.fzz||0;R0.rotation.x-=d.rx;R0.rotation.z-=d.rz;R0.position.y-=d.py;R0.scale.y/=d.sy;R0.scale.x/=d.sxz;R0.scale.z/=d.sxz;r0.fd=null}anim0(m,now);try{chain(m,now)}catch(e){if(!window._chE){window._chE=1;console.warn('chain',e)}}try{force(m,now)}catch(e){if(!window._fcE){window._fcE=1;console.warn('force',e)}}}
 function anim0(m,now){const r=m.rig,t=now/1000+m.ph,ac=m.ac&&now>=m.ac.t&&now-m.ac.t<m.ac.d?m.ac:null,at=ac?0:m.lg?Math.max(0,Math.min(1,(now-m.lg.t)/(m.lg.d||320))):0;
  if(r.R){if(r.ry0==null)r.ry0=r.R.rotation.y;r.R.rotation.y=r.ry0;if(ac)r.sA=1;else if(r.sA){if(r.s0)r.R.scale.setScalar(r.s0);r.sA=0}else r.s0=r.R.scale.x}
  const wd=at>0&&at<.34?Math.sin(Math.min(1,at/.22)*1.5708)*(at<.22?1:Math.max(0,1-(at-.22)/.12)):0,st=at<=.22?0:at<.46?1-Math.pow(1-(at-.22)/.24,3):(()=>{const u=(at-.46)/.54;return 1-u*u*(3-2*u)})(),sw=st-.38*wd;
@@ -8361,9 +8394,8 @@ function cwBtn(k,e){const id=k=='et'?e.eid:e.bid;
 function brBagHTML(){const E=etList(),BL=brList(),inB=UI.mode=='battle'&&!!B;let h='';
  if(BL.length)h+=`<h4 class="sth">烙印召唤物</h4><div class="cg">${BL.map(e=>brCard(e,cwBtn('br',e))).join('')}</div>`;
  if(E.length)h+=`<h4 class="sth">永恒召唤物</h4><div class="cg">${E.map(e=>{let c=etCard(e,cwBtn('et',e));if(e.br)c=c.replace('class="mc et"','class="mc et br"').replace('<small>永恒</small>','<small>永恒·烙印</small>');return c}).join('')}</div>`;
- const body=h||'<div class="bagE">还没有合成物<br>永恒召唤物用身体部位缝成<br>烙印召唤物需要「烙印合成台」</div>';
- const foot=inB?'<span>出场：烙印 8 · 永恒（含永恒+烙印）10 能量</span>':'<span>合成物开局不在场上，只能在战斗中从这里出场：烙印 8 · 永恒（含永恒+烙印）10 能量。打赢后回到背包。</span>';
- return [body,foot]}
+ const body=h||'<div class="bagE">还没有合成物</div>';
+ const foot='<span>可跨局携带的召唤物，每次上场消耗能量</span>';  return [body,foot]}
 etUI=function(){if(UI.lock||!B)return;UI.bagT='et';collUI()};
 Object.assign(ACT,{
  cwSel(v){const i=v.indexOf(':'),k=v.slice(0,i),id=v.slice(i+1);if(UI.mode=='battle')return;const md=getMeta(),L=k=='et'?(md.et||[]):(md.br||[]),e=L.find(x=>(k=='et'?x.eid:x.bid)==id);if(!e)return;
@@ -11240,7 +11272,7 @@ function ruleHTML(){return `<h3>符纸五位</h3><p>同一件素材放进不同�
 <li>花 10 金可以弃用不想抽到的材料。</li><li>战斗掉落的材料初始星级随卷数提高（每两卷 +1），最高 10★；初始 11★ 以上只能在材料铺买；升星在炼器炉、血祭坛或书阁。</li></ul>
 <h3>能量与战阵</h3>${dgEnergy()}${dgField()}<ul><li>战场是方形的，双方各占一半。双方最多各 5 个单位。我方召唤时落在召唤区：前排 3 个落位、后排 2 个落位（近战默认落前排，远程和法术落后排）。</li><li>点「结束回合」后<b>连打 2 轮</b>：每一轮敌我所有单位按速度各出手一次，有一方倒光就提前停。打完以后大家留在原地，下一回合接着打。</li><li><b>近战</b>会走到离自己最近的敌人身边再打，所以站在前面的先挨打；<b>远程</b>够得着就原地射，够不着往前走到射程里，被贴脸会往后撤一步；<b>法术</b>原地施法，打任意目标。</li><li><b>魂刃客</b>（刃·魂）是例外：不受「打最近」的限制，单体技能可以直接挑全场血最少的打。</li><li><b>后排</b>不看落位，看站位：朝敌人的方向上，身前还有队友挡着，就算后排。「后排优先」的技能、对后排的加伤、拉近和击退，都按这个算。</li><li><b>回合和轮</b>：一回合 = 你布置一次 + 连打 2 轮。技能和状态的持续时间、「每轮」生效的效果（灼毒、回复、职业技能的间隔）都按轮算；能量、抽材料、道具限用按回合算。</li><li>布阵时长按我方单位，拖到召唤区的落位上，它就回到那个落位，不耗能量。</li><li>双击我方单位，花 1 能量让它下场：普通召唤物拆回材料气泡，永恒和烙印召唤物回到背包。</li>
 <li>撤退不算失败：核心回到进入战斗前，点位保留，但手里的材料和保存的伙伴会离开。</li><li>胜利后从存活的召唤物里留下一半（至少 1 个；烙印召唤物自动带走，不占名额），带着剩余生命进入下一场。</li><li><b>复活台</b>：召唤物从召唤那一场算起，连续打到第 3 场以后战死，会被记进「阵亡名册」（只在这一局有效，最多 8 个；永恒和烙印不算）。名册上有名字时，地图里会多出一块「复活台」碎片，两卷最多一次。在那里选一只，花金币（40 + 12×卷数 + 4×它的等级）带回来：掉 1 级，满血，其余不变，下一场开局就在场上。</li><li>我方无人时敌人攻击核心，核心归零即失败，整局重来。</li></ul>
-<h3>出手顺序与伤害</h3><p>每一轮敌我所有单位按速度从快到慢行动，同速我方先手。屏幕上方的速度条就是每一轮的顺序，点头像看详情。速度随等级慢慢涨（每级 +0.3），没有上限。</p>${dgSpeed()}${dgDamage()}<ul><li><b>连动</b>：带「连动」的单位出手后有概率立刻再行动一次（概率最高 60%，每轮最多多动一次）。第二次会换一个能放的技能。战报里记作「连动，再行动一次」。</li><li><b>反伤</b>：打带「反伤」的单位，自己会按打出的伤害吃一个比例的反弹（按打出的数算，不是按对方实际掉的血算；多个来源叠加）。反伤不走护盾，也不触发不屈，但分三档：出手的人生命在 20% 以上，最多被打到剩 20%；已经低于 20%，最多被打到剩 5%；已经低于 5%，直接死亡。所以残血去打带反伤的单位仍然有风险。真实伤害不会被反伤。</li></ul>
+<h3>出手顺序与伤害</h3><p>每一轮敌我所有单位按速度从快到慢行动，同速我方先手。屏幕上方的速度条就是每一轮的顺序，点头像看详情。速度随等级慢慢涨（每级 +0.3），没有上限。</p>${dgSpeed()}${dgDamage()}<ul><li><b>主角能力</b>：采集点小游戏结束时按评级掉能力碎片（S 70%、A 55%、B 40%、C 30%，F 不掉），3 片解锁一个，永久保留。十种玩法各对应一个能力；那种玩法的能力齐了，碎片会补给进度最少的另一个，所以十个最后都拿得到。回营地点「帐篷」看进度。主动的两个：「点点点」布置时按鼓舞再连点一只召唤物 10 下，攻防速 +10% 到本回合结束（每回合一只）；「我命由我不由召唤物」结算时在敌人身上滑，每滑过一次 −0.1 生命。其余八个是常驻小加成。</li><li><b>强化泡泡</b>：抽取等级 5 级起，每回合除了材料泡泡还可能多冒出金边的强化泡泡（5 级时一两回合一个，30 级时每回合两个左右）。拖到一只召唤物身上，永久强化它，不耗能量、不限个数，带到下一场也还在。5 级：攻 +2%、生 +3%、防 +3%，或两两组合；10 级起再有暴击 +1.5%、暴伤 +0.03、速 +2、吸血 +1%、破防 +1%。</li><li><b>暴击</b>：按暴击率判定，暴击伤害基础 ×1.8，最高 ×3.0。下面每满足一条 +0.2：自己是「锐」质职业（常驻）；自己有「振奋」；目标被「标记」；目标「眩晕」中。另外，祝福「锋芒」+0.3，遗物「淬锋石」+0.2、「处刑人的秤」+0.4，可以叠加。点场上单位 → 详情，可以看到当前的暴击伤害和来源。</li><li><b>连动</b>：带「连动」的单位出手后有概率立刻再行动一次（概率最高 60%，每轮最多多动一次）。第二次会换一个能放的技能。战报里记作「连动，再行动一次」。</li><li><b>反伤</b>：打带「反伤」的单位，自己会按打出的伤害吃一个比例的反弹（按打出的数算，不是按对方实际掉的血算；多个来源叠加）。反伤不走护盾，也不触发不屈，但分三档：出手的人生命在 20% 以上，最多被打到剩 20%；已经低于 20%，最多被打到剩 5%；已经低于 5%，直接死亡。所以残血去打带反伤的单位仍然有风险。真实伤害不会被反伤。</li></ul>
 <h3>细则</h3><p class="dgn">点标题展开。</p>
 ${fiB('增益与护盾',['全体增益持续 2 轮，单体与自身增益 3 轮；重复施放只刷新时间，不叠加。','护盾吸收一定伤害，最多持续 3 轮，最多为生命上限的 40%。','「减伤」：所受伤害 −20%。'])}
 ${fiB('战后、存档与成就',['打赢后，场上存活的普通召唤物可以带走一半（至少 1 个）进下一场，保留剩余生命、等级和经验；没带走的会出现在下一卷的丢弃站。永恒和烙印召唤物自动回背包，不占名额。','存档：游戏会自动保存。「设置 › 导出存档」生成一段存档码（永久进度 + 当前这一局 + 看过的剧情），「导入存档」粘贴存档码或选文件，会整份覆盖现在的进度，覆盖前自动留一份备份，可以恢复一次。','成就：在「设置」里查看，共 100 个。'])}${fiB('等级',['等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。','每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。','把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。','升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。','永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。','升到「召唤时的等级 + 10」：领悟该职业的<b>职业技能</b>（每 3 轮可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 10 级也越难升。'])}
@@ -11460,10 +11492,12 @@ const TUTM={map:[
   {t:'卷轴摆满以后，最后一块空位是首领的。打赢首领，这一卷就结束了。',h:()=>[mid()]},
   {t:'引导到这里。忘了怎么玩，随时翻魔书，或者在设置里点「重看引导」。',h:()=>[tutEl('#mbtns [data-a=book]',6)]}]};
 const once=(k,ok)=>{try{const md=getMeta();md.tutM=md.tutM||{};if(md.tutM[k]||TT.on||!ok())return;md.tutM[k]=1;setMeta(md);tutRun(TUTM[k],'地图引导 · ')}catch(e){console.warn(e)}};
-const free=()=>UI.mode=='map'&&!UI.lock&&!(window.CINE&&CINE.on)&&!($('dlg')&&$('dlg').classList.contains('on'))&&!TT.on;
-/* 开场剧情、过场还没放完就等一等，最多等一分钟 */
+const dlgOn=()=>{try{return !!dlgEl().className}catch(e){return !!($('dlg')&&$('dlg').classList.contains('on'))}};
+/* 对话刚结束的那一下也不算空：开场对话是一句接一句的，中间有空档 */let dlgT=0;setInterval(()=>{if(dlgOn())dlgT=performance.now()},200);
+const free=()=>UI.mode=='map'&&!UI.lock&&!(window.CINE&&CINE.on)&&!dlgOn()&&performance.now()-dlgT>1600&&!TT.on;
+/* 开场剧情、过场还没放完就等一等，最多等三分钟 */
 const tryMap=n=>{if(n<=0||UI.mode!='map'||(getMeta().tutM||{}).map)return;once('map',()=>free()&&!$('ovl').classList.contains('on')&&!G.pend);if(!(getMeta().tutM||{}).map)setTimeout(()=>tryMap(n-1),1500)};
-{const _sm=showMap;showMap=function(){const r=_sm.apply(this,arguments);if(!(getMeta().tutM||{}).map)setTimeout(()=>tryMap(40),1500);return r}}
+{const _sm=showMap;showMap=function(){const r=_sm.apply(this,arguments);if(!(getMeta().tutM||{}).map)setTimeout(()=>tryMap(120),4500);return r}}
 {const _bu=boxUI;boxUI=function(){const r=_bu.apply(this,arguments);setTimeout(()=>once('box',()=>UI.mode=='map'&&!!document.querySelector('#ovl .bxw')),450);return r}}
 {const _fb=fragBar;fragBar=function(){const r=_fb.apply(this,arguments);try{const el=$('fragBar');if(el&&el.children.length&&!(getMeta().tutM||{}).frag)setTimeout(()=>once('frag',()=>free()&&!$('ovl').classList.contains('on')&&$('fragBar')&&$('fragBar').children.length>0),700)}catch(e){}return r}}
 /* 设置里：重看引导 */
@@ -11662,9 +11696,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .settab{display:flex;flex-wrap:wrap;gap:.45em;justify-content:center;margin:.1em 0 .9em;padding-bottom:.7em;border-bottom:2px dashed #6a462066}
 .settab .pxb{flex:none;padding:.35em .9em!important;position:static!important}
 .settab .pxb.on{background:#8a1f14!important;color:#ffe6a8!important}
-.setsec .sv{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:.5em .8em;margin:.55em 0!important}
+.setsec .sv{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:.7em 1.1em;margin:0!important;padding:.75em .2em}\n.setsec .sv+.sv,.setsec .sv+label,.setsec label+.sv,.setsec label+label{border-top:2px dashed #6a462044}\n.setsec label{display:flex;align-items:center;gap:.7em;padding:.75em .2em;margin:0!important}\n.setsec .sspd .pxb{min-width:3.2em;text-align:center;justify-content:center}\n.setsec .sbtn{flex-wrap:wrap;gap:.8em 1.1em!important;padding:.6em 0}
 .setsec .sv>span{flex:none;min-width:6.5em;text-align:left}
-.setsec .sv .sspd{display:flex!important;flex-wrap:wrap!important;gap:.4em!important;flex:1 1 14em;position:static!important;width:auto!important}
+.setsec .sv .sspd{display:flex!important;flex-wrap:wrap!important;gap:.6em .8em!important;flex:1 1 14em;padding:.45em .5em!important;position:static!important;width:auto!important}
 .setsec .sv .sspd .pxb{flex:none!important;position:static!important;margin:0!important;padding:.35em .8em!important}
 .setsec .sbtn{justify-content:center;gap:.7em!important}
 .setsec .sbtn .btn{flex:none;margin:0!important}
@@ -11694,7 +11728,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
    if(qual){const s=qual.querySelector('span');if(s)s.textContent='画质预设'}
    const help=mk('<div class="sv sbtn"></div>');if(tut){[...tut.children].forEach(b=>help.appendChild(b));tut.remove()}const ach=run&&run.querySelector('[data-a=achUI]');if(ach)help.appendChild(ach);
    const nv=v=>v==null?'':v;
-   const disp=[qual,mk(row('渲染分辨率','res',[['','跟随预设'],[0,'低'],[1,'中'],[2,'高'],[3,'原生']],nv(G_.res),'越高越清楚，也越耗电、越容易发热')),mk(row('模型精细度','det',[['','跟随预设'],[0,'粗'],[1,'中'],[2,'细']],nv(G_.det),'方块的大小。改完会重新载入一次')),
+   const disp=[qual,mk(row('渲染分辨率','res',[['','跟随预设'],[0,'低'],[1,'中'],[2,'高'],[3,'原生']],nv(G_.res),'越高越清楚，也越耗电、越容易发热')),mk(row('模型精细度','det',[['','跟随预设'],[0,'粗'],[1,'中'],[2,'细']],nv(G_.det),'方块的大小。改完会原地重建模型，不用重启')),
      mk(row('阴影','shadow',[[1,'开'],[0,'关']],G_.shadow===0?0:1)),mk(row('泛光','bloom',[[1,'开'],[0,'关']],G_.bloom===0?0:1,'火光、符光周围那圈光晕')),mk(row('帧率上限','fps',[[60,'60 帧'],[30,'30 帧']],G_.fps==30?30:60,'30 帧更省电')),crisp];
    const rest=kids.filter(c=>!c._u&&c.parentNode===p&&c.children.length);
    p.innerHTML='';try{$('ovl').classList.add('setw')}catch(e){}/* 分页：上面一排分类按钮，一次只看一类 */const bar=document.createElement('div');bar.className='settab';p.appendChild(bar);const tabs=[];const sec=(t,els)=>{els=els.filter(e=>e&&(e.children.length||e.tagName=='LABEL'));if(!els.length)return;tabs.push(t);const b=document.createElement('button');b.className='pxb';b.dataset.a='setTab';b.dataset.i=t;b.textContent=t;bar.appendChild(b);const d=document.createElement('div');d.className='setsec';d.dataset.k=t;els.forEach(e=>d.appendChild(e));p.appendChild(d)};
@@ -11715,6 +11749,28 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  if(typeof enterCamp=='function'){const _ec=enterCamp;enterCamp=function(first){if(!first)return _ec.apply(this,arguments);const self=this,args=arguments;on();
    /* 先让加载画面画出来，再做那一下很重的搭建；然后等过场动画真的开始（或者确定不放动画）才揭开 */
    requestAnimationFrame(()=>requestAnimationFrame(()=>{try{_ec.apply(self,args)}catch(e){console.warn('enterCamp',e)}const t0=performance.now();let seen_=0;(function chk(){const el=performance.now()-t0,c=window.CINE&&CINE.on;if(c)seen_++;if((c&&seen_>3)||el>2400||(UI.mode!='camp')){off()}else requestAnimationFrame(chk)})()}))}}}
+
+/* 2026-12 画质相关的切换统一走加载画面，不重启：
+   画质预设、模型精细度 → 盖上加载画面，放掉旧模型显存，原地重建当前场景（营地 / 地图 / 战斗里的单位都重建）。
+   加载画面盖着的时候再点这些按钮不响应，防止连点叠着重建把手机卡死。
+   清晰模式要换掉整套界面贴图，仍然要重新载入页面，但也先盖上加载画面。 */
+{let busy=0;
+ const rebuild=(apply,msg)=>{if(busy)return;busy=1;let d=null;try{d=loadScr.on();const m=d.querySelector('.ldm');if(m)m.textContent=msg}catch(e){}
+  setTimeout(()=>{const t0=performance.now();try{apply()}catch(e){console.warn('gfx apply',e)}
+   try{window.BPOR&&BPOR.clear()}catch(e){}try{if(typeof HR!='undefined'&&HR.clear){HR.clear();HRC.stump=null}}catch(e){}
+   try{if(V.camp){V.camp.sc.traverse(o=>{if(o.geometry)o.geometry.dispose()});V.camp=null;if(UI.mode=='camp'){campBuild();campPetRoll();campLabs()}}}catch(e){console.warn('gfx camp',e)}
+   try{if(UI.mode=='battle'&&B&&V.reset){V.reset();render()}}catch(e){console.warn('gfx battle',e)}
+   try{if(V.vxResize)V.vxResize()}catch(e){}
+   try{if($('ovl').querySelector('.setp'))setUI()}catch(e){}
+   setTimeout(()=>{try{loadScr.off()}catch(e){}busy=0},Math.max(350,700-(performance.now()-t0)))},120)};
+ window.GFXB={get busy(){return busy}};
+ const _q=ACT.vxQ;ACT.vxQ=function(v){v=+v;if(v==VX.Q.lv||busy)return;rebuild(()=>{VX.Q.set(v);VXM.clear();const c=VXS.cur&&VXS.cur();if(c){try{VXS.battle(c.name)}catch(e){}}},'正在切换画质…')};
+ const _g=ACT.gfx;ACT.gfx=function(a){const i=String(a).indexOf(':'),k=String(a).slice(0,i),v=String(a).slice(i+1);if(busy)return;
+  if(k=='det'){const G_=window.GFX||(window.GFX={});const nv=v===''?null:+v;if(G_.det===nv)return;G_.det=nv;try{gsave()}catch(e){try{localStorage.setItem('cr_gfx',JSON.stringify(G_))}catch(e2){}}try{save()}catch(e){}rebuild(()=>{VXM.clear()},'正在重刻模型…');return}
+  return _g.apply(this,arguments)};
+ if(ACT.crispT){const _c=ACT.crispT;ACT.crispT=function(){if(busy)return;busy=1;try{const d=loadScr.on();const m=d.querySelector('.ldm');if(m)m.textContent='正在切换清晰模式…'}catch(e){}return _c.apply(this,arguments)}}
+ /* 加载画面盖着时，别的点击也不穿透 */
+ document.addEventListener('pointerdown',e=>{if(busy&&!(e.target.closest&&e.target.closest('#ldv'))){e.stopPropagation();e.preventDefault()}},true)}
 /* ================= 2026-12 第二批：交互动效 =================
    ① 开木盒：三块碎片从木盒里飞出来，转着落到屏幕中间；选中的那块飞回手里
    ② 地图上的主角标记：一枚金色的箭头悬在你所在的碎片上；点「前往」，它沿着拼好的碎片一格一格跳过去，到了才进点位
@@ -11820,6 +11876,18 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  if(typeof dlgLine=='function'){const _dl=dlgLine;let who=null;dlgLine=function(){const r=_dl.apply(this,arguments);T(()=>{const s=DLG.cur;if(s&&s!==who){const c=document.querySelector('.dp.'+s+' canvas');if(c){c.classList.remove('fx3pop');void c.offsetWidth;c.classList.add('fx3pop')}}who=s});return r}}
  /* —— ⑧ 面板关闭淡出 —— */
  if(typeof closeOvl=='function'){const _co=closeOvl;closeOvl=function(){T(()=>{const o=$('ovl'),p=o&&o.classList.contains('on')&&o.firstElementChild;if(!p||p.offsetParent===null)return;const r=p.getBoundingClientRect(),a=toLocal(r.left,r.top),b=toLocal(r.right,r.bottom);if(b[0]-a[0]<40)return;const gh=document.createElement('div');gh.style.cssText=`position:absolute;left:${a[0]}px;top:${a[1]}px;width:${b[0]-a[0]}px;height:${b[1]-a[1]}px;background:#e8d9b055;border:2px solid #c9962e88;pointer-events:none;z-index:43`;g().appendChild(gh);gh.animate([{opacity:.8,transform:'scale(1)'},{opacity:0,transform:'scale(.94)'}],{duration:170,easing:'ease-in'}).onfinish=()=>gh.remove()});return _co.apply(this,arguments)}}}
+
+/* 2026-12 教程和对话不打架：地图教程的触发条件里加上「对话没在屏幕上」（tut2.js 的 free 只认 #dlg.on，对话框实际不挂这个类）；教程进行中冒出对话，教程框先藏起来，对话结束再回来 */
+{const dOn=()=>{try{return !!dlgEl().className}catch(e){return false}};
+ setInterval(()=>{try{if(typeof TT=='undefined'||!TT.on)return;const d=tutEl0(),h=dOn();if(h&&d.style.display!='none'){d.dataset.hid='1';d.style.display='none'}else if(!h&&d.dataset.hid){d.dataset.hid='';d.style.display='';try{tutLay()}catch(e){}}}catch(e){}},200)}
+/* 采集点结算：血印字母下面加一块深底金字的「评级 X」牌子，奖励文字用深色，在羊皮纸上看得清 */
+document.head.insertAdjacentHTML('beforeend',`<style>
+#ovl .pb .stampG{position:relative;margin-bottom:2em!important}
+#ovl .pb .stampG::after{content:attr(aria-label);position:absolute;left:50%;bottom:-1.75em;transform:translateX(-50%);white-space:nowrap;padding:.15em .9em .15em 1.05em;font-size:1.05rem;line-height:1.3;letter-spacing:.15em;color:#ffd24a;background:#1c1216;border:2px solid #c9962e;box-shadow:0 0 0 2px #3a2416;text-shadow:1px 1px 0 #000}
+#ovl .pb .mgout{color:#3a2416!important;opacity:1!important;line-height:1.7}
+#ovl .pb .mgout .nw{color:#7a1f14!important;font-weight:bold;text-shadow:none!important}
+#ovl .pb .mgclue{color:#5a4028!important;opacity:1!important}
+</style>`);
 /* ================= 2026-12 战报改成图形：少写字，多用色块、箭头、伤害条 =================
    每条记录还是原来那句话，这里把它拆开画出来：谁（蓝=我方 红=敌方）→ 用了什么 → 打谁 → 一根按伤害比例的条；
    暴击、克制、被克、闪避、眩晕、阵亡这些用小记号。认不出来的句子照旧显示成一行小字。最上面加一张「这一场谁打了多少」的条形图。 */
@@ -11885,6 +11953,197 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   ovl(`<div class="ph">战报 <small>最新的在最上</small></div><div class="pb"><div style="max-height:${Math.round(GH*.5)}px;overflow-y:auto">${sum}<div class="bg2">${body}${R[0]&&R[0].hd!=null?row(R[0]):''}${UI.blogAll&&old.length?old.slice().reverse().map(s=>row(P(s))).join(''):''}</div></div></div>
   <div class="pf">${old.length?`<button class="btn g" data-a="blogAll">${UI.blogAll?'只看这一场':'连之前的一起看'}</button>`:'<span></span>'}<button class="btn" data-a="x">关闭</button></div>`)};
  ACT.blogAll=()=>{UI.blogAll=!UI.blogAll;ACT.blog()}}
+/* ================= 2026-12 战斗单位「详情」面板 =================
+   场上点一个单位弹出的小面板右上角多一个「详情」。点开是一整页图形化的数据：
+   · 四条数值条（生命／攻击／防御／速度）：深金色一段是基础值，绿色一段是增益加出来的，红色斜纹一段是被减掉的；条的满格 = 场上所有单位里最高的那个，方便横向比
+   · 每条下面是造成变化的来源小牌（振奋 ×1.25、诅咒 ×0.75…）
+   · 一排圆环：暴击率永远显示，其余只显示这个单位有的（闪避、连动、吸血、反伤…）
+   · 技能卡：类型图标 + 名字 + 威力条，点一下才展开文字说明
+   · 状态：图标 + 剩余轮数的小格 */
+document.head.insertAdjacentHTML('beforeend',`<style>
+#uinfo .ud{margin-left:auto;margin-right:.4em;padding:.05em .5em;font-size:var(--cS,.82em);font-family:var(--cFS,inherit);color:#f4e2b8;background:linear-gradient(#5e3c22,#3a2414);box-shadow:inset 0 1px 0 #ffffff26,0 0 0 1px #c9962e;cursor:pointer;letter-spacing:.1em}
+.udp{display:grid;grid-template-columns:1.25fr 1fr;gap:.7em;text-align:left}
+.udp h5{margin:0 0 .4em;font:inherit;font-size:var(--cS,.86em);font-family:var(--cFS,inherit);color:#7a1f14;letter-spacing:.2em;border-bottom:2px dashed #6a462066;padding-bottom:.2em}
+.udp .box{background:#e2d0a655;box-shadow:inset 0 0 0 2px #3a2416;padding:.5em .6em}
+.udp .sr{display:grid;grid-template-columns:1.5em 1fr auto;gap:.15em .45em;align-items:center;margin-bottom:.45em}
+.udp .ic{width:1.5em;height:1.5em;display:inline-flex;align-items:center;justify-content:center;background:#1c1216;border:2px solid #c9962e;color:#ffe6a8;font-size:var(--cS,.82em);font-family:var(--cFS,inherit);line-height:1}
+.udp .bar{width:100%;min-width:0;height:.85em;background:#1c1216;position:relative;box-shadow:0 0 0 2px #3a2416,inset 0 0 0 1px #000;overflow:hidden}
+.udp .bar i{position:absolute;top:0;bottom:0}
+.udp .bar .b0{background:repeating-linear-gradient(90deg,#c9962e 0 .5em,#8a6420 .5em .6em)}
+.udp .bar .up{background:repeating-linear-gradient(90deg,#7ac45a 0 .5em,#4a8a3a .5em .6em)}
+.udp .bar .dn{background:repeating-linear-gradient(135deg,#c8382e 0 .2em,#3a1210 .2em .4em)}
+.udp .bar .hp{background:repeating-linear-gradient(90deg,#c8382e 0 .5em,#8a1f14 .5em .6em)}
+.udp .bar .sh{background:repeating-linear-gradient(90deg,#8ad0e8 0 .5em,#4a90b0 .5em .6em);opacity:.9}
+.udp .num{font-size:var(--cS,.86em);font-family:var(--cFS,inherit);white-space:nowrap;color:#3a2416}.udp .num b{color:#5a140c}.udp .num .g{color:#3a7a2a}.udp .num .r{color:#a3271c}
+.udp .src{grid-column:2/4;display:flex;flex-wrap:wrap;gap:.25em}
+.udp .ch{padding:.05em .4em;font-size:var(--cS,.74em);font-family:var(--cFS,inherit);line-height:1.3;background:#1c1216;border:2px solid #8a8a96;color:#d8d2c4;white-space:nowrap}
+.udp .ch.g{border-color:#8ac46a;color:#c6f0a8}.udp .ch.r{border-color:#e0524a;color:#ffc0b6}.udp .ch.y{border-color:#c9962e;color:#ffe6a8}.udp .ch.off{opacity:.45}
+.udp .rings{display:flex;flex-wrap:wrap;gap:.5em .7em}
+.udp .rg{display:flex;flex-direction:column;align-items:center;gap:.15em;font-size:var(--cS,.76em);font-family:var(--cFS,inherit);color:#3a2416;min-width:3.4em}
+.udp .rg b{width:3em;height:3em;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 0 2px #3a2416}
+.udp .rg b::after{content:attr(data-v);position:absolute;inset:.42em;border-radius:50%;background:#1c1216;color:#ffe6a8;display:flex;align-items:center;justify-content:center;font-size:var(--cS,.92em);font-family:var(--cFS,inherit);font-weight:normal}
+.udp .sk{display:grid;grid-template-columns:auto 1fr auto;gap:.2em .45em;align-items:center;padding:.3em .4em;margin-bottom:.35em;background:#1c121614;box-shadow:inset 0 0 0 1px #3a241688;cursor:pointer}
+.udp .sk .nm{color:#3a2416}.udp .sk .ds{grid-column:1/4;font-size:var(--cS,.78em);font-family:var(--cFS,inherit);color:#5a4028;line-height:1.35}
+.udp .pips{display:inline-flex;gap:2px;margin-left:.3em;vertical-align:middle}.udp .pips i{width:.36em;height:.6em;background:currentColor}
+.udp .wrap{display:flex;flex-wrap:wrap;gap:.3em}
+.udp .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em}
+.udp .tl{display:flex;align-items:center;padding:.3em .4em;background:#1c121614;box-shadow:inset 0 0 0 1px #3a241688;min-height:2.6em}
+.udp .tlL{flex:1 1 auto;display:flex;align-items:center;justify-content:flex-start;gap:.4em;padding-left:.2em}
+.udp .tlV{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.udp .tl .lb{font-size:var(--cS,.7em);font-family:var(--cFS,inherit);color:#5a4028;line-height:1.1}.udp .tl b{color:#3a2416;font-size:var(--cM,1.02em);font-family:var(--cFM,inherit);line-height:1.15;white-space:nowrap}
+.udp .tlR{flex:0 0 3em;display:flex;align-items:center;justify-content:flex-start;padding-left:.35em;align-self:stretch;border-left:2px dashed #6a462044;margin-left:.3em}
+.udp .tl em{font-style:normal;font-size:var(--cS,.8em);font-family:var(--cFS,inherit);line-height:1;white-space:nowrap}.udp .tl em.g{color:#3a7a2a}.udp .tl em.r{color:#a3271c}
+.udp .srcs{margin-top:.5em;padding-top:.45em;border-top:2px dashed #6a462066;display:flex;flex-direction:column;gap:.3em}
+.udp .srl{display:flex;flex-wrap:wrap;align-items:center;gap:.25em}.udp .srl .ic{width:1.3em;height:1.3em;font-size:var(--cS,.74em);font-family:var(--cFS,inherit)}
+.udp .dim{opacity:.6;font-size:var(--cS,.8em);font-family:var(--cFS,inherit)}
+</style>`);
+{const LB={cr:'暴击',dr:'减伤',pen:'破防',rg:'回复',aura:'群疗',spl:'溅射',dg:'闪避',brn:'灼毒',am:'攻击+',rev:'复活',df:'防御+',dbl:'连动',frz:'眩晕',bln:'致盲',shd:'护盾',ls:'吸血',bsk:'血怒',th:'反伤',mhp:'生命+'},
+  RC={cr:'#ffd24a',dg:'#9ad0ff',dbl:'#ffb060',ls:'#e0524a',th:'#b08ae0',pen:'#e88a4a',dr:'#8ac46a',rg:'#7ac45a',aura:'#7ac45a',spl:'#e88a4a',brn:'#b6d04a',frz:'#b08ae0',bln:'#8a8a96',rev:'#fff2b0',shd:'#8ad0e8',bsk:'#e0524a',am:'#ffb060',df:'#9ab0c8',mhp:'#e0524a'};
+ const pct=v=>Math.round(v*100)+'%',mul=v=>'×'+(+v.toFixed(2));
+ const _ui=uiHTML;uiHTML=function(u){let h=_ui.apply(this,arguments);try{h=h.replace('<a class="ux" data-a="uiX">×</a>','<a class="ud" data-a="uDet">详情</a><a class="ux" data-a="uiX">×</a>')}catch(e){}return h};
+ function html(u){const all=B.P.concat(B.E).filter(x=>x.hp>0||x===u),p=u.side=='p';
+  const row=(ic,base,eff,max,src,fmt)=>{fmt=fmt||(v=>Math.round(v));const lo=Math.min(base,eff),d=eff-base,w=v=>Math.max(0,Math.min(100,v/max*100));
+   return `<div class="sr"><span class="ic">${ic}</span><span class="bar"><i class="b0" style="left:0;width:${w(lo)}%"></i>${d>0.5?`<i class="up" style="left:${w(lo)}%;width:${w(d)}%"></i>`:d<-0.5?`<i class="dn" style="left:${w(lo)}%;width:${w(-d)}%"></i>`:''}</span><span class="num"><b>${fmt(eff)}</b>${Math.abs(d)>0.5?` <span class="${d>0?'g':'r'}">${d>0?'▲':'▼'}${fmt(Math.abs(d))}</span>`:''}</span>${src.length?`<span class="src"><span class="ch y">基础 ${fmt(base)}</span>${src.join('')}</span>`:`<span class="src"><span class="ch y">基础 ${fmt(base)}</span><span class="ch off">无增减</span></span>`}</div>`};
+  const C=(t,c)=>`<span class="ch ${c||''}">${t}</span>`;
+  /* 攻击 */
+  const aS=[];if(u.tA)aS.push(C('临时 '+(u.tA>0?'+':'')+pct(u.tA),u.tA>0?'g':'r'));if(u.ab>0)aS.push(C('振奋 ×1.25','g'));if(u.cs>0)aS.push(C('诅咒 ×0.75','r'));if(u.bsk)aS.push(C('血怒 +'+pct(u.bsk)+(u.hp<u.mh/2?'':'（半血下生效）'),u.hp<u.mh/2?'g':'off'));
+  const aRaw=(1+(u.tA||0))*(u.ab>0?1.25:1)*(u.cs>0?.75:1)*(u.bsk&&u.hp<u.mh/2?1+u.bsk:1);if(aRaw>1.5)aS.push(C('已到上限 ×1.5','y'));if(aRaw<.5)aS.push(C('已到下限 ×0.5','y'));
+  const dS=[];if(u.tD)dS.push(C('临时 '+(u.tD>0?'+':'')+pct(u.tD),u.tD>0?'g':'r'));if(u.wk>0)dS.push(C('虚弱 ×0.7','r'));
+  const sS=[];if(u.hs>0)sS.push(C('急速 ×1.25','g'));if(u.sl>0)sS.push(C('迟缓 ×0.75','r'));
+  const mA=Math.max(1,...all.map(x=>Math.max(x.atk,eAtk(x)))),mD=Math.max(1,...all.map(x=>Math.max(x.def,eDef(x)))),mS=Math.max(1,...all.map(x=>Math.max(x.spd||100,eSpd(x)))),mH=Math.max(1,...all.map(x=>x.mh+(x.sh||0)));
+  const hpS=[];if(u.sh>0)hpS.push(C('护盾 '+Math.round(u.sh),'g'));if(u.ext&&u.ext.spb&&u.ext.spb.hp)hpS.push(C('强化 +'+pct(u.ext.spb.hp),'g'));if(u.rg>0)hpS.push(C('每轮回复 '+pct(u.rg),'g'));if(u.po>0)hpS.push(C('中毒 '+u.po+' 轮','r'));
+  const hp=`<div class="sr"><span class="ic" style="color:#ff8a7a">♥</span><span class="bar"><i class="hp" style="left:0;width:${Math.max(0,u.hp)/mH*100}%"></i>${u.sh>0?`<i class="sh" style="left:${Math.max(0,u.hp)/mH*100}%;width:${u.sh/mH*100}%"></i>`:''}<i style="left:${u.mh/mH*100}%;width:2px;background:#f4e2b8"></i></span><span class="num"><b>${Math.max(0,Math.round(u.hp))}</b>/${u.mh}</span><span class="src">${hpS.join('')||'<span class="ch off">无护盾</span>'}</span></div>`;
+  /* 暴击伤害：基础 1.8，条的满格是上限 3.0 */
+  const cS=critSrc(u,null).map(e=>C(e[0]+' +'+e[1].toFixed(1),'g')),cE=critMul(u,null),cdRow=`<div class="sr"><span class="ic" style="border-color:#ffd24a;color:#ffd24a">✦</span><span class="bar"><i class="b0" style="left:0;width:${1.8/3*100}%"></i>${cE>1.8?`<i class="up" style="left:${1.8/3*100}%;width:${(cE-1.8)/3*100}%"></i>`:''}</span><span class="num">暴伤 <b>×${cE.toFixed(1)}</b></span><span class="src"><span class="ch y">基础 ×1.8</span>${cS.join('')}<span class="ch off">打被标记的 +0.2</span><span class="ch off">打眩晕的 +0.2</span></span></div>`;
+  /* 圆环 */
+  const ring=(k,v)=>`<span class="rg"><b data-v="${pct(v)}" style="background:conic-gradient(${RC[k]||'#c9962e'} ${Math.min(100,v*100)}%,#3a241655 0)"></b>${LB[k]}</span>`;
+  const rk=['cr',...SPF.filter(k=>k!='cr'&&LB[k]&&k!='bsk'&&k!='rg'&&k!='am'&&k!='df'&&k!='mhp'&&k!='shd'&&u[k]>0)];
+  /* 数字格：一格一个数，变化量写在右下角（绿升红降）；有增减的那几项在下面列出来源 */
+  const tile=(ic,lb,v,d,col)=>`<div class="tl"><div class="tlL"><span class="ic" style="${col?`border-color:${col};color:${col}`:''}">${ic}</span><span class="tlV"><span class="lb">${lb}</span><b>${v}</b></span></div><div class="tlR">${d?`<em class="${/^[▼-]/.test(d)?'r':'g'}">${d}</em>`:''}</div></div>`,dl=(e,b,f)=>Math.abs(e-b)>.5?(e>b?'▲':'▼')+(f?f(Math.abs(e-b)):Math.round(Math.abs(e-b))):'';
+  const eA=eAtk(u),eD=eDef(u),eS=eSpd(u),SY={dg:'〰',dbl:'↻',ls:'♥',th:'↩',pen:'➹',dr:'⛨',aura:'✚',spl:'✺',brn:'☠',frz:'❄',bln:'◌',rev:'✚',und:'♥',exe:'✖',bkd:'➶',rg:'✚'},LB2=Object.assign({und:'不屈',exe:'斩杀',bkd:'背刺',rg:'回复'},LB);
+  const TL=[tile('♥','生命',Math.max(0,Math.round(u.hp))+'/'+u.mh,u.sh>0?'+'+Math.round(u.sh)+'盾':'','#ff8a7a'),tile('⚔','攻击',Math.round(eA),dl(eA,u.atk)),tile('⛨','防御',Math.round(eD),dl(eD,u.def)),tile('➤','速度',Math.round(eS),dl(eS,u.spd||100)),
+   tile('✦','暴击',pct(u.cr||0),'','#ffd24a'),tile('✸','暴伤','×'+cE.toFixed(2),cE>1.8?'▲'+(cE-1.8).toFixed(2):'','#ffb060'),
+   ...SPF.filter(k=>k!='cr'&&k!='cd'&&LB2[k]&&!['am','df','mhp','shd','bsk'].includes(k)&&u[k]>0).map(k=>tile(SY[k]||'◆',LB2[k],k=='und'?Math.round(u[k])+'次':pct(u[k]),'',RC[k]))];
+  const sr=(ic,base,L)=>L.length?`<div class="srl"><span class="ic">${ic}</span><span class="ch y">${base}</span>${L.join('')}</div>`:'';
+  const SR=[sr('♥',u.mh,hpS),sr('⚔',Math.round(u.atk),aS),sr('⛨',Math.round(u.def),dS),sr('➤',Math.round(u.spd||100),sS),sr('✸','×1.8',cS)].filter(Boolean);
+  /* 技能 */
+  const TI={m:'⚔',r:'➶',c:'✦'},CT={off:['⚔','#e0524a'],heal:['✚','#8ac46a'],sup:['◆','#9ad0ff']};
+  const sks=(u.sks&&u.sks.length?u.sks:[]).map((k,i)=>{const S=SKL[k.i],c=CT[S&&S.cat]||CT.off,open=UI.udK===i;return `<div class="sk" data-a="uDetK" data-i="${i}"><span class="ic" style="border-color:${c[1]};color:${c[1]}">${c[0]}</span><span class="nm">${S?S.n:k.n}</span><span class="num"><b>${mul(k.pw)}</b></span><span class="bar" style="grid-column:1/4;height:.5em"><i class="b0" style="left:0;width:${Math.min(100,k.pw/2.5*100)}%"></i></span>${open&&S?`<span class="ds">${skDesc(S)}</span>`:''}</div>`}).join('')||'<div class="dim">本源术（普通攻击）</div>';
+  const csk=u.ro?(u.csk?`<div class="sk" data-a="uDetK" data-i="c"><span class="ic" style="border-color:#ffd24a;color:#ffd24a">★</span><span class="nm">${u.csk.n}</span><span class="num dim">职业</span>${UI.udK==='c'?`<span class="ds">${skDesc(u.csk)}</span>`:''}</div>`:`<div class="sk" style="opacity:.6;cursor:default"><span class="ic">🔒</span><span class="nm">${(classSk(u.ro.n)||{n:'职业技能'}).n}</span><span class="num dim">Lv${u.cap}</span></div>`):'';
+  const bsp=u.bsp?`<div class="sk" data-a="uDetK" data-i="b"><span class="ic" style="border-color:#e0524a;color:#ff8a7a">✹</span><span class="nm">${BSK[u.bsp].n}</span><span class="num"><b>${Math.min(100,Math.round(u.chg||0))}%</b></span><span class="bar" style="grid-column:1/4;height:.5em"><i class="hp" style="left:0;width:${Math.min(100,u.chg||0)}%"></i></span>${UI.udK==='b'?`<span class="ds">${skDesc(BSK[u.bsp])}</span>`:''}</div>`:'';
+  /* 状态 */
+  const pip=n=>n>0&&n<9?`<span class="pips">${'<i></i>'.repeat(n)}</span>`:'';
+  const ST=[[u.tc,'嘲讽','g',0],[u.ab,'振奋','g',u.ab],[u.hs,'急速','g',u.hs],[u.bl,'致盲','r',u.bl],[u.cs,'诅咒','r',u.cs],[u.po,'中毒','r',u.po],[u.sn,'眩晕','r',u.sn],[u.sl,'迟缓','r',u.sl],[u.wk,'虚弱','r',u.wk],...(typeof K2T!='undefined'?Object.keys(K2T).map(k=>[u[k],K2T[k],'r',u[k]]).concat(Object.keys(AMPN).map(k=>[u[k],AMPN[k],'g',u[k]])):[])].filter(x=>x[0]>0||x[0]===true).map(x=>`<span class="ch ${x[2]}">${x[1]}${pip(+x[3]||0)}</span>`);
+  const bon=[u.rxn&&['融合',u.rxn],...(u.res||[]).map(r=>['共鸣',RESN[r.t][0]+ROMAN[r.tier]]),...(u.psv||[]).map(id=>['被动',PSVD[id].n]),...(u.bnd||[]).map(b=>['羁绊',b]),...(u.sps||[]).map(s=>['特技',s]),...(u.afx||[]).map(a=>['词缀',a]),u.ext&&u.ext.spb&&typeof spbText=='function'&&spbText(u.ext.spb)&&['强化',spbText(u.ext.spb)]].filter(Boolean).map(b=>`<span class="ch y">${b[0]}·${b[1]}</span>`);
+  const pos=(B.P.includes(u)||B.E.includes(u))?(rowBack(u)?'后排':'前排'):'';
+  return `<div class="ph">${u.n} <small>${p?'我方':'敌方'}${u.lv?' · Lv'+u.lv:''} · ${TY[u.ty]}${pos?' · '+pos:''}${u.et?' · 永恒':''}</small></div><div class="pb"><div class="udp" style="max-height:${Math.round(GH*.56)}px;overflow-y:auto">
+   <div><div class="box"><h5>数值</h5><div class="tiles">${TL.join('')}</div>${SR.length?`<div class="srcs">${SR.join('')}</div>`:''}</div></div>
+   <div><div class="box"><h5>技能　<span class="dim">点一下看说明</span></h5>${sks}${csk}${bsp}</div>
+    <div class="box" style="margin-top:.6em"><h5>状态</h5><div class="wrap">${ST.join('')||'<span class="dim">没有状态</span>'}</div>${bon.length?`<h5 style="margin-top:.5em">加成</h5><div class="wrap">${bon.join('')}</div>`:''}</div></div></div></div><div class="pf"><button class="btn" data-a="x">关闭</button></div>`}
+ const show=()=>{const u=B&&uFind(UI.udId);if(!u){closeOvl();return}ovl(html(u))};
+ ACT.uDet=()=>{if(!UI.ui||!B)return;UI.udId=UI.ui;UI.udK=null;try{show()}catch(e){console.warn('udet',e);tip('详情打不开：'+e.message)}};
+ ACT.uDetK=i=>{const k=/^\d+$/.test(i)?+i:i;UI.udK=UI.udK===k?null:k;try{show()}catch(e){console.warn('udet',e)}};
+ window.UDET={html}}
+/* ================= 2026-12 强化泡泡 =================
+   抽取等级 5 级起，每回合除了材料泡泡，还可能多冒出「强化泡泡」：拖到一只召唤物身上，永久强化它（跟着这只召唤物走，不耗能量，不限个数）。
+   5 级：攻 / 生 / 防 / 两两组合；10 级起再加：暴击、暴伤、速、吸血、破防。
+   数量：5 级时平均每回合 0.6 个（一两回合见一个），30 级时平均每回合 2 个，中间线性。
+   加成记在召唤物的 ext.spb 里，所以带到下一场、进化、场上合成之后都还在。 */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.bub.spb .bb{box-shadow:0 0 0 2px #ffd24a,0 0 10px #ffb02088}
+.bub.spb .bb b{color:#fff6d0;text-shadow:1px 1px 0 #000,0 0 4px #ffb020}
+.bub.spb .bb small{color:#ffe6a8}
+.bub.spb .bb i{display:none}
+</style>`);
+const SPB={atk:['攻','+2%','#e0524a',{atk:.02}],hp:['生','+3%','#7ac45a',{hp:.03}],def:['防','+3%','#6a9ad0',{def:.03}],
+ ah:['攻生','各+1.2/1.8%','#e8a040',{atk:.012,hp:.018}],ad:['攻防','各+1.2/1.8%','#c878c8',{atk:.012,def:.018}],hd:['生防','各+1.8%','#5ab8a8',{hp:.018,def:.018}],
+ cr:['暴击','+1.5%','#ffd24a',{cr:.015}],cd:['暴伤','+0.03','#ffb060',{cd:.03}],spd:['速','+2','#9ad0ff',{spd:2}],ls:['吸血','+1%','#c8382e',{ls:.01}],pen:['破防','+1%','#e88a4a',{pen:.01}]};
+const SPBN={atk:'攻击',hp:'生命',def:'防御',cr:'暴击率',cd:'暴伤',spd:'速度',ls:'吸血',pen:'破防'};
+function spbApply(u,e,k){k=k||1;if(e.atk)u.atk*=1+e.atk*k;if(e.def)u.def*=1+e.def*k;if(e.hp){const m0=u.mh;u.mh=Math.round(u.mh*(1+e.hp*k));u.hp+=u.mh-m0}if(e.cr)u.cr=(u.cr||0)+e.cr*k;if(e.cd)u.cd=(u.cd||0)+e.cd*k;if(e.spd)u.spd=(u.spd||100)+e.spd*k;if(e.ls)u.ls=(u.ls||0)+e.ls*k;if(e.pen)u.pen=(u.pen||0)+e.pen*k}
+function spbText(s){return Object.keys(s||{}).filter(k=>s[k]).map(k=>SPBN[k]+'+'+(k=='spd'?Math.round(s[k]):k=='cd'?s[k].toFixed(2):(s[k]*100).toFixed(1).replace(/\.0$/,'')+'%')).join(' ')}
+{/* 重建单位时把记下来的强化再加回去（乘法按累计值一次算，和一个个加的结果只差在四舍五入） */
+ const _mk=mkUnit;mkUnit=function(sheet,side,o){const u=_mk.apply(this,arguments);try{const s=u.ext&&u.ext.spb;if(s&&side=='p'){spbApply(u,s,1);u.hp=u.mh}}catch(e){}return u};
+ const spawn=()=>{if(!B||!G||G.lv<5)return;const e=.6+Math.min(25,G.lv-5)/25*1.4+(window.HABX?HABX.more():0);let n=Math.floor(e)+(Math.random()<e-Math.floor(e)?1:0);const base=['atk','hp','def','atk','hp','def','ah','ad','hd'],adv=['cr','cd','spd','ls','pen'];let made=0;
+  while(n-->0){const pos=freePos();if(pos<0)break;const k=G.lv>=10&&Math.random()<.4?adv[Math.random()*adv.length|0]:base[Math.random()*base.length|0],mi=+Object.keys(G.coll)[0];B.hand.push({id:++G.id,mi,star:1,pos,fresh:1,sp:k});made++}
+  if(made){const md=getMeta();if(!md.spbTip){md.spbTip=1;setMeta(md);setTimeout(()=>tip('出现了金边的强化泡泡：拖到一只召唤物身上，永久强化它（不耗能量）'),600)}}};
+ const _ts=turnStart;turnStart=function(){const r=_ts.apply(this,arguments);try{spawn()}catch(e){console.warn('spb',e)}return r};
+ const _rb=renderBubbles;renderBubbles=function(){const r=_rb.apply(this,arguments);try{if(B)B.hand.forEach(h=>{if(!h.sp)return;const el=document.querySelector('#bz .bub[data-id="'+h.id+'"]');if(!el||el.dataset.sp)return;const d=SPB[h.sp];el.dataset.sp=h.sp;el.classList.add('spb');el.style.setProperty('--orb',orbURL(d[2]));el.querySelector('.bb').innerHTML=`<b>${d[0]}</b><small>${d[0].length>1?d[0]:d[0]+d[1]}</small>`})}catch(e){}return r};
+ /* 拖强化泡泡时，所有我方单位都能接 */
+ let spDrag=0;document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.bub');spDrag=b&&b.dataset.sp?1:0},true);
+ const _fo=feedOK;feedOK=function(u,mi){if(spDrag)return '';return _fo.apply(this,arguments)};
+ const _tf=tryFeed;tryFeed=function(uid,hid){const h=B&&B.hand.find(x=>x.id==hid);if(!h||!h.sp)return _tf.apply(this,arguments);const u=B.P.find(x=>x.id==uid);if(!u)return render();const d=SPB[h.sp];B.hand=B.hand.filter(x=>x.id!=hid);
+  const mx=window.HABX?HABX.mul():1;u.ext=u.ext||{};const s=u.ext.spb=u.ext.spb||{};for(const k in d[3])s[k]=(s[k]||0)+d[3][k]*mx;spbApply(u,d[3],mx);try{fxP(u,d[0]+' '+d[1],'#ffd54a');fxT=0}catch(e){}log(`${u.n} 吸收强化泡泡「${d[0]}」`);tip(`${u.n} 永久强化：${spbText(d[3])}（累计 ${spbText(s)}）`);try{if(u.et)etSync([u])}catch(e){}try{save()}catch(e){}render();try{V.relab&&V.relab()}catch(e){}};
+ const _pl=place;place=function(id,k){const h=B&&B.hand.find(x=>x.id==id);if(h&&h.sp){UI.sel=0;tip('强化泡泡不能放进符纸，拖到一只召唤物身上');return render()}return _pl.apply(this,arguments)};
+ const _tb=tapBubble;tapBubble=function(id){const h=B&&B.hand.find(x=>x.id==id);if(h&&h.sp){const d=SPB[h.sp];tip(`强化泡泡「${d[0]}」：${spbText(d[3])}。拖到一只召唤物身上，永久生效`);return}return _tb.apply(this,arguments)}}
+/* ================= 2026-12 主角能力 =================
+   玩采集点小游戏 → 按评级概率掉「能力碎片」（S 70% / A 55% / B 40% / C 30% / F 不掉）。碎片跟小游戏的玩法走：十种玩法各对应一个能力，3 片集齐解锁，永久保留。
+   这种玩法的能力已经齐了，碎片就补给还没齐的里进度最少的那个——所以不管地图怎么刷，十个能力最后都拿得到。
+   营地帐篷上方有标签，点开看全部能力、进度、去哪刷。
+   两个要动手的：鼓舞（先按按钮，再连点一只我方召唤物）、滑斩（战斗结算时在敌人身上滑）。其余八个是常驻的小加成。 */
+const HAB=[
+ ['cheer','点点点','whack','主动','布置阶段按「鼓舞」，再连点一只我方召唤物：点满 10 下，它攻击、防御、速度 +10%，持续到本回合打完。每回合只能鼓舞一只。'],
+ ['slash','我命由我不由召唤物','swipe','主动','战斗结算时，手指在敌人身上滑过，每滑过一次扣 0.1 点生命，可以击杀。只在结算阶段有效。'],
+ ['aim','看准','timing','常驻','我方召唤物暴击率 +3%。'],
+ ['reel','收线','tension','常驻','每场战斗一次：我方第一只跌破 25% 生命的召唤物，立刻回复 20% 生命。'],
+ ['store','蓄势','charge','常驻','回合结束时每剩 2 点能量，下回合多 1 点能量（最多 +3）。'],
+ ['drum','战鼓','rhythm','常驻','每回合第一轮，随机一只我方召唤物获得急速 1 轮。'],
+ ['ink','描符','trace','常驻','融合耗能 −1（最少 1）。'],
+ ['recall','过目不忘','memory','常驻','强化泡泡出现得更多：平均每回合 +0.3 个（抽取等级 5 级起）。'],
+ ['mix','配比','match','常驻','强化泡泡的效果 ×1.25。'],
+ ['omen','占卜','choice','常驻','每场战斗开始时，核心回复 2。']];
+const HABN={whack:'拍打类',swipe:'滑动类',timing:'看准时机类',tension:'收放线类',charge:'蓄力类',rhythm:'节拍类',trace:'描线类',memory:'记忆类',match:'配对类',choice:'抉择类'};
+function habD(){const md=getMeta();md.hab=md.hab||{f:{},on:{}};return md}
+function hab(k){try{const md=getMeta();return !!(md.hab&&md.hab.on&&md.hab.on[k])}catch(e){return false}}
+function habGive(type){const md=habD(),H=md.hab;let a=HAB.find(x=>x[2]==type);if(!a||H.on[a[0]]){const L=HAB.filter(x=>!H.on[x[0]]).sort((p,q)=>(H.f[p[0]]||0)-(H.f[q[0]]||0));a=L[0]}if(!a)return null;H.f[a[0]]=(H.f[a[0]]||0)+1;let un=false;if(H.f[a[0]]>=3){H.on[a[0]]=1;un=true}setMeta(md);return {a,n:Math.min(3,H.f[a[0]]),un}}
+document.head.insertAdjacentHTML('beforeend',`<style>
+.habg{display:grid;grid-template-columns:1fr 1fr;gap:.5em;text-align:left;max-height:${Math.round(360*.48)}px;overflow-y:auto}
+.habc{background:#e2d0a655;box-shadow:inset 0 0 0 2px #3a2416;padding:.45em .55em;display:grid;grid-template-columns:auto 1fr auto;gap:.15em .45em;align-items:center}
+.habc.off{opacity:.72}.habc b{color:#7a1f14;letter-spacing:.06em}.habc .tg{font-size:var(--cS,.72em);font-family:var(--cFS,inherit);padding:.05em .4em;background:#1c1216;border:2px solid #c9962e;color:#ffe6a8}
+.habc .tg.a{border-color:#e0524a;color:#ffc0b6}
+.habc p{grid-column:1/4;margin:0;font-size:var(--cS,.8em);font-family:var(--cFS,inherit);line-height:1.4;color:#3a2416}.habc small{grid-column:1/4;font-size:var(--cS,.74em);font-family:var(--cFS,inherit);color:#5a4028}
+.habc .pp{display:inline-flex;gap:3px}.habc .pp i{width:.7em;height:.7em;background:#1c1216;border:2px solid #6a4620}.habc .pp i.on{background:#ffd24a;border-color:#c9962e}
+#habBtn{position:absolute;right:92px;bottom:74px;z-index:41;height:30px;padding:0 .5em 0 .7em!important;display:none;align-items:center;justify-content:center;letter-spacing:.2em;line-height:1}
+#habBtn.on{background:#8a1f14!important;color:#ffe6a8!important}
+#habBar{position:absolute;z-index:42;pointer-events:none;height:8px;width:54px;background:#1c1216;box-shadow:0 0 0 2px #3a2416;display:none}#habBar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#ffd24a 0 4px,#c9962e 4px 5px)}
+</style>`);
+{const T=f=>{try{return f()}catch(e){}};
+ /* —— 碎片掉落 —— */
+ const _me=mgEnd;mgEnd=function(n,g,s){let got=null;try{const p=s>=.9?.7:s>=.7?.55:s>=.45?.4:s>=.2?.3:0;if(p&&Math.random()<p)got=habGive(g.e)}catch(e){console.warn('hab',e)}
+  const r=_me.apply(this,arguments);if(got)T(()=>{const txt=got.un?`主角能力「${got.a[1]}」解锁了！回营地点帐篷查看。`:`获得能力碎片「${got.a[1]}」 ${got.n}/3`;const pb=$('ovl').querySelector('.pb');if(pb&&$('ovl').classList.contains('on'))pb.insertAdjacentHTML('beforeend',`<p class="mgclue" style="color:#7a1f14">✦ ${txt}</p>`);else tip(txt);if(n.res)n.res+=`<p class="mgclue">✦ ${txt}</p>`});return r};
+ /* —— 帐篷页 —— */
+ window.habUI=()=>{const md=habD(),H=md.hab,src=t=>MG.filter(m=>m.e==t).slice(0,3).map(m=>m.n).join('、');
+  ovl(`<div class="ph">主角能力 <small>采集点小游戏会掉碎片，3 片解锁，永久保留</small></div><div class="pb"><div class="habg">${HAB.map(a=>{const on=!!H.on[a[0]],n=Math.min(3,H.f[a[0]]||0);return `<div class="habc ${on?'':'off'}"><span class="tg ${a[3]=='主动'?'a':''}">${a[3]}</span><b>${a[1]}</b><span class="pp">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span><p>${a[4]}</p><small>${on?'已解锁':'碎片来自'+HABN[a[2]]+'小游戏：'+src(a[2])+' 等'}</small></div>`}).join('')}</div></div><div class="pf"><button class="btn" data-a="x">关闭</button></div>`)};
+ ACT.heroAb=()=>{if(UI.mode=='camp')habUI()};
+ /* 帐篷可以点：标签走营地标签那套（data-k=tent），场景里的帐篷本体也加一个看不见的点击盒 */
+ {const _ca=campAct;campAct=function(k){if(k=='tent'){if(UI.mode!='camp'||!G)return;try{sfx('click')}catch(e){}habUI();return}return _ca.apply(this,arguments)}}
+ setInterval(()=>T(()=>{if(UI.mode!='camp'||!V.camp||typeof CAMP=='undefined')return;let hb=V.camp._tentHit;if(!hb){const g=new THREE.Group(),m=new THREE.Mesh(new THREE.BoxGeometry(3,2.6,2.6),new THREE.MeshBasicMaterial({color:0xffffff}));m.material.visible=false;g.add(m);g.position.set(-3.5,1.3,-2.7);g.userData.k='tent';V.camp.sc.add(g);hb=V.camp._tentHit=g}if(!CAMP.objs.includes(hb))CAMP.objs.push(hb)}),500);
+ setInterval(()=>T(()=>{let el=document.getElementById('habLab');if(UI.mode!='camp'||!V.camp||!document.querySelector('.clab[data-k]')){if(el)el.style.display='none';return}const ref=document.querySelector('.clab[data-k]');if(!el){el=document.createElement('div');el.id='habLab';el.className='clab';el.dataset.k='tent';el.innerHTML='<b>帐篷</b><small>主角能力</small>';ref.parentNode.appendChild(el)}if(el.parentNode!==ref.parentNode)ref.parentNode.appendChild(el);
+   const v=new THREE.Vector3(-2.9,2.6,-2.3).project(V.camp.cam);el.style.display=ref.style.display;el.style.transform=`translate(${Math.round((v.x+1)/2*GW)}px, ${Math.round((1-v.y)/2*GH)}px) translate(-50%, -100%)`}),400);
+ /* —— 常驻 —— */
+ if(typeof relF=='function'){const _rf=relF;relF=function(F){const r=_rf.apply(this,arguments);if(hab('aim'))F.cr=(F.cr||0)+.03;return r}}
+ {const _c=cost;cost=function(sh){const c=_c.apply(this,arguments);return hab('ink')&&c>1?c-1:c}}
+ {const _ts=turnStart;turnStart=function(){const left=B&&B.t>=1?B.en:0,r=_ts.apply(this,arguments);T(()=>{if(hab('store')&&left>0&&B.t>1){const add=Math.min(3,Math.floor(left/2));if(add>0){const e0=B.en;B.en=Math.min(typeof enCap=='function'?enCap():99,B.en+add);if(B.en>e0)tip('蓄势：能量 +'+(B.en-e0))}}if(B.habU){const u=B.P.find(x=>x.id==B.habU.id);if(u){u.atk/=1.1;u.def/=1.1;u.spd-=B.habU.sp}}B.habC=0;B.habU=null;B.habT=0});return r}}
+ {const _br=battleRound;battleRound=function(){T(()=>{if(hab('drum')&&!(B.sub>0)){const L=B.P.filter(u=>u.hp>0);if(L.length){const u=L[Math.random()*L.length|0];u.hs=Math.max(u.hs||0,1);fxP(u,'战鼓','#9ad0ff')}}});const r=_br.apply(this,arguments);
+   T(()=>{if(hab('reel')&&B&&!B.habReel){const u=B.P.find(x=>x.hp>0&&x.hp<x.mh*.25);if(u){B.habReel=1;const h=Math.round(u.mh*.2);u.hp=Math.min(u.mh,u.hp+h);fxP(u,'收线 +'+h,'#7dff9a');log(`${u.n} 收线，回复 ${h}`)}}
+    /* 鼓舞只管到这一回合打完：最后一轮结束后撤掉 */
+    if(B&&B.habU&&B.sub>=FRND-1){const u=B.P.find(x=>x.id==B.habU.id);if(u){u.atk/=1.1;u.def/=1.1;u.spd-=B.habU.sp}B.habU=null}});return r}}
+ {const _sb=startBattle;startBattle=function(){const r=_sb.apply(this,arguments);T(()=>{if(hab('omen')&&G.core<G.coreMax){G.core=Math.min(G.coreMax,G.core+2);tip('占卜：核心 +2')}});return r}}
+ window.HABX={more:()=>hab('recall')?.3:0,mul:()=>hab('mix')?1.25:1};
+ /* —— 鼓舞 —— */
+ const btn=document.createElement('button');btn.id='habBtn';btn.className='pxb';btn.textContent='鼓舞';btn.dataset.a='habCheer';T(()=>$('game').appendChild(btn));
+ const bar=document.createElement('div');bar.id='habBar';bar.innerHTML='<i></i>';T(()=>$('game').appendChild(bar));
+ ACT.habCheer=()=>{if(!B||UI.lock)return;if(B.habU||B.habDone){tip('这一回合已经鼓舞过了');return}UI.habM=!UI.habM;btn.classList.toggle('on',!!UI.habM);if(UI.habM)tip('连点一只我方召唤物，点满 10 下')};
+ setInterval(()=>T(()=>{const show=UI.mode=='battle'&&B&&hab('cheer')&&!UI.open;btn.style.display=show?'inline-flex':'none';if(!show||!UI.habM)bar.style.display='none';if(UI.habM&&(UI.lock||!B)){UI.habM=0;btn.classList.remove('on')}}),300);
+ const rectOf=id=>{const r=V.unitRect&&V.unitRect(id);if(!r)return null;if(Array.isArray(r))return r;if(r.x0!=null)return [r.x0,r.y0,r.x1,r.y1];if(r.w!=null)return [r.x,r.y,r.x+r.w,r.y+r.h];if(r.l!=null)return [r.l,r.t,r.r,r.b];return null};
+ const pickU=(L,x,y,pad)=>{let best=null,bd=1e9;for(const u of L){if(u.hp<=0)continue;const r=rectOf(u.id);if(!r)continue;if(x>=r[0]-pad&&x<=r[2]+pad&&y>=r[1]-pad&&y<=r[3]+pad){const d=Math.hypot(x-(r[0]+r[2])/2,y-(r[1]+r[3])/2);if(d<bd){bd=d;best=u}}}return best};
+ document.addEventListener('pointerdown',e=>{if(!UI.habM||!B||UI.lock||UI.mode!='battle')return;if(e.target.closest&&e.target.closest('#habBtn,.bub,#paper,#ovl,.pxb,button'))return;const [x,y]=toLocal(e.clientX,e.clientY),u=pickU(B.P,x,y,6);if(!u)return;e.stopPropagation();e.preventDefault();
+   if(B.habT&&B.habT!=u.id){B.habC=0}B.habT=u.id;B.habC=(B.habC||0)+1;T(()=>FX2.sparks(x,y,3));const r=rectOf(u.id);bar.style.display='block';bar.style.left=((r[0]+r[2])/2-27)+'px';bar.style.top=(r[1]-14)+'px';bar.firstChild.style.width=Math.min(100,B.habC*10)+'%';
+   if(B.habC>=10){const sp=Math.round((u.spd||100)*.1);u.atk*=1.1;u.def*=1.1;u.spd=(u.spd||100)+sp;B.habU={id:u.id,sp};B.habDone=1;UI.habM=0;btn.classList.remove('on');bar.style.display='none';fxP(u,'士气高涨','#ffd54a');fxT=0;log(`${u.n} 被鼓舞：攻防速 +10%，到本回合结束`);T(()=>FX2.tag('士 气 高 涨','#ffd24a',1200));render()}},true);
+ {const _ts2=turnStart;turnStart=function(){const r=_ts2.apply(this,arguments);T(()=>{B.habDone=0});return r}}
+ /* —— 滑斩：结算阶段（UI.lock）在敌人身上滑过 —— */
+ let sl=null;document.addEventListener('pointerdown',e=>{sl=(B&&UI.lock&&UI.mode=='battle'&&hab('slash'))?{on:null}:null},true);
+ document.addEventListener('pointermove',e=>{if(!sl||!B||!UI.lock||UI.mode!='battle')return;const [x,y]=toLocal(e.clientX,e.clientY),u=pickU(B.E,x,y,2);if(u&&sl.on!==u.id){sl.on=u.id;u.hp=Math.max(0,+(u.hp-.1).toFixed(2));T(()=>FX2.sparks(x,y,2,'#ff8a7a'));B.habS=(B.habS||0)+1;if(u.hp<=0){log(`✖ ${u.n} 阵亡`);log(`${u.n} 被你亲手划倒`);T(()=>{clean();render()})}else if(B.habS%5==0)T(()=>{fxP(u,'-0.5','#ff8a7a');fxT=0;V.relab&&V.relab()})}else if(!u)sl.on=null},true);
+ document.addEventListener('pointerup',()=>{sl=null},true)}
 /* ================= 3D：像素渲染管线 ================= */
 const PXF='"Fusion Pixel 12px Proportional SC",monospace';
 function init3D(){try{if(typeof THREE=='undefined')throw new Error('three.js 未加载');
