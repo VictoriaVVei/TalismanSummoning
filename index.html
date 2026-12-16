@@ -12044,20 +12044,33 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  ACT.uDet=()=>{if(!UI.ui||!B)return;UI.udId=UI.ui;UI.udK=null;try{show()}catch(e){console.warn('udet',e);tip('详情打不开：'+e.message)}};
  ACT.uDetK=i=>{const k=/^\d+$/.test(i)?+i:i;UI.udK=UI.udK===k?null:k;try{show()}catch(e){console.warn('udet',e)}};
  window.UDET={html}}
-/* ================= 2026-12 强化泡泡 =================
+/* ================= 2026-12 强化泡泡（和材料泡泡同一种样子，球是流动的霓虹彩虹；上面是属性图标，下面是加值，角标 0 表示不耗能量） =================
    抽取等级 5 级起，每回合除了材料泡泡，还可能多冒出「强化泡泡」：拖到一只召唤物身上，永久强化它（跟着这只召唤物走，不耗能量，不限个数）。
    5 级：攻 / 生 / 防 / 两两组合；10 级起再加：暴击、暴伤、速、吸血、破防。
    数量：5 级时平均每回合 0.6 个（一两回合见一个），30 级时平均每回合 2 个，中间线性。
    加成记在召唤物的 ext.spb 里，所以带到下一场、进化、场上合成之后都还在。 */
 document.head.insertAdjacentHTML('beforeend',`<style>
-.bub.spb .bb{box-shadow:0 0 0 2px #ffd24a,0 0 10px #ffb02088}
-.bub.spb .bb b{color:#fff6d0;text-shadow:1px 1px 0 #000,0 0 4px #ffb020}
-.bub.spb .bb small{color:#ffe6a8}
-.bub.spb .bb i{display:none}
+/* 和普通泡泡同一套：像素球 + 上方图标 + 下方小字条 + 右上角菱形耗能角标；只把球换成流动的霓虹彩虹 */
+.bub.spb{filter:drop-shadow(0 0 4px #ff4df0) drop-shadow(0 0 7px #2ee8ff);animation:spbGlow 2.2s linear infinite}
+@keyframes spbGlow{from{filter:drop-shadow(0 0 4px #ff4df0) drop-shadow(0 0 7px #2ee8ff)}50%{filter:drop-shadow(0 0 5px #3dff6e) drop-shadow(0 0 8px #ffb02e)}to{filter:drop-shadow(0 0 4px #ff4df0) drop-shadow(0 0 7px #2ee8ff)}}
+.bub.spb .bico.spi{background:none!important;display:flex;align-items:center;justify-content:center;gap:.05em;font-size:var(--cL,1.35em);font-family:var(--cFS,inherit);line-height:1;font-family:sans-serif;filter:drop-shadow(0 1px 0 #0009) drop-shadow(0 0 2px #fff8)}
+.bub.spb .bico.spi em{font-style:normal}
+.bub.spb .bico.spi.two{font-size:var(--cM,1.05em);font-family:var(--cFM,inherit)}
 </style>`);
 const SPB={atk:['攻','+2%','#e0524a',{atk:.02}],hp:['生','+3%','#7ac45a',{hp:.03}],def:['防','+3%','#6a9ad0',{def:.03}],
  ah:['攻生','各+1.2/1.8%','#e8a040',{atk:.012,hp:.018}],ad:['攻防','各+1.2/1.8%','#c878c8',{atk:.012,def:.018}],hd:['生防','各+1.8%','#5ab8a8',{hp:.018,def:.018}],
  cr:['暴击','+1.5%','#ffd24a',{cr:.015}],cd:['暴伤','+0.03','#ffb060',{cd:.03}],spd:['速','+2','#9ad0ff',{spd:2}],ls:['吸血','+1%','#c8382e',{ls:.01}],pen:['破防','+1%','#e88a4a',{pen:.01}]};
+/* 彩虹球：和材料泡泡同一个像素球（orbURL 的画法），只是每个像素按角度取色，做 16 帧轮流换，颜色就绕着球流动 */
+const RBO=(()=>{const F=16,N=24,out=[];const hsl=(h,l)=>{const a=Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return [f(0)*255,f(8)*255,f(4)*255]};
+ for(let fr=0;fr<F;fr++){const cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d'),im=x.createImageData(N,N);
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const dx=i+.5-N/2,dy=j+.5-N/2,d=Math.hypot(dx,dy)/(N/2),o=(j*N+i)*4;if(d>1)continue;const hue=((Math.atan2(dy,dx)*180/Math.PI+360)+fr*360/F+d*60)%360;let [r,g,b]=hsl(hue,.56),R=r,Gc=g,Bc=b,A=0;
+   if(d>.9){R=r*.35;Gc=g*.35;Bc=b*.35;A=255}else if(d>.78){A=245;const l=(dx+dy)<0?1.3:.9;R*=l;Gc*=l;Bc*=l}else{const band=Math.floor((1-d)*3)/3,l=.6+band*.3-(dx+dy)/N*.5;R*=l;Gc*=l;Bc*=l;A=140+band*40}
+   if(dx>-7&&dx<-3&&dy>-7&&dy<-4){R=Gc=Bc=255;A=230}if(dx>-4&&dx<-2&&dy>-4&&dy<-2){R=Gc=Bc=255;A=200}
+   im.data[o]=Math.min(255,R);im.data[o+1]=Math.min(255,Gc);im.data[o+2]=Math.min(255,Bc);im.data[o+3]=A}
+  x.putImageData(im,0,0);out.push(`url(${cv.toDataURL()})`)}return out})();
+let RBF=0;setInterval(()=>{const L=document.querySelectorAll('#bz .bub.spb');if(!L.length)return;RBF=(RBF+1)%RBO.length;L.forEach(el=>el.style.setProperty('--orb',RBO[RBF]))},110);
+/* 泡泡上的图标：和单位详情面板用同一套 */
+const SPI={atk:['⚔','#a3271c'],hp:['♥','#d03a30'],def:['⛨','#2f5f8f'],cr:['✦','#c9962e'],cd:['✸','#e06a2a'],spd:['➤','#2f7a9a'],ls:['血','#8a1f14'],pen:['➹','#a05a20']};
 const SPBN={atk:'攻击',hp:'生命',def:'防御',cr:'暴击率',cd:'暴伤',spd:'速度',ls:'吸血',pen:'破防'};
 function spbApply(u,e,k){k=k||1;if(e.atk)u.atk*=1+e.atk*k;if(e.def)u.def*=1+e.def*k;if(e.hp){const m0=u.mh;u.mh=Math.round(u.mh*(1+e.hp*k));u.hp+=u.mh-m0}if(e.cr)u.cr=(u.cr||0)+e.cr*k;if(e.cd)u.cd=(u.cd||0)+e.cd*k;if(e.spd)u.spd=(u.spd||100)+e.spd*k;if(e.ls)u.ls=(u.ls||0)+e.ls*k;if(e.pen)u.pen=(u.pen||0)+e.pen*k}
 function spbText(s){return Object.keys(s||{}).filter(k=>s[k]).map(k=>SPBN[k]+'+'+(k=='spd'?Math.round(s[k]):k=='cd'?s[k].toFixed(2):(s[k]*100).toFixed(1).replace(/\.0$/,'')+'%')).join(' ')}
@@ -12067,7 +12080,7 @@ function spbText(s){return Object.keys(s||{}).filter(k=>s[k]).map(k=>SPBN[k]+'+'
   while(n-->0){const pos=freePos();if(pos<0)break;const k=G.lv>=10&&Math.random()<.4?adv[Math.random()*adv.length|0]:base[Math.random()*base.length|0],mi=+Object.keys(G.coll)[0];B.hand.push({id:++G.id,mi,star:1,pos,fresh:1,sp:k});made++}
   if(made){const md=getMeta();if(!md.spbTip){md.spbTip=1;setMeta(md);setTimeout(()=>tip('出现了金边的强化泡泡：拖到一只召唤物身上，永久强化它（不耗能量）'),600)}}};
  const _ts=turnStart;turnStart=function(){const r=_ts.apply(this,arguments);try{spawn()}catch(e){console.warn('spb',e)}return r};
- const _rb=renderBubbles;renderBubbles=function(){const r=_rb.apply(this,arguments);try{if(B)B.hand.forEach(h=>{if(!h.sp)return;const el=document.querySelector('#bz .bub[data-id="'+h.id+'"]');if(!el||el.dataset.sp)return;const d=SPB[h.sp];el.dataset.sp=h.sp;el.classList.add('spb');el.style.setProperty('--orb',orbURL(d[2]));el.querySelector('.bb').innerHTML=`<b>${d[0]}</b><small>${d[0].length>1?d[0]:d[0]+d[1]}</small>`})}catch(e){}return r};
+ const _rb=renderBubbles;renderBubbles=function(){const r=_rb.apply(this,arguments);try{if(B)B.hand.forEach(h=>{if(!h.sp)return;const el=document.querySelector('#bz .bub[data-id="'+h.id+'"]');if(!el||el.dataset.sp)return;const d=SPB[h.sp];el.dataset.sp=h.sp;el.classList.add('spb');el.style.setProperty('--orb',RBO[RBF]);const E_=Object.entries(d[3]),fv=(k,v)=>k=='spd'?'+'+v:k=='cd'?'+'+v.toFixed(2):'+'+(+(v*100).toFixed(1))+'%';const ic=E_.map(([k])=>`<em style="color:${SPI[k][1]}">${SPI[k][0]}</em>`).join(''),val=E_.length>1?E_.map(([k,v])=>fv(k,v).replace('%','')).join('/')+'%':fv(E_[0][0],E_[0][1]);el.querySelector('.bb').innerHTML=`<span class="bico spi${E_.length>1?' two':''}">${ic}</span><small>${val}</small><i>0</i>`})}catch(e){}return r};
  /* 拖强化泡泡时，所有我方单位都能接 */
  let spDrag=0;document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.bub');spDrag=b&&b.dataset.sp?1:0},true);
  const _fo=feedOK;feedOK=function(u,mi){if(spDrag)return '';return _fo.apply(this,arguments)};
