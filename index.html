@@ -2796,7 +2796,7 @@ if(t=='team')return `<h3>同族</h3><p>场上 2 名同族：攻防 +10%；3 名�
 <h3>种族关系</h3><table><tr><th>种族</th><th>名称</th><th>效果（全队）</th></tr>${RPAIR.map(p=>`<tr><td>${p.a}+${p.b}</td><td>${p.n}</td><td class="l">${effTxt(p.e)}</td></tr>`).join('')}</table>
 <h3>阵型</h3><table><tr><th>阵型</th><th>条件</th><th>效果</th></tr>${FMN.map(f=>`<tr><td>${f.n}</td><td class="l">${f.d}</td><td class="l">${effTxt(f.e)}</td></tr>`).join('')}</table>`;
 if(t=='scene')return `<h3>场景</h3><p>战斗点位在地图上就能看到场景。场景对敌我双方同样生效。</p>${SC.map((s,i)=>`<div class="fi"><h5>${s.n} <small>${s.d}</small></h5><ul>${scDesc(i).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`;
-if(t=='body')return `<h3>身体</h3><p>身体部位放进符纸时的星级 = 抽取等级 + 档位加成（可再生 +1，器官 +3，肢体 +4，首与躯 +5，最后一块 +10），最低 10★，最高 20★。</p><p>第 6 卷起，一个自称「缝衣人」的人会来找你：这一局还没见过他时，第 6、7 卷各有 30% 的概率来，第 8 卷起一定来；见过之后，每 5 卷再来一次。轮到他来的那一卷，木盒里一定有他的碎片，不拿的话每个木盒都会再出现，直到你拿了为止（无名医者也一样）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留；「见没见过」每一局重新算。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当轮行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 12；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>+${BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
+if(t=='body')return `<h3>身体</h3><p>身体部位放进符纸时的星级 = 抽取等级 + 档位加成（可再生 +1，器官 +3，肢体 +4，首与躯 +5，最后一块 +10），最低 10★，最高 20★。</p><p>第 6 卷起，一个自称「缝衣人」的人会来找你：这一局还没见过他时，第 6、7 卷各有 30% 的概率来，第 8 卷起一定来；见过之后，每 5 卷再来一次。轮到他来的那一卷，木盒里一定有他的碎片，不拿的话每个木盒都会再出现，直到你拿了为止（无名医者也一样）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留；「见没见过」每一局重新算。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当轮行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 10；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>+${BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
 if(t=='sp')return `<h3>特技</h3><p>材料升到 9★ 解锁第一个特技，10★ 解锁第二个。主题取材料属性的两个标签（无元素则取「质」与化生种族的标签）。</p><table><tr><th>主题</th><th>特技</th></tr>${Object.entries(SPT).map(([k,v])=>`<tr><td>${k}</td><td class="l">${v.map(spTxt).join('；')}</td></tr>`).join('')}</table>`;
 if(t=='node')return `<h3>点位（${Object.keys(NTN).length} 种）</h3><table><tr><th>点位</th><th>说明</th></tr>${Object.entries(NTN).map(([k,v])=>`<tr><td>${v[1]}</td><td class="l">${NTD[k]}</td></tr>`).join('')}</table><p>宝箱和采集点不会无限堆：桌上（走没走过都算）加手里的同一种到 3 个以后，木盒里再开出这一种的机会减半，每多一个再减半，最低一成。奇遇、人物和其他点位不受限制。</p><h3>木盒与地图碎片</h3><ul><li>每卷开始时桌上只有起点，其余点位都封在木盒里。开一个木盒给 3 块碎片，拿 1 块拼到已有点位旁边的空位，另外两块消失。</li><li>木盒从哪来：第 1 卷开局有 3 个；打赢普通战斗得 2 个，精英、试炼、首领和高风险战斗得 3 个；上一卷没开完的会带到下一卷。</li><li>保底：每次战斗给的木盒里，有一个必定带战斗碎片。首领还没打过、桌上和手里又都没有战斗时，下一个木盒也必定有战斗碎片；首领打过以后不再保底。</li><li>首领碎片：地图拼得越满越容易开出；只剩最后一格时，木盒里只有首领。</li><li>木盒用完、桌上也没有能打的战斗，这一局就到此为止。</li><li>流派石碑、无名墓每卷最多各出现一次；高风险每卷 1–2 个。复活台两卷最多出现一次，而且要「阵亡名册」上有名字才会出现（打过至少 3 场、后来战死的召唤物会被记上去）。它们都是额外加进来的点位，不占别的点位的名额。</li></ul><h3>神龛祝福</h3><table>${BLESS.map(b=>`<tr><td>${b[0]}</td><td class="l">${b[1]}</td></tr>`).join('')}</table>`;
 if(t=='mat'){const L=MAT.filter(x=>md.dex.includes(x.i));return `<h3>素材图鉴 · 已发现 ${L.length}/${MAT.length}</h3><table><tr><th>素材</th><th>初始</th><th>当前</th><th>形</th><th>质</th><th>属性</th><th>化生</th><th>行动</th></tr>${L.map(x=>`<tr><td>${x.n}</td><td>${x.s0}★</td><td>${G&&G.coll[x.i]?G.coll[x.i]+'★':'—'}</td><td>${x.o}</td><td>${x.f}</td><td>${x.e>=0?ce(x.e):'—'}</td><td>${x.r}</td><td>${SKL[x.k].n}</td></tr>`).join('')}</table>`}
@@ -4365,7 +4365,7 @@ function campLabPos(){const h=$('campLab');if(!h||!V.camp)return;const v=new THR
 {const _sm=setMode;setMode=function(m){const r=_sm.apply(this,arguments);$('campScr').classList.toggle('hidden',m!='camp');if(m=='camp'){$('stage').classList.remove('hidden')}return r}}
 function campNew(){const md=getMeta(),nx=md.nx;newRun();const m2=getMeta();m2.nx=nx||[];m2.runs=(m2.runs||0)+1;setMeta(m2);G.camp=1;G.school=null;G.campGain=[];G.campGold=0;save();enterCamp(true)}
 function enterCamp(first){closeOvl();setMode('camp');campBuild();campPetRoll();campHud();try{bgmTick&&bgmTick()}catch(e){}
- if(first){const md=getMeta();setTimeout(()=>{if(UI.mode!='camp')return;const d=md.deaths||0;(seen('pro')?(typeof cinePlay=='function'?cinePlay('short'):Promise.resolve()):proSeq()).then(()=>UI.mode=='camp'&&talk(d?[L_(null,'n','篝火还在烧。好像一直都在烧。'),L_('me','n',d>1?'……又是这里。我数不清第几次了。':'……这里，我是不是来过？'),L_(null,'n','点击营地里的物件。准备好了，就去路牌那里出发。')]:[L_(null,'n','夜里的营地。篝火、帐篷，和一条通往卷轴深处的路。'),L_(null,'n','点击营地里的物件：镜子看身体，箱子看背包，篝火选择流派。准备好了，就去路牌那里出发。')]))},500)}}
+ if(first){const md=getMeta();setTimeout(()=>{if(UI.mode!='camp')return;const d=md.deaths||0;(seen('pro')?(typeof cinePlay=='function'?cinePlay('short'):Promise.resolve()):proSeq()).then(()=>UI.mode=='camp'&&talk(d?[L_(null,'n','篝火还在烧。好像一直都在烧。'),L_('me','n',d>1?'……又是这里。我数不清第几次了。':'……这里，我是不是来过？'),L_(null,'n','路牌还立在老地方，指着卷轴深处。')]:[L_(null,'n','夜里的营地。篝火、帐篷，和一条通往卷轴深处的路。'),L_('me','n','先看看手边有什么。天亮之前，得上路。')]))},500)}}
 function campHud(){const h=$('campHud');if(!h||!G)return;const md=getMeta(),s=G.school,sc=s&&s.e!=null?EL[s.e]:null;
  h.innerHTML=`<b>营地</b><span>流派：${sc?`<em style="color:${ECS[s.e]}">${sc.n}</em>`:'无'}</span><span>背包 ${Object.keys(G.coll).length} 种</span><span>疯狂 ${md.mad||0}</span><span>永恒合成 ✦ ${md.ec||0}</span>${md.deaths?`<span class="dead">已死之人 ${'†'.repeat(Math.min(5,md.deaths))}</span>`:''}`}
 {const _cg=contGame;contGame=function(){const s=loadRun();if(s&&s.G&&s.G.camp){G=s.G;B=null;return enterCamp(false)}return _cg.apply(this,arguments)}}
@@ -5130,7 +5130,7 @@ function fragCheck(){if(!fragStuck()||UI.lostD)return;if($('ovl').classList.cont
 function lostDeath(){UI.lostD=1;UI.lock=1;const v=$('vfl');let s=san();const iv=setInterval(()=>{s=Math.max(0,s-7);G.san=s;mapHUD();if(s<=0)clearInterval(iv)},60);
  setTimeout(()=>talk([L_(null,'n','手里的碎片用完了。桌上的路，在脚下断开。',1),Object.assign(L_('me','n',pick(['……路呢？刚才还在这里。','我在哪一页？','墨迹在动。它们在把我画进去。'])),{mad:0}),L_(null,'n','理智归零。你迷失在了卷轴里。',1)]).then(()=>{UI.lock=0;UI.lostD=0;try{recordBest()}catch(e){}clearRun();const g=G;settleUI(g)}),900)}
 /* 第一次见到碎片地图：说明一次 */
-{const _sm=showMap;showMap=function(){const r=_sm.apply(this,arguments);try{fragBar();if(G&&G.map&&G.map.frag&&!seen('frag'))setTimeout(()=>talk([L_(null,'n','卷轴碎了。桌上只剩起点，其余的地图都封在木盒里。'),L_(null,'n','点桌子右下角的木盒，从三块碎片里挑一块，拖到起点旁边亮起的空位。每打赢一场战斗会得到一到两个木盒，精英和试炼更多。没选的两块会直接消失。地图快拼满时，木盒里会开出首领。'),L_(null,'n','如果木盒用完，桌上也没有能打的战斗——你会迷失在这里。',1)]),2600)}catch(e){}return r}}
+{const _sm=showMap;showMap=function(){const r=_sm.apply(this,arguments);try{fragBar();if(G&&G.map&&G.map.frag&&!seen('frag'))setTimeout(()=>talk([L_(null,'n','卷轴碎了。桌上只剩起点，其余的地图都封在木盒里。'),L_(null,'n','如果木盒用完，桌上也没有能打的战斗——你会迷失在这里。',1)]),2600)}catch(e){}return r}}
 /* 未拼的格子里不显示立体小景 */
 {const _t=V.mapEnvTick;V.mapEnvTick=function(now,dt){const r=_t?_t.apply(this,arguments):0;try{const map=G&&G.map,M3=V.M3;if(MPROP.g&&map&&map.frag&&M3){MPROP.g.children.forEach(o=>{const px=(o.position.x/M3.PW+.5)*100,py=(o.position.z/M3.PH+.5)*100,c=Math.round((px-6.5)/12.4),rr=Math.round((py-FLY.y0)/FLY.dy);o.visible=map.cells[c+','+rr]!=null})}}catch(e){}return r}}
 /* ================= 第 13 批：身体最后一块 · 理智之战 · 成就 · 气泡居中 · 碎片质感 ================= */
@@ -6159,7 +6159,7 @@ function anim0(m,now){const r=m.rig,t=now/1000+m.ph,ac=m.ac&&now>=m.ac.t&&now-m.
 return{make,anim,clear,skelOf,SKEL}})();
 /* ================= 体素场景：主角、营地、战斗场地与场景生物 ================= */
 const VXS=(()=>{const {hx,mix,mul,h3,vn,fbm,len,S,C,KEY,store,Md,BE,BS,B2}=VX;
-const EL=(m,c,r,col,mat)=>m.add(S.ell(c,r),BE(c,r),col,mat),SP=(m,c,r,col,mat)=>m.add(S.sph(c,r),BS(c,r),col,mat),CP=(m,a,b,ra,rb,col,mat)=>m.add(S.cap(a,b,ra,rb),B2(a,b,Math.max(ra,rb==null?ra:rb)+.01),col,mat),K_=c=>()=>hx(c);let TGT=null;const ROCKTOP={};
+const EL=(m,c,r,col,mat)=>m.add(S.ell(c,r),BE(c,r),col,mat),SP=(m,c,r,col,mat)=>m.add(S.sph(c,r),BS(c,r),col,mat),CP=(m,a,b,ra,rb,col,mat)=>m.add(S.cap(a,b,ra,rb),B2(a,b,Math.max(ra,rb==null?ra:rb)+.01),col,mat),K_=c=>()=>hx(c);let TGT=null,FREE=0;const ROCKTOP={};
 const CV=k=>Math.max(1,(k||1)*.75)*VX.Q.o,QK=()=>VX.Q.k,QT=()=>VX.Q.k*1.25,GRN=n=>Math.round(n*[.1,.3,.65][VX.Q.lv]),HOLE=()=>VX.Q.lv==2;
 /* 地面：体素顶面烘成像素贴图（同样的颗粒感，开销小很多） */
 function ground(r,s,colf){const N=Math.ceil(2*r/s),cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d'),im=x.createImageData(N,N),D=im.data;let E=null,ED=null,W=null,WD=null;
@@ -6289,7 +6289,7 @@ function owl(p,ry,col,k){const m=new Md(p,ry,(.012)*CV(k),k||1);const fe=q=>mul(
 function bush(p,r,s){const m=new Md(p,0,s||.03*QT());[[0,r*.6,0,r],[r*.6,r*.45,.2,r*.7],[-r*.55,r*.4,-.1,r*.72]].forEach(c=>m.add(S.sph([c[0],c[1],c[2]],c[3]),[c[0]-c[3],0,c[2]-c[3],c[0]+c[3],c[1]+c[3],c[2]+c[3]],q=>{const n=fbm(q[0]*7,q[1]*7,q[2]*7);if(n<.36&&HOLE())return null;if(n>.78&&h3(q[0]*100|0,q[1]*100|0,q[2]*100|0)>.85)return hx(0xd83a4a);return mix(hx(0x1e4a1a),hx(0x5a8a2e),Math.min(1,(n-.36)*1.6))},'l'));return m.bake()}
 function pine(p,s,sc,snow){const m=new Md(p,0,s||.06);sc=sc||1;m.add(S.cyl([0,1*sc,0],.12*sc,1*sc),[-.2*sc,0,-.2*sc,.2*sc,2*sc,.2*sc],q=>mul(hx(0x3a2414),.7+.4*fbm(q[0]*10,q[1]*3,q[2]*10)));
  for(let l=0;l<5;l++){const y0=(.9+l*.55)*sc,r0=(1.2-l*.2)*sc,hh=.9*sc;m.add(q=>{const t=(q[1]-y0)/hh;if(t<0||t>1)return 1;const a=Math.atan2(q[0],q[2]);return Math.hypot(q[0],q[2])-r0*(1-t)*(.82+.18*Math.abs(Math.sin(a*5+l)))},[-r0,y0,-r0,r0,y0+hh,r0],q=>{const n=fbm(q[0]*3,q[1]*3,q[2]*3);if(n<.3&&HOLE())return null;if(snow&&fbm(q[0]*4+7,q[1]*6,q[2]*4)>.5-((q[1]-y0)/hh)*.1)return mul(hx(0xeef3fa),.9+.12*n);return mix(hx(0x1a3a26),hx(0x3a6a3a),Math.min(1,n*.8+(q[1]-y0)/hh*.3))},'l')}return m.bake()}
-function oak(p,sc){if(p[2]>6.5&&Math.abs(p[0])<9)return;const m=new Md(p,h3(p[0]*10|0,1,p[2]*10|0)*6,.07*QT());sc=sc||1;const bark=q=>mul(hx(0x4a3020),.65+.4*fbm(q[0]*6,q[1]*2,q[2]*6));m.add(S.cap([0,0,0],[0,2.4*sc,0],.35*sc,.22*sc),[-.5,-.1,-.5,.5,2.6*sc,.5],bark);
+function oak(p,sc){if(!FREE&&p[2]>6.5&&Math.abs(p[0])<9)return;const m=new Md(p,h3(p[0]*10|0,1,p[2]*10|0)*6,.07*QT());sc=sc||1;const bark=q=>mul(hx(0x4a3020),.65+.4*fbm(q[0]*6,q[1]*2,q[2]*6));m.add(S.cap([0,0,0],[0,2.4*sc,0],.35*sc,.22*sc),[-.5,-.1,-.5,.5,2.6*sc,.5],bark);
  m.add(S.cap([0,1.8*sc,0],[.9*sc,2.8*sc,.2],.15*sc,.08),[-.2,1.6*sc,-.3,1.2*sc,3*sc,.5],bark);m.add(S.cap([0,1.6*sc,0],[-.8*sc,2.6*sc,-.3],.14*sc,.08),[-1.1*sc,1.4*sc,-.6,.2,2.8*sc,.3],bark);
  const lf=q=>{const n=fbm(q[0]*2.5,q[1]*2.5,q[2]*2.5);return n<.35&&HOLE()?null:mix(hx(0x2a5a1e),hx(0x8ab83a),Math.min(1,(n-.35)*1.5+(q[1]-2.5*sc)*.25))};
  [[0,3.2,0,1.5],[1,2.9,.3,1.1],[-1,2.8,-.2,1.1],[.2,3.8,-.2,1],[-.3,3,.9,.9],[.5,3,-.9,.9]].forEach(c=>{const r=c[3]*sc,cc=[c[0]*sc,c[1]*sc,c[2]*sc];m.add(S.sph(cc,r),[cc[0]-r,cc[1]-r,cc[2]-r,cc[0]+r,cc[1]+r,cc[2]+r],lf,'l')});return m.bake()}
@@ -6338,7 +6338,7 @@ function tomb(p,ry,ty,lean){const m=new Md(p,ry,.025);lean=lean||0;const st=q=>{
  if(ty!=1)m.sub(q=>{const z=q[2]-q[1]*lean;return Math.max(Math.min(Math.max(Math.abs(q[0])-.025,Math.abs(q[1]-.6)-.2),Math.max(Math.abs(q[0])-.11,Math.abs(q[1]-.68)-.025)),Math.abs(z-.08)-.025)},[-.15,.35,-.4,.15,.85,.4]);
  m.add(S.ell([0,0,.45],[.28,.1,.4]),[-.3,-.1,0,.3,.12,.9],q=>mul(hx(0x3a2e24),.7+.4*fbm(q[0]*10,q[1]*10,q[2]*10)));return m.bake()}
 /* 枯树 */
-function deadTree(p,sc,col,ember){if(p[2]>3.5)return;const m=new Md(p,h3(p[0]*9|0,2,p[2]*9|0)*6,.05*QK());const isE=q=>ember&&Math.abs(fbm(q[0]*5,q[1]*2,q[2]*5)-.5)<.007&&q[1]<1.4;
+function deadTree(p,sc,col,ember){if(!FREE&&p[2]>3.5)return;const m=new Md(p,h3(p[0]*9|0,2,p[2]*9|0)*6,.05*QK());const isE=q=>ember&&Math.abs(fbm(q[0]*5,q[1]*2,q[2]*5)-.5)<.007&&q[1]<1.4;
  const bk=q=>isE(q)?[1.5,.38,.05]:mul(hx(col||0x3a3028),.6+.45*fbm(q[0]*8,q[1]*3,q[2]*8)),bm=q=>isE(q)?'e':'s';
  const br=(a,b,r,d,seed)=>{CP(m,a,b,r,r*.6,bk,bm);if(d<=0)return;for(let i=0;i<2;i++){const an=h3(seed,i,d)*6.283,el=.5+h3(seed,i+5,d)*.6,L=len(b[0]-a[0],b[1]-a[1],b[2]-a[2])*.7;const c=[b[0]+Math.cos(an)*Math.cos(el)*L,b[1]+Math.sin(el)*L,b[2]+Math.sin(an)*Math.cos(el)*L];br(b,c,r*.62,d-1,seed*3+i+1)}};
  br([0,-.1,0],[.1*sc,1.6*sc,0],.2*sc,3,7+(Math.abs(p[0]*10)|0));return m.bake()}
@@ -6496,7 +6496,53 @@ const BC={
    rat(E(-9.2,4.2),2.2,3);rat(E(9.8,3.2),-1.6,3);rat(E(-2.4,-8.4),2.8,3)}}};
 
 function OBJ(k,x,z,lab,sub,y,fn){VX.begin();try{fn()}catch(e){console.warn(e)}const inner=VX.end();inner.position.set(-x,0,-z);const g=new THREE.Group();g.position.set(x,0,z);g.add(inner);g.userData.k=k;TGT.add(g);CAMP.O[k]={g,lab,sub,y};CAMP.objs.push(g);return g}
-function campVox(){TGT.background=new THREE.Color(0x070a12);TGT.fog=new THREE.FogExp2(0x070a12,.06);
+/* 夜空：上暗下亮的雾蓝，靠近地平线一层更浅的雾，零星几颗星 */
+function campSky(){const cv=document.createElement('canvas');cv.width=8;cv.height=256;const x=cv.getContext('2d'),g=x.createLinearGradient(0,0,0,256);
+ g.addColorStop(0,'#05070e');g.addColorStop(.55,'#0b1220');g.addColorStop(.85,'#101826');g.addColorStop(1,'#101826');x.fillStyle=g;x.fillRect(0,0,8,256);
+ const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.magFilter=THREE.LinearFilter;return t}
+/* 平地上随机撒点：抖动网格 + 最小间距，不会排成圈 */
+function scatter(seed,x0,z0,x1,z1,step,ok){const out=[];let n=0;for(let gx=x0;gx<=x1;gx+=step)for(let gz=z0;gz<=z1;gz+=step){n++;const x=gx+(h3(n,seed,1)-.5)*step*.95,z=gz+(h3(n,seed,2)-.5)*step*.95;if(ok(x,z,h3(n,seed,3)))out.push([x,z,h3(n,seed,4),h3(n,seed,5)])}return out}
+/* 营地后方的林子：不再是一圈，前后错开、有疏有密，再加倒木、树桩、苔石、蘑菇、石堆和野花 */
+function campBackWoods(BZ){const FUR=[[0,14.5],[-2,11.9],[2.3,12.5],[-4.2,12.6],[3.4,11.2],[0,11.4]];
+ const free=(x,z,r)=>Math.hypot(x,z-BZ)>r&&FUR.every(([a,b])=>Math.hypot(x-a,z-b)>1.5)&&!(z<BZ-2.4&&Math.abs(x)<2.2);
+ FREE=1;try{
+ /* 树：近处零散几棵，往外越来越密；左右两侧留几个豁口 */
+ scatter(31,-11,BZ-6,11,BZ+11,1.55,(x,z,u)=>{const d=Math.hypot(x,z-BZ);if(d<4.7||d>10.5||!free(x,z,4.7))return false;if(z<BZ-3.2)return false;if(z<BZ-.8&&Math.abs(x)<6.2)return false;const gap=Math.abs(Math.sin(Math.atan2(z-BZ,x)*3+1.1))<.18;if(gap&&d<7.5)return false;return u<.28+(d-4.7)*.13}).forEach(([x,z,a,b])=>{
+  if(a<.09&&z>BZ+2.5)oak([x,-.05,z],.7+b*.3);else pine([x,-.05,z],(.05+(Math.hypot(x,z-BZ)>7.5?.025:0))*QT()*VX.Q.o,.7+b*.75+(Math.hypot(x,z-BZ)-4.7)*.06)});
+ deadTree([-5.6,-.05,BZ+3.4],1.1,0x4a3a2e);deadTree([6.1,-.05,BZ+1.2],.85,0x3e3228);
+ /* 灌木成丛，不平均 */
+ [[-4.8,BZ+1.4,3],[4.9,BZ+3.6,2],[-2.8,BZ+5.2,2],[5.4,BZ-1.6,2],[-5.8,BZ-1.2,1],[2.6,BZ+5.6,1]].forEach(([x,z,n],i)=>{for(let k=0;k<n;k++){const a=h3(i,k,41)*6.283,r=k?.45+h3(i,k,42)*.35:0;bush([x+Math.cos(a)*r,-.03,z+Math.sin(a)*r],.22+h3(i,k,43)*.2,.03*QT())}});
+ /* 苔石 */
+ [[-3.4,BZ+3.6,.42],[3.6,BZ+4.2,.55],[4.9,BZ+.6,.3],[-4.6,BZ+.9,.36],[1.4,BZ+4.6,.26],[-1.6,BZ+4.9,.2]].forEach(([x,z,r])=>rock([x,-.05,z],r,.04));
+ /* 倒木：一根横躺的老树，上面长着蘑菇和苔 */
+ {const lg=new Md([-3.1,0,BZ+2.6],.5,.03*QT());lg.add(S.cap([-1.3,.24,0],[1.3,.2,0],.24,.2),[-1.6,-.05,-.3,1.6,.5,.3],q=>{if(q[1]>.36&&fbm(q[0]*3,7,q[2]*3)>.55)return mix(hx(0x2e5a22),hx(0x5a8a32),fbm(q[0]*9,q[1]*9,q[2]*9));return Math.abs(q[0])>1.24?mix(hx(0xb8946a),hx(0x6a4a30),Math.sin(Math.hypot(q[1]-.22,q[2])*60)*.5+.5):mul(hx(0x4a3424),.6+.45*fbm(q[0]*6,q[1]*14,q[2]*14))});
+  [[-.4,.1],[.15,.14],[.6,.08]].forEach(([x,z],i)=>{CP(lg,[x,.36,z],[x,.48+i*.03,z],.02,.016,K_(0xe0d4bc));lg.add(q=>Math.max(S.ell([x,.5+i*.03,z],[.07,.035,.07])(q),.48+i*.03-q[1]),BE([x,.5+i*.03,z],[.08,.05,.08]),q=>len((q[0]-x)%.04,0,(q[2]-z)%.04)<.012?hx(0xf0e6d4):hx(0xb83a24))});lg.bake()}
+ /* 树桩：年轮朝上，旁边一小簇蘑菇 */
+ {const st=new Md([3.9,0,BZ+2.4],1.2,.025*QT());st.add(S.cyl([0,.22,0],.3,.22),[-.33,0,-.33,.33,.45,.33],q=>q[1]>.42?mix(hx(0xc8a070),hx(0x8a6040),Math.sin(Math.hypot(q[0],q[2])*70)*.5+.5):mul(hx(0x4a3020),.65+.4*Math.abs(Math.sin(Math.atan2(q[0],q[2])*11))));
+  [[-1,1],[1,1],[0,-1],[1,-1]].forEach(([a,b])=>CP(st,[a*.2,.05,b*.2],[a*.42,-.02,b*.42],.08,.04,q=>mul(hx(0x4a3020),.7)));st.bake();
+  [[4.4,BZ+2.0],[4.5,BZ+2.25],[4.3,BZ+1.85]].forEach(([x,z],i)=>{const m=new Md([x,0,z],0,.012*QT());CP(m,[0,0,0],[0,.1+i*.03,0],.014,.012,K_(0xe6dcc8));m.add(q=>Math.max(S.ell([0,.11+i*.03,0],[.05,.03,.05])(q),.1+i*.03-q[1]),BE([0,.11+i*.03,0],[.06,.04,.06]),K_(i%2?0xc89a5a:0xa8582e));m.bake()})}
+ /* 荧光蘑菇：林边一处幽幽的蓝光（只点一盏灯） */
+ glowShroom([-3.9,0,BZ+4.3],6,0x4ad8ff);
+ /* 石堆：几块扁石叠起来，像有人做过记号 */
+ {const cn=new Md([3.0,0,BZ+4.9],.3,.02*QT());[[0,.06,.3,.08],[.02,.18,.24,.06],[-.01,.28,.18,.05],[.01,.36,.12,.04]].forEach(([x,y,r,h],i)=>cn.add(S.ell([x,y,0],[r,h,r*.85]),BE([x,y,0],[r,h,r]),q=>mul(hx(i%2?0x7a7680:0x5e5a64),.75+.35*fbm(q[0]*12,q[1]*12,q[2]*12))));cn.bake()}
+ /* 野花：成片，不均匀 */
+ {const fl=store(.022);[[-1.8,BZ+4.4,.9],[2.4,BZ+3.8,.7],[-4.6,BZ+-.6,.6],[1.2,BZ-2.6,.5]].forEach(([cx,cz,R],j)=>{for(let i=0;i<GRN(60)+8;i++){const a=h3(i,j,51)*6.283,r=Math.sqrt(h3(i,j,52))*R,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,ix=Math.round(x/.022),iz=Math.round(z/.022),c=[0xe8d84a,0xd8f0ff,0xd84a6a,0xb08ae0][(i+j)%4],h=2+(i%3);
+  for(let t=1;t<=h;t++)fl.m.set(KEY(ix,t,iz),[t==h?hx(c):hx(0x3a6a2a),'s'])}})}
+ }finally{FREE=0}}
+/* 远处的林子：营地和后方空地外面一层层的松林，越远越粗、越暗，雾里只剩剪影。用实例化，几百棵也只有几次绘制 */
+function campFarWoods(BZ){const far=ground(30,.3,(x,z,y)=>{const n=fbm(x*.5+9,y,z*.5);return mix(hx(0x141c10),hx(0x26301a),n)});far.position.y=-.03;far.receiveShadow=false;
+ const inner=(x,z)=>Math.hypot(x,z)<11.2||Math.hypot(x,z-BZ)<10.6||(Math.abs(x)<3&&z>0&&z<BZ);
+ const mk=(s,sc)=>{const g=VX.grp(()=>{const m=new Md([0,0,0],0,s);sc=sc||1;m.add(S.cyl([0,1*sc,0],.14*sc,1*sc),[-.2*sc,0,-.2*sc,.2*sc,2*sc,.2*sc],()=>hx(0x2e1e12));
+   for(let l=0;l<5;l++){const y0=(.9+l*.55)*sc,r0=(1.25-l*.2)*sc,hh=.9*sc;m.add(q=>{const t=(q[1]-y0)/hh;if(t<0||t>1)return 1;const a=Math.atan2(q[0],q[2]);return Math.hypot(q[0],q[2])-r0*(1-t)*(.8+.2*Math.abs(Math.sin(a*5+l)))},[-r0,y0,-r0,r0,y0+hh,r0],q=>mix(hx(0x16301f),hx(0x2e5a34),Math.min(1,fbm(q[0]*3,q[1]*3,q[2]*3)*.7+(q[1]-y0)/hh*.3)),'l')}m.bake()});return g.children};
+ const V1=[mk(.13),mk(.13,1.15)],V2=[mk(.24),mk(.24,1.1)];
+ const near=scatter(61,-25,-25,25,BZ+21,1.7,(x,z,u)=>{if(inner(x,z))return false;const d=Math.min(Math.hypot(x,z),Math.hypot(x,z-BZ));return d<16.5&&u<.82}),
+  out=scatter(62,-36,-36,36,BZ+34,2.6,(x,z,u)=>{if(inner(x,z))return false;const d=Math.min(Math.hypot(x,z),Math.hypot(x,z-BZ));return d>=16.5&&d<30&&u<.9});
+ const M4=new THREE.Matrix4(),Qn=new THREE.Quaternion(),E3=new THREE.Euler(),P3=new THREE.Vector3(),S3=new THREE.Vector3();
+ const put=(V,pts,smin,smax)=>V.forEach((meshes,vi)=>{const mine=pts.filter((p,i)=>i%V.length==vi);if(!mine.length)return;meshes.forEach(src=>{const im=new THREE.InstancedMesh(src.geometry,src.material,mine.length);
+   mine.forEach(([x,z,a,b],i)=>{E3.set(0,a*6.283,0);Qn.setFromEuler(E3);const k=smin+(smax-smin)*b;P3.set(x,-.05,z);S3.set(k,k*(.9+a*.25),k);M4.compose(P3,Qn,S3);im.setMatrixAt(i,M4)});
+   im.instanceMatrix.needsUpdate=true;im.castShadow=false;im.receiveShadow=false;im.frustumCulled=false;im.userData.own=0;TGT.add(im)})});
+ put(V1,near,1.15,1.9);put(V2,out,1.6,2.6);CAMP.farN=[near.length,out.length]}
+function campVox(){TGT.background=campSky();TGT.fog=new THREE.FogExp2(0x101826,.052);
  const hf=()=>0;
  ground(11,.045,(x,z,y)=>{const d=Math.hypot(x,z),n=fbm(x*2,y,z*2);if(z>3.4&&Math.abs(x+Math.sin(z*.7)*.25)<.75+.15*n)return mix(hx(0x4a3a2a),hx(0x6a5038),n);if(d<.9)return mix(hx(0x1a1210),hx(0x3a2a1e),n);if(d<4.2&&n<.62)return mix(hx(0x4a3a2a),hx(0x6a5038),n);return mix(hx(0x24301c),hx(0x3e4a26),n)},hf);
  const gs=store(.022);for(let i=0;i<GRN(1400);i++){const a=h3(i,1,2)*6.283,r=1.2+h3(i,3,4)*9.6,x0=Math.cos(a)*r,z0=Math.sin(a)*r;const outer=r>3.8,nb=3+Math.floor(h3(i,9,1)*5);
@@ -6622,11 +6668,9 @@ function campVox(){TGT.background=new THREE.Color(0x070a12);TGT.fog=new THREE.Fo
  [[5.9,-1.6,.3],[-5.8,2.6,.25],[-4.6,-5.2,.35]].forEach(c=>rock([c[0],hf(c[0],c[1])-.05,c[1]],c[2]));
  /* 营地后方：玩家身后的一小块圆形空地，由小路连到营地 */
  {const BZ=13.0,bg=ground(7.2,.045,(x,z,y)=>{const n=fbm(x*2+40,y,z*2);const d=Math.hypot(x,z);if(z<-3.2&&Math.abs(x+Math.sin(z*.7)*.25)<.75+.15*n)return mix(hx(0x4a3a2a),hx(0x6a5038),n);if(d<3.6&&n<.66)return mix(hx(0x4a3a2a),hx(0x6a5038),n);return mix(hx(0x24301c),hx(0x3e4a26),n)});bg.position.z=BZ;bg.position.y+=.012;
-  for(let i=0;i<17;i++){const a=i/17*6.283+.2,r=6.4+h3(i,21,5)*1.6,x=Math.cos(a)*r,z=BZ+Math.sin(a)*r;if(z<BZ+.5&&Math.abs(x)<5.4)continue;pine([x,-.05,z],.06*QT()*VX.Q.o,.9+h3(i,22,5)*.5)}
-  for(let i=0;i<9;i++){const a=i/9*6.283+.5,r=4.9+h3(i,23,5)*.5,x=Math.cos(a)*r,z=BZ+Math.sin(a)*r;if(z<BZ-1.2&&Math.abs(x)<4.2)continue;bush([x,-.03,z],.28+h3(i,24,5)*.2,.03*QT())}
-  [[-2.4,9.4],[2.2,8.8]].forEach(([x,z])=>bush([x,-.03,z],.3,.03*QT()))}
- deer([2.5,hf(2.5,-4.35),-4.35],-1.4);rabbit([-1.1,hf(-1.1,3.7),3.7],.8);rabbit([-.65,hf(-.65,4.05),4.05],-.6);owl([4.16,1.9,.45],-1.4);
- CAMP.birds=[];[[1.5,3.2,0,.9],[1.9,3.45,1.6,.75],[1.25,3.05,3.3,1.05],[2.2,3.35,4.6,.85]].forEach(([r,y,ph,sp],i)=>{const pv=new THREE.Group();pv.position.set(-.3,0,-1.4);pv.rotation.y=ph;const wa=VX.grp(()=>bird([r,y,0],Math.PI,.65)),wb=VX.grp(()=>bird([r,y,0],Math.PI,-.35));wb.visible=false;pv.add(wa,wb);TGT.add(pv);CAMP.birds.push({pv,wa,wb,sp,ph:i*1.7})});bird([3.85,0.16,.7],-1.6,0,0x6a3a2a);
+   campBackWoods(BZ);[[-2.4,9.4],[2.2,8.8]].forEach(([x,z])=>bush([x,-.03,z],.3,.03*QT()))}
+ campFarWoods(13.0);/* 鹿、野兔、猫头鹰、飞鸟都换成了带骨架的（fauna.js） */
+ CAMP.birds=[];
 
  const moon=new THREE.DirectionalLight(0x7a8ac8,.55);moon.position.set(-5,9,-4);moon.castShadow=true;moon.shadow.mapSize.set(VX.Q.lv?2048:1024,VX.Q.lv?2048:1024);moon.shadow.autoUpdate=false;moon.shadow.needsUpdate=true;CAMP.moon=moon;Object.assign(moon.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30});if(VX.Q.lv>=2){moon.shadow.mapSize.set(4096,4096);moon.position.set(-5,9,2.5);moon.target.position.set(0,0,6.5);TGT.add(moon.target);Object.assign(moon.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:42});moon.shadow.bias=-.0008}TGT.add(moon);TGT.add(new THREE.HemisphereLight(0x2a3a5a,0x140e08,.4));
 }
@@ -6691,7 +6735,7 @@ function light(name){const B3=V.B3,sc=B3.sc,cf=BC[name]||BC['森林'];sc.backgro
 }
 function tick(now){if(!CUR)return;const t=now/1000;CUR.lights.forEach(([L,b],i)=>{L.intensity=b*(1+Math.sin(t*11+i*3)*.07+Math.sin(t*23+i)*.05)})}
 
-return{hero,campVox:()=>{campVox();OBJ('stitch',3.05,-.85,'缝合台','永恒合成',1.25,()=>stitchVox(3.05,-.85,-1.15))},stitchVox,cat,fox,rabbit,crow,hedgehog,dog,battle,light,tick,setT:t=>{TGT=t},cur:()=>CUR,BC}})();
+return{hero,campVox:()=>{campVox();OBJ('stitch',3.05,-.85,'缝合台','永恒合成',1.25,()=>stitchVox(3.05,-.85,-1.15))},stitchVox,cat,fox,rabbit,crow,hedgehog,dog,battle,light,tick,setT:t=>{TGT=t},cur:()=>CUR,drop:()=>{if(!CUR)return;try{V.B3&&V.B3.sc.remove(CUR.g)}catch(e){}disposeG(CUR.g);CUR=null},BC}})();
 /* ================= 体素接入：营地、宠物、战斗场地钩子、画质设置 ================= */
 function vxGlowTex(){const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,170,80,1)');g.addColorStop(.35,'rgba(255,120,40,.35)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(cv)}
 campBuild=function(){if(V.camp)return V.camp;const t0=performance.now(),sc=new THREE.Scene(),ov=new THREE.Scene();CAMP.objs=[];CAMP.O={};CAMP.heroH=null;CAMP.birds=null;VXS.setT(sc);
@@ -7588,8 +7632,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pn.px .esp.full u{color:#8a5a08}
 
 /* ===== 营地后方 / 残页合成台 ===== */
-#campTurn{position:absolute;right:calc(1em + env(safe-area-inset-right,0px));bottom:3.2em;z-index:5;pointer-events:auto;display:flex;align-items:center;gap:.4em;padding:.5em .9em;font-size:var(--cM,13px);font-family:var(--cFM,inherit);letter-spacing:.15em;color:#ffe9b8;border:0;background:linear-gradient(#6a2a1a,#3a1408);box-shadow:0 0 0 2px #1a0804,0 0 0 3px #c9962e88,inset 0 1px 0 #ffffff22,0 3px 0 4px #0006;text-shadow:1px 1px 0 #000;cursor:pointer}
-#campTurn i{font-style:normal;font-size:var(--cL,1.3em);font-family:var(--cFS,inherit);color:#ffd54a}
+#campTurn{position:absolute;right:calc(1em + env(safe-area-inset-right,0px));bottom:2.6em;z-index:5;pointer-events:auto;display:flex;align-items:center;gap:.55em;padding:4px 12px 4px 8px;border:10px solid transparent;border-image:var(--u-iron2) 5 / 10px repeat;background:var(--u-hide) 0 0/128px 128px;background-clip:padding-box;color:#ffe9a8;font:inherit;font-size:12px;line-height:1.25;cursor:pointer;image-rendering:pixelated;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#campTurn span{display:flex;flex-direction:column;align-items:flex-start}
+#campTurn b{font-weight:normal;color:#ffd54a;font-size:var(--cM,13.2px);font-family:var(--cFM,inherit);letter-spacing:2px;text-shadow:1px 1px 0 #000}
+#campTurn small{color:#c8a878;font-size:11px;letter-spacing:1px}
+#campTurn .ctI{display:flex;color:#ffd54a;filter:drop-shadow(1px 1px 0 #000)}
+#campTurn.ctBk .ctI{transform:scaleX(-1)}
+#campTurn:active{filter:brightness(1.3);transform:translateY(1px)}
 .pn.px .pgl{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
 .pn.px .pgr{background:linear-gradient(#f4e6c2,#e6d2a2);box-shadow:inset 0 0 0 1px #6a4a2a,inset 2px 2px 0 #fff4d4,2px 3px 0 #0003;padding:.55em .7em .6em}
 .pn.px .pgr.built{background:linear-gradient(#e8f0d0,#d4dcb0)}
@@ -8265,8 +8314,10 @@ const CAMV={a:0,tg:0};
  if(CAMV.a>.001){const C=V.camp,t=now/1000,k=Math.max(1,2.05/C.cam.aspect),u=CAMV.a,th=u*Math.PI,lk=[-.2*(1-u),.5,-.2+(12.8+.2)*u],ox=(.6+Math.sin(t*.15)*.25)*k,oz=7.6*k;
   C.cam.position.set(lk[0]+ox*Math.cos(th)+oz*Math.sin(th),lk[1]+5.1*k,lk[2]-ox*Math.sin(th)+oz*Math.cos(th));C.cam.lookAt(lk[0],lk[1],lk[2]);C.cam.updateMatrixWorld();campLabPos()}return r}}
 {const _lp=campLabPos;campLabPos=function(){_lp.apply(this,arguments);const h=$('campLab');if(!h)return;const back=CAMV.a>.5;h.querySelectorAll('.clab').forEach(el=>{const o=CAMP.O[el.dataset.k];if(!o)return;el.style.visibility=(!!o.back==back)?'':'hidden'})}}
+/* 转身图标：像素画的弯箭头 */
+const CTICO=(()=>{const P=['..####...','.#....#..','#......#.','#......#.','#....#####','#.....###.','.#.....#..','..##......'];let r='';P.forEach((row,y)=>[...row].forEach((c,x)=>{if(c=='#')r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}));return `<svg viewBox="0 0 10 8" width="20" height="16" shape-rendering="crispEdges" fill="currentColor">${r}</svg>`})();
 function campTurnSync(){let b=$('campTurn');const sc=$('campScr');if(!sc)return;if(!b){b=document.createElement('button');b.id='campTurn';b.className='px';b.dataset.a='campTurn';sc.appendChild(b)}
- const on=pgAny();b.style.display=on?'':'none';b.innerHTML=CAMV.tg>.5?'<i>⟲</i>回到篝火':'<i>⟳</i>营地后方';if(!on)CAMV.tg=0}
+ const on=pgAny();b.style.display=on?'':'none';const bk=CAMV.tg>.5;b.classList.toggle('ctBk',bk);b.innerHTML=`<i class="ctI">${CTICO}</i><span><b>${bk?'回到篝火':'营地后方'}</b><small>${bk?'篝火 · 帐篷':'残页 · 家具'}</small></span>`;if(!on)CAMV.tg=0}
 {const _ch=campHud;campHud=function(){const r=_ch.apply(this,arguments);try{campTurnSync()}catch(e){}return r}}
 /* —— 点击家具 —— */
 const FURACT={bench:()=>benchUI()};
@@ -11272,7 +11323,7 @@ function ruleHTML(){return `<h3>符纸五位</h3><p>同一件素材放进不同�
 <li>花 10 金可以弃用不想抽到的材料。</li><li>战斗掉落的材料初始星级随卷数提高（每两卷 +1），最高 10★；初始 11★ 以上只能在材料铺买；升星在炼器炉、血祭坛或书阁。</li></ul>
 <h3>能量与战阵</h3>${dgEnergy()}${dgField()}<ul><li>战场是方形的，双方各占一半。双方最多各 5 个单位。我方召唤时落在召唤区：前排 3 个落位、后排 2 个落位（近战默认落前排，远程和法术落后排）。</li><li>点「结束回合」后<b>连打 2 轮</b>：每一轮敌我所有单位按速度各出手一次，有一方倒光就提前停。打完以后大家留在原地，下一回合接着打。</li><li><b>近战</b>会走到离自己最近的敌人身边再打，所以站在前面的先挨打；<b>远程</b>够得着就原地射，够不着往前走到射程里，被贴脸会往后撤一步；<b>法术</b>原地施法，打任意目标。</li><li><b>魂刃客</b>（刃·魂）是例外：不受「打最近」的限制，单体技能可以直接挑全场血最少的打。</li><li><b>后排</b>不看落位，看站位：朝敌人的方向上，身前还有队友挡着，就算后排。「后排优先」的技能、对后排的加伤、拉近和击退，都按这个算。</li><li><b>回合和轮</b>：一回合 = 你布置一次 + 连打 2 轮。技能和状态的持续时间、「每轮」生效的效果（灼毒、回复、职业技能的间隔）都按轮算；能量、抽材料、道具限用按回合算。</li><li>布阵时长按我方单位，拖到召唤区的落位上，它就回到那个落位，不耗能量。</li><li>双击我方单位，花 1 能量让它下场：普通召唤物拆回材料气泡，永恒和烙印召唤物回到背包。</li>
 <li>撤退不算失败：核心回到进入战斗前，点位保留，但手里的材料和保存的伙伴会离开。</li><li>胜利后从存活的召唤物里留下一半（至少 1 个；烙印召唤物自动带走，不占名额），带着剩余生命进入下一场。</li><li><b>复活台</b>：召唤物从召唤那一场算起，连续打到第 3 场以后战死，会被记进「阵亡名册」（只在这一局有效，最多 8 个；永恒和烙印不算）。名册上有名字时，地图里会多出一块「复活台」碎片，两卷最多一次。在那里选一只，花金币（40 + 12×卷数 + 4×它的等级）带回来：掉 1 级，满血，其余不变，下一场开局就在场上。</li><li>我方无人时敌人攻击核心，核心归零即失败，整局重来。</li></ul>
-<h3>出手顺序与伤害</h3><p>每一轮敌我所有单位按速度从快到慢行动，同速我方先手。屏幕上方的速度条就是每一轮的顺序，点头像看详情。速度随等级慢慢涨（每级 +0.3），没有上限。</p>${dgSpeed()}${dgDamage()}<ul><li><b>主角能力</b>：采集点小游戏结束时按评级掉能力碎片（S 70%、A 55%、B 40%、C 30%，F 不掉），3 片解锁一个，永久保留。十种玩法各对应一个能力；那种玩法的能力齐了，碎片会补给进度最少的另一个，所以十个最后都拿得到。回营地点「帐篷」看进度和说明。拍打类：点点点（鼓舞）；滑动类：我命由我不由召唤物；看准时机类：妙手（每卷偷一次敌人身上的材料）；收放线类：命悬一线（每局挡一次死，先于替身人偶）；蓄力类：七彩（发色每卷换）；节拍类：读心；描线类：造物（一局造一个 1★ 材料）；记忆类：过目不忘（最高魂重配方一键摆好）；配对类：紫匣（每卷一个，任选这一卷能出现的点位）；抉择类：先见（奇遇选项标出结果）。</li><li><b>强化泡泡</b>：抽取等级 5 级起，每回合除了材料泡泡还可能多冒出金边的强化泡泡（5 级时一两回合一个，30 级时每回合两个左右）。拖到一只召唤物身上，永久强化它，不耗能量、不限个数，带到下一场也还在。5 级：攻 +2%、生 +3%、防 +3%，或两两组合；10 级起再有暴击 +1.5%、暴伤 +0.03、速 +2、吸血 +1%、破防 +1%。</li><li><b>暴击</b>：按暴击率判定，暴击伤害基础 ×1.8，最高 ×3.0。下面每满足一条 +0.2：自己是「锐」质职业（常驻）；自己有「振奋」；目标被「标记」；目标「眩晕」中。另外，祝福「锋芒」+0.3，遗物「淬锋石」+0.2、「处刑人的秤」+0.4，可以叠加。点场上单位 → 详情，可以看到当前的暴击伤害和来源。</li><li><b>连动</b>：带「连动」的单位出手后有概率立刻再行动一次（概率最高 60%，每轮最多多动一次）。第二次会换一个能放的技能。战报里记作「连动，再行动一次」。</li><li><b>反伤</b>：打带「反伤」的单位，自己会按打出的伤害吃一个比例的反弹（按打出的数算，不是按对方实际掉的血算；多个来源叠加）。反伤不走护盾，也不触发不屈，但分三档：出手的人生命在 20% 以上，最多被打到剩 20%；已经低于 20%，最多被打到剩 5%；已经低于 5%，直接死亡。所以残血去打带反伤的单位仍然有风险。真实伤害不会被反伤。</li></ul>
+<h3>出手顺序与伤害</h3><p>每一轮敌我所有单位按速度从快到慢行动，同速我方先手。屏幕上方的速度条就是每一轮的顺序，点头像看详情。速度随等级慢慢涨（每级 +0.3），没有上限。</p>${dgSpeed()}${dgDamage()}<ul><li><b>强化泡泡、主角能力</b>：各有单独一页，见「入门 › 强化泡泡」和「营地 › 主角能力」。</li><li><b>暴击</b>：按暴击率判定，暴击伤害基础 ×1.8，最高 ×3.0。下面每满足一条 +0.2：自己是「锐」质职业（常驻）；自己有「振奋」；目标被「标记」；目标「眩晕」中。另外，祝福「锋芒」+0.3，遗物「淬锋石」+0.2、「处刑人的秤」+0.4，可以叠加。点场上单位 → 详情，可以看到当前的暴击伤害和来源。</li><li><b>连动</b>：带「连动」的单位出手后有概率立刻再行动一次（概率最高 60%，每轮最多多动一次）。第二次会换一个能放的技能。战报里记作「连动，再行动一次」。</li><li><b>反伤</b>：打带「反伤」的单位，自己会按打出的伤害吃一个比例的反弹（按打出的数算，不是按对方实际掉的血算；多个来源叠加）。反伤不走护盾，也不触发不屈，但分三档：出手的人生命在 20% 以上，最多被打到剩 20%；已经低于 20%，最多被打到剩 5%；已经低于 5%，直接死亡。所以残血去打带反伤的单位仍然有风险。真实伤害不会被反伤。</li></ul>
 <h3>细则</h3><p class="dgn">点标题展开。</p>
 ${fiB('增益与护盾',['全体增益持续 2 轮，单体与自身增益 3 轮；重复施放只刷新时间，不叠加。','护盾吸收一定伤害，最多持续 3 轮，最多为生命上限的 40%。','「减伤」：所受伤害 −20%。'])}
 ${fiB('战后、存档与成就',['打赢后，场上存活的普通召唤物可以带走一半（至少 1 个）进下一场，保留剩余生命、等级和经验；没带走的会出现在下一卷的丢弃站。永恒和烙印召唤物自动回背包，不占名额。','存档：游戏会自动保存。「设置 › 导出存档」生成一段存档码（永久进度 + 当前这一局 + 看过的剧情），「导入存档」粘贴存档码或选文件，会整份覆盖现在的进度，覆盖前自动留一份备份，可以恢复一次。','成就：在「设置」里查看，共 100 个。'])}${fiB('等级',['等级没有上限。初始等级 = 1 + 抽取等级 / 2 + 平均星级 / 2 +（卷数 − 1）× 0.6。','每升一级：生命、攻击 +6%，防御 +4%，速度 +0.3。','把<b>与它同属性的材料</b>拖到它身上喂掉（1 能量，回复 10% 生命），得到的经验 = 这份材料的星级。主属性或副属性相同都算；无属性召唤物用无属性材料；合成它用过的材料也行。','升到下一级要的经验 = 等级² ÷ 13（向上取整），50 级以后固定 193。10 级要 8，20 级要 31，30 级要 70。','永恒合成物可以喂同档或更低档的身体部位（在身体面板点「喂永恒」），直接升 1 级。','升到「召唤时的等级 + 10」：领悟该职业的<b>职业技能</b>（每 3 轮可用一次）；能进化的种族同时自动进化，再 +2 级。召唤得越晚起点越高，这 10 级也越难升。'])}
@@ -11479,7 +11530,7 @@ const TUTM={map:[
   {t:'这是这一卷的地图，摊在桌上的一张卷轴。每一卷的目标：一路走到首领面前，打赢它，翻到下一卷。',h:()=>[mid()]},
   {t:'左上角是你的状态：第几卷、金币、核心（生命，归零这一局结束）、抽取等级（决定能用几星的材料、能量上限多少）、理智。',h:()=>[tutEl('#mhud',4)]},
   {t:'卷轴一开始是空的，路要你自己铺。右下角的木盒里装着「地图碎片」，点它打开。',h:()=>[box()],ring:()=>box()},
-  {t:'每打完一场战斗，木盒会再给一次碎片。精英、首领、试炼打完给得更多。',h:()=>[box()]},
+  {t:'木盒是打出来的：第 1 卷开局有 3 个；之后每打赢一场普通战斗得 2 个，精英、试炼、首领得 3 个。一个木盒里有 3 块碎片，只能拿 1 块。',h:()=>[box()]},
   {t:'右上角三个按钮：背包（材料和道具）、魔书（全部规则、图鉴、战报）、身体。',h:()=>[tutEl('#mbtns',6)]},
   {t:'现在点右下角的木盒，拿第一块碎片。',h:()=>[box()],ring:()=>box()}],
  box:[
@@ -11501,7 +11552,7 @@ const tryMap=n=>{if(n<=0||UI.mode!='map'||(getMeta().tutM||{}).map)return;once('
 {const _bu=boxUI;boxUI=function(){const r=_bu.apply(this,arguments);setTimeout(()=>once('box',()=>UI.mode=='map'&&!!document.querySelector('#ovl .bxw')),450);return r}}
 {const _fb=fragBar;fragBar=function(){const r=_fb.apply(this,arguments);try{const el=$('fragBar');if(el&&el.children.length&&!(getMeta().tutM||{}).frag)setTimeout(()=>once('frag',()=>free()&&!$('ovl').classList.contains('on')&&$('fragBar')&&$('fragBar').children.length>0),700)}catch(e){}return r}}
 /* 设置里：重看引导 */
-ACT.tutAgain=()=>{const md=getMeta();md.tut=0;md.tutM={};setMeta(md);closeOvl();tip('引导已重置：下一场战斗、回到地图时会再讲一遍');if(UI.mode=='map')setTimeout(()=>tryMap(40),600)};
+ACT.tutAgain=()=>{const md=getMeta();md.tut=0;md.tutM={};setMeta(md);closeOvl();tip('引导已重置：营地、地图、下一场战斗会再讲一遍');if(UI.mode=='map')setTimeout(()=>tryMap(40),600);if(UI.mode=='camp'&&window.campTutTry)setTimeout(()=>campTutTry(40),600)};
 {const _su=setUI;setUI=function(){const r=_su.apply(this,arguments);try{const p=$('ovl').querySelector('.setp');if(p&&!p.querySelector('[data-a=tutAgain]')){const d=document.createElement('div');d.className='sv sbtn';d.innerHTML='<button class="btn g" data-a="tutAgain">重看引导</button>';p.appendChild(d)}}catch(e){}return r}}
 window.TUTM=TUTM}
 /* ================= 战斗里的「战报」按钮：在「结束」左边，点开看这一场打到现在的记录 ================= */
@@ -12078,7 +12129,7 @@ function spbText(s){return Object.keys(s||{}).filter(k=>s[k]).map(k=>SPBN[k]+'+'
  const _mk=mkUnit;mkUnit=function(sheet,side,o){const u=_mk.apply(this,arguments);try{const s=u.ext&&u.ext.spb;if(s&&side=='p'){spbApply(u,s,1);u.hp=u.mh}}catch(e){}return u};
  const spawn=()=>{if(!B||!G||G.lv<5)return;const e=.6+Math.min(25,G.lv-5)/25*1.4+(window.HABX?HABX.more():0);let n=Math.floor(e)+(Math.random()<e-Math.floor(e)?1:0);const base=['atk','hp','def','atk','hp','def','ah','ad','hd'],adv=['cr','cd','spd','ls','pen'];let made=0;
   while(n-->0){const pos=freePos();if(pos<0)break;const k=G.lv>=10&&Math.random()<.4?adv[Math.random()*adv.length|0]:base[Math.random()*base.length|0],mi=+Object.keys(G.coll)[0];B.hand.push({id:++G.id,mi,star:1,pos,fresh:1,sp:k});made++}
-  if(made){const md=getMeta();if(!md.spbTip){md.spbTip=1;setMeta(md);setTimeout(()=>tip('出现了金边的强化泡泡：拖到一只召唤物身上，永久强化它（不耗能量）'),600)}}};
+  if(made){const md=getMeta();if(!md.spbTip){md.spbTip=1;setMeta(md);setTimeout(()=>tip('出现了彩虹色的强化泡泡：拖到一只召唤物身上，永久强化它（不耗能量）'),600)}}};
  const _ts=turnStart;turnStart=function(){const r=_ts.apply(this,arguments);try{spawn()}catch(e){console.warn('spb',e)}return r};
  const _rb=renderBubbles;renderBubbles=function(){const r=_rb.apply(this,arguments);try{if(B)B.hand.forEach(h=>{if(!h.sp)return;const el=document.querySelector('#bz .bub[data-id="'+h.id+'"]');if(!el||el.dataset.sp)return;const d=SPB[h.sp];el.dataset.sp=h.sp;el.classList.add('spb');el.style.setProperty('--orb',RBO[RBF]);const E_=Object.entries(d[3]),fv=(k,v)=>k=='spd'?'+'+v:k=='cd'?'+'+v.toFixed(2):'+'+(+(v*100).toFixed(1))+'%';const ic=E_.map(([k])=>`<em style="color:${SPI[k][1]}">${SPI[k][0]}</em>`).join(''),val=E_.length>1?E_.map(([k,v])=>fv(k,v).replace('%','')).join('/')+'%':fv(E_[0][0],E_[0][1]);el.querySelector('.bb').innerHTML=`<span class="bico spi${E_.length>1?' two':''}">${ic}</span><small>${val}</small><i>0</i>`})}catch(e){}return r};
  /* 拖强化泡泡时，所有我方单位都能接 */
@@ -12095,7 +12146,7 @@ function spbText(s){return Object.keys(s||{}).filter(k=>s[k]).map(k=>SPBN[k]+'+'
    十个能力见下面 HAB 表；鼓舞和滑斩在这个文件里，其余八个在 hab2.js。 */
 const HAB=[
  ['cheer','点点点','whack','主动','布置阶段按「鼓舞」，再连点一只我方召唤物：点满 10 下，它攻击、防御、速度 +10%，持续到本回合打完。每回合只能鼓舞一只。'],
- ['slash','我命由我不由召唤物','swipe','主动','战斗结算时，手指在敌人身上滑过，每滑过一次扣 0.1 点生命，可以击杀。只在结算阶段有效。'],
+ ['slash','我命由我不由召唤物','swipe','主动','点了「结束回合」、双方开打的那段时间里，手指在敌人身上滑过，每滑过一次扣 0.1 点生命，可以击杀。布置阶段滑没有用。'],
  ['steal','妙手','timing','主动','每卷一次：战斗布置时长按一个敌人，偷它身上用的一种材料。成功率 60%；失败会被它记恨，这一回合攻击 ×1.25。'],
  ['guard','命悬一线','tension','常驻','每局一次：核心本该归零的那一下，锁在 1，这一回合剩下的伤害全部挡掉。比替身人偶先生效。'],
  ['hair','七彩','charge','外观','主角的头发每卷换一种颜色。没有数值。'],
@@ -12272,7 +12323,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  /* ======== 造物：背包材料页第一格 ======== */
  const CMN=12,PAL=['#1c1216','#f4ead0','#b0302a','#e8a040','#ffd24a','#3a8a4a','#2f7a9a','#6a48a8','#8a6440','#c8c8d2'];
  /* 自定义材料挂在材料表最后；如果那个位置已经被正式材料占了（游戏更新加了材料），就挪到表尾 */
- const cmReg=c=>{if(!c)return;if(MAT[c.i]&&!MAT[c.i].cust){const j=MAT.findIndex(m=>m&&m.cust);c.i=j>=0?j:MAT.length}const s=MAT[c.src]||{};MAT[c.i]={i:c.i,n:c.n,s0:99,o:c.o,f:c.f,e:c.e,r:c.r,k:c.k,j:s.j,sp9:s.sp9,sp10:s.sp10,sp30:s.sp30,cust:1,img:c.img}};
+ const cmReg=c=>{if(!c)return;if(MAT[c.i]&&!MAT[c.i].cust){const o=c.i,j=MAT.findIndex(m=>m&&m.cust);c.i=j>=0?j:MAT.length;/* 背包里记的是旧编号：跟着挪过去，免得变成别的材料 */try{if(G&&G.coll&&G.coll[o]!=null&&G.coll[c.i]==null){G.coll[c.i]=G.coll[o];delete G.coll[o];if(G.collT&&G.collT[o]!=null){G.collT[c.i]=G.collT[o];delete G.collT[o]}}}catch(e){}}const s=MAT[c.src]||{};MAT[c.i]={i:c.i,n:c.n,s0:99,o:c.o,f:c.f,e:c.e,r:c.r,k:c.k,j:s.j,sp9:s.sp9,sp10:s.sp10,sp30:s.sp30,cust:1,img:c.img}};
  window.CMREG=cmReg;
  if(typeof MIC!='undefined'&&MIC.mat){const _m=MIC.mat;MIC.mat=function(mi){const m=MAT[mi];if(m&&m.cust)return m.img;return _m.apply(this,arguments)}}
  {const _lr=loadRun;loadRun=function(){const s=_lr.apply(this,arguments);T(()=>{if(s&&s.G&&s.G.cmat){const old=s.G.cmat.i;cmReg(s.G.cmat);if(s.G.cmat.i!==old&&s.G.coll&&s.G.coll[old]!=null){s.G.coll[s.G.cmat.i]=s.G.coll[old];delete s.G.coll[old]}}});return s}}
@@ -12294,6 +12345,464 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   let idx=MAT.findIndex(m=>m&&m.cust);if(idx<0)idx=MAT.length;c.i=idx;cmReg(c);G.cmat=c;G.coll[idx]=1;G.collT=G.collT||{};G.collN=(G.collN||0)+1;G.collT[idx]=G.collN;UI.cmPx=null;T(save);closeOvl();T(()=>sfx('fuse'));tip(`造出了「${n}」（1★），已放进背包`);T(()=>{UI.bagT='mat';collUI()})};
  {const _cu=collUI;collUI=function(){const r=_cu.apply(this,arguments);T(()=>{if(!has('craft')||G.cmat||(UI.bagT&&UI.bagT!='mat'))return;const o=$('ovl'),first=o.querySelector('.mc');if(!first||o.querySelector('.cmNew'))return;const d=document.createElement('div');d.className='mc cmNew';d.dataset.a='cmOpen';d.innerHTML='<b>＋</b><span>空白材料</span><small>点这里自己造一个</small>';first.parentNode.insertBefore(d,first)});return r}}
  ACT.cmOpen=()=>cmUI()}
+/* ================= 结算后回营地：先放掉战斗场景再搭营地，搭的时候出错也不会卡在加载画面 ================= */
+{const _tc=ACT.toCamp;ACT.toCamp=function(){if(UI.campGo)return;UI.campGo=1;setTimeout(()=>{UI.campGo=0},1500);
+  try{if(typeof VXS!='undefined'&&VXS.drop)VXS.drop()}catch(e){}try{VXM.clear()}catch(e){}try{window.BPOR&&BPOR.clear()}catch(e){}
+  let r;try{r=_tc.apply(this,arguments)}catch(e){console.warn('toCamp',e)}
+  /* 兜底：几秒后还没进营地，或加载画面还盖着，就直接揭开进营地 */
+  setTimeout(()=>{try{if(UI.mode!='camp'){UI.lock=0;closeOvl();if(!G||!G.camp)campNew();else enterCamp()}}catch(e){console.warn('toCamp fix',e)}setTimeout(()=>{const d=$('ldv');if(d&&!d.classList.contains('off')&&!V.ctxLost)try{loadScr.off()}catch(e){}},2500)},4500);return r}}
+/* ================= 营地动物：可动骨架 + 写实动作（2026-12）=================
+   每只动物都是一副骨架：身体、脖子、头、两只耳朵、四条腿（大型的分上下两节）、尾巴两到三节；鸟是身体、头、两翼、尾。
+   动作分两层：慢层是"行为"（吃草、张望、理毛、坐、趴、伸懒腰……），每个行为给各个骨头一个目标角度，平滑过渡过去；
+   快层是呼吸、耳朵抖、尾巴甩、步态，直接叠上去。 */
+const FA=(()=>{const {hx,mix,mul,fbm,S,BE,BS,UB,assemble}=VX,B2=VX.B2,TAU=6.2832;
+const RS=()=>[1.4,1.15,1][VX.Q.lv];
+const K=c=>()=>hx(c);
+let SEED=7;const rnd=()=>{SEED=(SEED*16807)%2147483647;return (SEED&0xffffff)/0x1000000};
+const rr=(a,b)=>a+(b-a)*Math.random(),pickW=o=>{let s=0;for(const k in o)s+=o[k];let r=Math.random()*s;for(const k in o){r-=o[k];if(r<=0)return k}return Object.keys(o)[0]};
+
+/* ---------- 四足骨架 ---------- */
+function quad(o){const s=o.s*RS(),U=new UB(s),L=o.L,H=o.H,R=o.R,W=o.W,yb=H+R*.9,fs=o.fs||30;
+ const E=(pn,c,r,col,mat)=>U.add(pn,S.ell(c,r),BE(c,r),col,mat),Cp=(pn,a,b,ra,rb,col,mat)=>U.add(pn,S.cap(a,b,ra,rb),B2(a,b,Math.max(ra,rb)+.01),col,mat);
+ const bel=o.belly||o.main,body=q=>{if(o.pat){const c=o.pat(q,yb,L,R);if(c)return c}return mul(hx(q[1]<yb-R*.3?bel:o.main),.84+.32*fbm(q[0]*fs,q[1]*fs,q[2]*fs))};
+ U.part('body',null,[0,yb,0]);
+ if(o.bodyF)o.bodyF(U,yb,body);else{E('body',[0,yb,0],[W,R,L*.5],body);E('body',[0,yb+R*.06,L*.25],[W*1.04,R*1.03,L*.27],body);E('body',[0,yb+R*.02,-L*.27],[W*1.03,R,L*.25],body)}
+ /* 脖子、头 */
+ const na=o.na==null?.7:o.na,nl=o.nl,np=[0,yb+R*.3,L*.4],hp=[0,np[1]+Math.sin(na)*nl,np[2]+Math.cos(na)*nl],hr=o.hr,nr=o.nr||R*.6;
+ U.part('neck','body',np);Cp('neck',np,hp,nr,nr*.82,body);
+ const hc=[0,hp[1]+hr*.2,hp[2]+hr*.35],hcol=q=>{if(o.hpat){const c=o.hpat(q,hc,hr);if(c)return c}return mul(hx(o.main),.86+.3*fbm(q[0]*fs,q[1]*fs,q[2]*fs))};
+ U.part('head','neck',hp);E('head',hc,[hr*.84,hr*.8,hr],hcol);
+ const sl=o.sl,sr=o.sr,sc=[0,hc[1]-hr*.2,hc[2]+hr*.62+sl*.5],scol=q=>{if(o.hpat){const c=o.hpat(q,hc,hr);if(c)return c}return mul(hx(o.snout||bel),.9+.2*fbm(q[0]*fs,q[1]*fs,q[2]*fs))};
+ E('head',sc,[sr,sr*.8,sl*.6+hr*.3],scol);E('head',[0,sc[1]+sr*.2,sc[2]+sl*.6+hr*.28],[sr*.42,sr*.34,sr*.3],K(o.nose||0x1a1214));
+ [-1,1].forEach(g=>{const ep=[g*hr*.56,hc[1]+hr*.14,hc[2]+hr*.56],er=o.er||hr*.2;U.add('head',S.sph(ep,er),BS(ep,er),K(0x0c0a0c));
+  const gp=[ep[0]+g*er*.3,ep[1]+er*.3,ep[2]+er*.55];U.add('head',S.sph(gp,er*.42),BS(gp,er*.42),K(o.eye||0xfff0d0),'e')});
+ /* 耳朵 */
+ const ear=o.ear||['none'];[-1,1].forEach(g=>{const pn=g<0?'earL':'earR',eb=[g*hr*.5,hc[1]+hr*.5,hc[2]-hr*.2];if(ear[0]=='none')return;U.part(pn,'head',eb);const el=ear[1],ew=ear[2],ec=q=>mul(hx(o.earC||o.main),.8+.3*fbm(q[0]*fs,q[1]*fs,q[2]*fs));
+  if(ear[0]=='pt')Cp(pn,eb,[eb[0]+g*ew*.5,eb[1]+el,eb[2]-el*.12],ew,ew*.18,ec);
+  else if(ear[0]=='long'){E(pn,[eb[0]+g*ew*.15,eb[1]+el*.5,eb[2]-el*.1],[ew*.55,el*.52,ew*.32],q=>q[2]>eb[2]-el*.1+ew*.12?hx(o.earIn||0xd8a8a0):ec(q))}
+  else if(ear[0]=='leaf'){E(pn,[eb[0]+g*el*.5,eb[1]+el*.28,eb[2]-ew*.2],[el*.55,ew*.6,ew*.3],q=>q[2]>eb[2]-ew*.2+ew*.1?hx(o.earIn||0xe0c0b0):ec(q))}
+  else if(ear[0]=='flop'){E(pn,[eb[0]+g*ew*.5,eb[1]-el*.35,eb[2]],[ew*.4,el*.55,ew*.7],ec)}
+  else E(pn,[eb[0]+g*ew*.3,eb[1]+ew*.5,eb[2]],[ew,ew,ew*.5],ec)});
+ /* 腿 */
+ const lr=o.lr,LEG={};[['f',L*.3],['b',-L*.3]].forEach(([fb,z0])=>[-1,1].forEach(g=>{const n=(g<0?'l':'r')+fb,top=[g*W*.58,yb-R*.28,z0],ky=top[1]*(o.leg1?0:.5),kz=z0+(fb=='b'?-L*.05:L*.01),kn=[top[0],ky,kz],ft=[top[0],lr*.7,z0+(fb=='b'?0:L*.01)],lc=q=>mul(hx(q[1]<(o.sock||0)?(o.feet||o.main):o.main),.82+.3*fbm(q[0]*fs,q[1]*fs,q[2]*fs));
+  U.part(n+'1','body',top);
+  if(fb=='b'&&o.thigh)E(n+'1',[top[0]*.9,top[1]+R*.05,z0+L*.02],[W*.55,R*o.thigh,L*.2],body);
+  if(o.leg1){Cp(n+'1',top,ft,lr*1.2,lr,lc);E(n+'1',[ft[0],lr*.6,ft[2]+lr*.7],[lr*1.05,lr*.6,lr*(o.footL||1.5)],K(o.feet||o.main))}
+  else{Cp(n+'1',top,kn,lr*1.35,lr,lc);U.part(n+'2',n+'1',kn);Cp(n+'2',kn,ft,lr,lr*.78,lc);E(n+'2',[ft[0],lr*.6,ft[2]+lr*.6],[lr*1.02,lr*.6,lr*1.4],K(o.feet||o.main))}
+  LEG[n]=1}));
+ /* 尾巴 */
+ const T=o.tail;let tn=0;if(T){let p=[0,yb+R*(T.y==null?.25:T.y),-L*.47],par='body';const n=T.d.length;tn=n;T.d.forEach((d,i)=>{const l=T.len/n,m=Math.hypot(d[0],d[1])||1,e=[0,p[1]+d[0]/m*l,p[2]+d[1]/m*l],r0=T.r0+(T.r1-T.r0)*(i/n),r1=T.r0+(T.r1-T.r0)*((i+1)/n),pn='t'+i,P0=p,pv0=[0,yb+R*(T.y==null?.25:T.y),-L*.47];
+   U.part(pn,par,p);Cp(pn,P0,e,r0,r1,q=>{if(T.col){const c=T.col(q,Math.hypot(q[1]-pv0[1],q[2]-pv0[2])/T.len);if(c)return c}return mul(hx(o.main),.82+.34*fbm(q[0]*fs,q[1]*fs,q[2]*fs))});par=pn;p=e})}
+ if(o.extra)o.extra({U,E,Cp,yb,hc,hr,hp,L,R,W,body});
+ const A=assemble(U.bake());A.root.traverse(m=>{if(m.isMesh){m.castShadow=false;m.receiveShadow=false}});
+ return{kind:'q',root:A.root,G:A.G,o,tn,by:A.G.body.position.y}}
+
+/* ---------- 鸟的骨架 ---------- */
+function bird(o){const s=o.s*RS(),U=new UB(s),r=o.r,fs=60,yb=o.yb==null?r*1.5:o.yb;
+ const E=(pn,c,rd,col,mat)=>U.add(pn,S.ell(c,rd),BE(c,rd),col,mat),Cp=(pn,a,b,ra,rb,col,mat)=>U.add(pn,S.cap(a,b,ra,rb),B2(a,b,Math.max(ra,rb)+.01),col,mat);
+ const fe=q=>{if(o.pat){const c=o.pat(q,yb,r);if(c)return c}return mul(hx(q[1]<yb-r*.25?(o.belly||o.main):o.main),.82+.34*fbm(q[0]*fs,q[1]*fs,q[2]*fs))};
+ U.part('body',null,[0,yb,0]);const bl=o.bl||1.6;E('body',[0,yb,0],[r*.9,r*(o.bh||.95),r*bl],fe);
+ /* 腿：站着的才画 */
+ if(!o.fly)[-1,1].forEach(g=>{Cp('body',[g*r*.35,yb-r*.6,0],[g*r*.35,.004,r*.05],r*.1,r*.08,K(o.leg||0x3a3030));E('body',[g*r*.35,.006,r*.25],[r*.14,.008,r*.34],K(o.leg||0x3a3030))});
+ const hp=[0,yb+r*(o.hy||.7),r*bl*(o.hz==null?.75:o.hz)],hr=o.hr||r*.62,hc=[0,hp[1]+hr*.45,hp[2]+hr*.2];
+ U.part('head','body',hp);E('head',hc,[hr,hr*(o.hh||.95),hr],q=>{if(o.hpat){const c=o.hpat(q,hc,hr);if(c)return c}return fe(q)});
+ const bk=o.beak||[hr*.9,hr*.28];Cp('head',[0,hc[1]-hr*.12,hc[2]+hr*.7],[0,hc[1]-hr*(o.hook?.45:.2),hc[2]+hr*.7+bk[0]],bk[1],bk[1]*.25,K(o.beakC||0x2a2a2e));
+ [-1,1].forEach(g=>{const ep=[g*hr*(o.ex||.72),hc[1]+hr*.12,hc[2]+hr*(o.ez||.55)],er=o.er||hr*.2;U.add('head',S.sph(ep,er),BS(ep,er),K(o.iris||0x0c0a0c),o.iris?'e':'s');if(o.iris){const pp=[ep[0],ep[1],ep[2]+er*.7];U.add('head',S.sph(pp,er*.5),BS(pp,er*.5),K(0x080608))}else{const gp=[ep[0]+g*er*.3,ep[1]+er*.3,ep[2]+er*.5];U.add('head',S.sph(gp,er*.4),BS(gp,er*.4),K(0xffffff),'e')}});
+ if(o.tuft)[-1,1].forEach(g=>Cp('head',[g*hr*.55,hc[1]+hr*.6,hc[2]],[g*hr*.85,hc[1]+hr*1.35,hc[2]-hr*.15],hr*.2,hr*.05,fe));
+ /* 翼：会飞的是展开的两节（"肩"+"手"），一起扇；站着的是收拢贴在身侧的一片，抖翅、伸懒腰时向外张开 */
+ const ws=o.ws||r*2.6,wc=o.wc||r*1.3;[-1,1].forEach(g=>{const n=g<0?'wL':'wR',wcol=q=>{const u=Math.abs(q[0])/(r*.7+ws);return mul(hx(o.wing||o.main),(.7+.35*fbm(q[0]*fs,q[1]*fs,q[2]*fs))*(Math.sin((o.fly?q[0]:q[2])*(o.wb||160))>.5?.82:1)*(1-(o.fly?u*.25:0)))};
+  if(!o.fly){const sp=[g*r*.78,yb+r*(o.bh||.95)*.55,r*bl*.3];U.part(n,'body',sp);const c=[g*r*.86,yb+r*.02,-r*bl*.28];U.add(n,q=>{const y=q[1]-c[1],z=q[2]-c[2],k=.5,yy=y*Math.cos(k)-z*Math.sin(k),zz=y*Math.sin(k)+z*Math.cos(k);return S.ell([c[0],0,0],[r*.16,r*.5,r*bl*.82])([q[0],yy,zz])},BE(c,[r*.2,r*bl*.8,r*bl*.9]),wcol);return}
+  const sp=[g*r*.7,yb+r*.35,r*.25],mid=[g*(r*.7+ws*.5),yb+r*.35,r*.2],tip=[g*(r*.7+ws),yb+r*.3,-r*.1];
+  U.part(n,'body',sp);E(n,[(sp[0]+mid[0])/2,sp[1],sp[2]-wc*.2],[ws*.27,r*.13,wc*.55],wcol);
+  U.part(n+'2',n,mid);E(n+'2',[(mid[0]+tip[0])/2,mid[1],mid[2]-wc*.28],[ws*.27,r*.1,wc*.46],wcol);if(o.claw)Cp(n+'2',mid,[mid[0]+g*r*.2,mid[1]+r*.3,mid[2]+r*.5],r*.07,r*.03,K(0x1a1418))});
+ /* 尾 */
+ const tp=[0,yb+r*.1,-r*bl*.8],tl=o.tl||r*1.4;U.part('tail','body',tp);E('tail',[0,tp[1],tp[2]-tl*.5],[r*(o.tw||.45),r*.12,tl*.6],q=>mul(hx(o.wing||o.main),.72+.3*fbm(q[0]*fs,q[1]*fs,q[2]*fs)));
+ if(o.extra)o.extra({U,E,Cp,yb,hc,hr,r});
+ const A=assemble(U.bake());A.root.traverse(m=>{if(m.isMesh){m.castShadow=false;m.receiveShadow=false}});return{kind:'b',root:A.root,G:A.G,o}}
+
+/* ---------- 青蛙 ---------- */
+function frog(){const s=.007*RS(),U=new UB(s),E=(pn,c,r,col,mat)=>U.add(pn,S.ell(c,r),BE(c,r),col,mat),Cp=(pn,a,b,ra,rb,col)=>U.add(pn,S.cap(a,b,ra,rb),B2(a,b,Math.max(ra,rb)+.01),col);
+ const sk=q=>q[1]<.028?hx(0xd8dcae):mul(hx(fbm(q[0]*90,q[1]*90,q[2]*90)>.62?0x2a4a22:0x4a8a36),.85+.3*fbm(q[0]*50,q[1]*50,q[2]*50));
+ U.part('body',null,[0,.04,-.03]);E('body',[0,.045,0],[.045,.034,.06],sk);E('body',[0,.052,.045],[.038,.028,.035],sk);
+ [-1,1].forEach(g=>{const ep=[g*.024,.082,.05];U.add('body',S.sph(ep,.014),BS(ep,.014),sk);U.add('body',S.sph([ep[0]+g*.004,ep[1]+.002,ep[2]+.006],.008),BS([ep[0],ep[1],ep[2]+.006],.012),K(0xe8c84a),'e');
+  Cp('body',[g*.03,.035,.03],[g*.045,.006,.055],.011,.008,sk)});
+ U.part('throat','body',[0,.03,.06]);E('throat',[0,.03,.06],[.026,.018,.022],K(0xe8e4c0));
+ [-1,1].forEach(g=>{const n=g<0?'lb1':'rb1',top=[g*.035,.035,-.035];U.part(n,'body',top);Cp(n,top,[g*.06,.02,.01],.02,.014,sk);U.part(n.replace('1','2'),n,[g*.06,.02,.01]);Cp(n.replace('1','2'),[g*.06,.02,.01],[g*.062,.008,-.05],.013,.008,sk);E(n.replace('1','2'),[g*.066,.006,-.062],[.016,.006,.022],sk)});
+ const A=assemble(U.bake());A.root.traverse(m=>{if(m.isMesh){m.castShadow=false;m.receiveShadow=false}});return{kind:'f',root:A.root,G:A.G,o:{}}}
+
+/* ---------- 物种 ---------- */
+const STRIPE=(a,b,n)=>(q,u)=>Math.sin(u*n)>0?hx(a):hx(b);
+const SP={
+ cat:c=>({s:.008,L:.3,H:.11,R:.062,W:.055,nl:.045,na:.9,hr:.058,sl:.016,sr:.03,ear:['pt',.05,.03],lr:.02,main:c||0x1a1820,belly:c?undefined:0x24222c,snout:c||0x24222c,nose:0x5a3a3a,eye:0xb8e04a,earIn:0x5a3a44,tail:{len:.3,r0:.02,r1:.014,d:[[.2,-1],[.9,-.6],[1,.1]]},fs:50}),
+ fox:()=>({s:.0095,L:.42,H:.17,R:.075,W:.062,nl:.08,na:.75,hr:.066,sl:.06,sr:.026,ear:['pt',.075,.036],earC:0x2a1a14,lr:.022,main:0xd06a28,belly:0xf0e0c8,snout:0xf0e6d8,feet:0x2a1a14,sock:.09,eye:0xe8d04a,tail:{len:.4,r0:.045,r1:.05,d:[[-.25,-1],[-.2,-1],[-.05,-1]],col:(q,u)=>u>.74?hx(0xf4ecdc):null},fs:34}),
+ dog:()=>({s:.011,L:.5,H:.22,R:.095,W:.08,nl:.09,na:.8,hr:.08,sl:.07,sr:.04,ear:['flop',.08,.05],earC:0x5a4028,lr:.03,main:0x8a6a44,belly:0xd8c0a0,snout:0xd8c0a0,eye:0xe0c890,tail:{len:.3,r0:.03,r1:.018,d:[[.5,-1],[.9,-.5],[1,-.1]]},fs:26}),
+ rabbit:c=>({s:.0085,L:.24,H:.06,R:.075,W:.062,nl:.03,na:.9,hr:.052,sl:.014,sr:.03,ear:['long',.12,.036],lr:.02,leg1:1,thigh:.85,footL:2.2,main:c||0x9a8a7a,belly:0xe8dcc8,snout:c||0xb8a890,nose:0xc88a8a,eye:0xf0e0e0,tail:{len:.045,r0:.03,r1:.028,y:.1,d:[[.5,-1]],col:()=>hx(0xf4f0e8)},fs:44,
+  bodyF:(U,yb,body)=>{U.add('body',S.ell([0,yb+.006,-.02],[.066,.08,.1]),BE([0,yb+.006,-.02],[.066,.08,.1]),body);U.add('body',S.ell([0,yb-.004,.06],[.056,.062,.07]),BE([0,yb-.004,.06],[.056,.062,.07]),body)}}),
+ hedgehog:()=>({s:.007,L:.2,H:.022,R:.065,W:.07,nl:.02,na:.1,hr:.036,sl:.03,sr:.016,ear:['round',.01,.012],lr:.014,leg1:1,main:0xc8b090,belly:0xd8c8a8,snout:0xd8c8a8,nose:0x14100e,eye:0xf0e8e0,fs:60,
+  bodyF:(U,yb)=>{const c=[0,yb+.012,-.01],r=[.078,.07,.105];U.add('body',q=>S.ell(c,r)(q)-.012*Math.max(0,Math.sin(q[0]*150)*Math.sin(q[1]*150+q[2]*150)),BE(c,[.095,.09,.12]),q=>{const t=Math.sin(q[0]*150)*Math.sin(q[1]*150+q[2]*150);return q[1]<yb-.03?hx(0xd8c8a8):mix(hx(0x3e3024),hx(0xe0d0b0),Math.max(0,t))})}}),
+ doe:()=>({s:.017,L:.95,H:.62,R:.19,W:.15,nl:.42,na:1.0,nr:.085,hr:.1,sl:.1,sr:.048,ear:['leaf',.15,.07],lr:.038,main:0x9a6a40,belly:0xe0d0b4,snout:0x7a5234,nose:0x14100e,eye:0xf0e4c0,feet:0x1c1410,sock:.06,tail:{len:.16,r0:.045,r1:.03,y:.5,d:[[-.7,-1],[-1,-.6]],col:q=>q[2]<-.5?hx(0xf4f0e4):null},fs:16}),
+ stag:()=>Object.assign(SP.doe(),{L:1.1,H:.72,R:.22,W:.17,nl:.46,nr:.11,hr:.11,main:0x7a5234,
+  extra:({Cp,hc,hr})=>[-1,1].forEach(g=>{const b=[g*hr*.4,hc[1]+hr*.6,hc[2]-hr*.3],c=0xd8c8a0,p1=[g*.16,b[1]+.22,b[2]-.1],p2=[g*.24,b[1]+.44,b[2]-.02];Cp('head',b,p1,.022,.018,K(c));Cp('head',p1,p2,.018,.01,K(c));Cp('head',p1,[g*.12,p1[1]+.16,p1[2]+.12],.014,.007,K(c));Cp('head',[g*.1,b[1]+.1,b[2]-.04],[g*.06,b[1]+.18,b[2]+.14],.013,.006,K(c));Cp('head',p2,[g*.33,p2[1]+.12,p2[2]+.02],.011,.006,K(c));Cp('head',p2,[g*.2,p2[1]+.15,p2[2]+.08],.011,.006,K(c))})}),
+ fawn:()=>({s:.012,L:.5,H:.36,R:.105,W:.082,nl:.2,na:1.0,nr:.05,hr:.07,sl:.05,sr:.032,ear:['leaf',.11,.05],lr:.022,main:0xb07a48,belly:0xe8d8bc,snout:0x8a5c38,nose:0x14100e,eye:0xf0e4c0,feet:0x1c1410,sock:.04,tail:{len:.09,r0:.028,r1:.018,y:.5,d:[[-.7,-1],[-1,-.6]],col:q=>q[2]<-.27?hx(0xf4f0e4):null},fs:24,
+  pat:(q,yb)=>q[1]>yb+.01&&fbm(q[0]*26+3,q[1]*26,q[2]*26)>.7?hx(0xf4ecd8):null}),
+ squirrel:()=>({s:.006,L:.13,H:.03,R:.036,W:.03,nl:.018,na:.9,hr:.03,sl:.014,sr:.015,ear:['pt',.026,.012],lr:.01,leg1:1,thigh:.8,footL:2,main:0xb0582a,belly:0xf0dcc0,snout:0xd8a070,nose:0x2a1a14,eye:0xf0e8e0,tail:{len:.19,r0:.03,r1:.04,y:.2,d:[[.5,-1],[1,-.15],[1,.45]],col:q=>mul(hx(0xb0582a),.75+.5*fbm(q[0]*70,q[1]*70,q[2]*70))},fs:70}),
+ raccoon:()=>({s:.0095,L:.38,H:.09,R:.095,W:.085,nl:.05,na:.6,hr:.066,sl:.04,sr:.026,ear:['round',.02,.024],earC:0xd8d8d0,lr:.026,leg1:1,main:0x6a6a70,belly:0x9a9a98,snout:0xe8e4dc,nose:0x100c0c,feet:0x1c1a1e,sock:.05,eye:0xf0e8c0,
+  hpat:(q,hc,hr)=>q[1]>hc[1]-hr*.12&&q[1]<hc[1]+hr*.36&&q[2]>hc[2]+hr*.1&&Math.abs(q[0])>hr*.16?hx(0x16141a):(q[1]>=hc[1]+hr*.36&&q[2]>hc[2]+hr*.2?hx(0xe0dcd4):null),
+  tail:{len:.3,r0:.04,r1:.034,d:[[-.15,-1],[-.05,-1],[.1,-1]],col:(q,u)=>Math.sin(u*19)>.1?hx(0x1c1a20):hx(0x8a8a8c)},fs:36}),
+ ermine:()=>({s:.006,L:.26,H:.035,R:.03,W:.028,nl:.05,na:.9,nr:.024,hr:.03,sl:.016,sr:.014,ear:['round',.008,.01],lr:.011,leg1:1,main:0xf2efe6,belly:0xfaf8f0,snout:0xf2efe6,nose:0x2a1a18,eye:0xf0e0e0,tail:{len:.14,r0:.014,r1:.016,d:[[-.2,-1],[-.1,-1]],col:(q,u)=>u>.62?hx(0x14100e):null},fs:60}),
+};
+const BP={
+ crow:()=>({s:.0075,r:.06,main:0x15161c,wing:0x1c2030,beak:[.05,.016],beakC:0x1a1a1e,tl:.11,ws:.14,wc:.085}),
+ song:c=>({s:.0055,r:.032,main:c||0x6a4a3a,belly:0xd8c4a0,beak:[.02,.008],beakC:0x3a3028,tl:.05,ws:.07,wc:.045}),
+ flyer:c=>({s:.008,r:.034,fly:1,yb:0,main:c||0x3a3a46,belly:0xd8c8a8,beak:[.022,.008],tl:.06,ws:.12,wc:.055}),
+ owl:c=>({s:.008,r:.075,bl:.95,bh:1.25,hy:1.05,hz:.1,hr:.07,hh:.9,main:c||0x7a5a3a,belly:0xc8a878,wing:0x5a4028,beak:[.022,.016],beakC:0xc8a040,hook:1,iris:0xffb020,er:.02,ex:.42,ez:.78,tuft:1,tl:.07,ws:.17,wc:.1,wb:120,
+  pat:(q,yb,r)=>q[2]>r*.2&&q[1]<yb+r*.6?mul(hx(0xc8a878),Math.sin(q[1]*220)>.3?.62:1):mul(hx(0x7a5a3a),.72+.4*fbm(q[0]*60,q[1]*60,q[2]*60)+(Math.sin(q[1]*90)>.6?-.12:0)),
+  hpat:(q,hc,hr)=>q[2]>hc[2]+hr*.35?hx(Math.hypot(Math.abs(q[0])-hr*.42,q[1]-hc[1]-hr*.1)<hr*.42?0xe0c8a0:0x9a7448):null}),
+ bat:()=>({s:.007,r:.026,fly:1,yb:0,bl:1.3,main:0x2a2028,wing:0x3a2a34,beak:[.008,.006],hr:.02,tuft:1,tl:.012,tw:.2,ws:.13,wc:.09,wb:70,claw:1}),
+};
+return{quad,bird,frog,SP,BP,rr,pickW,TAU}})();
+/* ================= 营地动物：行为与动作 ================= */
+const FAN=(()=>{const TAU=6.2832,rr=FA.rr,pickW=FA.pickW;let L=[];
+const lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ss=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
+const adiff=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
+/* ---------- 不穿模：场景障碍格 + 动物之间保持距离 ----------
+   营地搭好后把静态场景（树、石头、灌木、帐篷、家具、主角……）的占位记进一张平面格子，每格记"最低的障碍有多高"。
+   动物挑落脚点、每走一步之前都查这张表，也查别的动物站在哪；树冠在头顶上不算挡路。 */
+let LOW=null,TOP=null,STAT=[];const CS=.1,K2=(x,z)=>(Math.round(x/CS)+2048)*4096+Math.round(z/CS)+2048;
+function buildOcc(sc,skip,extra){LOW=new Map();TOP=new Map();STAT=[];sc.updateMatrixWorld(true);
+ sc.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.userData.np||!o.visible)return;let p=o;while(p){if(skip.has(p))return;p=p.parent}const pa=o.geometry&&o.geometry.attributes.position;if(!pa||pa.count<8)return;if(o.material&&o.material.transparent&&o.material.opacity<.7)return;
+  const e=o.matrixWorld.elements,a=pa.array;let any=0;for(let i=0;i<a.length;i+=3){const X=a[i],Y=a[i+1],Z=a[i+2],y=e[1]*X+e[5]*Y+e[9]*Z+e[13];if(y<.11||y>2.4)continue;const x=e[0]*X+e[4]*Y+e[8]*Z+e[12],z=e[2]*X+e[6]*Y+e[10]*Z+e[14];if(x<-11||x>11||z<-10||z>25)continue;const k=K2(x,z),c=LOW.get(k);if(c==null||y<c)LOW.set(k,y);const t=TOP.get(k);if(t==null||y>t)TOP.set(k,y);any=1}if(any||pa.count>2000)STAT.push(o)});
+ (extra||[]).forEach(([cx,cz,r])=>{for(let x=cx-r;x<=cx+r;x+=CS)for(let z=cz-r;z<=cz+r;z+=CS)if(Math.hypot(x-cx,z-cz)<=r){LOW.set(K2(x,z),.11);TOP.set(K2(x,z),2.4)}})}
+/* minTop：比这个矮的东西（小蘑菇、草丛）不算，给肚子离地高的动物用——头和尾巴从上面过去，只有落脚的地方要让开 */
+function blocked(x,z,r,h,minTop){if(!LOW)return false;for(let dx=-r;dx<=r+1e-6;dx+=CS)for(let dz=-r;dz<=r+1e-6;dz+=CS){if(dx*dx+dz*dz>r*r+CS*CS)continue;const k=K2(x+dx,z+dz),c=LOW.get(k);if(c!=null&&c<h&&(!minTop||TOP.get(k)>=minTop))return true}return false}
+function crowd(A,x,z,pad){for(const B of L){if(B===A||B.off||B.fly||B.bat||B.pet||A.pet)continue;const m=A.rad+B.rad+(pad||.04);if(Math.hypot(x-B.x,z-B.z)<m)return B;if(B.tx!=null&&B.mv>.05&&Math.hypot(x-B.tx,z-B.tz)<m)return B}return null}
+/* 身体是长条形的：沿着朝向从尾巴尖到鼻尖排一串小圆去查，比一个大圆准，窄的林间空地也站得下 */
+function capHit(A,x,z,yaw){if(A.front==null)return blocked(x,z,A.rad,A.h);const sx=Math.sin(yaw),cz=Math.cos(yaw),st=Math.max(.06,A.wr*.9),bl=A.belly||0;for(let t=-A.back;t<=A.front+1e-6;t+=st)if(blocked(x+sx*t,z+cz*t,A.wr,A.h,bl))return true;if(blocked(x+sx*A.front,z+cz*A.front,A.wr,A.h,bl))return true;if(bl)for(let t=-A.legs;t<=A.legs+1e-6;t+=st)if(blocked(x+sx*t,z+cz*t,A.wr,A.h))return true;return false}
+const okSpot=(A,x,z,yaw)=>!capHit(A,x,z,yaw==null?A.yaw:yaw)&&!crowd(A,x,z);
+/* 站在这儿能不能原地转一整圈而不扫到东西：落脚点都要满足，这样到了以后总能再掉头走开 */
+function turnOK(A,x,z){if(A.front==null)return !blocked(x,z,A.rad,A.h);for(let y=0;y<TAU;y+=.35)if(capHit(A,x,z,y))return false;return true}
+function okPath(A,x,z){const dx=x-A.x,dz=z-A.z,d=Math.hypot(dx,dz);if(d<1e-4)return true;const yw=Math.atan2(dx,dz);
+ /* 先原地转过去：转的每个角度都不能扫到东西 */
+ if(A.front!=null){const df=adiff(A.yaw,yw),m=Math.ceil(Math.abs(df)/.3);for(let i=1;i<=m;i++)if(capHit(A,A.x,A.z,A.yaw+df*i/m))return false}
+ const n=Math.max(1,Math.ceil(d/Math.max(.08,(A.wr||A.rad)*.9)));for(let i=1;i<=n;i++){const u=i/n;if(capHit(A,A.x+dx*u,A.z+dz*u,yw))return false}return turnOK(A,x,z)&&!crowd(A,x,z)}
+/* 在活动范围里找一个走得过去、没人占的落脚点；找不到就原地待着 */
+function pickSpot(A,cx,cz,R,rmin){for(let k=0;k<14;k++){const a=Math.random()*TAU,r=(rmin||0)+Math.sqrt(Math.random())*(R-(rmin||0)),x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;if(Math.hypot(x-A.home[0],z-A.home[1])>A.zr+.01&&!A.mom)continue;if(okPath(A,x,z))return [x,z]}return null}
+function topAt(x,z,y){try{const rc=new THREE.Raycaster(new THREE.Vector3(x,y+.8,z),new THREE.Vector3(0,-1,0),0,3);const h=rc.intersectObjects(STAT,false)[0];return h?h.point.y:null}catch(e){return null}}
+function settle(A){/* 出生点要能原地转身；不行就往外一圈圈找，实在没有就原地待着不走动 */if(A.fly||A.bat||A.pet||A.perch)return;const good=(x,z)=>turnOK(A,x,z)&&!crowd(A,x,z);if(good(A.x,A.z))return;
+ for(let r=.15;r<=2.2;r+=.15)for(let a=0;a<TAU;a+=.35){const x=A.home[0]+Math.cos(a)*r,z=A.home[1]+Math.sin(a)*r;if(good(x,z)){A.home=[x,z];A.x=x;A.z=z;return}}
+ A.zr=0;for(let r=0;r<=1.5;r+=.15)for(let a=0;a<TAU;a+=.4)for(let w=0;w<TAU;w+=.8){const x=A.home[0]+Math.cos(a)*r,z=A.home[1]+Math.sin(a)*r;if(okSpot(A,x,z,A.yaw+w)){A.home=[x,z];A.x=x;A.z=z;A.yaw+=w;return}}A.stuck=1}
+function actor(rig,opt){const A=Object.assign({rig,G:rig.G,o:rig.o,kind:rig.kind,root:rig.root,x:0,z:0,y0:.02,yaw:0,home:[0,0],zr:0,beh:'idle',bt:rr(.3,2),bs:0,ph:Math.random(),mv:0,cur:{},cy:0,sc:1,T0:Math.random()*20,ef:[0,0],en:[rr(1,4),rr(1,4)],tf:0,tn:rr(2,5),lk:0,sd:1},opt||{});
+ A.x=A.home[0];A.z=A.home[1];{const o=A.o||{},k=A.sc||1;if(A.kind=='q'){const T=o.tail,tb=T?(T.d[0][1]<0&&Math.abs(T.d[0][0])<.8?T.len*.9:T.len*.35):0;A.front=(o.L*.4+((o.nl||0)+o.hr*1.6+(o.sl||0))*((o.gd||0)>.8?1.15:.85))*k;A.back=(o.L*.5+tb)*k;A.wr=(Math.max(o.W,o.hr)+.03)*k;A.rad=Math.max(A.front,A.back)*.85;A.belly=o.leg1?0:o.H*k*.8;A.legs=o.L*.42*k;A.h=Math.max(.2,(o.H+o.R*2+(o.nl||0)+o.hr*2+(o.leg1?o.L*.5:0))*k)}else if(A.kind=='b'){A.rad=(o.r||.04)*1.7*k;A.h=(o.r||.04)*3.2*k}else{A.rad=.09;A.h=.4}}A.rest={};for(const n in A.G){const g=A.G[n];A.rest[n]=[g.position.x,g.position.y,g.position.z];A.cur[n]=[0,0,0]}A.root.scale.setScalar(A.sc);A.tcs=Math.random()<.5?-1:1;
+ /* 每块骨头留一小撮顶点（各方向最远的 + 均匀抽的），每帧用它们找全身最低点，低于脚底就把整只托起来——趴、睡、打滚都不会陷进地里 */
+ A.smp={};for(const n in A.G){const pts=[];A.G[n].children.forEach(m=>{if(!m.isMesh)return;const a=m.geometry.attributes.position.array,N=a.length/3,st=Math.max(1,Math.floor(N/50));for(let i=0;i<N;i+=st)pts.push(a[i*3],a[i*3+1],a[i*3+2]);
+   const D=[[1,0,0],[-1,0,0],[0,-1,0],[0,0,1],[0,0,-1],[1,-1,0],[-1,-1,0],[0,-1,1],[0,-1,-1],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1]];D.forEach(d=>{let b=-1e9,bi=0;for(let i=0;i<N;i++){const v=a[i*3]*d[0]+a[i*3+1]*d[1]+a[i*3+2]*d[2];if(v>b){b=v;bi=i}}pts.push(a[bi*3],a[bi*3+1],a[bi*3+2])})});A.smp[n]=pts}
+ A.lift=0;L.push(A);return A}
+const _mi=new THREE.Matrix4(),_mr=new THREE.Matrix4();
+function ground(A,dt){A.root.updateMatrixWorld(true);_mi.copy(A.root.matrixWorld).invert();let my=0,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;const pet=A.pet;for(const n in A.smp){const p=A.smp[n];if(!p.length)continue;_mr.multiplyMatrices(_mi,A.G[n].matrixWorld);const e=_mr.elements;for(let i=0;i<p.length;i+=3){const y=e[1]*p[i]+e[5]*p[i+1]+e[9]*p[i+2]+e[13];if(y<my)my=y;if(pet){const x=e[0]*p[i]+e[4]*p[i+1]+e[8]*p[i+2]+e[12],z=e[2]*p[i]+e[6]*p[i+1]+e[10]*p[i+2]+e[14];if(x<x0)x0=x;if(x>x1)x1=x;if(z<z0)z0=z;if(z>z1)z1=z}}}
+ const tg=-my;A.lift+=(tg-A.lift)*(tg>A.lift?1:Math.min(1,dt*6));A.root.position.y+=A.lift;
+ /* 窝里的：身体往哪边伸得多，就整只往另一边挪一点，始终待在窝中间 */
+ if(pet&&x1>x0){const k=A.pc==null?1:Math.min(1,dt*2.5);A.pc=A.pc||[0,0];A.pc[0]+=(-(x0+x1)/2-A.pc[0])*k;A.pc[1]+=(-(z0+z1)/2-A.pc[1])*k;A.root.position.x+=A.pc[0];A.root.position.z+=A.pc[1]}}
+
+/* ---------- 四足：行为 → 各骨头的目标角度 ---------- */
+const LEGS=['lf','rf','lb','rb'];
+const two=(A,n)=>!!A.G[n+'2'];
+/* 坐：后腿折起，屁股着地，前腿撑直 */
+function sitP(A,P){const o=A.o,k=o.sit||.5;P.body=[-k,0,0];P._y=-o.H*(o.leg1?.1:.5);P.lf1=[k,0,0];P.rf1=[k,0,0];if(o.leg1){P.lb1=[k-.5,0,0];P.rb1=[k-.5,0,0]}else{P.lb1=[-1.0+k*.3,0,0];P.rb1=[-1.0+k*.3,0,0];P.lb2=[1.75,0,0];P.rb2=[1.75,0,0]}P.neck=[k*.75,0,0];return P}
+/* 趴：肚子贴地，前腿前伸，后腿收在身下 */
+function lieP(A,P){const o=A.o;P._y=-o.H*(o.leg1?.75:.93);if(o.leg1){P.lf1=[-1.3,0,0];P.rf1=[-1.3,0,0];P.lb1=[-1.2,0,0];P.rb1=[-1.2,0,0]}else{/* 前腿折在胸口下面，后腿收在身侧 */P.lf1=[-1.15,0,.1];P.rf1=[-1.15,0,-.1];P.lf2=[2.5,0,0];P.rf2=[2.5,0,0];P.lb1=[-1.25,0,.25];P.rb1=[-1.25,0,-.25];P.lb2=[2.8,0,0];P.rb2=[2.8,0,0]}P.neck=[.2,0,0];return P}
+/* 直立：后腿站着，身子竖起来 */
+function upP(A,P,k){const o=A.o;k=k||1.05;P.body=[-k,0,0];P._y=o.L*.5*Math.sin(k)*.72-o.H*.2;P.lb1=[k,0,0];P.rb1=[k,0,0];P.lf1=[k*.35,0,.15];P.rf1=[k*.35,0,-.15];P.neck=[k*.8,0,0];return P}
+const POSE={
+ idle:(A,t,T)=>({neck:[Math.sin(T*.5)*.04,Math.sin(T*.31)*.12,0]}),
+ /* 窝里会趴着的动物，张望和舔毛都趴着做，不在窝里站起来 */
+ look:(A,t)=>{const P=A.pet&&A.set.lie?lieP(A,{}):{};P.neck=[-.14,A.lk*.6,0];P.head=[.05,A.lk*.55,A.lk*.12];return P},
+ alert:(A,t)=>({neck:[-.34,A.lk*.5,0],head:[.16,A.lk*.45,0],earL:[-.25,0,-.25],earR:[-.25,0,.25],t0:[A.o.flag||.3,0,0],t1:[(A.o.flag||.3)*.6,0,0]}),
+ graze:(A,t)=>{const g=A.o.gd||1.1,up=Math.sin(t*.9+A.T0)>.93;return{neck:[up?.1:g,Math.sin(t*.37)*.16,0],head:[up?0:.3+Math.sin(t*7.5)*.06,Math.sin(t*3.7)*.04,0],lf1:[-.1,0,0],rf1:[.07,0,0]}},
+ sniff:(A,t)=>({neck:[(A.o.gd||1.1)*.82,Math.sin(t*1.6)*.3,0],head:[.22+Math.sin(t*12)*.06,Math.sin(t*1.6+.5)*.15,0],t0:[-.1,0,0]}),
+ groom:(A,t)=>{const P=A.pet&&A.set.lie?lieP(A,{}):{};P.neck=[.3,A.sd*1.2,0];P.head=[.35+Math.sin(t*8)*.13,A.sd*.75,0];P.body=[0,A.sd*.08,0];return P},
+ sit:(A,t,T)=>{const P=sitP(A,{});P.neck[1]=Math.sin(T*.4)*.25;P.head=[0,Math.sin(T*.4)*.2,0];return P},
+ lie:(A,t,T)=>{const P=lieP(A,{});P.neck=[.12,Math.sin(T*.33)*.3,0];P.head=[0,Math.sin(T*.33)*.2,0];return P},
+ sleep:(A,t)=>{const P=lieP(A,{}),s=A.pet?A.tcs:A.sd;P.body=[0,0,s*.14];P.neck=[.62,s*1.05,0];P.head=[.3,s*.7,s*.2];for(let i=0;i<3;i++)P['t'+i]=[i?0:-.25,A.pet?0:-s*.85,0];P._br=1;return P},
+ stretch:(A,t)=>{const u=Math.sin(cl(t/2.6,0,1)*Math.PI),k=.4*u;return{body:[k,0,0],_y:-A.o.H*.34*u,lf1:[-1.0*u,0,0],rf1:[-1.0*u,0,0],lf2:[.1*u,0,0],rf2:[.1*u,0,0],lb1:[-k,0,0],rb1:[-k,0,0],neck:[-.55*u,0,0],head:[-.25*u,0,0],t0:[.7*u,0,0],t1:[.4*u,0,0]}},
+ yawn:(A,t)=>{const u=Math.sin(cl(t/1.8,0,1)*Math.PI);const P=A.prevLie?lieP(A,{}):sitP(A,{});P.neck=[(P.neck?P.neck[0]:0)-.5*u,0,0];P.head=[-.55*u,0,Math.sin(t*14)*.04*u];P.earL=[.5*u,0,0];P.earR=[.5*u,0,0];return P},
+ scratch:(A,t)=>{const P=sitP(A,{}),s=A.sd,n=s>0?'rb':'lb';P[n+'1']=[-1.95+Math.sin(t*27)*.2,0,-s*.55];if(two(A,n))P[n+'2']=[1.1,0,0];P.neck=[.35,s*.55,0];P.head=[.1,s*.3,-s*.6];P.body[2]=-s*.1;return P},
+ wag:(A,t,T)=>{const P=sitP(A,{});P.neck=[.2,Math.sin(T*.8)*.2,0];P.head=[-.15,0,Math.sin(T*1.6)*.12];P._wag=1;return P},
+ sitUp:(A,t,T)=>{const P=upP(A,{});P.neck[1]=A.lk*.5;P.head=[.05,A.lk*.5,0];P.earL=[-.15,0,0];P.earR=[-.15,0,0];return P},
+ eat:(A,t)=>{const P=upP(A,{},.85);P.lf1=[-.85,0,.4];P.rf1=[-.85,0,-.4];P.neck=[.95,0,0];P.head=[.3+Math.sin(t*17)*.07,0,0];return P},
+ facewash:(A,t)=>{const P=upP(A,{},.6),w=Math.sin(t*9);P.lf1=[-1.25+w*.3,0,.45];P.rf1=[-1.25+w*.3,0,-.45];P.neck=[.75+w*.08,0,0];P.head=[.4,0,0];P.earL=[.2+w*.1,0,0];P.earR=[.2-w*.1,0,0];return P},
+ wash:(A,t)=>{const P=sitP(A,{}),w=Math.sin(t*7.5);P.lf1=[-.75+w*.22,0,.35];P.rf1=[-.75-w*.22,0,-.35];P.neck=[.75,0,0];P.head=[.25,Math.sin(t*1.3)*.2,0];return P},
+ curl:(A,t)=>({neck:[1.2,0,0],head:[.9,0,0],lf1:[-.9,0,0],rf1:[-.9,0,0],lb1:[.9,0,0],rb1:[.9,0,0],_y:-A.o.H*.6,_sq:1}),
+ turn:(A,t)=>({neck:[-.1,0,0]}),
+ /* 狐狸扑鼠：压低盯住 → 高高跳起 → 鼻子扎进草里 */
+ pounce:(A,t)=>{if(t<1.3){const u=ss(t/.5);return{_y:-A.o.H*.3*u,body:[.12*u,0,0],neck:[.25*u,Math.sin(t*5)*.03,0],head:[.2*u,0,Math.sin(t*2.3)*.22],earL:[-.3,0,0],earR:[-.3,0,0],lf1:[-.35*u,0,0],rf1:[-.35*u,0,0],lf2:[.6*u,0,0],rf2:[.6*u,0,0],lb1:[-.5*u,0,0],rb1:[-.5*u,0,0],lb2:[.9*u,0,0],rb2:[.9*u,0,0],t0:[-.1,0,0]}}
+  if(t<1.9){const u=(t-1.3)/.6,h=Math.sin(u*Math.PI);A._jy=h*A.o.H*2.1;A._jf=1;return{body:[lerp(-.6,1.0,u),0,0],neck:[lerp(-.2,.9,u),0,0],head:[.3,0,0],lf1:[lerp(-.9,-1.2,u),0,0],rf1:[lerp(-.9,-1.2,u),0,0],lb1:[lerp(.9,-.3,u),0,0],rb1:[lerp(.9,-.3,u),0,0],t0:[.5,0,0],_fast:1}}
+  return{body:[.5,0,0],_y:-A.o.H*.2,neck:[.95,Math.sin(t*9)*.1,0],head:[.45+Math.sin(t*13)*.08,0,0],lf1:[-.9,0,0],rf1:[-.9,0,0],lb1:[-.5,0,0],rb1:[-.5,0,0],t0:[.6,0,0],_wagS:1}},
+ /* 小鹿撒欢：原地蹦两下 */
+ frisk:(A,t)=>{const p=(t*2.1)%1,h=Math.sin(p*Math.PI);A._jy=h*A.o.H*.45;return{body:[lerp(-.25,.2,p),0,0],lf1:[-.5*h,0,0],rf1:[-.5*h,0,0],lb1:[.6*h,0,0],rb1:[.6*h,0,0],lb2:[.5*h,0,0],rb2:[.5*h,0,0],neck:[-.2,0,0],t0:[.9,0,0],_fast:1}},
+};
+const DUR={idle:[1.5,4],look:[1.6,3.6],alert:[2,4.5],graze:[5,11],sniff:[2.5,5],groom:[2.5,5],sit:[4,9],lie:[6,12],sleep:[10,22],stretch:[2.6,2.6],yawn:[1.8,1.8],scratch:[1.8,3.2],wag:[2.5,5],sitUp:[2,4.5],eat:[3,7],facewash:[2.2,4],wash:[3,6],curl:[3,6],turn:[.35,.5],pounce:[3.4,3.4],frisk:[1.9,1.9],walk:[9,9],trot:[9,9],hop:[7,7],follow:[9,9]};
+const MOVE={walk:1,trot:1,hop:1,follow:1};
+function nextQ(A){const o=A.o;A.prevLie=A.beh=='lie'||A.beh=='sleep';let b=pickW(A.set);
+ if(A.mom){const d=Math.hypot(A.mom.x-A.x,A.mom.z-A.z);if(d>1.5)b='follow'}
+ if(A.beh==b&&MOVE[b]&&Math.random()<.6)b='idle';
+ if(b=='yawn'&&A.o.leg1&&!A.prevLie)b='idle';
+ A.beh=b;A.bs=A.T;const d=DUR[b]||[2,4];A.bt=rr(d[0],d[1]);A.lk=rr(-1,1)*1.1;A.sd=Math.random()<.5?-1:1;
+ if(MOVE[b]){const m=A.mom,q=b=='follow'?pickSpot(A,m.x,m.z,A.rad+m.rad+.55,A.rad+m.rad+.12):pickSpot(A,A.home[0],A.home[1],A.zr,0);if(q){A.tx=q[0];A.tz=q[1]}else{A.beh=b='look';A.bt=rr(1.2,2.4);A.tx=null}}else A.tx=null;
+ if(b=='turn')A.tyaw=A.yaw+rr(-1,1)*1.6;
+ if(b=='pounce'){A._px=A.x+Math.sin(A.yaw)*A.o.L*1.3;A._pz=A.z+Math.cos(A.yaw)*A.o.L*1.3;if(Math.hypot(A._px-A.home[0],A._pz-A.home[1])>A.zr+.2||!okPath(A,A._px,A._pz)){A.beh='sniff';A.bt=3}}}
+function updQ(A,T,dt){const o=A.o,G=A.G;A.T=T;A.bt-=dt;if(A.bt<=0)nextQ(A);const t=T-A.bs;A._jy=0;A._jf=0;
+ let P=POSE[A.beh]?POSE[A.beh](A,t,T+A.T0):{};
+ /* 走动 */
+ let mvT=0,gait=o.gait||'walk';if(MOVE[A.beh]&&A.tx!=null){const dx=A.tx-A.x,dz=A.tz-A.z,d=Math.hypot(dx,dz);if(d<o.L*.25){A.bt=0}else{const want=Math.atan2(dx,dz),df=adiff(A.yaw,want),ny=A.yaw+cl(df,-dt*(o.turn||2.4),dt*(o.turn||2.4));if(Math.abs(df)>.02&&capHit(A,A.x,A.z,ny)){A.bt=0;A.tx=null}else A.yaw=ny;if(Math.abs(df)<.7)mvT=1}
+   if(A.beh=='trot'||(A.beh=='follow'&&d>2.2))gait='trot';if(o.gait=='hop')gait='hop'}
+ if(A.beh=='turn'){const ny=A.yaw+cl(adiff(A.yaw,A.tyaw),-dt*7,dt*7);if(!capHit(A,A.x,A.z,ny)||A.perch)A.yaw=ny}
+ if(A.beh=='pounce'&&A._jf&&!crowd(A,A._px,A._pz,0)){A.x+=(A._px-A.x)*Math.min(1,dt*5);A.z+=(A._pz-A.z)*Math.min(1,dt*5)}
+ A.mv+=(mvT-A.mv)*Math.min(1,dt*5);const mv=A.mv;
+ const sp=(gait=='trot'?o.L*2.3:gait=='hop'?o.L*3.2:o.L*.95)*(o.spd||1),stride=o.L*(gait=='hop'?1.6:.9);let jy=A._jy||0,fwd=mv*sp;
+ const add={};const AD=(n,x,y,z)=>{const a=add[n]||(add[n]=[0,0,0]);a[0]+=x||0;a[1]+=y||0;a[2]+=z||0};
+ if(mv>.02){if(gait=='hop'){A.ph+=dt*1.9;const p=A.ph%1,air=.55;if(p<air){const u=p/air,h=Math.sin(u*Math.PI);jy+=h*o.L*.42*mv;AD('body',lerp(-.3,.25,u)*mv);const hb=lerp(.95,-.55,u)*mv,ff=lerp(-.2,-.95,u)*mv;AD('lb1',hb);AD('rb1',hb);AD('lf1',ff);AD('rf1',ff);AD('earL',.55*h*mv);AD('earR',.55*h*mv);fwd=mv*sp/air}else{const u=(p-air)/(1-air);fwd=0;AD('body',.12*Math.sin(u*Math.PI)*mv);AD('lb1',-.35*mv);AD('rb1',-.35*mv)}}
+  else{A.ph+=dt*sp/stride;const OFF=gait=='trot'?{lf:0,rb:0,rf:.5,lb:.5}:{lb:0,lf:.25,rb:.5,rf:.75},amp=gait=='trot'?.62:.42;
+   LEGS.forEach(n=>{const a=TAU*(A.ph+OFF[n]);AD(n+'1',Math.sin(a)*amp*mv);if(two(A,n))AD(n+'2',Math.max(0,-Math.cos(a))*(gait=='trot'?1.0:.75)*mv)});
+   const bb=Math.sin(TAU*A.ph*2);jy+=bb*o.H*(gait=='trot'?.05:.022)*mv;AD('body',bb*.02*mv,0,Math.sin(TAU*A.ph)*.025*mv);AD('neck',-bb*.06*mv+(gait=='trot'?.1:.18)*mv);AD('t0',0,Math.sin(TAU*A.ph)*.18*mv)}
+  {const nx=A.x+Math.sin(A.yaw)*fwd*dt,nz=A.z+Math.cos(A.yaw)*fwd*dt;if(fwd>0&&(capHit(A,nx,nz,A.yaw)||crowd(A,nx,nz,0))){A.bt=0;A.tx=null}else{A.x=nx;A.z=nz}}}
+ /* 慢层：平滑靠向目标 */
+ const k=Math.min(1,dt*(P._fast?16:(o.snap||4.2)));
+ for(const n in A.cur){const c=A.cur[n],tg=P[n];for(let i=0;i<3;i++)c[i]+=((tg?tg[i]:0)-c[i])*k}
+ A.cy+=((P._y||0)-A.cy)*k;
+ /* 快层：呼吸、耳朵、尾巴 */
+ const br=Math.sin(T*(P._br?1.5:2.6)+A.T0),bs=P._br?.035:.016;
+ for(let e=0;e<2;e++){A.en[e]-=dt;if(A.en[e]<=0){A.ef[e]=.22;A.en[e]=rr(o.earF?o.earF*.5:1.5,o.earF?o.earF*2:6)}if(A.ef[e]>0)A.ef[e]-=dt}
+ A.tn-=dt;if(A.tn<=0){A.tf=o.tfl?.7:.5;A.tn=rr(o.tfl?1.5:3,o.tfl?5:9)}if(A.tf>0)A.tf-=dt;
+ for(const n in A.cur){const g=G[n],c=A.cur[n],a=add[n];let x=c[0]+(a?a[0]:0),y=c[1]+(a?a[1]:0),z=c[2]+(a?a[2]:0);
+  if(n=='earL'&&A.ef[0]>0){const f=Math.sin(A.ef[0]/.22*Math.PI);z-=f*.5;x+=f*.25}if(n=='earR'&&A.ef[1]>0){const f=Math.sin(A.ef[1]/.22*Math.PI);z+=f*.5;x+=f*.25}
+  if(n[0]=='t'&&n.length==2){const i=+n[1],sl=P._br?.15:1;y+=Math.sin(T*(o.tsw||1.3)+A.T0-i*.9)*(o.tsa||.14)*(i+1)*.6*sl;if(A.pet)y-=A.tcs*.95;if(P._wag)y+=Math.sin(T*17)*(A.pet?.25:.55);if(P._wagS)y+=Math.sin(T*9)*.3;if(A.tf>0){const f=Math.sin(A.tf*TAU*(o.tfl?5:2));if(o.tfl)y+=f*.5;else if(i==A.rig.tn-1)x+=f*.35}}
+  g.rotation.set(x,y,z)}
+ G.body.scale.set(1+br*bs,1+br*bs*.8,1);if(P._sq){const q=1+ss(t/.6)*.0;G.body.scale.z=q}
+ G.body.position.y=A.rest.body[1]+A.cy;
+ A.root.position.set(A.x,A.y0+jy,A.z);A.root.rotation.y=A.yaw;ground(A,dt)}
+
+/* ---------- 鸟 ---------- */
+const FOLD=(P,k)=>P;
+function nextB(A){const b=pickW(A.set);A.beh=b;A.bs=A.T;A.bt=({idle:rr(1.2,3.5),peck:rr(1.6,3.2),hop:rr(.9,1.5),preen:rr(2.2,4.5),flick:.5,caw:1.7,fluff:rr(1.6,3),sleep:rr(8,16),stretch:2.6,swivel:rr(2,4.5),bob:1.6})[b]||2;A.sd=Math.random()<.5?-1:1;A.lk=rr(-1,1);
+ if(b=='hop'){const q=A.zr?pickSpot(A,A.home[0],A.home[1],A.zr,0):null;if(q){A.tx=q[0];A.tz=q[1];A.tyaw=Math.atan2(A.tx-A.x,A.tz-A.z)}else{A.tx=A.x;A.tz=A.z;A.tyaw=A.yaw+rr(-1,1)*1.2}}
+ if(b=='swivel')A.hy=rr(-1,1)*(A.o.iris?2.5:1.2)}
+function updB(A,T,dt){const G=A.G,o=A.o;A.T=T;
+ if(A.fly){/* 盘旋：扇几下、滑一段；转弯时身子向内倾 */
+  A.a+=dt*A.sp*.4*(A.dir||1);const x=A.cx+Math.sin(A.a)*A.r,z=A.cz+Math.cos(A.a)*A.r,gl=Math.sin(T*.55+A.T0)<-.25;A.gk+=((gl?1:0)-A.gk)*Math.min(1,dt*4);
+  A.fp+=dt*(A.fr||9)*(1-A.gk*.9);const f=Math.sin(A.fp),dn=Math.cos(A.fp)<0,fa=lerp(.12+f*.78,.2,A.gk),f2=lerp(Math.sin(A.fp-.9)*.55-(dn?0:.35),.05,A.gk);
+  G.wL.rotation.set(0,0,-fa);G.wR.rotation.set(0,0,fa);G.wL2.rotation.set(0,0,-f2);G.wR2.rotation.set(0,0,f2);G.tail.rotation.x=-.1+A.gk*.15;G.head.rotation.x=.1;
+  A.root.position.set(x,A.y+Math.sin(T*.7+A.T0)*.18-f*.025*(1-A.gk),z);A.root.rotation.set(0,A.a+(A.dir<0?-1:1)*Math.PI/2,0);A.root.rotateZ(-(A.dir||1)*.32);A.root.rotateX(-.08+A.gk*.12);return}
+ if(A.bat){/* 蝙蝠：忽高忽低地乱飞，翅膀扇得很快 */
+  const t=T*A.sp+A.T0,x=A.cx+Math.sin(t*.9)*A.r+Math.sin(t*2.3)*A.r*.35,z=A.cz+Math.cos(t*.7)*A.r*.8+Math.sin(t*1.9)*A.r*.3,y=A.y+Math.sin(t*1.7)*.2+Math.sin(t*4.1)*.08;
+  const dx=x-A.root.position.x,dz=z-A.root.position.z;if(Math.hypot(dx,dz)>1e-4)A.yaw+=adiff(A.yaw,Math.atan2(dx,dz))*Math.min(1,dt*8);
+  const f=Math.sin(T*26+A.T0);G.wL.rotation.set(0,0,-(.1+f*.85));G.wR.rotation.set(0,0,.1+f*.85);G.wL2.rotation.set(0,0,-f*.5+.3);G.wR2.rotation.set(0,0,f*.5-.3);
+  A.root.position.set(x,y-f*.02,z);A.root.rotation.set(0,A.yaw,0);A.root.rotateZ(Math.sin(t*2.3)*.4);return}
+ A.bt-=dt;if(A.bt<=0)nextB(A);const t=T-A.bs;let P=FOLD({}),jy=0,k=6;
+ /* 鸟的头是一下一下"定格"的：每隔零点几秒换一个角度，转得很快 */
+ A.hn-=dt;if(A.hn<=0){A.hn=rr(.35,1.3);A.hx=rr(-.15,.25);A.hy0=rr(-1,1)*(o.iris?.5:.9);A.hz=rr(-1,1)*.35}
+ let hd=[A.hx,A.hy0,A.hz];
+ if(A.beh=='peck'){const p=(t*2.2)%1,d=p<.22?Math.sin(p/.22*Math.PI):0;P.body=[.25+d*.85,0,0];hd=[.2+d*.5,0,0];P.tail=[-.3-d*.5,0,0]}
+ else if(A.beh=='hop'){const p=(t*2.6)%1,air=p<.5;if(air){const h=Math.sin(p/.5*Math.PI);jy=h*o.r*1.1;if(A.zr){const dx=A.tx-A.x,dz=A.tz-A.z,d=Math.hypot(dx,dz);if(d>.02){const st=Math.min(d,dt*o.r*9),nx=A.x+dx/d*st,nz=A.z+dz/d*st;if(!crowd(A,nx,nz,0)){A.x=nx;A.z=nz}}}}A.yaw+=cl(adiff(A.yaw,A.tyaw),-dt*8,dt*8);P.body=[air?-.15:.12,0,0];if(air){P.wL=[0,0,-.3];P.wR=[0,0,.3]}}
+ else if(A.beh=='preen'){const s=A.sd;hd=[.55+Math.sin(t*11)*.12,s*2.1,s*.3];P['w'+(s>0?'R':'L')]=[0,0,s*.45];P.body=[0,0,s*.1]}
+ else if(A.beh=='flick'){const u=Math.sin(cl(t/.5,0,1)*Math.PI);P.wL=[.2*u,0,-.7*u];P.wR=[.2*u,0,.7*u];P.tail=[.5*u,0,0];k=18}
+ else if(A.beh=='caw'){const u=(t*2.2)%1<.55?1:0;P.body=[.35*u,0,0];hd=[-.1+.45*u,0,0];P.tail=[-.4*u,0,0];k=12}
+ else if(A.beh=='fluff'){A.pf=1+.14*Math.sin(cl(t/1.6,0,1)*Math.PI)+Math.sin(t*30)*.012;P.wL=[0,0,-.15];P.wR=[0,0,.15]}
+ else if(A.beh=='sleep'){hd=[.3,A.sd*2.5,0];P.body=[-.08,0,0];A.pf=1.1+Math.sin(T*1.6)*.02}
+ else if(A.beh=='stretch'){const u=Math.sin(cl(t/2.6,0,1)*Math.PI),s=A.sd,n=s>0?'R':'L';P['w'+n]=[.35*u,s*.5*u,s*1.25*u];P.body=[0,0,-s*.12*u];P.tail=[0,s*.4*u,0]}
+ else if(A.beh=='swivel'){hd=[.05,A.hy,Math.sin(t*.9)*.2]}
+ else if(A.beh=='bob'){const u=Math.sin(t*7);hd=[.1+u*.12,A.hy0,0];jy=Math.abs(u)*o.r*.08}
+ if(A.beh!='fluff'&&A.beh!='sleep')A.pf=1;
+ P.head=hd;const hk=A.beh=='swivel'?(o.iris?7:10):22;
+ for(const n in A.cur){const c=A.cur[n],tg=P[n],kk=Math.min(1,dt*(n=='head'?hk:k));for(let i=0;i<3;i++)c[i]+=((tg?tg[i]:0)-c[i])*kk;G[n].rotation.set(c[0],c[1],c[2])}
+ const br=1+Math.sin(T*3.2+A.T0)*.02;A.ps=(A.ps||1)+((A.pf||1)-(A.ps||1))*Math.min(1,dt*5);G.body.scale.set(br*A.ps,br*A.ps,A.ps);
+  A.root.position.set(A.x,A.y0+jy,A.z);A.root.rotation.y=A.yaw;ground(A,dt)}
+
+/* ---------- 青蛙：蹲着鼓喉咙，偶尔一跳 ---------- */
+function updF(A,T,dt){const G=A.G;A.bt-=dt;if(A.bt<=0){if(A.beh=='sit'&&Math.random()<.45){const q=pickSpot(A,A.home[0],A.home[1],A.zr,0);if(!q){A.beh='sit';A.bt=rr(2,5);A.bs=T;return}A.beh='hop';A.bt=.55;A.tx=q[0];A.tz=q[1];A.yaw=Math.atan2(A.tx-A.x,A.tz-A.z);A.sx=A.x;A.sz=A.z}else{A.beh='sit';A.bt=rr(3,8);A.croak=Math.random()<.6}A.bs=T}
+ const t=T-A.bs;let jy=0,lg=0,bp=0;if(A.beh=='hop'){const u=cl(t/.55,0,1),h=Math.sin(u*Math.PI);jy=h*.14;A.x=lerp(A.sx,A.tx,u);A.z=lerp(A.sz,A.tz,u);lg=h*1.5;bp=lerp(-.5,.4,u)}
+ const th=A.beh=='sit'&&A.croak?1+Math.max(0,Math.sin(T*5+A.T0))*.75:1+Math.sin(T*6)*.06;G.throat.scale.set(th,th,th);
+ G.lb1.rotation.set(lg,0,-lg*.3);G.rb1.rotation.set(lg,0,lg*.3);G.lb2.rotation.x=-lg*1.4;G.rb2.rotation.x=-lg*1.4;G.body.rotation.x=bp;
+ G.body.scale.y=1+Math.sin(T*2.2+A.T0)*.03;A.root.position.set(A.x,A.y0+jy,A.z);A.root.rotation.y=A.yaw}
+
+function tick(now,dt){const T=now/1000;dt=Math.min(.05,dt||.016);for(const A of L){if(A.off)continue;try{if(A.kind=='q')updQ(A,T,dt);else if(A.kind=='b')updB(A,T,dt);else updF(A,T,dt)}catch(e){A.off=1;console.warn('fauna',e)}}}
+
+/* ---------- 行为表 ---------- */
+const SET={
+ doe:{graze:6,look:2,alert:1.2,walk:3,idle:1,groom:.7},
+ stag:{graze:4,look:2.5,alert:2,walk:2.5,idle:1.5},
+ fawn:{graze:2.5,look:2,walk:1.5,idle:1,lie:1,frisk:.9,groom:.5},
+ fox:{trot:3,walk:1.5,sniff:2.5,sit:1.6,look:1.5,pounce:1.1,scratch:.6,stretch:.4},
+ rabbit:{idle:2,graze:2.5,sitUp:1.6,facewash:1.1,hop:3,look:1},
+ hedgehog:{walk:3.5,sniff:3,idle:1,curl:.5},
+ squirrel:{eat:3.5,sitUp:1.5,look:1,idle:.8,turn:2},
+ /* 窝里的 */
+ p_cat:{sleep:4,lie:2.5,sit:2,groom:2,stretch:.8,yawn:.7,look:1.2},
+ p_fox:{sleep:3.5,lie:2.5,sit:2,groom:1.5,scratch:.8,yawn:.7,look:1.5},
+ p_dog:{lie:3,sleep:2.5,sit:2,scratch:1,yawn:.7,look:1.5,wag:1.2},
+ p_rabbit:{idle:3,facewash:1.6,sitUp:1.2,look:1,graze:1.2,sleep:1.2},
+ p_hedgehog:{idle:2,sniff:2.5,curl:1.5,sleep:1.2},
+ p_squirrel:{eat:3,sitUp:1.2,look:1,turn:1,sleep:1.2},
+ p_raccoon:{sit:2,wash:2.5,look:1,lie:2,sleep:2,scratch:.6,yawn:.5},
+ p_ermine:{sitUp:2.2,look:1.2,lie:1.5,sleep:1.8,turn:1.2,groom:1},
+ p_fawn:{lie:4,sleep:2.5,look:1.5},
+ b_ground:{idle:3,peck:3,hop:2.5,preen:1.2,flick:.8,fluff:.6},
+ b_crow:{idle:3,hop:1.2,preen:1.6,flick:.8,caw:1,fluff:.8,sleep:1.2,stretch:.6},
+ b_owl:{swivel:5,idle:1.5,fluff:1,stretch:.8,bob:.8,preen:.8,sleep:.8},
+};
+const Q=(sp,arg,set,opt)=>{const r=FA.quad(FA.SP[sp](arg));opt=Object.assign({},opt||{});Object.assign(r.o,opt.o||{});delete opt.o;return actor(r,Object.assign({set:SET[set]},opt))};
+const BIRD=(bp,arg,set,opt)=>{const r=FA.bird(FA.BP[bp](arg));return actor(r,Object.assign({set:set?SET[set]:null,hn:0,hx:0,hy0:0,hz:0,gk:0,fp:Math.random()*6,a:0},opt||{}))};
+
+/* ---------- 营地里放哪些 ---------- */
+function spawn(sc){L=L.filter(A=>A.pet);const BZ=13,skip=new Set(L.map(a=>a.root));if(CAMP.petM)skip.add(CAMP.petM);
+ try{buildOcc(sc,skip,[[0,BZ+1.5,.9],[-2,BZ-1.1,.9],[2.3,BZ-.5,.9],[-4.2,BZ-.4,.9],[3.4,BZ-1.8,.9],[0,BZ-1.6,.9],[0,0,1.5]])}catch(e){console.warn('fauna occ',e);LOW=null}
+ const add=A=>{if(A.perch){const y=topAt(A.x,A.z,A.y0);if(y!=null)A.y0=y+.004}else settle(A);sc.add(A.root);return A};
+ /* 篝火这边：林边一头母鹿带着小鹿，北面小路上一头母鹿带着小鹿，右前方两只野兔，左前方草地上一只狐狸，箱子旁一只刺猬 */
+ const doe=add(Q('doe',null,'doe',{home:[1.4,-4.7],zr:1.0,yaw:-1.5,o:{gd:1.22,earF:2.2,tfl:1,flag:1.1,tsa:.05}}));
+ add(Q('fawn',null,'fawn',{home:[-.5,-4.7],zr:1.0,yaw:1.4,mom:doe,o:{gd:1.15,earF:1.8,tfl:1,flag:1.1,tsa:.05,spd:1.5}}));
+ add(Q('rabbit',null,'rabbit',{home:[2.0,5.0],zr:.8,yaw:.8,o:{gait:'hop',gd:.5,earF:1.6,snap:6}}));add(Q('rabbit',0xb8a488,'rabbit',{home:[3.4,5.7],zr:.8,yaw:-.6,o:{gait:'hop',gd:.5,earF:1.6,snap:6}}));
+ add(Q('fox',null,'fox',{home:[-2.8,5.2],zr:.9,yaw:1.4,o:{gd:.85,earF:2.5,tsa:.1,sit:.55}}));
+ add(Q('hedgehog',null,'hedgehog',{home:[-3.3,3.3],zr:.4,yaw:2,o:{gd:.35,spd:.55,tsa:0}}));
+ /* 路牌上的猫头鹰，地上啄食的小鸟 */
+ add(BIRD('owl',null,'b_owl',{home:[4.16,.45],y0:1.9,yaw:-1.4,perch:1}));
+ add(BIRD('song',0x6a3a2a,'b_ground',{home:[3.85,.75],zr:.22,y0:.03,yaw:-1.6}));add(BIRD('song',0x8a7a5a,'b_ground',{home:[-.6,4.9],zr:.3,y0:.03,yaw:.5}));
+ /* 天上：四只盘旋的鸟（两个方向），两只蝙蝠 */
+ [[1.5,3.5,0,.9,1],[2.1,4.0,1.6,.75,1],[1.2,3.0,3.3,1.05,-1],[2.7,4.5,4.6,.85,-1]].forEach(([r,y,a,sp,dir],i)=>add(BIRD('flyer',i%2?0x4a3a30:0x3a3a46,null,{fly:1,cx:-.3,cz:-1.4,r,y,a,sp,dir,fr:8+i})));
+ [[3.0,2.9,2.3,.8],[-3.3,3.3,2.3,.65]].forEach(([cx,cz,y,sp])=>add(BIRD('bat',null,null,{bat:1,cx,cz,r:1.1,y,sp})));
+ /* 营地后方：树桩上的松鼠、空地边的野兔和刺猬、合成台右边的公鹿、荧光蘑菇边的青蛙、树上的猫头鹰 */
+ add(Q('squirrel',null,'squirrel',{home:[3.9,BZ+2.4],zr:0,y0:.45,perch:1,yaw:Math.PI-.6,o:{snap:9,tsa:.12,tfl:1,earF:2}}));
+ add(Q('rabbit',0xa89880,'rabbit',{home:[-1.3,BZ+3.0],zr:.6,yaw:2.6,o:{gait:'hop',gd:.5,earF:1.6,snap:6}}));
+ add(Q('stag',null,'stag',{home:[2.5,BZ+1.5],zr:.5,yaw:-2.2,o:{gd:1.2,earF:2.4,tfl:1,flag:1.1,tsa:.05}}));
+ add(Q('hedgehog',null,'hedgehog',{home:[.6,BZ+3.1],zr:.5,yaw:1,o:{gd:.35,spd:.55,tsa:0}}));
+ /* 后方空地补一盏很淡的冷光，不然动物和布景都黑成一片 */
+ {const fl=new THREE.PointLight(0x9ab0e0,.85,13,1.6);fl.position.set(0,4.2,BZ+2.6);sc.add(fl)}
+ const fr=FA.frog();add(actor(fr,{home:[-3.5,BZ+3.9],zr:.35,yaw:2.4,beh:'sit',bt:2}));
+ add(BIRD('song',0x7a6a4a,'b_ground',{home:[1.9,BZ+3.2],zr:.3,y0:.035,yaw:3}));
+ [[0,BZ+2.5,3.0,1.2,-1,.8],[0,BZ+2.5,3.6,2.0,1,.7]].forEach(([cx,cz,y,r,dir,sp],i)=>add(BIRD('flyer',0x3a3a46,null,{fly:1,cx,cz,r,y,a:i*2,sp,dir,fr:9})));
+ return L.length}
+
+/* ---------- 宠物窝 ---------- */
+const PETK={黑猫:['cat','p_cat'],狐狸:['fox','p_fox'],野兔:['rabbit','p_rabbit'],刺猬:['hedgehog','p_hedgehog'],流浪狗:['dog','p_dog'],松鼠:['squirrel','p_squirrel'],浣熊:['raccoon','p_raccoon'],白鼬:['ermine','p_ermine'],幼鹿:['fawn','p_fawn']};
+/* 窝的内圈半径 0.28：每种动物按它所有动作里伸得最远的那一下量过，缩到刚好都在圈里 */
+const PSC={黑猫:.86,狐狸:.6,野兔:1.04,乌鸦:.91,刺猬:1.3,流浪狗:.57,松鼠:1.2,猫头鹰:1.3,幼鹿:.6,浣熊:.72,白鼬:1.18};
+function pet(p){L=L.filter(A=>!A.pet);const n=p[0],hold=new THREE.Group();let A;
+ if(n=='乌鸦')A=BIRD('crow',null,'b_crow',{pet:1,y0:0});else if(n=='猫头鹰')A=BIRD('owl',null,'b_owl',{pet:1,y0:0});
+ else{const k=PETK[n]||PETK.黑猫;A=Q(k[0],n=='黑猫'||n=='野兔'?p[2]:null,k[1],{pet:1,y0:0,o:{snap:n=='松鼠'||n=='白鼬'?8:3.6,tsa:n=='黑猫'?.2:.1,earF:2.5,gd:n=='野兔'?.5:.9,sit:.55}});A.beh=k[1]=='p_squirrel'?'eat':'sleep';A.bs=0;A.bt=rr(4,9);if(POSE[A.beh]){/* 一出场就已经是这个姿势 */const P=POSE[A.beh](A,0,0);for(const m in A.cur)if(P[m])A.cur[m]=P[m].slice();A.cy=P._y||0}}
+ const inner=new THREE.Group();inner.scale.setScalar(PSC[n]||1);inner.add(A.root);hold.add(inner);hold.userData.act=A;return hold}
+function happy(){const A=L.find(a=>a.pet);if(!A)return;if(A.kind=='q'){A.beh=A.set.wag?'wag':'look';A.bs=A.T||0;A.bt=3.5;A.lk=0}else{A.beh='hop';A.bs=A.T||0;A.bt=1.2;A.tyaw=A.yaw}}
+return{tick,spawn,pet,happy,clearPet:()=>{L=L.filter(A=>!A.pet)},list:()=>L,POSE,SET,Q,BIRD,actor,blocked,low:()=>LOW}})();
+
+/* 新的窝里动物：松鼠、猫头鹰、幼鹿、浣熊、白鼬（杀死后给的材料排在材料表最后，不动原有编号） */
+{const NEWP=[['松鼠','松鼠尾绒',0xb0582a,0xf0dcc0,'无'],['猫头鹰','夜枭翎羽',0x7a5a3a,0xc8a878,'弦'],['幼鹿','幼鹿蹄骨',0xb07a48,0xe8d8bc,'骨'],['浣熊','浣熊指爪',0x6a6a70,0xe8e4dc,'骨'],['白鼬','白鼬尾尖',0xf2efe6,0x14100e,'无']];
+ try{const BL=EL.findIndex(x=>x.n=='血'),_f=Array.prototype.filter,t=_f.call(MAT,m=>m.e===BL&&m.s0==1&&!m.body&&!m.pet&&!m.cust)[0]||MAT[0];
+  NEWP.forEach(p=>{if(PETS.some(x=>x[0]==p[0]))return;const q=[p[0],p[1],p[2],p[3]];q.mi=MAT.length;MAT.push(Object.assign({},t,{i:MAT.length,n:p[1],s0:1,e:BL,j:0,pet:1,o:p[4],f:'血'}));PETS.push(q)})}catch(e){console.warn('pets+',e)}}
+/* 接入：窝里的模型换成骨架；营地搭好后放动物；每帧驱动 */
+petModel=function(p){return FAN.pet(p)};
+{const _cb=campBuild;campBuild=function(){const had=!!V.camp,C=_cb.apply(this,arguments);if(!had||!C.fauna){try{if(CAMP.den)CAMP.den.scale.setScalar(1.3)}catch(e){}try{C.fauna=FAN.spawn(C.sc)}catch(e){console.warn('fauna spawn',e);C.fauna=-1}}return C}}
+{const _ct=campTick;campTick=function(now,dt){const r=_ct.apply(this,arguments);try{FAN.tick(now,dt)}catch(e){}return r}}
+/* 窝里的动物踩在垫子面上（垫子顶在 0.10），不陷进去 */
+{const _pr=campPetRoll;campPetRoll=function(){const r=_pr.apply(this,arguments);try{if(!CAMP.petM)FAN.clearPet();if(CAMP.petM){CAMP.petM.scale.setScalar(1);CAMP.petM.position.set(0,.104,0)}}catch(e){}return r}}
+{const _pd=ACT.petDo;ACT.petDo=function(k){const r=_pd.apply(this,arguments);if(k=='pet'||k=='feed')try{FAN.happy()}catch(e){}if(!CAMP.petM)try{FAN.clearPet()}catch(e){}return r}}
+/* ================= 营地引导：第一次进营地，等开场对话说完再讲；设置里「重看引导」会重置 ================= */
+{const lab=k=>()=>[tutEl('#campLab .clab[data-k='+k+']',5)],ring=k=>()=>tutEl('#campLab .clab[data-k='+k+']',5);
+ const S=[
+  {t:'这里是营地。每一局出发之前，都先回到这里做准备；死了、打完了，也回到这里。',h:()=>[]},
+  {t:'左上角是现在的状态：这一局选的流派、背包里有几种材料、疯狂，以及跨局保留的「永恒合成 ✦」。',h:()=>[tutEl('#campHud',4)]},
+  {t:'营地里的每样东西都能点，头上的牌子写着它是什么。点牌子或者点东西本身都行。',h:()=>[...document.querySelectorAll('#campLab .clab')].map(e=>tutRect(e.getBoundingClientRect(),3))},
+  {t:'篝火：选这一局的流派。选了以后，开局背包至少一半是这个属性的材料，路上也更容易遇到它。不选就是均衡。',h:lab('fire'),ring:ring('fire')},
+  {t:'箱子：这一局带出门的背包。材料、道具、合成物都在里面，出发前可以先看一遍。',h:lab('chest'),ring:ring('chest')},
+  {t:'镜子：主角的身体。身体部位能缝进召唤物里，换来跨局保留的永恒召唤物；代价和疯狂也记在这里。',h:lab('mirror'),ring:ring('mirror')},
+  {t:'帐篷：主角能力。路上的采集小游戏会掉能力碎片，集满 3 片解锁一个，在这里看进度。',h:lab('tent'),ring:ring('tent')},
+  {t:'书架：魔书。全部规则、图鉴和配方都在里面，冒险途中也能随时翻。',h:lab('shelf'),ring:ring('shelf')},
+  {t:'星盘：永恒商店。每局结算拿到的 ✦ 在这里花，买永久加成，或者只管下一局的加成。',h:lab('star'),ring:ring('star')},
+  {t:'战绩碑：走到过第几卷、打倒过多少敌人，都刻在上面。',h:lab('tomb'),ring:ring('tomb')},
+  {t:'宠物窝：有时会有小动物住进来。可以摸一摸、喂一喂；窝里是空的也正常。',h:lab('den'),ring:ring('den')},
+  {t:'缝合台：用身体部位缝出永恒召唤物。刚开始用不上，先知道它在这儿。',h:lab('stitch'),ring:ring('stitch')},
+  {t:'右下角可以把视角转到营地后方。那里放残页合成台和造出来的家具，拿到第一张残页以后才用得上。',h:()=>[tutEl('#campTurn',4)],need:()=>tutEl('#campTurn',4)},
+  {t:'准备好了，就点路牌出发。出发以后这一局不能再回营地。',h:lab('sign'),ring:ring('sign')},
+  {t:'营地引导到这里。忘了可以翻魔书的「营地」一章，或者在设置里点「重看引导」。',h:lab('shelf')}];
+ if(window.TUTM)TUTM.camp=S;
+ const dlgOn=()=>{try{return !!dlgEl().className}catch(e){return !!($('dlg')&&$('dlg').classList.contains('on'))}};let dT=performance.now();setInterval(()=>{if(dlgOn()||(window.CINE&&CINE.on)||($('ldv')&&!$('ldv').classList.contains('off')))dT=performance.now()},200);
+ const free=()=>UI.mode=='camp'&&!UI.lock&&!(window.CINE&&CINE.on)&&!dlgOn()&&performance.now()-dT>1600&&!TT.on&&!$('ovl').classList.contains('on')&&!!document.querySelector('#campLab .clab');
+ const done=()=>!!((getMeta().tutM||{}).camp);
+ /* 营地引导只在营地里有意义：万一中途离开了营地，自己收掉，不挡别的界面 */
+ setInterval(()=>{try{if(TT.on&&TT.tag&&TT.tag.indexOf('营地引导')==0&&UI.mode!='camp')tutEnd()}catch(e){}},400);
+ window.campTutTry=function(n){if(n<=0||UI.mode!='camp'||done())return;if(free()){const md=getMeta();md.tutM=md.tutM||{};md.tutM.camp=1;setMeta(md);/* 先转回篝火这一面 */try{if(typeof CAMV!='undefined'&&CAMV.tg>.5)ACT.campTurn()}catch(e){}
+   const steps=S.filter(s=>{try{return (!s.ring||!!s.ring())&&(!s.need||!!s.need())}catch(e){return false}});tutRun(steps,'营地引导 · ');return}setTimeout(()=>campTutTry(n-1),1500)};
+ /* 进营地就开始等：开场过场和对话放完、空下来 1.6 秒以后才开始 */
+ const _ec=enterCamp;enterCamp=function(){const r=_ec.apply(this,arguments);if(!done())setTimeout(()=>campTutTry(160),3000);return r}}
+/* ================= 魔书补页（2026-12）：强化泡泡、流派、人物与奇遇、营地物件、永恒商店、主角能力、宠物窝与林中动物 =================
+   数字尽量直接读游戏里的表，表改了书跟着变。 */
+{const PG={},tb=(H,R)=>`<table><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr>${R.map(r=>`<tr>${r.map((c,i)=>`<td${i==r.length-1&&r.length>1?' class="l"':''}>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+ const add=(g,k,pn,fn,after)=>{BKT[k]=[g,pn];BKP[k]={g,pk:k,pn,parts:[[k,pn]]};let G_=BKG.find(x=>x[0]==g);if(!G_){G_=[g,[]];BKG.push(G_)}const i=after?G_[1].findIndex(x=>x[0]==after):-1;if(i>=0)G_[1].splice(i+1,0,[k,pn]);else G_[1].push([k,pn]);PG[k]=fn};
+ const _bx=bookExtra;bookExtra=function(t){if(PG[t]){try{return PG[t]()}catch(e){console.warn('bk4',t,e);return `<p>这一页暂时读不出来。</p>`}}return _bx.apply(this,arguments)};
+
+ /* —— 入门 › 强化泡泡 —— */
+ add('入门','spbp','强化泡泡',()=>{const lo=Object.entries(SPB).filter(([k])=>!['cr','cd','spd','ls','pen'].includes(k)),hi=Object.entries(SPB).filter(([k])=>['cr','cd','spd','ls','pen'].includes(k)),nm={atk:'攻击',hp:'生命',def:'防御',ah:'攻击 + 生命',ad:'攻击 + 防御',hd:'生命 + 防御',cr:'暴击率',cd:'暴击伤害',spd:'速度',ls:'吸血',pen:'破防（无视防御）'},
+   val=o=>Object.entries(o).map(([a,v])=>({atk:'攻',hp:'生',def:'防',cr:'暴击率',cd:'暴伤',spd:'速',ls:'吸血',pen:'破防'}[a])+' +'+(a=='spd'||a=='cd'?v:(Math.round(v*1000)/10)+'%')).join('，');
+  return `<h3>强化泡泡</h3><p>抽取等级 5 级起，每回合除了材料泡泡，还可能多冒出强化泡泡。它和材料泡泡一个样子，只是球是流动的彩虹色；上面的图标是它加的属性，下面写着加多少，角标是 0。</p>
+<ul><li>用法：拖到场上一只我方召唤物身上。不耗能量，不限个数，同一只可以一直叠。</li><li>效果是永久的：跟着这只召唤物走，带到下一场、进化、场上合成之后都还在。永恒召唤物身上的强化跟着它跨局保留。</li><li>不能放进符纸，也不能喂经验。这回合没用掉的会留在手里，和材料泡泡一样占一个位置。</li></ul>
+<h3>出现的数量</h3>${tb(['抽取等级','平均每回合'],[['5 级','0.6 个（一两回合见一个）'],['12 级','约 1 个'],['20 级','约 1.4 个'],['30 级','2 个']])}<p>5 到 30 级之间按等级均匀增加。10 级以后，每个强化泡泡有四成机会是下表里 10 级才有的那几种。</p>
+<h3>种类</h3>${tb(['泡泡','从几级起','一个加多少'],[...lo.map(([k,o])=>[nm[k],'5 级',val(o[3])]),...hi.map(([k,o])=>[nm[k],'10 级',val(o[3])])])}
+<p>暴击伤害的算法见「入门 › 合成之道」里的「出手顺序与伤害」。</p>`},'rule');
+
+ /* —— 搭配 › 流派 —— */
+ add('搭配','schp','流派',()=>{const U=schUnl(),E=schEarly(),L=schLate();
+  return `<h3>流派</h3><p>每局出发前，在营地的篝火选一个流派，也可以不选。流派就是一种属性。</p>
+<ul><li>选了以后：开局背包里至少一半是这个属性的材料；这一局拿到新材料、战斗里抽泡泡时，这个属性的权重是别的属性的 ${SCHW} 倍。</li><li>不选：各属性机会均等。</li><li>流派不改变任何数值，只改变你更容易拿到什么。出发以后这一局不能再换，除非遇到「流派石碑」。</li></ul>
+<h3>解锁</h3><p>一开始有 10 个基础流派：${SCH0.join('、')}。其余的属性，只要它有 1★ 的材料，你在冒险中第一次拿到它的 1★ 材料，这个流派就永久解锁（现在已解锁 ${U.length} / ${E.length}）。</p>
+<p>可选的流派：${E.map(x=>U.includes(x.e)?`<b>${x.n}</b>`:`<span class="dim">${x.n}</span>`).join('、')}。</p>
+<h3>后期流派</h3><p>有些属性没有 1★ 的材料，开局选不了。地图上的「流派石碑」可以把这一局的流派换成它们：${L.map(x=>x.n).join('、')||'—'}。换了以后背包里的材料不变，只是之后更容易遇到那个属性。每卷最多出现一块石碑。</p>`});
+
+ /* —— 冒险 › 人物与奇遇 —— */
+ add('冒险','npcp','人物与奇遇',()=>{const by={};Object.values(NPX).forEach(x=>{(by[x.s]=by[x.s]||[]).push(x.n)});const D={mat:'送一件新材料（背包里没有可拿的时给 30 金）',core:'核心回满',deal:'花 12 点核心，随机一件材料 +2★',gamble:'押 20 金，一半机会赢 50 + 5×卷数',study:'花 25 金，抽取经验 +60 + 10×卷数',star:'随机一件材料 +1★',star2:'随机一件材料 +2★',bless:'送一个神龛祝福（本卷有效）',gold:'金币 +25 + 5×卷数',blood:'花 10 点核心，金币 +45 + 5×卷数',items:'疗伤符 ×1、回能药 ×1',cmax:'花 30 金，核心上限 +8',lore:'讲一条羁绊，抽取经验 +30 + 5×卷数，有时附一条配方线索',scout:'说出本卷首领带的种族和属性，另送回能药 ×1',trade:'以物换物：拿一种材料换一种',duel:'比一场精英战，赢了有好材料',alch:'免费给一件材料升星',bounty:'悬赏：本卷击败 2 个精英，得赏金和疗伤符',ref:'刷新符 ×2'};
+  const core=[['行商阿贾','以物换物：拿背包里一种材料，换他带的一种'],['炼金婆婆','免费给一件材料升星'],['赤羽（对手）','接受挑战就打一场精英战，赢了给好材料'],['纸纸（小符灵）','送它回家，得一个神龛祝福'],['铁鸦（猎人）','悬赏：本卷击败 2 个精英，得赏金'],['月婆（占卜师）','说出本卷首领带的种族和属性，另送回能药 ×1'],['琴生（诗人）','唱一条羁绊，抽取经验 +30'],['拾荒老妪','白送疗伤符 ×1、回能药 ×1'],['缝衣人','第 6 卷起出现；答应他，多一层身体可以祭献（见「召唤物 › 合成物 › 身体」）'],['无名医者','每 20 卷一次，免费修复一处身体']];
+  return `<h3>人物</h3><p>地图上的「人物」点位会遇到一位旅人。走上去先是几句话，然后让你选要不要接受他的帮助，不接受就原样离开。每个人只做一件事。</p>
+${tb(['常见的人','做什么'],core)}
+<h3>其余的人（${Object.keys(NPX).length}）</h3><p>他们按做的事分成下面几类，同一类效果一样，说的话不同。</p>
+${tb(['做什么','是谁'],Object.keys(D).filter(k=>by[k]).map(k=>[D[k],by[k].join('、')]))}
+<p>解锁主角能力「读心」后，和任何一个人说话时都多一个「读心」按钮，能听见他没说出口的一句话。奇遇里遇到的人也算。</p>
+<h3>奇遇（${EVENTS.length}）</h3><p>「奇遇」点位是一件怪事和两三个选项。选项可能要花金币或核心，换来材料、经验、金币、升星、祝福，也可能扣理智、加疯狂，或者什么都没有。同一个选项的结果有时是随机的。</p>
+<ul><li>离开类的选项永远没有代价。</li><li>解锁主角能力「先见」后，每个选项下面会标出它可能带来的结果。</li></ul>
+<h3>疯狂</h3><p>疯狂跨局保留，显示在营地左上角和身体面板里。</p>
+${tb(['怎么变','多少'],[['永恒召唤物阵亡','+1'],['在宠物窝杀死动物','+1'],['高风险点位「狂乱书库」','+1'],['部分奇遇选项','+1 或 −1'],['安神香','−1'],['抚摸宠物窝里的动物','一半机会 −1'],['祭献了心（最终合成）','清零']])}
+<p>疯狂没有数值惩罚：它让主角说话越来越不对劲；到 3 以后，宠物窝里会多出「杀死它」的选项。理智是另一回事，见「冒险 › 敌人」。</p>`});
+
+ /* —— 营地 › 营地物件 —— */
+ add('营地','campo','营地物件',()=>`<h3>营地</h3><p>每一局都从营地出发：开新游戏、上一局结束后点「回到营地」，都会到这里。在营地里做的事不花时间，准备好了去路牌出发；出发以后，这一局结束前回不来。</p>
+${tb(['物件','做什么'],[['篝火','选这一局的流派（见「搭配 › 流派」）'],['箱子','这一局的背包：材料、道具、合成物'],['镜子','主角的身体：看哪些部位还在、能祭献到哪一层，花 ✦ 修复（见「召唤物 › 合成物 › 身体」）'],['帐篷','主角能力的进度和说明（见「营地 › 主角能力」）'],['书架','魔书，就是这本'],['星盘','永恒商店：用 ✦ 买永久加成和下一局加成（见「营地 › 永恒商店」）'],['战绩碑','最远走到第几卷、出发过几次、图鉴进度、累计拿到多少 ✦、死过几次'],['宠物窝','有时住着一只小动物（见「营地 › 宠物窝」）'],['缝合台','用身体部位缝出永恒召唤物；造了烙印合成台以后，烙印也在这里做'],['路牌','出发，进入第 1 卷']])}
+<p>点物件本身或它头上的牌子都可以。第一次进营地会有一段引导，设置里可以重看。</p>
+<h3>左上角</h3><p>流派、背包里的材料种数、疯狂、永恒合成 ✦。死过以后会多一行「已死之人」。</p>
+<h3>营地后方</h3><p>拿到第一张残页以后，右下角多出「营地后方」按钮，把视角转到营地后面的空地：残页合成台和造出来的家具都在那里（见「营地 › 后方与残页」）。再点一次回到篝火。</p>
+<h3>出发时带什么</h3><ul><li>背包：20 种 1★ 材料（永久加成「博闻」每级再多 3 种），选了流派的话至少一半是流派属性。</li><li>在营地里得到的东西：喂宠物换来的金币、杀死宠物得到的材料、从合成箱换进背包的材料、遗物陈列架上选的 1 件遗物、符箓坊选的符纸。</li><li>永恒商店里买好的「下一局加成」，出发时用掉。</li></ul>`,null);
+ {const G_=BKG.find(x=>x[0]=='营地');if(G_){const i=G_[1].findIndex(x=>x[0]=='campo');if(i>0)G_[1].unshift(G_[1].splice(i,1)[0])}}
+
+ /* —— 营地 › 永恒商店 —— */
+ add('营地','eshp','永恒商店',()=>`<h3>永恒合成 ✦</h3><p>✦ 是跨局保留的货币。</p>
+${tb(['来源','多少'],[['一局结束时的结算','总分 ÷ 100'],['所有残页都集齐以后，再掉残页','每张 ✦5']])}
+${tb(['花在哪','多少'],[['永恒商店','见下表'],['缝合台做永恒召唤物、烙印合成台做烙印','魂重 ÷ 40，向上取整，至少 1'],['修复身体','器官 ✦30、肢体 ✦50、首与躯 ✦80'],['材料合成台','每次 ✦1；换点星砂 ✦8']])}
+<p>祭献了心（最终合成）以后，✦、永久加成、永恒召唤物全部清空。</p>
+<h3>永久加成（${PERM.length}）</h3><p>在营地的星盘或结算界面买。买下后每一局都生效。每升一级的价格 = 基础价 ×（当前等级 + 1）。</p>
+${tb(['名字','每级效果','最高','基础价'],PERM.map(p=>[p[1],p[2],'Lv '+p[3],'✦'+p[4]]))}
+<h3>下一局加成（${NEXT.length}）</h3><p>只对下一局生效，出发时用掉。每局最多带 ${NXMAX} 个，出发前可以退还。</p>
+${tb(['效果','价格'],NEXT.map(n=>[n[1],'✦'+n[2]]))}`);
+
+ /* —— 营地 › 主角能力 —— */
+ add('营地','habp','主角能力',()=>{const md=getMeta(),H=(md.hab||{f:{},on:{}});
+  return `<h3>主角能力</h3><p>采集点的小游戏结束时，按评级掉一片能力碎片：S 70%、A 55%、B 40%、C 30%，F 不掉。同一个能力集满 3 片就解锁，永久保留。</p>
+<ul><li>小游戏有十种玩法，每种玩法对应一个能力，玩哪种就掉哪种的碎片。</li><li>那种玩法的能力已经解锁了，碎片会给进度最少的另一个，所以十个最后都拿得到。</li><li>进度和说明在营地的帐篷里看。</li></ul>
+${tb(['能力','对应玩法','类型','进度','效果'],HAB.map(a=>[a[1],HABN[a[2]],a[3],H.on&&H.on[a[0]]?'已解锁':((H.f&&H.f[a[0]])||0)+' / 3',a[4]]))}
+<h3>细则</h3><ul><li>点点点：只在布置阶段有用，加成到这一回合打完为止。</li><li>妙手：偷到的是和那个敌人的种族、属性或形相关的材料；背包里已经有这种材料就给它 +1★（最高 10★），到顶了换成金币。失败的敌人获得「振奋」2 轮。每卷一次，成不成都算用掉。</li><li>命悬一线：每局一次，比替身人偶先生效；触发的那一回合核心不会再掉。</li><li>七彩：只改主角的发色，每进一卷换一次。</li><li>造物：只能从见过的材料里挑属性；造出来的材料是 1★，一局一个，这一局结束就没有了。</li><li>过目不忘：只记普通符纸里魂重最高的那一张，用到身体部位的不记。</li><li>紫匣：里面只有这一卷本来就可能出现的点位；隔几卷才出一次的点位（比如复活台），不到该出的那一卷不会在里面。</li><li>先见：故事线里的奇遇不标。</li></ul>`});
+
+ /* —— 营地 › 宠物窝 —— */
+ add('营地','petp','宠物窝',()=>`<h3>宠物窝</h3><p>每次回到营地，窝里有 60% 的机会住进一只小动物；每杀过一只，这个机会少 10%，最低 20%。来的是哪一种是随机的，下次回营地会换。</p>
+${tb(['做什么','结果'],[['抚摸','每次回营地一回。疯狂大于 0 时，一半机会疯狂 −1'],['喂食','每次回营地一回。它叼来点东西：出发时金币 +10 到 +20'],['杀死它','疯狂到 3 才有这个选项。得到它对应的材料，疯狂 +1，以后动物更少来']])}
+<h3>动物和材料（${PETS.length}）</h3><p>这些材料都是 1★、血属性，只能这样得到，战斗里抽不到，也不算进流派。放进符纸时，每放一件，这次合成的变异概率 +15%。</p>
+${tb(['动物','材料','形'],PETS.map(p=>[p[0],p[1],(MAT[p.mi]&&MAT[p.mi].o)||'无']))}
+<h3>林中动物</h3><p>营地周围和后方的林子里还住着别的动物：鹿、野兔、狐狸、刺猬、松鼠、青蛙、猫头鹰、小鸟和蝙蝠。它们只是住在这里，不能互动，也不影响任何数值。</p>`);
+
+ /* 配方页的「变异」一段补一句宠物材料 */
+ {const _bh=bookHTML;bookHTML=function(t){let h=_bh.apply(this,arguments);if(t=='rec'&&typeof h=='string'&&!h.includes('宠物窝'))h=h.replace('稳定剂可以防止变异','符纸里每放一件宠物窝得来的材料，变异概率再 +15%；理智低于 40 时再 +10%。稳定剂可以防止变异');return h}}
+ window.BK4=Object.keys(PG)}
 /* ================= 3D：像素渲染管线 ================= */
 const PXF='"Fusion Pixel 12px Proportional SC",monospace';
 function init3D(){try{if(typeof THREE=='undefined')throw new Error('three.js 未加载');
@@ -13750,6 +14259,17 @@ document.head.insertAdjacentHTML('beforeend','<style>#cineUI.vig.v2 .cap{bottom:
    x.drawImage(t,0,0,BW*BK,BH*BK);if(CACHE.size>60)CACHE.clear();CACHE.set(sig,off)}
   if(cv.width!=off.width||cv.height!=off.height){cv.width=off.width;cv.height=off.height}const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.drawImage(off,0,0)};
  window.BPOR={base,clear(){BASE.clear();CACHE.clear()}}}
+/* ================= 显存与画面恢复（2026-12）=================
+   ① 切场景时把别的场景的阴影贴图放掉，回来时自动重建；
+   ② 手机内存吃紧时 WebGL 画面可能被系统收走：拦下来等它还回来，盖着加载画面，回来后重画阴影，不至于整页崩掉回主界面。 */
+V.rd=rd;
+function memScenes(){const o={};try{if(V.B3&&V.B3.sc)o.battle=V.B3.sc}catch(e){}try{if(V.camp&&V.camp.sc)o.camp=V.camp.sc}catch(e){}return o}
+function memTrim(mode){const S=memScenes();for(const k in S){if(k==mode)continue;S[k].traverse(l=>{if(l.isLight&&l.shadow&&l.shadow.map){l.shadow.map.dispose();l.shadow.map=null;l.shadow.needsUpdate=true}})}}
+{const _sm=setMode;setMode=function(m){const r=_sm.apply(this,arguments);try{memTrim(m)}catch(e){console.warn('memTrim',e)}return r}}
+V.memInfo=()=>({geo:rd.info.memory.geometries,tex:rd.info.memory.textures,prog:rd.info.programs?rd.info.programs.length:0,tri:rd.info.render.triangles,calls:rd.info.render.calls});
+{const cv=rd.domElement;
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();V.ctxLost=1;try{const d=loadScr.on();const m=d.querySelector('.ldm');if(m)m.textContent='画面恢复中…'}catch(_){}},false);
+ cv.addEventListener('webglcontextrestored',()=>{V.ctxLost=0;try{for(const k in memScenes())memScenes()[k].traverse(l=>{if(l.isLight&&l.shadow)l.shadow.needsUpdate=true})}catch(_){}setTimeout(()=>{try{loadScr.off()}catch(_){}},500)},false)}
 /* ================= 桌面地图 ================= */
 const hemM=new THREE.HemisphereLight(0x8a7a9a,0x28180a,.55);scM.add(hemM);
 const keyM=new THREE.DirectionalLight(0xffe2b0,1.05);keyM.position.set(-9,16,8);keyM.castShadow=true;keyM.shadow.mapSize.set(2048,2048);Object.assign(keyM.shadow.camera,{left:-19,right:19,top:14,bottom:-14,near:1,far:46});keyM.shadow.bias=-.0005;scM.add(keyM);scM.add(keyM.target);
