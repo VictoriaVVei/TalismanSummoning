@@ -230,12 +230,12 @@ box-shadow:0 0 0 2px #3a0806,inset 0 0 0 3px #b3261e,inset 0 0 0 5px #f0cf62,ins
 #tut .tr i:nth-child(1){left:-6px;top:-6px;border-width:3px 0 0 3px}#tut .tr i:nth-child(2){right:-6px;top:-6px;border-width:3px 3px 0 0}
 #tut .tr i:nth-child(3){left:-6px;bottom:-6px;border-width:0 0 3px 3px}#tut .tr i:nth-child(4){right:-6px;bottom:-6px;border-width:0 3px 3px 0}
 @keyframes tutP{0%,100%{outline:2px solid #ffd54a00;outline-offset:2px}50%{outline:2px solid #ffd54a99;outline-offset:8px}}
-#tut .ta{position:absolute;margin-left:-8px;transform:translateY(-100%);color:#ffd54a;font-size:16px;font-weight:normal;text-shadow:2px 2px 0 #1a0804;animation:tutA .6s steps(2) infinite;pointer-events:none}
+#tut .ta{position:absolute;margin-left:-8px;transform:translateY(-100%);color:#ffd54a;font-size:1.333em;font-weight:normal;text-shadow:2px 2px 0 #1a0804;animation:tutA .6s steps(2) infinite;pointer-events:none}
 #tut .ta.dn{transform:none}
 @keyframes tutA{50%{translate:0 -5px}}#tut .ta.dn{animation-name:tutA2}@keyframes tutA2{50%{translate:0 5px}}
 #tut .tb{position:absolute;left:50%;width:min(76%,34em);margin-left:max(-38%,-17em);box-sizing:border-box;padding:22px 18px 14px;background:#1a0f08;color:#f4e6c4;line-height:1.6;font-size:var(--cM,13.2px);font-family:var(--cFM,inherit);min-height:5.6em;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #c9962e,0 6px 0 #0008}
 #tut .tb.top{top:12px}#tut .tb.bot{bottom:12px}#tut .tb.mid{top:50%;transform:translateY(-50%)}
-#tut .tn{position:absolute;top:-11px;left:14px;padding:2px 10px;background:#ffd54a;color:#2a1608;font-size:12px;letter-spacing:1px;box-shadow:0 0 0 2px #2a1608,inset -3px -3px 0 #c9962e}
+#tut .tn{position:absolute;top:-11px;left:14px;padding:2px 10px;background:#ffd54a;color:#2a1608;font-size:1em;letter-spacing:1px;box-shadow:0 0 0 2px #2a1608,inset -3px -3px 0 #c9962e}
 #tut .tt{min-height:3.2em;white-space:pre-wrap}
 #tut .tx{position:absolute;right:12px;bottom:6px;font-style:normal;color:#ffd54a;animation:dbl 1s steps(2) infinite}
 #tut .tk{position:absolute;bottom:12px;left:calc(12px + env(safe-area-inset-left,0px));z-index:2}
@@ -267,7 +267,7 @@ box-shadow:0 0 0 2px #3a0806,inset 0 0 0 3px #b3261e,inset 0 0 0 5px #f0cf62,ins
 .pn.evx{animation:evUnroll .55s steps(7) both;transform-origin:50% 0}
 @keyframes evUnroll{0%{clip-path:inset(0 0 100% 0);opacity:.4}20%{opacity:1}100%{clip-path:inset(0 0 0 0)}}
 .evh{position:relative;width:76px;height:76px;margin:2px auto 8px}
-.evh b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:normal;font-size:30px;color:#5de0c8;text-shadow:2px 2px 0 #08201c,0 0 10px #5de0c8;animation:evGlyph 2.4s steps(6) infinite}
+.evh b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:normal;font-size:2.5em;color:#5de0c8;text-shadow:2px 2px 0 #08201c,0 0 10px #5de0c8;animation:evGlyph 2.4s steps(6) infinite}
 @keyframes evGlyph{50%{color:#b0fff0;scale:1.1}}
 .evh .evr{position:absolute;inset:4px;border:2px dashed #5de0c8aa;border-radius:50%;animation:cRays 9s linear infinite}
 .evh .evr.r2{inset:14px;border:2px dotted #c9962e;animation-direction:reverse;animation-duration:6s}
@@ -291,18 +291,18 @@ box-shadow:0 0 0 2px #3a0806,inset 0 0 0 3px #b3261e,inset 0 0 0 5px #f0cf62,ins
 .pn.evres.mix .evfx{animation:evGood .8s steps(6) forwards;box-shadow:inset 0 0 0 3px #5de0c8,inset 0 0 40px #5de0c866}
 #fdRing{position:absolute;display:none;pointer-events:none;z-index:7;box-shadow:0 0 0 2px #1a0804,0 0 0 4px #ffd54a,0 0 16px 4px #ffd54a88;animation:tutP .8s steps(4) infinite}#fdRing.on{display:block}
 .pf .btn.off{opacity:.45;filter:grayscale(.6)}.pf .btn.r{background:#7a1a12;color:#ffe0d0;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #ff6a5a}
-.bsort{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:#c8a878}
-.bsort button{font:inherit;font-size:12px;min-height:30px;padding:0 12px;color:#c8a878;background:#2a1a0e;border:0;border-radius:0;box-shadow:inset 0 0 0 2px #5a3a18;cursor:pointer}
+.bsort{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:1em;color:#c8a878}
+.bsort button{font:inherit;font-size:1em;min-height:30px;padding:0 12px;color:#c8a878;background:#2a1a0e;border:0;border-radius:0;box-shadow:inset 0 0 0 2px #5a3a18;cursor:pointer}
 .bsort button.on{color:#1a0f08;background:#ffd54a;box-shadow:inset 0 0 0 2px #fff0a0,inset -3px -3px 0 #c9962e}.bsort button i{font-style:normal;margin-left:4px}
 .bgh{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font-weight:normal;font-size:var(--cM,13.2px);font-family:var(--cFM,inherit);color:var(--c);box-shadow:inset 0 -2px 0 #3a2416;padding-bottom:4px}
-.bgh i{width:10px;height:10px;background:var(--c);box-shadow:0 0 0 2px #1a0804}.bgh small{color:#8a6a48;font-size:12px}
+.bgh i{width:10px;height:10px;background:var(--c);box-shadow:0 0 0 2px #1a0804}.bgh small{color:#8a6a48;font-size:1em}
 .bgh:first-of-type{margin-top:2px}
 
 /* 设置 & 加速 */
 #setBtn{position:absolute;right:calc(1em + env(safe-area-inset-right,0px));top:.8em;width:3.2em;height:3.2em;z-index:30}
 #bui #bookBtn{right:calc(5.2em + env(safe-area-inset-right,0px))}#bui #bagBtn{right:calc(9.8em + env(safe-area-inset-right,0px))}#bui #fleeBtn{right:calc(14.4em + env(safe-area-inset-right,0px))}
 #homeBtn{display:none!important}
-#spdBtn{position:absolute;right:calc(1.6em + env(safe-area-inset-right,0px));bottom:6.2em;z-index:9;width:4.2em;height:2.4em;font-size:12px;padding:0;color:#ffe9a8;background:#2a1a0e;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #c9962e}
+#spdBtn{position:absolute;right:calc(1.6em + env(safe-area-inset-right,0px));bottom:6.2em;z-index:9;width:4.2em;height:2.4em;font-size:1em;padding:0;color:#ffe9a8;background:#2a1a0e;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #c9962e}
 #spdBtn.fast{color:#1a0f08;background:#ffd54a;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #fff0a0,inset -3px -3px 0 #c9962e}
 .setp{display:flex;flex-direction:column;gap:12px;padding:16px 20px!important}
 .setp .sv{display:flex;align-items:center;gap:12px;min-height:40px}.setp .sv>span{width:5.5em;color:#ffd54a;flex:none}.setp .sv b{width:2.4em;text-align:right;font-weight:normal;color:#efe0c0}
@@ -316,22 +316,22 @@ box-shadow:0 0 0 2px #3a0806,inset 0 0 0 3px #b3261e,inset 0 0 0 5px #f0cf62,ins
 /* 营地 */
 #menu #sfxBtn,#menu #bgmBtn,#starBtn,#starLb,#mBodyBtn,#mBodyLb,#menu .rec{display:none!important}
 #campScr{position:absolute;inset:0;z-index:4;pointer-events:none}#campScr.hidden{display:none}
-#campHud{position:absolute;left:calc(1em + env(safe-area-inset-left,0px));top:.8em;display:flex;flex-direction:column;gap:2px;align-items:flex-start;max-width:30%;padding:8px 14px;background:#1a0f08e8;color:#e8d8b8;font-size:12px;pointer-events:auto}
+#campHud{position:absolute;left:calc(1em + env(safe-area-inset-left,0px));top:.8em;display:flex;flex-direction:column;gap:2px;align-items:flex-start;max-width:30%;padding:8px 14px;background:#1a0f08e8;color:#e8d8b8;font-size:1em;pointer-events:auto}
 #campHud b{color:#ffd54a;font-weight:normal;font-size:var(--cM,13.2px);font-family:var(--cFM,inherit);letter-spacing:2px}#campHud em{font-style:normal}#campHud .dead{color:#ff7a6a}
 #campLab{position:absolute;inset:0}
-.clab{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;padding:3px 9px 4px;background:#120a06d8;color:#ffe9a8;font-size:12px;line-height:1.25;white-space:nowrap;pointer-events:auto;cursor:pointer;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #8a6a2a;animation:clb 2.2s steps(4) infinite}
-.clab small{color:#c8a878;font-size:12px}.clab:active{filter:brightness(1.4)}
+.clab{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;padding:3px 9px 4px;background:#120a06d8;color:#ffe9a8;font-size:1em;line-height:1.25;white-space:nowrap;pointer-events:auto;cursor:pointer;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #8a6a2a;animation:clb 2.2s steps(4) infinite}
+.clab small{color:#c8a878;font-size:1em}.clab:active{filter:brightness(1.4)}
 .clab[data-k=fire]{box-shadow:0 0 0 2px #000,inset 0 0 0 2px #ff9a3a}.clab[data-k=sign]{box-shadow:0 0 0 2px #000,inset 0 0 0 2px #ffd54a}
 @keyframes clb{50%{margin-top:-4px}}
-#campHint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);color:#c8a878;font-size:12px;text-shadow:1px 1px 0 #000;white-space:nowrap}
+#campHint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);color:#c8a878;font-size:1em;text-shadow:1px 1px 0 #000;white-space:nowrap}
 .schg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 .sch{font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;min-height:52px;background:#2a1a0e;color:var(--c);border:0;border-radius:0;cursor:pointer;box-shadow:inset 0 0 0 2px #5a3a18}
-.sch b{font-weight:normal;font-size:16px}.sch small{color:#a08a68;font-size:12px}.sch.on{background:#4a2a12;box-shadow:inset 0 0 0 3px var(--c),0 0 10px var(--c)}
+.sch b{font-weight:normal;font-size:1.333em}.sch small{color:#a08a68;font-size:1em}.sch.on{background:#4a2a12;box-shadow:inset 0 0 0 3px var(--c),0 0 10px var(--c)}
 .rec2 p{display:flex;gap:12px;margin:8px 0}.rec2 i{font-style:normal;color:#ffd54a;width:5em;flex:none}.rec2 .dead{color:#ff9a8a}
 .chc.kill{box-shadow:0 0 0 2px #000,inset 0 0 0 2px #c01a10;background:#3a0c08}.chc.kill b{color:#ff6a5a}.chc.off{opacity:.5;cursor:default}
 .stsl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .sts{width:92px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#f0cf62;color:#5a1410;box-shadow:inset 0 0 0 2px #b3261e;cursor:pointer;padding:4px}
-.sts small{font-size:12px;color:#8a2a1e}.sts b{font-weight:normal}.sts i{font-style:normal;font-size:12px}.sts.full{background:#ffe08a}.sts.body{background:#e8a0a0;box-shadow:inset 0 0 0 3px #8a1a14}
+.sts small{font-size:1em;color:#8a2a1e}.sts b{font-weight:normal}.sts i{font-style:normal;font-size:1em}.sts.full{background:#ffe08a}.sts.body{background:#e8a0a0;box-shadow:inset 0 0 0 3px #8a1a14}
 .stpv{text-align:center;margin-top:12px}.stb{cursor:pointer;min-width:9em}.sth{color:#ffd54a;font-weight:normal;margin:8px 0 6px}
 .pf .btn.off{opacity:.45}
 .rkh{color:#ff6a5a!important}.pn.rkp{box-shadow:0 0 0 2px #000,inset 0 0 0 3px #c01a10,0 0 24px #c01a1066}.rkb p{text-align:center}.rkn{color:#ff6a5a;font-weight:normal}.pf .btn.r{background:#8a1a12;color:#ffe0d0}
@@ -354,12 +354,12 @@ box-shadow:0 0 0 2px #3a0806,inset 0 0 0 3px #b3261e,inset 0 0 0 5px #f0cf62,ins
 .mc2 .mn{display:flex;align-items:center;gap:3px}.mc2 .uch{margin:.25em 0}
 
 #fragBar{position:absolute;left:50%;bottom:2.4em;transform:translateX(-50%);display:none;align-items:flex-end;gap:6px;z-index:6;max-width:calc(100% - 15em)}#fragBar.on{display:flex}
-#fragBar .fdk{color:#c8a878;font-size:12px;margin-right:4px;align-self:center}
+#fragBar .fdk{color:#c8a878;font-size:1em;margin-right:4px;align-self:center}
 .fcard{font:inherit;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:62px;padding:8px 3px 6px;border:0;border-radius:0;color:#4a2410;cursor:pointer;transform:rotate(var(--rot,0deg));transition:transform .15s steps(3);
 background:radial-gradient(circle at 30% 25%,#f6e2b0 0,#e8c888 55%,#c99a58 100%);clip-path:polygon(0 4%,9% 0,22% 3%,35% 0,52% 2%,66% 0,80% 3%,92% 0,100% 5%,97% 18%,100% 33%,96% 50%,100% 66%,97% 82%,100% 96%,88% 100%,74% 97%,60% 100%,44% 97%,30% 100%,15% 97%,0 100%,3% 84%,0 68%,4% 52%,0 36%,3% 20%);filter:drop-shadow(0 3px 0 #0008)}
 .fcard::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#7a4a1830 49%,#fff4d828 51%,transparent 52%),radial-gradient(circle at 80% 85%,#6a3a1238 0 6px,transparent 7px);pointer-events:none}
 .fcard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--fc,#8a6a2a);opacity:.85}
-.fcard small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58px;color:#4a2410;position:relative}
+.fcard small{font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58px;color:#4a2410;position:relative}
 .fcard .nic{position:relative}
 .fcard.bat,.bxc.bat{--fc:#c24a3a}.fcard.hard,.bxc.hard{--fc:#8a2ad0}.fcard.rest,.bxc.rest{--fc:#3a9a4a}.fcard.trade,.bxc.trade{--fc:#d4a020}.fcard.forge,.bxc.forge{--fc:#e06a2a}.fcard.enc,.bxc.enc{--fc:#3a6ad0}.fcard.loot,.bxc.loot{--fc:#2ab8c0}
 .fcard.boss,.bxc.boss{--fc:linear-gradient(90deg,#1a0a0a,#ffd54a,#1a0a0a);filter:drop-shadow(0 0 0 #ffd54a) drop-shadow(2px 0 0 #ffd54a) drop-shadow(-2px 0 0 #ffd54a) drop-shadow(0 3px 0 #000a)}.bxc.boss .bxt,.fcard.boss .bxt{background:#1a0a0a;color:#ffd54a;box-shadow:0 0 0 1px #ffd54a}
@@ -406,7 +406,7 @@ transform:rotate(var(--rot));animation:bxIn .45s steps(6) var(--d) backwards;fil
 .ach p{margin:.3em 0;font-size:var(--cS,.9em);font-family:var(--cFS,inherit);color:#e8d8b8}.ach small{color:#a89878;font-size:var(--cS,.8em);font-family:var(--cFS,inherit)}
 .abar{height:5px;background:#120a04;margin:.2em 0}.abar b{display:block;height:100%;background:#ffd54a}
 .fopt{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:8em}.fopt.bat{box-shadow:0 0 0 2px #000,inset 0 0 0 2px #c24a3a}.fopt.res{box-shadow:0 0 0 2px #000,inset 0 0 0 2px #4a9a4a}.fopt.oth{box-shadow:0 0 0 2px #000,inset 0 0 0 2px #4a7ac0}
-.fopt .fct{font-size:12px;color:#c8a878}
+.fopt .fct{font-size:1em;color:#c8a878}
 #paper.burn{animation:burn .4s steps(6) forwards}
 @keyframes burn{to{transform:translateY(-140%) scale(.15,.3);opacity:0;filter:brightness(3) saturate(.3)}}
 .seal{position:absolute;left:50%;top:-1em;transform:translateX(-50%);background:#b3261e;color:#ffe680;padding:0 .9em;letter-spacing:.4em;white-space:nowrap;box-shadow:0 0 0 2px #3a0806,inset 2px 2px 0 #e0503a}
@@ -429,7 +429,7 @@ background-size:100% 2px,100% 2px,2px 100%,2px 100%;background-position:0 0,0 10
 .pxb.cat{flex:none;margin-right:.5em;height:auto;padding:.15em .7em;color:#c0e0ff}.pxb.cat.on{background:#2a4a6a;color:#fff}
 .fz{flex:none;padding:.15em 1em;background:#a8281e;color:#ffeeb0;letter-spacing:.2em;box-shadow:0 0 0 2px #2a0806,inset 2px 2px 0 #ff7a5a,inset -2px -2px 0 #5a0c08}
 .fz.no{filter:grayscale(.75) brightness(.8)}.fz:active{transform:translate(2px,2px)}
-#box{position:absolute;left:50%;bottom:6px;width:144px;height:48px;margin-left:-72px;padding:18px 0 0;box-sizing:border-box;background:var(--bx0) 0 0/100% 100% no-repeat;image-rendering:pixelated;border:0;display:flex;align-items:center;justify-content:space-between;color:#ffe9a8;font-size:12px;line-height:1;z-index:9;text-shadow:1px 0 0 #1a0804,-1px 0 0 #1a0804,0 1px 0 #1a0804,0 -1px 0 #1a0804;filter:drop-shadow(0 2px 0 #0008)}
+#box{position:absolute;left:50%;bottom:6px;width:144px;height:48px;margin-left:-72px;padding:18px 0 0;box-sizing:border-box;background:var(--bx0) 0 0/100% 100% no-repeat;image-rendering:pixelated;border:0;display:flex;align-items:center;justify-content:space-between;color:#ffe9a8;font-size:1em;line-height:1;z-index:9;text-shadow:1px 0 0 #1a0804,-1px 0 0 #1a0804,0 1px 0 #1a0804,0 -1px 0 #1a0804;filter:drop-shadow(0 2px 0 #0008)}
 #box span{padding:0 14px;letter-spacing:1px}#box span:first-child{padding-right:0}#box span:last-child{padding-left:0}
 #box.open{background-image:var(--bx1)}
 #box:active{translate:0 1px}
@@ -510,27 +510,27 @@ clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);b
 .pin input{position:absolute;left:0;top:0;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;font:inherit;font-size:2em;line-height:1;color:#efe0c0;caret-color:#ffd54a;background:transparent;border:0;outline:0;padding:0 .5em;margin:0;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:none;touch-action:manipulation;-webkit-user-select:text;user-select:text}
 #kbx{position:fixed;left:0;right:0;top:0;z-index:99999;display:none;touch-action:manipulation;padding:8px;padding-top:max(8px,env(safe-area-inset-top));background:#0b0810e8}
 #kbx.on{display:block}#kbx .kbw{display:flex;gap:8px;align-items:center;background:#1a0f08;padding:8px;box-shadow:inset 0 0 0 2px #ffd54a}
-#kbx input{flex:1;min-width:0;font:inherit;font-size:16px;line-height:1.4;color:#efe0c0;caret-color:#ffd54a;background:#2a1a0e;border:0;outline:0;padding:8px 10px;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:inset 0 0 0 2px #5a3a18;-webkit-user-select:text;user-select:text;touch-action:manipulation}
-#kbx input::placeholder{color:#8a6a48}#kbx button{font-size:16px;padding:6px 12px;flex:none}
+#kbx input{flex:1;min-width:0;font:inherit;font-size:1.333em;line-height:1.4;color:#efe0c0;caret-color:#ffd54a;background:#2a1a0e;border:0;outline:0;padding:8px 10px;border-radius:0;-webkit-appearance:none;appearance:none;box-shadow:inset 0 0 0 2px #5a3a18;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+#kbx input::placeholder{color:#8a6a48}#kbx button{font-size:1.333em;padding:6px 12px;flex:none}
 .pin input::placeholder{color:#8a6a48;opacity:1}
 /* 魔书：大按钮 + 像素对齐 */
-#book .bk{font-size:12px}
+#book .bk{font-size:1em}
 #book .tabs{position:relative;width:112px;gap:3px;padding:10px 8px;box-sizing:border-box;overscroll-behavior:contain;touch-action:none;scrollbar-width:thin;scrollbar-color:#c9962e #160c07}#book .tabs::-webkit-scrollbar{width:4px}#book .tabs::-webkit-scrollbar-thumb{background:#c9962e}
-#book .tabs h2{font-size:12px;margin:0 0 6px}
-#book .tabs button{min-height:34px;font-size:12px;padding:0 8px;box-sizing:border-box;flex:none}
+#book .tabs h2{font-size:1em;margin:0 0 6px}
+#book .tabs button{min-height:34px;font-size:1em;padding:0 8px;box-sizing:border-box;flex:none}
 #book .tabs button.grp{min-height:40px;margin-top:5px;padding:0 10px}
-#book .tabs button.grp i{font-size:12px}
+#book .tabs button.grp i{font-size:1em}
 #book .tabs button.sub{padding-left:14px}
-#book .bx{width:40px;height:40px;right:6px;top:6px;font-size:24px;line-height:1;padding:0}
-#book .pg .bkt{font-size:12px}
-#bkx{font-size:12px;gap:6px}#bkx .pxb{min-height:32px;padding:0 12px;font-size:12px}
+#book .bx{width:40px;height:40px;right:6px;top:6px;font-size:2em;line-height:1;padding:0}
+#book .pg .bkt{font-size:1em}
+#bkx{font-size:1em;gap:6px}#bkx .pxb{min-height:32px;padding:0 12px;font-size:1em}
 #book .pg .bq{top:-12px;margin:-6px 52px 8px 0!important;padding:8px 0;gap:8px}
-#book .pg .bq>span{font-size:12px}
-#book .pg .bq .pin{height:40px;font-size:12px;box-sizing:border-box;background:#22150b;box-shadow:none;border:2px solid #6a4620;outline:2px solid #0d0705;outline-offset:0}
+#book .pg .bq>span{font-size:1em}
+#book .pg .bq .pin{height:40px;font-size:1em;box-sizing:border-box;background:#22150b;box-shadow:none;border:2px solid #6a4620;outline:2px solid #0d0705;outline-offset:0}
 #book .pg .bq .pin:focus-within{border-color:#ffd54a}
 #book .pg .bq .pin::before{content:'';position:absolute;left:10px;top:10px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23c8a878' d='M2 0h3v1H2zM1 1h1v1H1zM5 1h1v1H5zM0 2h1v3H0zM6 2h1v3H6zM1 5h1v1H1zM5 5h1v1H5zM2 6h3v1H2zM6 6h1v1H6zM7 7h1v1H7z'/%3E%3C/svg%3E") 0 0/16px 16px no-repeat;image-rendering:pixelated;pointer-events:none}
-#book .pg .bq .pin input{font-size:24px;line-height:72px;padding:0 20px 0 64px;-webkit-font-smoothing:none}
-#book .pg .bq .clr{width:40px;height:40px;font-size:24px;line-height:1;padding:0;flex:none}
+#book .pg .bq .pin input{font-size:2em;line-height:72px;padding:0 20px 0 64px;-webkit-font-smoothing:none}
+#book .pg .bq .clr{width:40px;height:40px;font-size:2em;line-height:1;padding:0;flex:none}
 
 .pxb{font:inherit;color:#ffe9b0;background:#4a2c16;border:0;border-radius:0;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #c9962e,inset -3px -3px 0 #2a1608;padding:0 .5em;height:1.7em;min-width:1.7em;cursor:pointer;-webkit-appearance:none;appearance:none}
 .pxb:active{box-shadow:0 0 0 2px #000,inset 0 0 0 2px #c9962e,inset 3px 3px 0 #2a1608}
@@ -2330,9 +2330,9 @@ return `<div class="mc" style="--c:${c}"><div class="mn">${m.n}</div><div class=
 
 /* 主界面 */
 function showMenu(){closeOvl();setMode('menu');const s=loadRun(),md=getMeta(),c=$('contBtn');c.disabled=!s;c.classList.toggle('no',!s);
-$('rec').innerHTML=(md.best.m?`最高纪录：第 ${md.best.m} 卷 · 击败 ${md.best.k} 个敌人<br>`:'')+`材料图鉴 ${md.dex.length} / ${MAT.length}<br>永恒合成 ✦ ${md.ec||0}`}
+$('rec').innerHTML=(md.best.m?`最高纪录：第 ${md.best.m} 卷 · 击败 ${md.best.k} 个敌人<br>`:'')+`材料图鉴 ${md.dex.length} / ${MAT.length}<br>永恒星尘 ◈ ${md.ec||0}`}
 function newGame(force){if(!force&&loadRun()){ovl(`<div class="ph">开始新游戏</div><div class="pb">已有一局进行中的存档，开始新游戏会覆盖它。确定吗？</div><div class="pf"><button class="btn g" data-a="x">取消</button><button class="btn" data-a="newok">覆盖并开始</button></div>`,1);return}
-const old=loadRun();if(old&&old.G){const r=scoreOf(old.G),c=Math.floor(r.coins/2),md=getMeta();md.ec=(md.ec||0)+c;setMeta(md);if(c)setTimeout(()=>tip(`放弃上一局：获得永恒合成 ✦${c}（得分的一半）`),400)}
+const old=loadRun();if(old&&old.G){const r=scoreOf(old.G),c=Math.floor(r.coins/2),md=getMeta();md.ec=(md.ec||0)+c;setMeta(md);if(c)setTimeout(()=>tip(`放弃上一局：获得永恒星尘 ◈${c}（得分的一半）`),400)}
 closeOvl();if(typeof campNew=='function')return campNew();newRun();showMap(true);setTimeout(()=>banner('第 1 卷',`背包里已有 ${Object.keys(G.coll).length} 种材料`),900);setTimeout(()=>{(seen('pro')?Promise.resolve():talk(STORY.pro)).then(storyVol).then(()=>{if(G.pick4)pick4UI()})},2200)}
 function contGame(){const s=loadRun();if(!s)return;G=s.G;B=s.B;if(B){B.hand.forEach(h=>h.fresh=1);enterBattle(true)}else showMap(true)}
 
@@ -2542,8 +2542,8 @@ if(G.coreMax>50)bl.push(['护心',`核心上限 +${G.coreMax-50}`,'永久']);
 if(G.keep&&G.keep.length)bl.push(['伙伴',G.keep.map(k=>`${k.n} ♥${k.hp}`).join('、'),'下一场开局在场']);
 if(G.bounty&&G.bounty.m==G.m)bl.push(['悬赏',`击败精英 ${G.bounty.got}/${G.bounty.need}`,'本卷有效']);
 if(G.frag)bl.push(['原初之符',`已集齐残页 ${G.frag} 片`,'本局']);
-if(G.nxUsed&&G.nxUsed.length)bl.push(['下一局加成',G.nxUsed.map(k=>NEXT.find(x=>x[0]==k)[1]).join('；'),'本局']);
-const pu=Object.entries(G.pu||{}).filter(([k,v])=>v);if(pu.length)bl.push(['永久加成',pu.map(([k,v])=>PERM.find(p=>p[0]==k)[1]+v+'级').join('、'),'永久']);
+if(G.nxUsed&&G.nxUsed.length)bl.push(['下一局加成',G.nxUsed.map(k=>(NEXT.find(x=>x[0]==k)||[0,k])[1]).join('；'),'本局']);
+const pu=Object.entries(G.pu||{}).filter(([k,v])=>v);if(pu.length)bl.push(['永久加成',pu.map(([k,v])=>(PERM.find(p=>p[0]==k)||[0,k])[1]+v+'级').join('、'),'永久']);
 if(UI.mode=='battle'&&B){(B.syP||[]).forEach(s=>bl.push(['阵容·'+s.n,effTxt(s.e),'本场战斗']));if(B.sc!=null)bl.push(['场景·'+SC[B.sc].n,scShort(B.sc),'本场战斗'])}
 const RL=G.rel||[];const tabs=`<div class="btabs">${[['mat','材料',L.length],['item','道具',ni],['rel','遗物',RL.length],['et','合成物',etList().length+brList().length],['buff','增益',bl.length]].map(([k,n,c])=>`<button class="${UI.bagT==k?'on':''}" data-a="bagT" data-i="${k}">${n}<i>${c}</i></button>`).join('')}</div>`;
 let body,foot;
@@ -2611,7 +2611,7 @@ if(k=='sub'){if(m.e<0)return '淬体';return GB[m.e]+(mm&&mm.e>=0?'·'+react({g:
 return skS(m.k)}
 function renderPaper(){if(!B)return;const sh=B.sheet,has=Object.keys(sh).length,c=has?calc(sh,B.sc,'p'):null,sel=UI.sel?B.hand.find(h=>h.id==UI.sel):null,co=cost(sh),pp=$('paper');
 let hd;if(sel){const d=MAT[sel.mi];hd=`${typeof elIco=='function'?elIco(d.e):''}${d.n} ${sel.star}★ <span class="tg">${d.o}</span><span class="tg">${d.f}</span><span class="tg">${d.r}</span>`}
-else hd=(getMeta().tut||0)>=2?`<span class="dim">○ ${B.hand.length}/20</span>`:has?'点孔位里的素材可取回 · 放好后点「融合」':`把两侧的素材气泡拖进孔位（或先点气泡，再点孔位） · 气泡 ${B.hand.length}/20`;
+else hd=(getMeta().tut||0)>=2?`<span class="dim">气泡 ${B.hand.length}/20</span>`:has?'点孔位里的素材可取回 · 放好后点「融合」':`把两侧的素材气泡拖进孔位（或先点气泡，再点孔位） · 气泡 ${B.hand.length}/20`;
 pp.querySelector('.hd').innerHTML=hd;
 pp.querySelector('.slots').innerHTML=SLOTS.map(([k,n,y])=>{const it=sh[k];if(!it)return `<div class="sl${UI.sel?' hot':''}" data-a="slot" data-k="${k}"><span class="gl">${y}</span><em>${n}</em><b class="emp">+</b><small>&nbsp;</small></div>`;const m=MAT[it.mi];
 return `<div class="sl full${UI.sel?' hot':''}" data-a="slot" data-k="${k}"><span class="gl">${y}</span><em>${n}</em><b style="--c:${m.e>=0?ECS[m.e]:'#8a7a5a'}"><i class="sli" style="background-image:url(${typeof MIC!='undefined'?MIC.mat(it.mi):''})"></i><span class="sln">${m.n}</span><span class="sls">${it.star}★</span></b><small>${reading(k,it,sh)}</small></div>`}).join('');
@@ -2796,7 +2796,7 @@ if(t=='team')return `<h3>同族</h3><p>场上 2 名同族：攻防 +10%；3 名�
 <h3>种族关系</h3><table><tr><th>种族</th><th>名称</th><th>效果（全队）</th></tr>${RPAIR.map(p=>`<tr><td>${p.a}+${p.b}</td><td>${p.n}</td><td class="l">${effTxt(p.e)}</td></tr>`).join('')}</table>
 <h3>阵型</h3><table><tr><th>阵型</th><th>条件</th><th>效果</th></tr>${FMN.map(f=>`<tr><td>${f.n}</td><td class="l">${f.d}</td><td class="l">${effTxt(f.e)}</td></tr>`).join('')}</table>`;
 if(t=='scene')return `<h3>场景</h3><p>战斗点位在地图上就能看到场景。场景对敌我双方同样生效。</p>${SC.map((s,i)=>`<div class="fi"><h5>${s.n} <small>${s.d}</small></h5><ul>${scDesc(i).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}`;
-if(t=='body')return `<h3>身体</h3><p>身体部位放进符纸时的星级 = 抽取等级 + 档位加成（可再生 +1，器官 +3，肢体 +4，首与躯 +5，最后一块 +10），最低 10★，最高 20★。</p><p>第 6 卷起，一个自称「缝衣人」的人会来找你：这一局还没见过他时，第 6、7 卷各有 30% 的概率来，第 8 卷起一定来；见过之后，每 5 卷再来一次。轮到他来的那一卷，木盒里一定有他的碎片，不拿的话每个木盒都会再出现，直到你拿了为止（无名医者也一样）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留；「见没见过」每一局重新算。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒合成修复（器官 ✦30、肢体 ✦50、首与躯 ✦80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当轮行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 10；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>+${BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
+if(t=='body')return `<h3>身体</h3><p>身体部位放进符纸时的星级 = 抽取等级 + 档位加成（可再生 +1，器官 +3，肢体 +4，首与躯 +5，最后一块 +10），最低 10★，最高 20★。</p><p>第 6 卷起，一个自称「缝衣人」的人会来找你：这一局还没见过他时，第 6、7 卷各有 30% 的概率来，第 8 卷起一定来；见过之后，每 5 卷再来一次。轮到他来的那一卷，木盒里一定有他的碎片，不拿的话每个木盒都会再出现，直到你拿了为止（无名医者也一样）。每次你答应他，就多一层身体可以祭献。解锁和损伤都跨局保留；「见没见过」每一局重新算。</p><ul><li><b>可再生</b>（头发、指甲、泪）：每卷各限用一次，下一卷长回来。</li><li><b>血</b>：次数不限，但每用一次本局核心上限 -5（最低 10）。</li><li><b>器官、肢体、首与躯</b>：放进符纸、融合时才算祭献；每个部位只能用一次，之后永久失去，主角立绘也会改变。失去部位没有任何数值惩罚，没了头也能照常行动和说话。</li><li><b>心</b>：祭献即「最终合成」——本局结束，永恒进度全部清空（图鉴和纪录保留）。</li><li>修复：主界面或地图上的身体按钮，花永恒星尘修复（器官 ◈30、肢体 ◈50、首与躯 ◈80）；每 20 卷会遇到一次免费修复的无名医者。</li></ul><h3>永恒合成物</h3><p>用到任意身体部位合成的召唤物，叫永恒合成物：属性 ×1.5，并带一个部位专属的特殊攻击。专属技能需要蓄力：每次行动 +25，受到攻击 +10，满 100 自动释放（替代当轮行动），蓄力不保留到下一场。永恒合成物不阵亡就一直存在，可以带到下一局，等级和经验也一起留着。它开局不在场上，只能在战斗中打开背包「合成物」页点「出场」：永恒 10 能量，烙印 8，永恒 + 烙印 10；次数不限，只受场上 5 个的限制。打赢后回到背包，受的伤会一直累积。永恒合成物阵亡时，主角会逐渐精神失常——没有数值影响，只是会不由自主地说出一些不该说的话。</p><table><tr><th>部位</th><th>层</th><th>星级</th><th>形·质·属性·化生·行动</th><th>专属技能</th></tr>${BODY.map(b=>`<tr><td>${b.n}</td><td>${BODYT[b.t]}</td><td>+${BODYB[b.t]}</td><td>${b.o}·${b.f}·${b.e>=0?GB[b.e]:'—'}·${b.r}·${b.a}</td><td class="l">「${b.sn}」${skDesc(BSK[b.k])}</td></tr>`).join('')}</table>`;
 if(t=='sp')return `<h3>特技</h3><p>材料升到 9★ 解锁第一个特技，10★ 解锁第二个。主题取材料属性的两个标签（无元素则取「质」与化生种族的标签）。</p><table><tr><th>主题</th><th>特技</th></tr>${Object.entries(SPT).map(([k,v])=>`<tr><td>${k}</td><td class="l">${v.map(spTxt).join('；')}</td></tr>`).join('')}</table>`;
 if(t=='node')return `<h3>点位（${Object.keys(NTN).length} 种）</h3><table><tr><th>点位</th><th>说明</th></tr>${Object.entries(NTN).map(([k,v])=>`<tr><td>${v[1]}</td><td class="l">${NTD[k]}</td></tr>`).join('')}</table><p>宝箱和采集点不会无限堆：桌上（走没走过都算）加手里的同一种到 3 个以后，木盒里再开出这一种的机会减半，每多一个再减半，最低一成。奇遇、人物和其他点位不受限制。</p><h3>木盒与地图碎片</h3><ul><li>每卷开始时桌上只有起点，其余点位都封在木盒里。开一个木盒给 3 块碎片，拿 1 块拼到已有点位旁边的空位，另外两块消失。</li><li>木盒从哪来：第 1 卷开局有 3 个；打赢普通战斗得 2 个，精英、试炼、首领和高风险战斗得 3 个；上一卷没开完的会带到下一卷。</li><li>保底：每次战斗给的木盒里，有一个必定带战斗碎片。首领还没打过、桌上和手里又都没有战斗时，下一个木盒也必定有战斗碎片；首领打过以后不再保底。</li><li>首领碎片：地图拼得越满越容易开出；只剩最后一格时，木盒里只有首领。</li><li>木盒用完、桌上也没有能打的战斗，这一局就到此为止。</li><li>流派石碑、无名墓每卷最多各出现一次；高风险每卷 1–2 个。复活台两卷最多出现一次，而且要「阵亡名册」上有名字才会出现（打过至少 3 场、后来战死的召唤物会被记上去）。它们都是额外加进来的点位，不占别的点位的名额。</li></ul><h3>神龛祝福</h3><table>${BLESS.map(b=>`<tr><td>${b[0]}</td><td class="l">${b[1]}</td></tr>`).join('')}</table>`;
 if(t=='mat'){const L=MAT.filter(x=>md.dex.includes(x.i));return `<h3>素材图鉴 · 已发现 ${L.length}/${MAT.length}</h3><table><tr><th>素材</th><th>初始</th><th>当前</th><th>形</th><th>质</th><th>属性</th><th>化生</th><th>行动</th></tr>${L.map(x=>`<tr><td>${x.n}</td><td>${x.s0}★</td><td>${G&&G.coll[x.i]?G.coll[x.i]+'★':'—'}</td><td>${x.o}</td><td>${x.f}</td><td>${x.e>=0?ce(x.e):'—'}</td><td>${x.r}</td><td>${SKL[x.k].n}</td></tr>`).join('')}</table>`}
@@ -3218,20 +3218,20 @@ Object.assign(ACT,{predT(){if(performance.now()-(UI.predTT||0)<500)return;UI.pre
  $('pred').addEventListener('pointercancel',()=>{pd=null})}
 /* ================= 结算 & 永恒商店 ================= */
 function settleUI(g){const r=scoreOf(g),md=getMeta();md.ec=(md.ec||0)+r.coins;md.ecAll=(md.ecAll||0)+r.coins;setMeta(md);
-ovl(`<div class="ph">结算 <small>止步第 ${g.m} 卷 · 总分 <span class="gold">${r.total}</span> · 获得永恒合成 <span class="gold">✦${r.coins}</span></small></div><div class="pb"><div class="sct">${r.R.map((x,i)=>`<div class="scr" style="animation-delay:${i*.12}s"><span>${x[0]}</span><i>${x[1]} × ${x[2]}</i><b>${x[1]*x[2]}</b></div>`).join('')}
-<div class="scr tot" style="animation-delay:${r.R.length*.12+.1}s"><span>总分</span><i></i><b>${r.total}</b></div><div class="scr coin" style="animation-delay:${r.R.length*.12+.4}s"><span>获得永恒合成</span><i>总分 ÷ 100</i><b>✦ ${r.coins}</b></div></div></div>
-<div class="pf"><span>持有永恒合成 ✦ ${md.ec}</span><button class="btn g" data-a="eshop">永恒商店</button><button class="btn" data-a="tomenu2">返回主界面</button></div>`,1)}
+ovl(`<div class="ph">结算 <small>止步第 ${g.m} 卷 · 总分 <span class="gold">${r.total}</span> · 获得永恒星尘 <span class="gold">◈${r.coins}</span></small></div><div class="pb"><div class="sct">${r.R.map((x,i)=>`<div class="scr" style="animation-delay:${i*.12}s"><span>${x[0]}</span><i>${x[1]} × ${x[2]}</i><b>${x[1]*x[2]}</b></div>`).join('')}
+<div class="scr tot" style="animation-delay:${r.R.length*.12+.1}s"><span>总分</span><i></i><b>${r.total}</b></div><div class="scr coin" style="animation-delay:${r.R.length*.12+.4}s"><span>获得永恒星尘</span><i>总分 ÷ 100</i><b>◈ ${r.coins}</b></div></div></div>
+<div class="pf"><span>持有永恒星尘 ◈ ${md.ec}</span><button class="btn g" data-a="eshop">永恒商店</button><button class="btn" data-a="tomenu2">返回主界面</button></div>`,1)}
 UI.esT='perm';
 function eshopUI(){const md=getMeta(),up=md.up||{},nx=md.nx||[],ec=md.ec||0;
 const tabs=`<div class="btabs">${[['perm','永久加成'],['next','下一局加成']].map(([k,n])=>`<button class="${UI.esT==k?'on':''}" data-a="esT" data-i="${k}">${n}</button>`).join('')}</div>`;
-let body;if(UI.esT=='perm')body=`<div class="esl">${PERM.map(([k,n,d,mx])=>{const lv=up[k]||0,c=lv<mx?permCost(k,lv):0;return `<div class="esr"><b>${n}</b><span>${d}<small class="esp${lv>=mx?' full':''}"><i class="esbar">${Array.from({length:mx},(_,i)=>`<s${i<lv?' class="on"':''}></s>`).join('')}</i><u>Lv ${lv}/${mx}</u></small></span>${lv>=mx?'<em>已满级</em>':`<button class="pxb${ec<c?' no':''}" data-a="esBuy" data-i="${k}">✦${c}</button>`}</div>`}).join('')}</div>`;
-else body=`<div class="esl">${NEXT.map(([k,d,c])=>{const on=nx.includes(k);return `<div class="esr${on?' on':''}"><b>${on?'已备好':'✦'+c}</b><span>${d}</span>${on?`<button class="pxb" data-a="esNx" data-i="${k}">退还</button>`:`<button class="pxb${ec<c||nx.length>=NXMAX?' no':''}" data-a="esNx" data-i="${k}">购买</button>`}</div>`}).join('')}</div>`;
+let body;if(UI.esT=='perm')body=`<div class="esl">${PERM.map(([k,n,d,mx])=>{const lv=up[k]||0,c=lv<mx?permCost(k,lv):0;return `<div class="esr"><b>${n}</b><span>${d}<small class="esp${lv>=mx?' full':''}"><i class="esbar">${Array.from({length:mx},(_,i)=>`<s${i<lv?' class="on"':''}></s>`).join('')}</i><u>Lv ${lv}/${mx}</u></small></span>${lv>=mx?'<em>已满级</em>':`<button class="pxb${ec<c?' no':''}" data-a="esBuy" data-i="${k}">◈${c}</button>`}</div>`}).join('')}</div>`;
+else body=`<div class="esl">${NEXT.map(([k,d,c])=>{const on=nx.includes(k);return `<div class="esr${on?' on':''}"><b>${on?'已备好':'◈'+c}</b><span>${d}</span>${on?`<button class="pxb" data-a="esNx" data-i="${k}">退还</button>`:`<button class="pxb${ec<c||nx.length>=NXMAX?' no':''}" data-a="esNx" data-i="${k}">购买</button>`}</div>`}).join('')}</div>`;
 const hint=UI.esT=='perm'?'买下后每一局都生效。':`只对下一局生效，开新游戏时消耗。每局最多带 ${NXMAX} 个（已选 ${nx.length}/${NXMAX}），开局前可以退还。`;
-ovl(`<div class="ph">永恒商店<div class="eshd">${tabs}<p>${hint}</p></div></div><div class="pb esb">${body}</div><div class="pf esf"><span><b>永恒合成 ✦ ${ec}</b> · 失败结算时按得分获得</span><button class="btn" data-a="esX">关闭</button></div>`)}
+ovl(`<div class="ph">永恒商店<div class="eshd">${tabs}<p>${hint}</p></div></div><div class="pb esb">${body}</div><div class="pf esf"><span><b>永恒星尘 ◈ ${ec}</b> · 失败结算时按得分获得</span><button class="btn" data-a="esX">关闭</button></div>`)}
 function pick4UI(){const c=G.pick4;if(!c||!c.length)return;ovl(`<div class="ph">下一局加成 <small>从 3 件 4★ 材料里挑 1 件</small></div><div class="pb"><div class="cg">${c.map(mi=>mcard(mi,4,`<span></span><button class="btn" data-a="pick4" data-i="${mi}">选择</button>`)).join('')}</div></div>`)}
 Object.assign(ACT,{eshop(){eshopUI()},esT(k){UI.esT=k;reOvl(eshopUI)},esX(){closeOvl();if(UI.mode=='menu')showMenu()},
-esBuy(k){const md=getMeta();md.up=md.up||{};const lv=md.up[k]||0,P_=PERM.find(p=>p[0]==k);if(lv>=P_[3])return;const c=permCost(k,lv);if((md.ec||0)<c)return tip('永恒合成不足');md.ec-=c;md.up[k]=lv+1;setMeta(md);tip(`${P_[1]} 升至 ${lv+1} 级`);reOvl(eshopUI)},
-esNx(k){const md=getMeta();md.nx=md.nx||[];const c=NEXT.find(x=>x[0]==k)[2];if(md.nx.includes(k)){md.nx=md.nx.filter(x=>x!=k);md.ec=(md.ec||0)+c;tip('已退还')}else{if(md.nx.length>=NXMAX)return tip(`每局最多带 ${NXMAX} 个`);if((md.ec||0)<c)return tip('永恒合成不足');md.ec-=c;md.nx.push(k);tip('下一局生效')}setMeta(md);reOvl(eshopUI)},
+esBuy(k){const md=getMeta();md.up=md.up||{};const lv=md.up[k]||0,P_=PERM.find(p=>p[0]==k);if(lv>=P_[3])return;const c=permCost(k,lv);if((md.ec||0)<c)return tip('永恒星尘不足');md.ec-=c;md.up[k]=lv+1;setMeta(md);tip(`${P_[1]} 升至 ${lv+1} 级`);reOvl(eshopUI)},
+esNx(k){const md=getMeta();md.nx=md.nx||[];const c=NEXT.find(x=>x[0]==k)[2];if(md.nx.includes(k)){md.nx=md.nx.filter(x=>x!=k);md.ec=(md.ec||0)+c;tip('已退还')}else{if(md.nx.length>=NXMAX)return tip(`每局最多带 ${NXMAX} 个`);if((md.ec||0)<c)return tip('永恒星尘不足');md.ec-=c;md.nx.push(k);tip('下一局生效')}setMeta(md);reOvl(eshopUI)},
 pick4(i){gain(+i);G.pick4=null;save();closeOvl();tip(`获得 ${MAT[+i].n}`)}});
 
 function healUIb(L){ovl(`<div class="ph">无名医者 <small>选一个部位缝回去（免费，仅此一次）</small></div><div class="pb"><div class="bf">${L.map(k=>`<div class="row"><b>${BODYK[k].n}</b><span>${BODYT[BODYK[k].t]}</span><button class="pxb" data-a="healPart" data-i="${k}">缝回去</button></div>`).join('')}</div></div>`,1)}
@@ -3269,22 +3269,22 @@ function bodyDiag0(){const S=4,W=48,H=72,P=6,cv=document.createElement('canvas')
 const SLOTN={b:'种',role:'职',main:'主',sub:'副',skill:'技'};
 function bodyUI(mode){UI.bodyMode=mode;const st=bodyState(),lv=G?G.lv:1,md=getMeta();
 const rows=[1,2,3,4,5].map(t=>`<h4>${BODYT[t]} <small>抽取等级 +${BODYB[t]}（最低 10★，最高 20★）</small></h4>${BODY.filter(b=>b.t==t).map(b=>{const s=bodyAvail(b.k),S=BSK[b.k];let act='';
-if(s=='lock')act='<em class="lk">未解锁</em>';else if(s=='lost')act=mode=='view'?`<button class="pxb${(md.ec||0)<[0,0,30,50,80][b.t]?' no':''}" data-a="bodyFix" data-i="${b.k}">修复 ✦${[0,0,30,50,80][b.t]}</button>`:'<em class="lost">已祭献</em>';
+if(s=='lock')act='<em class="lk">未解锁</em>';else if(s=='lost')act=mode=='view'?`<button class="pxb${(md.ec||0)<[0,0,30,50,80][b.t]?' no':''}" data-a="bodyFix" data-i="${b.k}">修复 ◈${[0,0,30,50,80][b.t]}</button>`:'<em class="lost">已祭献</em>';
 else if(s=='used')act=`<em>${b.k=='blood'?'核心上限已到底':Object.values((B&&B.sheet)||{}).some(x=>MAT[x.mi].body==b.k)?'已在符纸上':'本卷已用'}</em>`;
 else if(mode=='battle')act=`<span class="bput">${Object.keys(SLOTN).map(k=>`<button class="pxb" data-a="bodyPut" data-i="${b.k}:${k}">${SLOTN[k]}</button>`).join('')}${B&&B.P.some(u=>u.et&&!feedOK(u,b.mi,b.k))?`<button class="pxb" data-a="bodyFeed" data-i="${b.k}" style="color:#ff9aff">喂永恒</button>`:''}</span>`;else act='<em class="ok">可用</em>';
 return `<div class="brow ${s}"><b>${b.n}</b><span>${bodyStar(b,lv)}★ · 形${b.o} 质${b.f} ${b.e>=0?GB[b.e]:''} · 化生${b.r} · ${skS(SKI[b.a])}<small>专属「${S.n}」：${skDesc(S)}${b.k=='blood'?' · 每用一次本局核心上限 -5':b.t==1?' · 每卷限用一次':b.t==5?' · 祭献即永久死亡':' · 祭献后永久失去'}</small></span>${act}</div>`}).join('')}`).join('');
-ovl(`<div class="ph">身体 <small>永恒合成 ✦${md.ec||0}</small></div><div class="pb bodyp"><div class="bdg"><img src="${bodyDiag()}"><p>疯狂 ${'◆'.repeat(Math.min(10,md.mad||0))||'—'}</p></div><div class="bls">${st.tier?rows:'<p class="dim">你的身体还算完整。</p>'}</div></div><div class="pf"><button class="btn" data-a="x">关闭</button></div>`)}
-function etCard(e,btn){const c=calc(e.sh,null,'p'),mh=Math.round(c.hp*1.5),S=BSK[e.bsp];return `<div class="mc et" style="--c:#b06bff"><div class="mn">${e.n}</div><div class="ms">♥${Math.min(e.hp,mh)}/${mh}<small>永恒</small></div><i class="bar"><b style="width:${Math.min(1,e.hp/mh)*100}%"></b></i><div class="mt">${Object.values(e.sh).map(v=>MAT[v.mi].n+v.star+'★').join(' ')}</div><div class="sp">✦${S?S.n:''}：${S?skDesc(S):''}</div>${btn?`<div class="ft2">${btn}</div>`:''}</div>`}
+ovl(`<div class="ph">身体 <small>永恒星尘 ◈${md.ec||0}</small></div><div class="pb bodyp"><div class="bdg"><img src="${bodyDiag()}"><p>疯狂 ${'◆'.repeat(Math.min(10,md.mad||0))||'—'}</p></div><div class="bls">${st.tier?rows:'<p class="dim">你的身体还算完整。</p>'}</div></div><div class="pf"><button class="btn" data-a="x">关闭</button></div>`)}
+function etCard(e,btn){const c=calc(e.sh,null,'p'),mh=Math.round(c.hp*1.5),S=BSK[e.bsp];return `<div class="mc et" style="--c:#b06bff"><div class="mn">${e.n}</div><div class="ms">♥${Math.min(e.hp,mh)}/${mh}<small>永恒</small></div><i class="bar"><b style="width:${Math.min(1,e.hp/mh)*100}%"></b></i><div class="mt">${Object.values(e.sh).map(v=>MAT[v.mi].n+v.star+'★').join(' ')}</div><div class="sp">◈${S?S.n:''}：${S?skDesc(S):''}</div>${btn?`<div class="ft2">${btn}</div>`:''}</div>`}
 function etUI(){const L=etList(),used=B.etUsed||0;ovl(`<div class="ph">永恒合成物 ${L.length?`<small>每场最多召唤 2 个（已召唤 ${used}/2），每次 4 能量；受的伤会一直累积</small>`:''}</div><div class="pb"><div class="cg">${L.length?L.map(e=>{const on=B.P.some(u=>u.eid==e.eid)||B.bench.some(u=>u.eid==e.eid)||(B.etIds||[]).includes(e.eid),ok=!on&&used<2&&B.en>=4&&B.P.length<MAXU;
 return etCard(e,on?'<span class="tag b">本场已召唤</span>':`<button class="btn${ok?'':' no'}" data-a="etCall" data-i="${e.eid}">召唤 <i class="eico"></i>4</button>`)}).join(''):'<p class="dim">没有永恒合成物</p>'}</div></div><div class="pf"><button class="btn" data-a="x">关闭</button></div>`)}
 function finalSeq(){UI.lock=1;const NM=heroName();const m=G.m,k=G.kills;talk([L_(null,'n','最后一块身体被缝进符纸的那一刻，所有的声音都停了。',1),L_('tailor','h','看吧。最强的合成物。'),L_('me','n','……原来，是这样的感觉。'),L_(null,'n','很远的地方有个声音，很轻：「不是这样。」'),L_(null,'n',`合成师「${NM}」永久死亡。永恒进度归于虚无。`,1)]).then(()=>{finalDeath();B=null;
-ovl(`<div class="ph">最终合成</div><div class="pb" style="text-align:center"><p class="big">${NM}把自己写进了符纸</p><p>止步第 ${m} 卷 · 击败 ${k} 个敌人</p><p class="dim">永恒合成、永久加成、永恒合成物与身体都已清空。图鉴与纪录保留。</p></div><div class="pf"><button class="btn" data-a="tomenu2">返回主界面</button></div>`,1)})}
+ovl(`<div class="ph">最终合成</div><div class="pb" style="text-align:center"><p class="big">${NM}把自己写进了符纸</p><p>止步第 ${m} 卷 · 击败 ${k} 个敌人</p><p class="dim">永恒星尘、永久加成、永恒合成物与身体都已清空。图鉴与纪录保留。</p></div><div class="pf"><button class="btn" data-a="tomenu2">返回主界面</button></div>`,1)})}
 Object.assign(ACT,{bodyB(){if(UI.lock)return;bodyUI(UI.mode=='battle'&&B?'battle':'view')},etB(){if(UI.lock||!B)return;etUI()},
 bodyFeed(k){const b=BODYK[k];if(!B||bodyAvail(k)!='ok')return;const u=B.P.filter(x=>x.et&&!feedOK(x,b.mi,k)).sort((a,c)=>a.lv-c.lv)[0];if(!u)return tip('没有能吸收它的永恒合成物');if(B.en<1)return tip('升级需要 1 点能量');
  bodyConsume([k]);const had=!!u.csk;feedUnit(u,0,1);const cur=evoCheck(u);closeOvl();fxP(cur,'Lv'+cur.lv,'#ff9aff');fxT=0;tip(cur!==u?`进化！${u.n} → ${cur.n}（Lv${cur.lv}）`:cur.csk&&!had?`${cur.n} 领悟职业技能「${cur.csk.n}」`:`${cur.n} 吸收了${b.n}，升至 Lv${cur.lv}`);etSync([cur]);save();render()},
 bodyPut(v){const [k,sl]=v.split(':'),b=BODYK[k];if(bodyAvail(k)!='ok')return;if(bodyLastPart(k)){closeOvl();return ask([L_(null,'n','这是你身上最后一块了。缝进符纸、融合之后，你就会永久死亡，所有进度清空。',1)],['我确定','再想想']).then(c=>{if(c==0)ACT.bodyPut2(v)})}ACT.bodyPut2(v)},
 bodyPut2(v){const [k,sl]=v.split(':'),b=BODYK[k],old=B.sheet[sl];if(old&&!old.body){old.pos=freePos();old.fresh=1;B.hand.push(old)}B.sheet[sl]={id:'b'+k+(++G.id),mi:b.mi,star:bodyStar(b,G.lv),body:k};closeOvl();setPaper(true);render();tip(`${b.n} 放进了${{b:'种族',role:'职业',main:'主属性',sub:'副属性',skill:'核心技能'}[sl]}位`)},
-bodyFix(k){const b=BODYK[k],c=[0,0,30,50,80][b.t],md=getMeta();if((md.ec||0)<c)return tip('永恒合成不足');md.ec-=c;md.lost=(md.lost||[]).filter(x=>x!=k);setMeta(md);BST=null;tip(`${b.n} 修复了`);reOvl(()=>bodyUI(UI.bodyMode))},
+bodyFix(k){const b=BODYK[k],c=[0,0,30,50,80][b.t],md=getMeta();if((md.ec||0)<c)return tip('永恒星尘不足');md.ec-=c;md.lost=(md.lost||[]).filter(x=>x!=k);setMeta(md);BST=null;tip(`${b.n} 修复了`);reOvl(()=>bodyUI(UI.bodyMode))},
 etCall(eid){if(!B||UI.lock)return;if((B.etUsed||0)>=2)return tip('每场最多召唤 2 个永恒合成物');if(B.en<4)return tip('能量不足（需要 4）');if(B.P.length>=MAXU)return tip('场上已满');const u=etSummon(eid);if(!u)return;B.en-=4;B.etUsed=(B.etUsed||0)+1;B.etIds=(B.etIds||[]).concat(eid);B.P.push(u);B.syP=applySyn(B.P);closeOvl();save();render();tip(`永恒合成物 ${u.n} 回应了召唤`)}});
 /* ================= 扩展 NPC（40 名）================= */
 const NPX={
@@ -3483,7 +3483,7 @@ mut|突变剂|3|c|放入催化槽：本次合成必定变异|80|pot|#ff7ad9
 pure|提纯石|3|c|放入催化槽：本次合成的召唤物初始等级 +2|70|gem|#fff7b0
 evo|进化之种|5|c|放入催化槽：合成出的召唤物直接是进化形态|0|seed|#6aff8a
 incense|安神香|2|s|疯狂 -1|60|stick|#a0ffe0
-thread|修补线|4|s|修复一处失去的身体部位（不花永恒合成）|0|needle|#d0203a
+thread|修补线|4|s|修复一处失去的身体部位（不花永恒星尘）|0|needle|#d0203a
 doll|替身人偶|4|s|持有即生效：核心将要归零时代替你承受，保留 1 点核心|120|doll|#f0e0d0
 rod1|竹鱼竿|1|t|水域小游戏奖励 +20%|40|rod|#c8a060
 rod2|精钢鱼竿|3|t|水域小游戏奖励 +50%|120|rod|#c0c8d0
@@ -4267,7 +4267,7 @@ function setUI(){const inB=UI.mode=='battle'&&B;ovl(`<div class="ph">设置</div
  <div class="sv sbtn">${G&&(UI.mode=='battle'||UI.mode=='map')?`<button class="btn r" data-a="endRun">结束本局</button>`:''}<button class="btn g" data-a="toMenu">回到主菜单</button></div>
 </div><div class="pf"><span></span><button class="btn" data-a="setX">关闭</button></div>`,1);
  $('ovl').querySelectorAll('input[type=range]').forEach(r=>{const f=()=>{VOL[r.dataset.v]=+r.value;r.nextElementSibling.textContent=r.value;localStorage.setItem('cr_v'+r.dataset.v,r.value);volApply();if(r.dataset.v=='s')try{sfx('click')}catch(e){}if(r.dataset.v=='m'&&VOL.m>0)try{auUnlock();bgmTick&&bgmTick()}catch(e){}};r.addEventListener('input',f);r.addEventListener('change',f);['pointerdown','touchstart'].forEach(k=>r.addEventListener(k,e=>e.stopPropagation(),{passive:true}))})}
-Object.assign(ACT,{setUI(){UI.toMenuAsk=0;UI.endAsk=0;setUI()},setX(){UI.toMenuAsk=0;UI.endAsk=0;closeOvl()},endRun(){if(UI.mode=='battle'&&UI.lock)return tip('等这一轮结算完再结束');if(!UI.endAsk){UI.endAsk=1;return cfmUI('结束本局','确定要结束这一局吗？','会直接进入结算，按得分获得永恒合成。这一局的进度不会保留。','endRun','结束本局','r')}UI.endAsk=0;closeOvl();try{dlgEnd(-1)}catch(e){}if(typeof tutEnd=='function'&&typeof TT!='undefined'&&TT.on)tutEnd();try{uiHide()}catch(e){}defeat()},setSpd(v){BSPD.v=+v;localStorage.setItem('cr_spd',v);spdBtnSync();setUI()},
+Object.assign(ACT,{setUI(){UI.toMenuAsk=0;UI.endAsk=0;setUI()},setX(){UI.toMenuAsk=0;UI.endAsk=0;closeOvl()},endRun(){if(UI.mode=='battle'&&UI.lock)return tip('等这一轮结算完再结束');if(!UI.endAsk){UI.endAsk=1;return cfmUI('结束本局','确定要结束这一局吗？','会直接进入结算，按得分获得永恒星尘。这一局的进度不会保留。','endRun','结束本局','r')}UI.endAsk=0;closeOvl();try{dlgEnd(-1)}catch(e){}if(typeof tutEnd=='function'&&typeof TT!='undefined'&&TT.on)tutEnd();try{uiHide()}catch(e){}defeat()},setSpd(v){BSPD.v=+v;localStorage.setItem('cr_spd',v);spdBtnSync();setUI()},
  toMenu(){if(UI.mode=='battle'&&UI.lock)return tip('等这一轮结算完再返回');if(!UI.toMenuAsk){UI.toMenuAsk=1;return cfmUI('回到主菜单','确定要回到主菜单吗？','进度已自动保存，之后可以从主菜单继续这一局。','toMenu','回到主菜单','g')}UI.toMenuAsk=0;try{if(G)save()}catch(e){}closeOvl();try{dlgEnd(-1)}catch(e){}if(typeof tutEnd=='function'&&TT.on)tutEnd();showMenu()}});
 /* —— 背包上限 50 —— */
 const BAGCAP=50;
@@ -4367,7 +4367,7 @@ function campNew(){const md=getMeta(),nx=md.nx;newRun();const m2=getMeta();m2.nx
 function enterCamp(first){closeOvl();setMode('camp');campBuild();campPetRoll();campHud();try{bgmTick&&bgmTick()}catch(e){}
  if(first){const md=getMeta();setTimeout(()=>{if(UI.mode!='camp')return;const d=md.deaths||0;(seen('pro')?(typeof cinePlay=='function'?cinePlay('short'):Promise.resolve()):proSeq()).then(()=>UI.mode=='camp'&&talk(d?[L_(null,'n','篝火还在烧。好像一直都在烧。'),L_('me','n',d>1?'……又是这里。我数不清第几次了。':'……这里，我是不是来过？'),L_(null,'n','路牌还立在老地方，指着卷轴深处。')]:[L_(null,'n','夜里的营地。篝火、帐篷，和一条通往卷轴深处的路。'),L_('me','n','先看看手边有什么。天亮之前，得上路。')]))},500)}}
 function campHud(){const h=$('campHud');if(!h||!G)return;const md=getMeta(),s=G.school,sc=s&&s.e!=null?EL[s.e]:null;
- h.innerHTML=`<b>营地</b><span>流派：${sc?`<em style="color:${ECS[s.e]}">${sc.n}</em>`:'无'}</span><span>背包 ${Object.keys(G.coll).length} 种</span><span>疯狂 ${md.mad||0}</span><span>永恒合成 ✦ ${md.ec||0}</span>${md.deaths?`<span class="dead">已死之人 ${'†'.repeat(Math.min(5,md.deaths))}</span>`:''}`}
+ h.innerHTML=`<b>营地</b><span>流派：${sc?`<em style="color:${ECS[s.e]}">${sc.n}</em>`:'无'}</span><span>背包 ${Object.keys(G.coll).length} 种</span><span>疯狂 ${md.mad||0}</span><span>永恒星尘 ◈ ${md.ec||0}</span>${md.deaths?`<span class="dead">已死之人 ${'†'.repeat(Math.min(5,md.deaths))}</span>`:''}`}
 {const _cg=contGame;contGame=function(){const s=loadRun();if(s&&s.G&&s.G.camp){G=s.G;B=null;return enterCamp(false)}return _cg.apply(this,arguments)}}
 function depart(){const sch=G.school,extra=(G.campGain||[]).slice(),gold=G.campGold||0,campOne=Object.keys(G.coll).map(Number).filter(mi=>MAT[mi].s0==1&&!MAT[mi].pet),stars=Object.fromEntries(campOne.map(mi=>[mi,G.coll[mi]]));
  newRun();const newOne=Object.keys(G.coll).map(Number).filter(mi=>MAT[mi].s0==1),n=newOne.length;newOne.forEach(mi=>{delete G.coll[mi];if(G.collT)delete G.collT[mi]});
@@ -4378,7 +4378,7 @@ function depart(){const sch=G.school,extra=(G.campGain||[]).slice(),gold=G.campG
 {const _s=settleUI;settleUI=function(g){const r=_s.apply(this,arguments);const b=$('ovl').querySelector('[data-a=tomenu2]');if(b){b.dataset.a='toCamp';b.textContent='回到营地'}return r}}
 Object.assign(ACT,{toCamp(){UI.lock=0;clearRun();campNew()}});
 {const _fd=finalDeath;finalDeath=function(){_fd.apply(this,arguments);const o=getMeta(),md={best:{m:0,k:0},dex:[],deaths:o.deaths||1,tut:o.tut,dead:1};setMeta(md);try{localStorage.removeItem('cr_story')}catch(e){}BST=null;clearRun()}}
-{const _fs=finalSeq;finalSeq=function(){const r=_fs.apply(this,arguments);const t=setInterval(()=>{const p=$('ovl').querySelector('.pb .dim');if(p&&/永恒合成、永久加成/.test(p.textContent)){p.textContent='一切都清空了。永恒、图鉴、纪录、那些故事……只有某种东西记住了你。';clearInterval(t)}},200);setTimeout(()=>clearInterval(t),20000);return r}}
+{const _fs=finalSeq;finalSeq=function(){const r=_fs.apply(this,arguments);const t=setInterval(()=>{const p=$('ovl').querySelector('.pb .dim');if(p&&/永恒星尘、永久加成/.test(p.textContent)){p.textContent='一切都清空了。永恒、图鉴、纪录、那些故事……只有某种东西记住了你。';clearInterval(t)}},200);setTimeout(()=>clearInterval(t),20000);return r}}
 /* —— 物件交互 —— */
 function campAct(k){if(UI.mode!='camp'||!G)return;const o=CAMP.O[k];if(o){o.g.userData.pop=performance.now()}try{sfx('click')}catch(e){}
  ({mirror:()=>bodyUI('view'),chest:()=>{UI.bagT='mat';collUI()},fire:schoolUI,sign:departUI,stitch:stitchUI,star:()=>eshopUI(),shelf:()=>ACT.book(),tomb:recordsUI,den:petUI})[k]()}
@@ -4392,20 +4392,24 @@ function schoolUI(){const U=schUnl(),all=schEarly(),L=all.filter(x=>U.includes(x
  ovl(`<div class="ph">篝火 · 选择流派 <small>流派属性的材料至少占初始背包的一半；之后抽取和新材料略偏向它</small></div><div class="pb"><div class="schg">
  <button class="sch${cur==null?' on':''}" data-a="schSet" data-i="-1" style="--c:#c8b890"><b>无</b><small>均衡</small></button>
  ${L.map(x=>`<button class="sch${cur===x.e?' on':''}" data-a="schSet" data-i="${x.e}" style="--c:${ECS[x.e]}"><b>${x.n}</b><small>${EL[x.e].t.join('·')}</small></button>`).join('')}</div>
- ${lock?`<p class="dim" style="text-align:center;margin-top:10px">还有 ${lock} 个流派未解锁：在冒险中第一次拿到该属性的 1★ 材料，就会永久解锁。</p>`:''}<p class="dim" style="text-align:center;margin-top:6px">更稀有的属性（最低 2★ 以上）是「后期流派」：抽取等级够了以后，地图上会出现可以改换流派的点位。</p></div><div class="pf"><span></span><button class="btn" data-a="x">关闭</button></div>`);$('ovl').querySelector('.pn').classList.add('fixh')}
+ ${lock?`<p class="dim" style="text-align:center;margin-top:10px">未解锁 ${lock} · 第一次拿到该属性的 1★ 材料即解锁</p>`:''}</div><div class="pf"><span></span><button class="btn" data-a="x">关闭</button></div>`);$('ovl').querySelector('.pn').classList.add('fixh')}
 Object.assign(ACT,{schSet(e){e=+e;const E=e<0?null:e;G.school=E==null?null:{e:E,t:'early'};schReroll(E);save();campHud();schoolUI();tip(E==null?'不选流派：初始材料随机':`流派：${EL[E].n}`)}});
 /* —— 路牌：出发 —— */
 function departUI(){const s=G.school;ovl(`<div class="ph">路牌 · 出发</div><div class="pb" style="text-align:center"><p>流派：${s&&s.e!=null?`<b style="color:${ECS[s.e]}">${EL[s.e].n}</b>`:'无'} · 背包 ${Object.keys(G.coll).length} 种材料</p><p class="dim">出发后进入第 1 卷。营地会在这一局结束后再见。</p></div><div class="pf"><button class="btn g" data-a="x">再看看</button><button class="btn" data-a="depart">出发</button></div>`,1)}
 Object.assign(ACT,{depart(){depart()}});
 /* —— 战绩碑 —— */
 function recordsUI(){const md=getMeta(),b=md.best||{m:0,k:0};ovl(`<div class="ph">战绩碑</div><div class="pb rec2">
- <p><i>最远</i>${b.m?`第 ${b.m} 卷 · 击败 ${b.k} 个敌人`:'还没有纪录'}</p><p><i>出发</i>${md.runs||0} 次</p><p><i>图鉴</i>${(md.dex||[]).length} / ${MAT.length}</p><p><i>永恒合成</i>持有 ✦${md.ec||0} · 累计 ✦${md.ecAll||0}</p><p><i>疯狂</i>${md.mad||0}</p>
+ <p><i>最远</i>${b.m?`第 ${b.m} 卷 · 击败 ${b.k} 个敌人`:'还没有纪录'}</p><p><i>出发</i>${md.runs||0} 次</p><p><i>图鉴</i>${(md.dex||[]).length} / ${MAT.length}</p><p><i>永恒星尘</i>持有 ◈${md.ec||0} · 累计 ◈${md.ecAll||0}</p><p><i>疯狂</i>${md.mad||0}</p>
  ${md.deaths?`<p class="dead"><i>已死之人</i>${md.deaths} 次。碑的背面刻着你的名字，字迹是你自己的。</p>`:'<p class="dim">碑的背面是空白的。</p>'}${md.doom?`<p class="dead"><i>必死之人</i>你走到过纸的尽头${(md.trueEnd||1)>1?' '+md.trueEnd+' 次':''}。每一局，替你挡下一次死亡。</p>`:''}</div><div class="pf"><span></span><button class="btn" data-a="x">关闭</button></div>`,1)}
 /* —— 宠物窝 —— */
-function petUI(){const p=CAMP.pet,md=getMeta(),a=CAMP.petAct||{};if(!p){ovl(`<div class="ph">宠物窝</div><div class="pb" style="text-align:center"><p>${(md.petK||0)?'窝里只剩几根带血的毛。小动物们不太敢靠近这里了。':'窝是空的。也许下次回来时会有小家伙来。'}</p></div><div class="pf"><span></span><button class="btn" data-a="x">离开</button></div>`,1);return}
+/* 宠物窝的三个动作：像素图标（手、碗、刀），做过的打勾 */
+const PETIC=(()=>{const mk=(rows,pal)=>{let r='';rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(pal[c])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${pal[c]}"/>`}));return `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges">${r}</svg>`};
+ return{hand:mk(['....kk.kk.kk....', '...kskkskkskkk..', '...klkklkklkksk.', '...kskkskkskklk.', 'kk.kskkskkskksk.', 'klkkssssssssssk.', 'kslksssssssssdk.', '.kssssssssssssk.', '.kssssssssssdk..', '..kssssssssssk..', '..ksssssssssdk..', '...kssssssssk...', '...kddddddddk...', '....kkkkkkkk....'],{k:'#2a1810',s:'#f0c8a0',l:'#fff0d8',d:'#c8946a'}),
+  food:mk(['................', '.....mm..mm.....', '....mbbmmbbm....', '...mblbbblbbm...', '...mbbbbbbbbm...', '.kkkkkkkkkkkkkk.', 'kwwwwwwwwwwwwwwk', 'kdddddddddddddwk', '.kdlddddddddddk.', '.krdddrrdddrrdk.', '..kddddddddddk..', '..kkkkkkkkkkkk..'],{k:'#2a1810',w:'#f0e6cc',d:'#b0582e',r:'#7a3418',l:'#d88a58',m:'#4a2c14',b:'#c89a5a'}),
+  knife:mk(['..............kk', '.............klk', '............klek', '...........klek.', '..........klek..', '.........klek...', '........klek....', '.......klek.....', '..kk..klek......', '..kgkklek.......', '...kggkk........', '..khkggk........', '.khhk.kgk.......', 'khhk...kk.......', 'khk.............', 'kk..............'],{k:'#2a1810',l:'#f0f4fa',e:'#9aa4b4',g:'#c9962e',h:'#7a2a22'})}})();
+function petUI(){const p=CAMP.pet,md=getMeta(),a=CAMP.petAct||{};if(!p){ovl(`<div class="ph">宠物窝</div><div class="pb" style="text-align:center"><p>${(md.petK||0)?'窝里只剩几根带血的毛。小动物们不太敢靠近这里了。':'窝是空的。也许下次回来时会有小家伙来。'}</p></div><div class="pf"><button class="btn g" data-a="x">关闭</button></div>`);try{const pn=$('ovl').querySelector('.pn');pn.style.width='min(90%,30em)';uiMoveClose(pn);const f=pn.querySelector(':scope>.pf');if(f)f.style.display='none'}catch(e){}return}
  const mad=md.mad||0,can=mad>=3;ovl(`<div class="ph">宠物窝 · ${p[0]}</div><div class="pb" style="text-align:center"><p>一只${p[0]}蜷在草窝里，${a.pet?'眯着眼睛蹭了蹭你的手。':'警惕地看着你。'}</p>
- <div class="ch"><div class="chc" data-a="petDo" data-i="pet"><b>抚摸</b>${a.pet?'它已经很亲近你了':'也许能让你平静一点'}</div><div class="chc" data-a="petDo" data-i="feed"><b>喂食</b>${a.feed?'它吃饱了':'分一点干粮给它'}</div>
- ${can?`<div class="chc kill" data-a="petDo" data-i="kill"><b>杀死它</b>得到「${p[1]}」：血属性，合成时提高变异概率</div>`:`<div class="chc off"><b>……</b><span class="dim">（疯狂达到 3 才会有这个念头）</span></div>`}</div></div><div class="pf"><span>疯狂 ${mad}</span><button class="btn g" data-a="x">离开</button></div>`,1)}
+ <div class="petA"><button class="peb${a.pet?' done':''}" data-a="petDo" data-i="pet">${PETIC.hand}<b>${a.pet?'摸过了':'抚摸'}</b></button><button class="peb${a.feed?' done':''}" data-a="petDo" data-i="feed">${PETIC.food}<b>${a.feed?'喂过了':'喂食'}</b></button>${can?`<button class="peb kill" data-a="petDo" data-i="kill">${PETIC.knife}<b>杀死它</b></button>`:''}</div></div><div class="pf"><button class="btn g" data-a="x">关闭</button></div>`);try{const pn=$('ovl').querySelector('.pn');pn.style.width='min(90%,30em)';uiMoveClose(pn);const f=pn.querySelector(':scope>.pf');if(f)f.style.display='none'}catch(e){}}
 Object.assign(ACT,{petDo(k){const p=CAMP.pet;if(!p)return;const md=getMeta(),a=CAMP.petAct;
  if(k=='pet'){if(a.pet)return tip('它已经很亲近你了');a.pet=1;let m='它发出满足的呼噜声。';if((md.mad||0)>0&&Math.random()<.5){md.mad--;setMeta(md);m+=' 疯狂 -1'}tip(m);return petUI()}
  if(k=='feed'){if(a.feed)return tip('它吃饱了');a.feed=1;const g=10+Math.floor(Math.random()*11);G.campGold=(G.campGold||0)+g;save();tip(`它叼来一枚亮闪闪的东西：出发时金币 +${g}`);return petUI()}
@@ -4520,7 +4524,7 @@ NTD.risk='高风险点位：风险很大，收益也很大。进入前请看清�
 const RISK={
  blood:{n:'血月斗场',d:'血红的月光下，几个强得反常的身影在等你。',r:'精英战：敌人生命 +40%、攻击 +20%',g:'胜利额外获得：1 件遗物、金币 +60',fight:'elite',mod:{h:1.4,a:1.2},win:()=>{const L=relPool(3);const out=['金币 +60'];G.gold+=60;if(L.length){const k=pick(L);addRel(k);out.unshift(`遗物「${RELS[k].n}」`)}return out}},
  curse:{n:'诅咒宝箱',d:'箱子上缠着发黑的符纸，里面有东西在敲。',r:'接下来 3 场战斗，敌人生命与攻击 +25%',g:'立刻获得：2 件精良以上道具、金币 +60',act:()=>{const a=[randItem(4,3),randItem(4,3)];a.forEach(k=>gainItem(k));G.gold+=60;G.curse=(G.curse||0)+3;return [...a.map(k=>`道具「${ITM[k].n}」`),'金币 +60','诅咒：接下来 3 场战斗敌人更强']}},
- rift:{n:'深渊裂隙',d:'地面裂开一道口子，底下有眼睛在眨。',r:'理智 −12；精英战：敌人自带「幻影」「再生」',g:'胜利额外获得：一件 5★ 以内的新材料、永恒合成 ✦5',fight:'elite',pre:()=>sanAdd(-12),mod:{afx:['幻影','再生']},win:()=>{const out=[];const mi=newMat(5);if(mi!=null){gain(mi);out.push(`材料「${MAT[mi].n}」`)}const md=getMeta();md.ec=(md.ec||0)+5;setMeta(md);out.push('永恒合成 ✦5');return out}},
+ rift:{n:'深渊裂隙',d:'地面裂开一道口子，底下有眼睛在眨。',r:'理智 −12；精英战：敌人自带「幻影」「再生」',g:'胜利额外获得：一件 5★ 以内的新材料、永恒星尘 ◈5',fight:'elite',pre:()=>sanAdd(-12),mod:{afx:['幻影','再生']},win:()=>{const out=[];const mi=newMat(5);if(mi!=null){gain(mi);out.push(`材料「${MAT[mi].n}」`)}const md=getMeta();md.ec=(md.ec||0)+5;setMeta(md);out.push('永恒星尘 ◈5');return out}},
  flesh:{n:'血肉祭台',d:'石台上刻着一行字：「割下一部分自己，换一部分力量。」',r:'核心上限 −25%（本局）',g:'3 件材料各升 2★',act:()=>{const c=Math.round(G.coreMax*.25);G.coreMax=Math.max(10,G.coreMax-c);G.core=Math.min(G.core,G.coreMax);const L=shuffle(owned().filter(mi=>G.coll[mi]<SMAX-1&&!G.ban.includes(mi))).slice(0,3);L.forEach(mi=>G.coll[mi]=Math.min(SMAX,G.coll[mi]+2));return [`核心上限 −${c}`,...L.map(mi=>`「${MAT[mi].n}」升至 ${G.coll[mi]}★`)]}},
  wheel:{n:'命运轮盘',d:'一个没有脸的庄家转着轮盘，等你下注。',r:'一半概率：失去 40% 当前核心和一半金币',g:'一半概率：金币 +150、1 件稀有道具',act:()=>{if(Math.random()<.5){G.gold+=150;const k=randItem(4,4);gainItem(k);return ['轮盘停在金色：金币 +150',`道具「${ITM[k].n}」`]}const d=Math.round(G.core*.4),g=Math.floor(G.gold/2);G.core-=d;G.gold-=g;return [`轮盘停在黑色：核心 −${d}`,`金币 −${g}`]}},
  madlib:{n:'狂乱书库',d:'书架无限延伸，书页上的字在爬。',r:'理智 −25，疯狂 +1',g:'抽取经验 +220',act:()=>{sanAdd(-25);const md=getMeta();md.mad=(md.mad||0)+1;setMeta(md);addExp(220);return ['抽取经验 +220','理智 −25','疯狂 +1']}},
@@ -4656,7 +4660,7 @@ function sgPick(){const md=getMeta(),P=md.sg||{},done=md.sgDone||[];G.sgV=G.sgV|
 function sgEff(key,n){const out=[];const rest=[];(key||'').split('|').filter(Boolean).forEach(k=>{let m;
  if(k=='rel'){const L=relPool(3);if(L.length){const r=pick(L);addRel(r);out.push(`遗物「${RELS[r].n}」`)}else{G.gold+=60;out.push('金币 +60')}}
  else if(k=='item'){const it=randItem(3,2);gainItem(it);out.push(`道具「${ITM[it].n}」`)}
- else if((m=k.match(/^ec\+(\d+)$/))){const md=getMeta();md.ec=(md.ec||0)+(+m[1]);setMeta(md);out.push(`永恒合成 ✦${m[1]}`)}
+ else if((m=k.match(/^ec\+(\d+)$/))){const md=getMeta();md.ec=(md.ec||0)+(+m[1]);setMeta(md);out.push(`永恒星尘 ◈${m[1]}`)}
  else if((m=k.match(/^mad([+-])1$/))){const md=getMeta();md.mad=Math.max(0,(md.mad||0)+(m[1]=='+'?1:-1));setMeta(md);out.push(`疯狂 ${m[1]}1`)}
  else if((m=k.match(/^san\+(\d+)$/))){sanAdd(+m[1]);out.push(`理智 +${m[1]}`)}
  else if(k=='g-0'||k=='g+0'){}
@@ -4995,7 +4999,7 @@ function mapTableDeco(){const M3=V.M3;if(!M3||M3.deco)return;M3.deco=1;const X=X
 /* ================= 主界面「开始游戏」= 完整重启 ================= */
 function hasProgress(){const md=getMeta();return !!(loadRun()||md.ec||md.ecAll||(md.dex&&md.dex.length)||md.et&&md.et.length||md.up&&Object.keys(md.up).length||md.sg||md.runs||md.tier||md.mad)}
 function fullReset(){const o=getMeta(),d=o.deaths||0;clearRun();{const keep={best:{m:0,k:0},dex:[]};if(d){keep.deaths=d;keep.dead=1}if(o.doom){keep.doom=1;keep.trueEnd=o.trueEnd||1}setMeta(keep)}BST=null;G=null;B=null;try{CAMP.pet=null}catch(e){}}
-newGame=function(force){if(!force&&hasProgress()){ovl(`<div class="ph">开始游戏 · 完整重启</div><div class="pb"><p>开始游戏会<b class="bd">清空全部进度</b>，从零开始：</p><p class="dim">当前这一局、营地状态、永恒合成 ✦、永久加成与下一局加成、永恒召唤物、身体、疯狂、图鉴、纪录、连续奇遇进度、看过的剧情、新手引导——全部归零。</p><p class="dim">只保留：音量与战斗速度设置${getMeta().deaths?'，以及「已死之人」':''}${getMeta().doom?'，以及「必死之人」':''}。</p><p>想接着玩，请点「继续游戏」。</p></div><div class="pf"><button class="btn g" data-a="x">取消</button><button class="btn r" data-a="newok">清空并重新开始</button></div>`,1);return}
+newGame=function(force){if(!force&&hasProgress()){ovl(`<div class="ph">开始游戏 · 完整重启</div><div class="pb"><p>开始游戏会<b class="bd">清空全部进度</b>，从零开始：</p><p class="dim">当前这一局、营地状态、永恒星尘 ◈、永久加成与下一局加成、永恒召唤物、身体、疯狂、图鉴、纪录、连续奇遇进度、看过的剧情、新手引导——全部归零。</p><p class="dim">只保留：音量与战斗速度设置${getMeta().deaths?'，以及「已死之人」':''}${getMeta().doom?'，以及「必死之人」':''}。</p><p>想接着玩，请点「继续游戏」。</p></div><div class="pf"><button class="btn g" data-a="x">取消</button><button class="btn r" data-a="newok">清空并重新开始</button></div>`,1);return}
  closeOvl();fullReset();campNew()};
 /* ================= 起名字 · 缝合台的出现与关闭 ================= */
 function heroName(){const n=getMeta().name;return n&&String(n).trim()||'符生'}
@@ -5047,7 +5051,7 @@ predHTML=function(){const sh=B.sheet,ks=Object.keys(sh);if(!ks.length)return `<d
  if(S_.ty&&S_.ty[c.ty])rows.push(RW2(S_.ty[c.ty]>0?'g':'b',(TYI[c.ty]||TYI.m)[2],`${S_.n}对${(TYI[c.ty]||TYI.m)[2]}${S_.ty[c.ty]>0?'有利':'不利'}：攻击 ${pc(S_.ty[c.ty])}`));
  const re=scRace(S_,c.R0.n);if(re){const L=[];if(re[1]!=1)L.push('攻击 '+pc(re[1]-1));if(re[2]!=1)L.push('防御 '+pc(re[2]-1));if(re[3])L.push('每轮再生 '+pc(re[3]));if(re[4])L.push('闪避 '+pc(re[4]));if(re[5])L.push('吸血 '+pc(re[5]));const good=(re[1]-1)+(re[2]-1)+re[3]*3+re[4]+re[5]>=0;if(L.length)rows.push(RW2(good?'g':'b',re[6],`${c.R0.n}·${L.join('，')}`))}
  scb=`<div class="prw">${PT('场景buff')}<span class="dim">${S_.n} · ${S_.d||''}</span></div>`+(rows.join('')||'<div class="prw psl"><span class="dim">此召唤物不受场景影响</span></div>')}}catch(e){}
- let syn='';try{const live=B.P.filter(u=>u.hp>0),ps={hp:1,race:c.R0.n,el:c.m&&{g:c.m.g},ro:c.ro&&{n:c.ro.n},ty:c.ty,rt:c.R0.t},bef=synList(live).map(s=>s.n),nw=synList([...live,ps]).filter(s=>!bef.includes(s.n));if(nw.length)syn=`<div class="prw">${PT('新增共鸣')}</div>`+nw.map(s=>`<div class="prw psl"><span class="rch g">✦${s.n}</span><span>全队${effTxt(s.e)}</span></div>`).join('')}catch(e){}
+ let syn='';try{const live=B.P.filter(u=>u.hp>0),ps={hp:1,race:c.R0.n,el:c.m&&{g:c.m.g},ro:c.ro&&{n:c.ro.n},ty:c.ty,rt:c.R0.t},bef=synList(live).map(s=>s.n),nw=synList([...live,ps]).filter(s=>!bef.includes(s.n));if(nw.length)syn=`<div class="prw">${PT('新增共鸣')}</div>`+nw.map(s=>`<div class="prw psl"><span class="rch g">◈${s.n}</span><span>全队${effTxt(s.e)}</span></div>`).join('')}catch(e){}
  const tags=[],tds=[];(c.tags||[]).forEach(t=>{const d=tagDesc(t);if(d)tds.push(`<div class="prw psl"><span class="rch g">${t.replace(/^被动·|^共鸣·/,'')}</span><span>${d}</span></div>`);else tags.push(`<div class="prw psl"><span class="rch ${t[0]=='忌'||t.startsWith('不擅')?'b':'g'}">${t}</span><span>${featDesc(t)}</span></div>`)});if(c.rx&&c.rx.x){try{const r=rxOf(c.m.g,c.s?c.s.g:c.m.g);tags.push(`<div class="prw psl"><span class="rch g">${elIco(c.m.g)}${c.s?elIco(c.s.g):''}${r.n}</span><span>属性反应：${effTxt(r.e)}</span></div>`)}catch(e){}}
  return head+`<div class="pr-b pb pr2"><div class="prw st2">${PT('三围')}<span>♥<b>${hp}</b>${dl('hp')}</span><span>⚔<b>${at}</b>${dl('atk')}</span><span>⛨<b>${df}</b>${dl('def')}</span>${c.hm&&Math.abs(c.hm-1)>.01?`<span>✚<b>×${c.hm.toFixed(1)}</b></span>`:''}</div>${sk}${vs}${scb}${syn}${tags.length?`<div class="prw">${PT('特性')}</div>`+tags.join(''):''}${tds.length?`<div class="prw">${PT('被动 · 共鸣')}</div>`+tds.join(''):''}</div>`};
 
@@ -5070,7 +5074,7 @@ const TIPONCE=[[/拖到发光的召唤物/,'feed'],[/拖到符咒盒上停一下
 uiHTML=function(u){const p=u.side=='p',T=TYI[u.ty]||TYI.m,els=[u.el&&u.el.g,u.se&&u.se.g,...((u.ext&&u.ext.xsub)||[]).map(e=>MAT[e.mi].e)].filter(x=>x!=null&&x>=0);
  const ST=[[u.tc,'嘲讽','g'],[u.sh>0,'盾'+Math.round(u.sh),'g'],[u.ab>0,'振奋','g'],[u.bl>0,'致盲','b'],[u.cs>0,'诅咒','b'],[u.po>0,'毒'+u.po,'b'],[u.sn>0,'眩晕','b'],[u.sl>0,'迟缓','b'],[u.wk>0,'虚弱','b'],...(typeof K2T!='undefined'?Object.keys(K2T).map(k=>[u[k]>0,K2T[k]+(u[k]>1?u[k]:''),'b']).concat(Object.keys(AMPN).map(k=>[u[k]>0,AMPN[k],'g'])):[])].filter(x=>x[0]).map(x=>`<span class="rch ${x[2]}">${x[1]}</span>`);
  const sk=(u.sks&&u.sks.length?u.sks:[]).map(k=>{const S=SKL[k.i],C=S?CATI[S.cat]||CATI.off:CATI.off;return `<span class="rch">${uiIco(C[0],C[1],C[2])}${S?S.n:k.n}</span>`}).join('')||`<span class="rch dim">本源术</span>`;
- const cs=u.ro?(u.csk?`<span class="rch g">★${u.csk.n}</span>`:`<span class="rch dim">🔒Lv${u.cap}</span>`):'';const bs=u.bsp?`<span class="rch">✦${BSK[u.bsp].n} ${Math.min(100,Math.round(u.chg||0))}%</span>`:'';
+ const cs=u.ro?(u.csk?`<span class="rch g">★${u.csk.n}</span>`:`<span class="rch dim">🔒Lv${u.cap}</span>`):'';const bs=u.bsp?`<span class="rch">◈${BSK[u.bsp].n} ${Math.min(100,Math.round(u.chg||0))}%</span>`:'';
  const bon=[u.rxn&&u.rxn,...(u.res||[]).map(r=>RESN[r.t][0]+ROMAN[r.tier]),...(u.psv||[]).map(id=>PSVD[id].n),...(u.bnd||[])].filter(Boolean).map(b=>`<span class="rch g">${b}</span>`).join('');
  const afx=(u.afx||[]).map(a=>`<span class="rch b">${a}</span>`).join('')+(u.ph2?'<span class="rch b">狂化</span>':'');
  if(p&&UI.mode=='battle'&&UI._tu!==u.id){UI._tu=u.id;setTimeout(()=>tip('双击下场（1 能量）· 长按拖动换位 · 拖到同种族、同主属性的召唤物身上合成'),50)}
@@ -5078,7 +5082,7 @@ uiHTML=function(u){const p=u.side=='p',T=TYI[u.ty]||TYI.m,els=[u.el&&u.el.g,u.se
  <div class="hpb"><b style="width:${Math.max(0,Math.min(1,u.hp/u.mh))*100}%"></b></div><p class="ust">♥${Math.max(0,Math.round(u.hp))}/${u.mh}　⚔${eAtk(u).toFixed(0)}　⛨${eDef(u).toFixed(0)}　${uiIco('feather','#eef2ff','速度')}${eSpd(u)}</p>
  <div class="uch"><span class="rch">${u.race}</span>${u.ro?`<span class="rch">${u.ro.n}</span>`:''}${u.et?'<span class="rch g">永恒</span>':''}${u.br?'<span class="rch g">烙印</span>':''}${afx}${ST.join('')}</div><div class="uch">${sk}${cs}${bs}</div>${bon?`<div class="uch">${bon}</div>`:''}`};
 /* 战况栏：一行 */
-{const _rh=renderHUD;renderHUD=function(){const r=_rh.apply(this,arguments);try{const h=$('hud');const t=h.querySelector('.t'),sc=h.querySelector('.sc');if(t){const k=B.kind,c=NTN[k][2].toString(16).padStart(6,'0');t.innerHTML=`<span class="kb" style="--c:#${c}">${NTN[k][0]}</span> 卷${G.m} · 回合${B.t}${k=='trial'?'/2':''} · ${SC[B.sc].n}`}if(sc)sc.remove();const sy=h.querySelector('.sy');if(sy)sy.innerHTML=(B.syP||[]).map(s=>`<span class="rch g">✦${s.n}</span>`).join('')}catch(e){}return r}}
+{const _rh=renderHUD;renderHUD=function(){const r=_rh.apply(this,arguments);try{const h=$('hud');const t=h.querySelector('.t'),sc=h.querySelector('.sc');if(t){const k=B.kind,c=NTN[k][2].toString(16).padStart(6,'0');t.innerHTML=`<span class="kb" style="--c:#${c}">${NTN[k][0]}</span> 卷${G.m} · 回合${B.t}${k=='trial'?'/2':''} · ${SC[B.sc].n}`}if(sc)sc.remove();const sy=h.querySelector('.sy');if(sy)sy.innerHTML=(B.syP||[]).map(s=>`<span class="rch g">◈${s.n}</span>`).join('')}catch(e){}return r}}
 /* 材料卡：图标 + 标签，特技只写名字 */
 mcard=function(mi,star,foot,extra){const m=MAT[mi],c=m.e>=0?ECS[m.e]:'#c8b890';return `<div class="mc mc2" style="--c:${c}"><div class="mn">${elIco(m.e)}${m.n}</div><div class="ms">${star}★<small><i class="eico"></i>${TIERC[star-1]}</small></div><div class="uch"><span class="rch">${m.o}</span><span class="rch">${m.f}</span><span class="rch">${m.r}</span></div><div class="mt">${skS(m.k)}</div>${m.sp9?`<div class="sp${star>=9?'':' off'}">9★ ${m.sp9.n}</div>`:''}${m.sp10?`<div class="sp${star>=10?'':' off'}">10★ ${m.sp10.n}</div>`:''}${spExtra(m,star,0)}${extra||''}${foot?`<div class="ft2">${foot}</div>`:''}</div>`};
 /* 环境事件提示更短 */
@@ -5150,7 +5154,7 @@ lostDeath=function(){UI.lostD=1;UI.lock=1;let s=san();const iv=setInterval(()=>{
 /* 经死之人：带入下一局 */
 {const _dp=depart;depart=function(){const r=_dp.apply(this,arguments);const md=getMeta();if(md.jszr>0){md.jszr--;setMeta(md);G.coreMax+=10;G.core+=10;G.jszrE=1;save();setTimeout(()=>banner('经死之人','核心上限 +10 · 首回合能量 +3'),3200)}return r}}
 {const _ts=turnStart;turnStart=function(){const r=_ts.apply(this,arguments);if(B&&G&&G.jszrE&&B.t==1){B.en+=3;G.jszrE=0}return r}}
-/* —— 成就系统：100 个（含多阶段），奖励永恒合成；完整重启或献祭死亡会一起清空 —— */
+/* —— 成就系统：100 个（含多阶段），奖励永恒星尘；完整重启或献祭死亡会一起清空 —— */
 const ACL=[['win','百战','战斗胜利 {n} 次',[1,10,30,100,300]],['elite','斩将','击败精英 {n} 次',[1,5,20,50]],['boss','屠魁','击败首领 {n} 次',[1,3,10,25]],['vol','深潜','到达第 {n} 卷',[2,3,5,8,10,15]],
  ['kill','血债','击败敌人 {n} 个',[10,100,500,1500]],['fuse','符匠','召唤 {n} 次',[1,20,100,300]],['et','永恒','缝出永恒召唤物 {n} 个',[1,3,10]],['feed','喂养','给召唤物升级 {n} 次',[10,50,200]],
  ['maxlv','圆满','召唤物升到领悟等级 {n} 次',[1,10,30]],['evo','升格','召唤物进化 {n} 次',[1,5,20]],['mut','异变','合成出变异 {n} 次',[1,10,30]],['ffuse','并蒂','场上融合 {n} 次',[1,10,50]],
@@ -5165,9 +5169,9 @@ const acMeta=()=>{const md=getMeta();md.ach=md.ach||{c:{},d:[]};return md};
 function acVal(k,md){const a=md.ach.c;if(k=='dex')return (md.dex||[]).length;if(k=='saga')return (md.sgDone||[]).length;if(k=='mad')return Math.max(a.mad||0,md.mad||0);if(k=='school')return (a.sch||[]).length;return a[k]||0}
 function acAdd(k,v,set){const md=acMeta();const a=md.ach.c;if(set)a[k]=Math.max(a[k]||0,v);else a[k]=(a[k]||0)+(v==null?1:v);setMeta(md);acCheck()}
 function acCheck(){const md=acMeta();let got=[];ACH.forEach(x=>{if(md.ach.d.includes(x.id))return;if(acVal(x.k,md)>=x.v){md.ach.d.push(x.id);md.ec=(md.ec||0)+x.r;md.ecAll=(md.ecAll||0)+x.r;got.push(x)}});if(got.length){setMeta(md);try{if(UI.mode=='camp')campHud()}catch(e){}got.forEach((x,i)=>setTimeout(()=>acToast(x),i*1400))}}
-function acToast(x){let el=$('achT');if(!el){el=document.createElement('div');el.id='achT';$('game').appendChild(el)}el.innerHTML=`<b>🏆 ${x.n}</b><span>${x.d}</span><i>✦${x.r}</i>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');try{sfx('coin')}catch(e){}}
-function achUI(){const md=acMeta(),done=md.ach.d;ovl(`<div class="ph">成就 <small>${done.length}/${ACH.length} · 奖励永恒合成</small></div><div class="pb"><div class="achg">${ACL.map(([k,t])=>{const L=ACH.filter(x=>x.k==k),v=acVal(k,md),nx=L.find(x=>!done.includes(x.id));
- return `<div class="ach${nx?'':' all'}"><div class="ah"><b>${t}</b><span>${L.map(x=>`<i class="${done.includes(x.id)?'on':''}">${x.n.split('·')[1]||'★'}</i>`).join('')}</span></div><p>${nx?nx.d:L[L.length-1].d}</p><div class="abar"><b style="width:${Math.min(100,v/(nx?nx.v:L[L.length-1].v)*100)}%"></b></div><small>${Math.min(v,nx?nx.v:v)}/${nx?nx.v:L[L.length-1].v}${nx?` · ✦${nx.r}`:' · 全部完成'}</small></div>`}).join('')}</div></div><div class="pf"><span></span><button class="btn" data-a="x">关闭</button></div>`);$('ovl').querySelector('.pn').classList.add('fixh')}
+function acToast(x){let el=$('achT');if(!el){el=document.createElement('div');el.id='achT';$('game').appendChild(el)}el.innerHTML=`<b>🏆 ${x.n}</b><span>${x.d}</span><i>◈${x.r}</i>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');try{sfx('coin')}catch(e){}}
+function achUI(){const md=acMeta(),done=md.ach.d;ovl(`<div class="ph">成就 <small>${done.length}/${ACH.length} · 奖励永恒星尘</small></div><div class="pb"><div class="achg">${ACL.map(([k,t])=>{const L=ACH.filter(x=>x.k==k),v=acVal(k,md),nx=L.find(x=>!done.includes(x.id));
+ return `<div class="ach${nx?'':' all'}"><div class="ah"><b>${t}</b><span>${L.map(x=>`<i class="${done.includes(x.id)?'on':''}">${x.n.split('·')[1]||'★'}</i>`).join('')}</span></div><p>${nx?nx.d:L[L.length-1].d}</p><div class="abar"><b style="width:${Math.min(100,v/(nx?nx.v:L[L.length-1].v)*100)}%"></b></div><small>${Math.min(v,nx?nx.v:v)}/${nx?nx.v:L[L.length-1].v}${nx?` · ◈${nx.r}`:' · 全部完成'}</small></div>`}).join('')}</div></div><div class="pf"><span></span><button class="btn" data-a="x">关闭</button></div>`);$('ovl').querySelector('.pn').classList.add('fixh')}
 Object.assign(ACT,{achUI(){achUI()}});
 /* 埋点 */
 {const _v=victory;victory=function(){try{if(B){acAdd('win');if(B.kind=='elite'&&!B.madF)acAdd('elite');if(B.kind=='boss')acAdd('boss');acAdd('kill',B.E.length);if(B.rk)acAdd('risk')}}catch(e){}return _v.apply(this,arguments)}}
@@ -5486,8 +5490,8 @@ function keepCard(u,i,on){const T=TYI[u.ty]||TYI.m,S=u.sk&&SKL[u.sk.i],C=S?CATI[
  return `<div class="mc kp kc2${pic?' kpx':''}${on?' on':''}" data-a="keepT" data-i="${i}" style="--c:${u.c};--ec:${u.el!=null&&u.el>=0&&ECS[u.el]?ECS[u.el]:'#a89878'}">${pic?`<div class="kpi"><img src="${pic}" alt=""></div><div class="kin">`:''}
  <div class="kh"><b class="mn">${u.n}</b></div>
  <div class="ks"><span>♥生命 <b>${Math.round(u.hp)}</b>/${u.mh}</span>${u.atk!=null?`<span>⚔攻击 <b>${u.atk}</b></span><span>⛨防御 <b>${u.def}</b></span>`:''}</div>
- <div class="kr">${u.race?`<span class="rch">${u.race}</span>`:''}${u.ro?`<span class="rch">${uiIco(T[0],T[1],T[2])}${u.ro}</span>`:''}${els.map(g=>`<span class="rch">${elIco(g)}${EL[g]?EL[g].n:''}</span>`).join('')}${u.lv?`<span class="lv">Lv${u.lv}</span>`:''}</div>
- <div class="kk">${S?`${uiIco(C[0],C[1],C[2])}<b>${S.n}</b><span class="dim">${TGN[S.tg]||''}</span>${sd?`<small>${sd}</small>`:''}`:'<span class="dim">本源术</span>'}</div>
+ <div class="kr">${u.race?`<i class="kl">种族</i><span class="rch">${u.race}</span>`:''}${u.ro?`<i class="kl">职业</i><span class="rch">${uiIco(T[0],T[1],T[2])}${u.ro}</span>`:''}${els.length?'<i class="kl">属性</i>':''}${els.map(g=>`<span class="rch">${elIco(g)}${EL[g]?EL[g].n:''}</span>`).join('')}${u.lv?`<span class="lv">Lv${u.lv}</span>`:''}</div>
+ <div class="kk">${S?`<i class="kl">技能</i>${uiIco(C[0],C[1],C[2])}<b>${S.n}</b><span class="dim">目标：${TGN[S.tg]||''}</span>${sd?`<small><i class="kl">效果</i>${sd}</small>`:''}`:'<span class="dim">本源术</span>'}</div>
  <div class="ksw">${u.sw!=null?swTag(u.sw):''}</div>
  <div class="ft2"><span class="dim">${u.pos<3?'前排':'后排'}</span>${on?'<span class="tag b">已选</span>':'<span class="tag">点选</span>'}</div>${pic?'</div>':''}</div>`}
 /* 模型小图：按配方缓存，同一个召唤物只渲染一次 */
@@ -6498,7 +6502,7 @@ const BC={
 function OBJ(k,x,z,lab,sub,y,fn){VX.begin();try{fn()}catch(e){console.warn(e)}const inner=VX.end();inner.position.set(-x,0,-z);const g=new THREE.Group();g.position.set(x,0,z);g.add(inner);g.userData.k=k;TGT.add(g);CAMP.O[k]={g,lab,sub,y};CAMP.objs.push(g);return g}
 /* 夜空：上暗下亮的雾蓝，靠近地平线一层更浅的雾，零星几颗星 */
 function campSky(){const cv=document.createElement('canvas');cv.width=8;cv.height=256;const x=cv.getContext('2d'),g=x.createLinearGradient(0,0,0,256);
- g.addColorStop(0,'#05070e');g.addColorStop(.55,'#0b1220');g.addColorStop(.85,'#101826');g.addColorStop(1,'#101826');x.fillStyle=g;x.fillRect(0,0,8,256);
+ g.addColorStop(0,'#04060c');g.addColorStop(.55,'#080d18');g.addColorStop(.85,'#0a101a');g.addColorStop(1,'#0a101a');x.fillStyle=g;x.fillRect(0,0,8,256);
  const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.magFilter=THREE.LinearFilter;return t}
 /* 平地上随机撒点：抖动网格 + 最小间距，不会排成圈 */
 function scatter(seed,x0,z0,x1,z1,step,ok){const out=[];let n=0;for(let gx=x0;gx<=x1;gx+=step)for(let gz=z0;gz<=z1;gz+=step){n++;const x=gx+(h3(n,seed,1)-.5)*step*.95,z=gz+(h3(n,seed,2)-.5)*step*.95;if(ok(x,z,h3(n,seed,3)))out.push([x,z,h3(n,seed,4),h3(n,seed,5)])}return out}
@@ -6542,7 +6546,7 @@ function campFarWoods(BZ){const far=ground(30,.3,(x,z,y)=>{const n=fbm(x*.5+9,y,
    mine.forEach(([x,z,a,b],i)=>{E3.set(0,a*6.283,0);Qn.setFromEuler(E3);const k=smin+(smax-smin)*b;P3.set(x,-.05,z);S3.set(k,k*(.9+a*.25),k);M4.compose(P3,Qn,S3);im.setMatrixAt(i,M4)});
    im.instanceMatrix.needsUpdate=true;im.castShadow=false;im.receiveShadow=false;im.frustumCulled=false;im.userData.own=0;TGT.add(im)})});
  put(V1,near,1.15,1.9);put(V2,out,1.6,2.6);CAMP.farN=[near.length,out.length]}
-function campVox(){TGT.background=campSky();TGT.fog=new THREE.FogExp2(0x101826,.052);
+function campVox(){TGT.background=campSky();TGT.fog=new THREE.FogExp2(0x0a101a,.04);
  const hf=()=>0;
  ground(11,.045,(x,z,y)=>{const d=Math.hypot(x,z),n=fbm(x*2,y,z*2);if(z>3.4&&Math.abs(x+Math.sin(z*.7)*.25)<.75+.15*n)return mix(hx(0x4a3a2a),hx(0x6a5038),n);if(d<.9)return mix(hx(0x1a1210),hx(0x3a2a1e),n);if(d<4.2&&n<.62)return mix(hx(0x4a3a2a),hx(0x6a5038),n);return mix(hx(0x24301c),hx(0x3e4a26),n)},hf);
  const gs=store(.022);for(let i=0;i<GRN(1400);i++){const a=h3(i,1,2)*6.283,r=1.2+h3(i,3,4)*9.6,x0=Math.cos(a)*r,z0=Math.sin(a)*r;const outer=r>3.8,nb=3+Math.floor(h3(i,9,1)*5);
@@ -7430,7 +7434,7 @@ V.vxMenuOn=()=>VXMENU.on();V.vxMenuPrep=s=>VXMENU.prep(s);
 #menu .mb .btn[data-a=cont]::before,#menu .mb .btn.g::before{background-image:var(--u-iccont)}
 #menu .mb .btn:hover{filter:drop-shadow(3px 4px 0 #000a) drop-shadow(0 0 6px #ff5a2a88) brightness(1.08)}
 /* 关闭键：弹窗右上角的铁扣 */
-.pn.px>.ucls{position:absolute!important;right:-6px;top:-6px;z-index:7;width:30px;height:30px;min-width:0!important;min-height:0!important;padding:0!important;letter-spacing:0!important;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;border-image:var(--u-obs) 6 fill / 6px repeat!important;color:#ff6a4a!important;text-shadow:0 0 4px #ff2a1a,1px 1px 0 #000!important}
+.pn.px>.ucls{position:absolute!important;right:-6px;top:-6px;z-index:7;width:30px;height:30px;min-width:0!important;min-height:0!important;padding:0!important;letter-spacing:0!important;font-size:1.25em;line-height:1;display:flex;align-items:center;justify-content:center;border-image:var(--u-obs) 6 fill / 6px repeat!important;color:#ff6a4a!important;text-shadow:0 0 4px #ff2a1a,1px 1px 0 #000!important}
 /* 背包分类、排序 */
 .btabs button,.pn.px .bsort button{background:transparent;border:0;border-image:var(--u-leather) 6 fill / 6px repeat;box-shadow:none;color:#f6e2b8!important;text-shadow:1px 1px 0 #1a0e06}
 .btabs button.on,.pn.px .bsort button.on{border-image:var(--u-blood) 6 fill / 6px repeat;color:#ffe9a0!important;box-shadow:none;text-shadow:1px 1px 0 #3a0402}
@@ -7632,10 +7636,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pn.px .esp.full u{color:#8a5a08}
 
 /* ===== 营地后方 / 残页合成台 ===== */
-#campTurn{position:absolute;right:calc(1em + env(safe-area-inset-right,0px));bottom:2.6em;z-index:5;pointer-events:auto;display:flex;align-items:center;gap:.55em;padding:4px 12px 4px 8px;border:10px solid transparent;border-image:var(--u-iron2) 5 / 10px repeat;background:var(--u-hide) 0 0/128px 128px;background-clip:padding-box;color:#ffe9a8;font:inherit;font-size:12px;line-height:1.25;cursor:pointer;image-rendering:pixelated;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#campTurn{position:absolute;right:calc(1em + env(safe-area-inset-right,0px));bottom:2.6em;z-index:5;pointer-events:auto;display:flex;align-items:center;gap:.55em;padding:4px 12px 4px 8px;border:10px solid transparent;border-image:var(--u-iron2) 5 / 10px repeat;background:var(--u-hide) 0 0/128px 128px;background-clip:padding-box;color:#ffe9a8;font:inherit;font-size:1em;line-height:1.25;cursor:pointer;image-rendering:pixelated;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #campTurn span{display:flex;flex-direction:column;align-items:flex-start}
 #campTurn b{font-weight:normal;color:#ffd54a;font-size:var(--cM,13.2px);font-family:var(--cFM,inherit);letter-spacing:2px;text-shadow:1px 1px 0 #000}
-#campTurn small{color:#c8a878;font-size:11px;letter-spacing:1px}
+#campTurn small{color:#c8a878;font-size:0.917em;letter-spacing:1px}
 #campTurn .ctI{display:flex;color:#ffd54a;filter:drop-shadow(1px 1px 0 #000)}
 #campTurn.ctBk .ctI{transform:scaleX(-1)}
 #campTurn:active{filter:brightness(1.3);transform:translateY(1px)}
@@ -7828,6 +7832,7 @@ body:has(#bui:not(.hidden)) #dlg .dk,body:has(#bui:not(.hidden)) #tut .tk{right:
  const st=document.createElement('style');st.id='uiTheme';st.textContent=css;document.head.appendChild(st);
  const deco=()=>{const o=document.getElementById('ovl');if(!o)return;const p=o.querySelector(':scope>.pn.px');if(!p)return;try{typeof uiMoveClose=='function'&&uiMoveClose(p)}catch(e){}if(p.querySelector(':scope>.uo'))return;['tl','tr','bl','br'].forEach(k=>{const i=document.createElement('i');i.className='uo '+k;p.appendChild(i)})};
  const hook=()=>{const o=document.getElementById('ovl');if(!o)return setTimeout(hook,200);new MutationObserver(deco).observe(o,{childList:true});deco()};hook()})();
+
 /* ================= 材料 / 道具图标：程序化像素绘制（按「形」骨架 + 名字关键字细节 + 元素配色，变体保证最多 3 个共用一张图） ================= */
 /* 每个材料挑好的变体号（离线计算：同「形」内两两拉开差距，1554 张全部不同） */
 var MICK='(9(O)C(XB9()8(((((*(?*)(D(((KU(RW(0XM.LE8(((+(W((S(*3URD>5E92*GC*0Q8QW<(9((:(7+EL,()+)))=4((()()VK-R(((3(B()A.5(+(((()()<+@(S+(=2RG>CDD?OMU@((U(D+5()V6(0(W(BL)(=2<6NDOGJQ91O**8R,.XQX,Q(8BOB;9(9(53>M55V3A()RRR))(7*7P5.(T7(=8.B=S1P7(8))*(D)GCXU0+A+5L(+MB0Y3.(?+@C(((T=)(G5-,,YS4(*ECO:,G)0W5;L8141ML3UI)+VI6(>((((07*QA<BE(R)):Q7A.+,:0H@Q*1<TI>4R1(?C2=((()+5YP1J)1G.)Q)L4K@1X((4HYYW-E9NKKB)Q*PU;6(HS-EU9W+5R>P3=LLN1((=)8:+XGW2)B)W=>25.LNGS:**V?(<B4@A,S3XT751BL,PI81E2HU9+4T5?31<MLIP24+(,AT)CHVCT74>M<EE*;+3J(Q.L0/JV-)PH+Q.01.((9(,2;/(G,L(R;)1)*WO3P;O>)X:@();/ARKJ0THSQ?VU@9B:MLABN2Y>9>+*HMY6GP17-=S1HHKVT;1P*B655SJ<()5U,GM,=O6(8TGNUBW,;0()(*+)0+.9(;()?*-HW<1HG-SC8T<IE2>EV(T()D5=K4,;VB9092OMI,0(+E5<-P@S;42)2)GUN9H,=C;H=>.V+XI4CS;C=VT(,S,R5;Q8;*SVGHO(Q2/Q)/I5E,4E@0:8OC>007FQ<6MS:UI>4KEBJX-*?TT()-,L++18I(<9A8+O*FNQB.CUAE69KYV8:6PGOT5().U,U9X)0)MMHPR+URR)T=GNMC->S4RYXP(7?9V<A>41PG=BF6M.:8?Y*@=)=AI7J1G>RAH91,N:BM5RSE@+@2NDQHM07J+G85(OTD2NK90<E@109HB;,I;((5+BN8RO8=-0OJ53<?7/H??.;S?LWGRNE/;EHLN+(2);()??2*-/JEF<:,/NQHM-65FU8F9ULB/1?<PLS904A*P0=RR0)C(2EV9I4AM)2F.@HK*GTK/M1QDJC>C+BQ:@/X-U.5)(D*IG/6I5T33;J/R(L77Y:@()7:@@J72./K@D:VTC/9Q()O)<5OGT;2CR*I=<F6I(<YOFJ5ADA>?*M+UO:-P;:-IRQH;X5A7FFC5BO)USN50?/EE555203H;L85LVV4N3YDG+>V@)XY7TIFT((?4)*YBV8W/BOOJ11LNAF):(SV?EO=I:)S*SNELGV0I(:R?>6Q+=AC?2P)JK/A,E@PX/U(TBS/X=,3)S1AMS@62Q57>(P5UW-R28=>SY,M;62/IS7I93?Q=G,X@EWIBI2>J14=B:1C=JTKS/GJ/,+U6@+JOE:MF>AISQN42TDPY=<=)LF35:QK?19QN,RDA00>04/XO5HP>HLSV(-2?RSB26AGKC2(2J0M6YRI-B1,058*EG@MLW8N>/?E.QLE(2U=PD-YLSIE?K(WKO+O<<F)81)WX:50:IN4+0U.IH(P372X;LDD0CUSVQSH+65EC@06?';
@@ -8245,7 +8250,7 @@ document.addEventListener('pointerdown',mgIn('down'));document.addEventListener(
 /* ================= 原初之符残页：分套收集、拾页人、营地后方与家具 ================= */
 const PGS=[
  {k:'mat',n:'材料合成台',need:3,d:'用图鉴里已经解锁的材料组合出新材料，放进合成箱；出发前可以换进背包。'},
- {k:'brand',n:'烙印合成台',need:5,d:'缝合台左侧多出「烙印合成台」：用图鉴材料合成跨局保存的烙印召唤物（每局 1 只，按魂重花 ✦）。'},
+ {k:'brand',n:'烙印合成台',need:5,d:'缝合台左侧多出「烙印合成台」：用图鉴材料合成跨局保存的烙印召唤物（每局 1 只，按魂重花 ◈）。'},
  {k:'god',n:'炼神炉',need:20,d:'烙印合成台的升级：每局不再限制烙印次数，可以一直合成。'},
  {k:'relic',n:'遗物陈列架',need:6,d:'拿到过的遗物会摆在这里，每局出发前可以带走 1 件。'},
  {k:'scry',n:'占卜镜',need:4,d:'出发前看见第一卷的场景和首领，提前搭配材料。'},
@@ -8269,7 +8274,7 @@ const PAGER_LINES=[L_('pager','n','……嘘。别把它塞进口袋，残页会
 storyPost=function(){G.frag=(G.frag||0)+1;const k=bossKey(G.m),first=!getMeta().pager,d=pgDrop();
  const L=[L_(k,'d','……残页，拿去吧……祂会记住你的……')];
  if(d){L.push(L_(null,'n',`获得原初之符残页 ·「${d.s.n}」第 ${d.no} 页（${d.have}/${d.s.need}）`));if(d.have>=d.s.need)L.push(L_('me','n',`「${d.s.n}」的图纸凑齐了。回营地就能造出来。`))}
- else L.push(L_(null,'n','残页已经全部集齐。新的这张化成了一缕光：永恒合成 ✦+5'));
+ else L.push(L_(null,'n','残页已经全部集齐。新的这张化成了一缕光：永恒星尘 ◈+5'));
  return talk(L).then(()=>{if(first&&d){const m2=getMeta();m2.pager=1;setMeta(m2);return talk(PAGER_LINES)}})};
 
 /* —— 营地后方：家具模型 —— */
@@ -8317,7 +8322,7 @@ const CAMV={a:0,tg:0};
 /* 转身图标：像素画的弯箭头 */
 const CTICO=(()=>{const P=['..####...','.#....#..','#......#.','#......#.','#....#####','#.....###.','.#.....#..','..##......'];let r='';P.forEach((row,y)=>[...row].forEach((c,x)=>{if(c=='#')r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}));return `<svg viewBox="0 0 10 8" width="20" height="16" shape-rendering="crispEdges" fill="currentColor">${r}</svg>`})();
 function campTurnSync(){let b=$('campTurn');const sc=$('campScr');if(!sc)return;if(!b){b=document.createElement('button');b.id='campTurn';b.className='px';b.dataset.a='campTurn';sc.appendChild(b)}
- const on=pgAny();b.style.display=on?'':'none';const bk=CAMV.tg>.5;b.classList.toggle('ctBk',bk);b.innerHTML=`<i class="ctI">${CTICO}</i><span><b>${bk?'回到篝火':'营地后方'}</b><small>${bk?'篝火 · 帐篷':'残页 · 家具'}</small></span>`;if(!on)CAMV.tg=0}
+ const on=pgAny();b.style.display=on?'':'none';const bk=CAMV.tg>.5;b.classList.toggle('ctBk',bk);b.innerHTML=`<i class="ctI">${CTICO}</i><span><b>${bk?'回到篝火':'营地后方'}</b></span>`;if(!on)CAMV.tg=0}
 {const _ch=campHud;campHud=function(){const r=_ch.apply(this,arguments);try{campTurnSync()}catch(e){}return r}}
 /* —— 点击家具 —— */
 const FURACT={bench:()=>benchUI()};
@@ -8355,15 +8360,15 @@ function matSynUI(){const S=UI.ms,md=getMeta(),xs=md.xs||0,ec=md.ec||0;const ea=
   res=`<p class="msf"><b class="mse" style="--c:${ECS[ea]}">${EL[ea].n}</b> + <b class="mse" style="--c:${ECS[eb]}">${EL[eb].n}</b> → <b class="mse msout" style="--c:${ECS[c]}">${EL[c].n}</b></p>`+(pool.length?`<p class="dim">可能出 ${pool.length} 种「${EL[c].n}」材料${nd?`，其中 ${nd} 种图鉴里还没有`:''}</p>`:`<p class="msw">「${EL[c].n}」最低 ${ms}★ 起，至少要 ${ms-1} 颗点星砂才能合成。</p>`)}}
  const left=`<div class="msL"><div class="msin">${slot('a',S.a)}<span class="msplus">+</span>${slot('b',S.b)}</div><div class="msres">${res}</div>
   <div class="msst"><span>目标星级</span><button class="pxb" data-a="msK" data-i="-1">−</button><b>${S.k}★</b><button class="pxb" data-a="msK" data-i="1">+</button></div>
-  <p class="mscost">消耗：永恒合成 ✦1${need?` · 点星砂 ×${need}`:''} · 成功率 <b>${Math.round(MSSR[S.k-1]*100)}%</b></p>
-  <p class="dim">持有：✦${ec} · 点星砂 ${xs}　<button class="pxb mini" data-a="xsBuy">用 ✦${XSP} 换 1 颗点星砂</button></p>
+  <p class="mscost">消耗：永恒星尘 ◈1${need?` · 点星砂 ×${need}`:''} · 成功率 <b>${Math.round(MSSR[S.k-1]*100)}%</b></p>
+  <p class="dim">持有：◈${ec} · 点星砂 ${xs}　<button class="pxb mini" data-a="xsBuy">用 ◈${XSP} 换 1 颗点星砂</button></p>
   </div>`;
  const box=msBox(),log=md.msh||[],inCamp=UI.mode=='camp'&&G&&G.camp;
  const right=`<div class="msR"><div class="btabs msT"><button class="${S.tab=='box'?'on':''}" data-a="msTab" data-i="box">合成材料 ${box.length}</button><button class="${S.tab=='log'?'on':''}" data-a="msTab" data-i="log">合成记录</button></div><div class="msRb">${
   S.tab=='box'?(box.length?box.map((x,i)=>{const inB=G&&G.coll&&(x.mi in G.coll);return `<div class="msbx">${msCard(x.mi,x.star)}${inCamp?(inB?'<span class="mstag">已在背包</span>':`<button class="pxb mini" data-a="msSwap" data-i="${i}">换进背包</button>`):''}</div>`}).join(''):'<p class="dim bagE">合成箱还是空的。</p>')
   :(log.length?log.slice().reverse().map(r=>`<div class="mslog${r.ok?'':' fail'}"><span>${MAT[r.a].n} + ${MAT[r.b].n}</span><span>→ ${r.ok?`<b>${MAT[r.mi].n}</b> ${r.k}★`:`失败（${r.k}★）`}</span></div>`).join(''):'<p class="dim bagE">还没有合成过。</p>')}</div>
   ${inCamp?'<p class="dim msnote">换进背包不消耗合成箱里的材料；背包最多 20 种，满了会让你选一种换出去。</p>':''}</div>`;
- ovl(`<div class="ph">材料合成台 <small>用图鉴里的材料组合出新材料；每次扣 ✦1，原料不会被消耗</small></div><div class="pb"><div class="msg">${left}${right}</div></div><div class="pf"><span></span><button class="btn g" data-a="x">关闭</button><button class="btn${can?'':' off'}" data-a="msGo">合成</button></div>`);$('ovl').querySelector('.pn').classList.add('msp')}
+ ovl(`<div class="ph">材料合成台 <small>用图鉴里的材料组合出新材料；每次扣 ◈1，原料不会被消耗</small></div><div class="pb"><div class="msg">${left}${right}</div></div><div class="pf"><span></span><button class="btn g" data-a="x">关闭</button><button class="btn${can?'':' off'}" data-a="msGo">合成</button></div>`);$('ovl').querySelector('.pn').classList.add('msp')}
 function msPickUI(slot){const S=UI.ms,md=getMeta(),L=md.dex.map(Number).filter(mi=>MAT[mi]&&MAT[mi].e>=0&&!MAT[mi].body);const els=[...new Set(L.map(mi=>MAT[mi].e))].sort((a,b)=>a-b);
  const f=S.f,show=L.filter(mi=>f<0||MAT[mi].e===f).sort((a,b)=>MAT[a].e-MAT[b].e||MAT[a].s0-MAT[b].s0);
  ovl(`<div class="ph">选择材料 <small>图鉴里已经解锁的材料（不会被消耗）</small></div><div class="pb"><div class="msfl"><button class="pxb${f<0?' on':''}" data-a="msF" data-i="-1">全部</button>${els.map(e=>`<button class="pxb${f===e?' on':''}" data-a="msF" data-i="${e}" style="color:${ECS[e]}">${EL[e].n}</button>`).join('')}</div>
@@ -8376,9 +8381,9 @@ Object.assign(ACT,{
  msSet(v){const[k,mi]=v.split(':');UI.ms[k]=+mi;matSynUI()},
  msK(d){UI.ms.k=Math.max(1,Math.min(10,UI.ms.k+(+d)));matSynUI()},
  msTab(t){UI.ms.tab=t;matSynUI()},
- xsBuy(){const md=getMeta();if((md.ec||0)<XSP)return tip(`永恒合成不够（需要 ✦${XSP}）`);md.ec-=XSP;md.xs=(md.xs||0)+1;setMeta(md);try{campHud()}catch(e){}matSynUI()},
+ xsBuy(){const md=getMeta();if((md.ec||0)<XSP)return tip(`永恒星尘不够（需要 ◈${XSP}）`);md.ec-=XSP;md.xs=(md.xs||0)+1;setMeta(md);try{campHud()}catch(e){}matSynUI()},
  msGo(){const S=UI.ms,md=getMeta();if(S.a==null||S.b==null)return;const c=msRes(MAT[S.a].e,MAT[S.b].e),need=S.k-1,pool=c>=0?msPool(c,S.k):[];
-  if(c<0||!pool.length)return tip('这样合不出来');if((md.ec||0)<1)return tip('永恒合成不够');if((md.xs||0)<need)return tip('点星砂不够');
+  if(c<0||!pool.length)return tip('这样合不出来');if((md.ec||0)<1)return tip('永恒星尘不够');if((md.xs||0)<need)return tip('点星砂不够');
   md.ec-=1;md.xs=(md.xs||0)-need;const ok=Math.random()<MSSR[S.k-1];let mi=-1;
   if(ok){const w=pool.map(m=>md.dex.includes(m.i)?1:3);let r=Math.random()*w.reduce((a,b)=>a+b,0);mi=pool[pool.length-1].i;for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0){mi=pool[i].i;break}}
    md.box=md.box||[];const ex=md.box.find(x=>x.mi==mi);if(ex)ex.star=Math.max(ex.star,S.k);else md.box.push({mi,star:S.k});if(!md.dex.includes(mi))md.dex.push(mi)}
@@ -8436,7 +8441,7 @@ function recallDo(id){if(UI.lock||!B)return;const i=B.P.findIndex(u=>u.id==id);i
 /* ---------- 背包「合成物」页 ---------- */
 function brUnit(e){try{return mkUnit(e.sh,'p',{ext:e.ext,lv:e.lv,cap:e.cap})}catch(err){return null}}
 function brCard(e,btn){const u=brUnit(e),mh=u?u.mh:1,hp=Math.round((e.r!=null?e.r:1)*mh);
- return `<div class="mc et br" style="--c:#c8402a"><div class="mn">${e.n}</div><div class="ms">♥${hp}/${mh} · Lv${e.lv||1}<small>烙印</small></div><i class="bar"><b style="width:${Math.min(1,hp/mh)*100}%"></b></i><div class="mt">${Object.values(e.sh).map(v=>MAT[v.mi].n+v.star+'★').join(' ')}</div>${u&&u.sk?`<div class="sp">✦${u.sk.n||''}</div>`:''}${btn?`<div class="ft2">${btn}</div>`:''}</div>`}
+ return `<div class="mc et br" style="--c:#c8402a"><div class="mn">${e.n}</div><div class="ms">♥${hp}/${mh} · Lv${e.lv||1}<small>烙印</small></div><i class="bar"><b style="width:${Math.min(1,hp/mh)*100}%"></b></i><div class="mt">${Object.values(e.sh).map(v=>MAT[v.mi].n+v.star+'★').join(' ')}</div>${u&&u.sk?`<div class="sp">◈${u.sk.n||''}</div>`:''}${btn?`<div class="ft2">${btn}</div>`:''}</div>`}
 function cwSelN(){const md=getMeta();return (md.et||[]).filter(e=>e.sel).length+brList().filter(e=>e.sel).length}
 function cwBtn(k,e){const id=k=='et'?e.eid:e.bid;
  if(UI.mode=='battle'&&B){const on=B.P.some(u=>k=='et'?u.eid==e.eid:u.bid==e.bid),c=cwCost(k,e),ok=!UI.lock&&B.en>=c&&B.P.length<MAXU;
@@ -8468,17 +8473,17 @@ function stTabs(){if(!furHas('brand'))return;const pn=$('ovl').querySelector('.p
 function brUI(){const sh=UI.bS,md=getMeta(),god=furHas('god'),made=G.brMade||0,lim=!god&&made>=1,ec=md.ec||0,BL=brList();
  let pv='<p class="dim">放入种族，就能烙印出一个召唤物。</p>';
  if(sh.b){try{const c=calc(sh,null,'p',{});pv=`<p><b class="gold">${c.n}</b> · ${TY[c.ty]||''}</p><p>♥${Math.round(c.hp)} ⚔${Math.round(c.atk)} ⛨${Math.round(c.def)}</p>`}catch(e){pv='<p class="dim">暂时算不出结果</p>'}}
- const ok=!!sh.b&&!lim&&ec>=2,why=lim?'本局已经烙印过 1 个':!sh.b?'':ec<2?'✦ 不够':'';
+ const ok=!!sh.b&&!lim&&ec>=2,why=lim?'本局已经烙印过 1 个':!sh.b?'':ec<2?'◈ 不够':'';
  ovl(`<div class="ph">缝合台 <small>${god?'炼神炉':'烙印合成台'}：用图鉴里的材料烙印召唤物，材料不会被消耗</small></div><div class="pb"><div class="stsl">${STSL.map(([k,n])=>{const x=sh[k];return `<div class="sts${x?' full':''}" data-a="bPick" data-i="${k}"><small>${n}</small>${x?`<b>${MAT[x.mi].n}</b><i>${x.star}★</i>`:'<b>＋</b>'}</div>`}).join('')}</div><div class="stpv">${pv}</div>
  <div class="brn"><p>材料按已解锁的最高星级，星级不再成长</p><p>跨局保存，被打死才消失</p><p>战斗中从背包出场，8 能量</p><p>${god?'炼神炉：烙印次数不限':`每局只能烙印 1 个（本局 ${made}/1）`}</p>${BL.length?`<p class="brh">已有：${BL.map(e=>`<b>${e.n}</b>`).join('、')}</p>`:''}</div></div>
- <div class="pf"><span>✦ ${ec}${why?` · ${why}`:''}</span><button class="btn g" data-a="bClr">清空</button><button class="btn${ok?'':' off'}" data-a="bGo">${UI.bAsk?'确认烙印':'烙印'} ✦2</button></div>`);$('ovl').querySelector('.pn').classList.add('node')}
+ <div class="pf"><span>◈ ${ec}${why?` · ${why}`:''}</span><button class="btn g" data-a="bClr">清空</button><button class="btn${ok?'':' off'}" data-a="bGo">${UI.bAsk?'确认烙印':'烙印'} ◈2</button></div>`);$('ovl').querySelector('.pn').classList.add('node')}
 function bPickUI(k){const sh=UI.bS,md=getMeta(),used=new Set(Object.entries(sh).filter(([kk])=>kk!=k).map(([,x])=>x.mi)),L=md.dex.map(Number).filter(mi=>MAT[mi]&&!MAT[mi].body&&!used.has(mi));
  const els=[...new Set(L.map(mi=>MAT[mi].e))].sort((a,b)=>a-b),f=UI.bF,show=L.filter(mi=>f==-2||MAT[mi].e===f).sort((a,b)=>MAT[a].e-MAT[b].e||unlockStar(a)-unlockStar(b));
  ovl(`<div class="ph">选择「${STSL.find(x=>x[0]==k)[1]}」 <small>图鉴里已经解锁的材料 · 星级按冒险中解锁到的最高星级</small></div><div class="pb"><div class="msfl"><button class="pxb${f==-2?' on':''}" data-a="bF" data-i="${k}:-2">全部</button>${els.map(e=>`<button class="pxb${f===e?' on':''}" data-a="bF" data-i="${k}:${e}" ${e>=0?`style="color:${ECS[e]}"`:''}>${e>=0?EL[e].n:'无'}</button>`).join('')}</div>
   <div class="msgr">${show.map(mi=>msCard(mi,unlockStar(mi),` data-a="bSet" data-i="${k}:${mi}"`)).join('')||'<p class="dim bagE">图鉴里还没有这种材料。</p>'}</div></div><div class="pf"><span></span>${sh[k]?`<button class="btn g" data-a="bDel" data-i="${k}">取出</button>`:''}<button class="btn g" data-a="stBack">返回</button></div>`);$('ovl').querySelector('.pn').classList.add('msp')}
 Object.assign(ACT,{stT(k){UI.stT=k;UI.stAsk=0;UI.bAsk=0;stitchUI()},bPick(k){UI.bAsk=0;bPickUI(k)},bF(v){const [k,e]=v.split(':');UI.bF=+e;bPickUI(k)},
  bSet(v){const [k,mi]=v.split(':');const m=+mi;UI.bS[k]={id:'bm'+(++G.id),mi:m,star:unlockStar(m)||MAT[m].s0};UI.bAsk=0;stitchUI()},bDel(k){delete UI.bS[k];UI.bAsk=0;stitchUI()},bClr(){UI.bS={};UI.bAsk=0;stitchUI()},
- bGo(){const sh=UI.bS,md=getMeta(),god=furHas('god');if(!sh.b)return tip('种族位还空着');if(!god&&(G.brMade||0)>=1)return tip('本局已经烙印过 1 个（炼神炉可以解除限制）');if((md.ec||0)<2)return tip('✦ 不够（需要 2）');
+ bGo(){const sh=UI.bS,md=getMeta(),god=furHas('god');if(!sh.b)return tip('种族位还空着');if(!god&&(G.brMade||0)>=1)return tip('本局已经烙印过 1 个（炼神炉可以解除限制）');if((md.ec||0)<2)return tip('◈ 不够（需要 2）');
   if(!UI.bAsk){UI.bAsk=1;return stitchUI()}UI.bAsk=0;
   const S=JSON.parse(JSON.stringify(sh)),u=mkUnit(S,'p',{});const m2=getMeta();m2.ec-=2;m2.br=m2.br||[];m2.br.push({bid:newBid(),sh:S,n:u.n,r:1,lv:u.lv,xp:u.xp||0,cap:u.cap,ext:u.ext,sel:0});setMeta(m2);
   G.brMade=(G.brMade||0)+1;save();UI.bS={};closeOvl();try{campHud()}catch(e){}try{sfx('fuse')}catch(e){}
@@ -8491,23 +8496,23 @@ function msCap(){const S=UI.ms;if(S.a==null||S.b==null)return 10;return Math.max
 {const _m=matSynUI;matSynUI=function(){const S=UI.ms,cap=msCap();if(S.k>cap)S.k=cap;const r=_m.apply(this,arguments);try{const st=$('ovl').querySelector('.msst');if(st&&S.a!=null&&S.b!=null)st.insertAdjacentHTML('beforeend',`<small class="mscap">上限 ${cap}★</small>`)}catch(e){}return r}}
 {const _k=ACT.msK;ACT.msK=function(d){if(+d>0&&UI.ms.k>=msCap())return tip(`目标星级不能超过原料解锁到的最高星级（${msCap()}★）`);return _k.apply(this,arguments)}}
 {const _g=ACT.msGo;ACT.msGo=function(){if(UI.ms.k>msCap())return tip('目标星级超过了原料解锁到的星级');return _g.apply(this,arguments)}}
-/* ---------- 合成消耗随魂重：永恒合成、烙印合成都按魂重收 ✦ ---------- */
+/* ---------- 合成消耗随魂重：永恒合成、烙印合成都按魂重收 ◈ ---------- */
 function soulCost(w){return Math.max(1,Math.ceil(w/40))}
 /* 魂重按 1 级时算：只看配方，不看在哪儿合、第几卷合。否则同一个配方在后面的卷里缝，会因为初始等级高而贵好几倍 */
 function sheetSoul(sh,et){try{const u=mkUnit(JSON.parse(JSON.stringify(sh)),'p',{et:et?1:0,lv:1});return soulW(u)}catch(e){return 40}}
-const costLine=(w,c,ec)=>`<span class="stcost">魂重 <b>${w}</b> · 消耗 <b class="${ec<c?'bd':''}">✦${c}</b> · 持有 ✦${ec}</span>`;
+const costLine=(w,c,ec)=>`<span class="stcost">魂重 <b>${w}</b> · 消耗 <b class="${ec<c?'bd':''}">◈${c}</b> · 持有 ◈${ec}</span>`;
 function costPut(h){const pf=$('ovl').querySelector('.pf');if(!pf)return;const sp=pf.querySelector(':scope>span');if(sp)sp.outerHTML=h;else pf.insertAdjacentHTML('afterbegin',h)}
 /* 烙印：预览里显示，按魂重扣 */
-{const _b=brUI;brUI=function(){const r=_b.apply(this,arguments);try{const sh=UI.bS;if(sh.b){const w=sheetSoul(sh,0),c=soulCost(w),ec=getMeta().ec||0,pv=0;costPut(costLine(w,c,ec));const bt=$('ovl').querySelector('[data-a=bGo]');if(bt){bt.innerHTML=`${UI.bAsk?'确认烙印':'烙印'} ✦${c}`;if(ec<c)bt.classList.add('off')}}}catch(e){}return r}}
-ACT.bGo=(_g=>function(){const sh=UI.bS;if(sh.b){const c=soulCost(sheetSoul(sh,0)),md=getMeta();if((md.ec||0)<c)return tip(`永恒合成不够：这次烙印需要 ✦${c}`);
+{const _b=brUI;brUI=function(){const r=_b.apply(this,arguments);try{const sh=UI.bS;if(sh.b){const w=sheetSoul(sh,0),c=soulCost(w),ec=getMeta().ec||0,pv=0;costPut(costLine(w,c,ec));const bt=$('ovl').querySelector('[data-a=bGo]');if(bt){bt.innerHTML=`${UI.bAsk?'确认烙印':'烙印'} ◈${c}`;if(ec<c)bt.classList.add('off')}}}catch(e){}return r}}
+ACT.bGo=(_g=>function(){const sh=UI.bS;if(sh.b){const c=soulCost(sheetSoul(sh,0)),md=getMeta();if((md.ec||0)<c)return tip(`永恒星尘不够：这次烙印需要 ◈${c}`);
  if(UI.bAsk){const ec0=md.ec;md.ec=Math.max(2,ec0);setMeta(md);const nb=(getMeta().br||[]).length;_g.apply(this,arguments);const m2=getMeta();if((m2.br||[]).length>nb){m2.ec=ec0-c;setMeta(m2);try{campHud()}catch(e){}}else{m2.ec=ec0;setMeta(m2)}return}}return _g.apply(this,arguments)})(ACT.bGo);
 /* 缝合台的永恒合成 */
 {const _su=stitchUI;stitchUI=function(){const r=_su.apply(this,arguments);try{if(UI.stT!='br'){const sh=UI.stSh,bk=Object.values(sh).some(x=>x.body);if(sh.b&&bk){const w=sheetSoul(sh,1),c=soulCost(w),ec=getMeta().ec||0,pv=0;costPut(costLine(w,c,ec));if(ec<c){const bt=$('ovl').querySelector('[data-a=stGo]');if(bt)bt.classList.add('off')}}}}catch(e){}return r}}
-ACT.stGo=(_g=>function(){const sh=UI.stSh,bk=Object.values(sh).some(x=>x.body);if(sh.b&&bk){const c=soulCost(sheetSoul(sh,1)),md=getMeta();if((md.ec||0)<c)return tip(`永恒合成不够：这次缝合需要 ✦${c}`);
+ACT.stGo=(_g=>function(){const sh=UI.stSh,bk=Object.values(sh).some(x=>x.body);if(sh.b&&bk){const c=soulCost(sheetSoul(sh,1)),md=getMeta();if((md.ec||0)<c)return tip(`永恒星尘不够：这次缝合需要 ◈${c}`);
  if(UI.stAsk){md.ec-=c;setMeta(md);try{campHud()}catch(e){}}}return _g.apply(this,arguments)})(ACT.stGo);
 /* 战斗里用身体部位缝出永恒召唤物 */
 {const _fu=fuse;fuse=function(){try{const sh=B&&B.sheet;if(sh&&sh.b&&Object.values(sh).some(x=>x&&x.body)&&B.P.length<MAXU&&B.en>=cost(sh)){const w=sheetSoul(sh,1),c=soulCost(w),md=getMeta();
- if((md.ec||0)<c)return tip(`永恒合成不够：缝出这个永恒召唤物需要 ✦${c}（魂重 ${w}）`);md.ec-=c;setMeta(md);try{log(`永恒合成 ✦-${c}（魂重 ${w}）`)}catch(e){}}}catch(e){console.warn(e)}return _fu.apply(this,arguments)}}
+ if((md.ec||0)<c)return tip(`永恒星尘不够：缝出这个永恒召唤物需要 ◈${c}（魂重 ${w}）`);md.ec-=c;setMeta(md);try{log(`永恒星尘 ◈-${c}（魂重 ${w}）`)}catch(e){}}}catch(e){console.warn(e)}return _fu.apply(this,arguments)}}
 /* ================= 营地后方家具：遗物陈列架 · 占卜镜 · 训练木桩 · 抄经台 ================= */
 /* ---------- 遗物陈列架：记录拿到过的遗物 ---------- */
 function relSeenAdd(k){const md=getMeta();md.relS=md.relS||[];if(!md.relS.includes(k)){md.relS.push(k);setMeta(md)}}
@@ -8551,7 +8556,7 @@ Object.assign(ACT,{relTake(k){if(UI.mode!='camp')return;G.campRel=k;save();relSh
 BKG.push(['营地',[['camp','营地后方与残页'],['cw','合成物'],['msyn','材料合成']]]);
 [['camp','营地后方与残页'],['cw','合成物'],['msyn','材料合成']].forEach(([k,n])=>BKT[k]=['营地',n]);
 {const _bx=bookExtra;bookExtra=function(t){
- if(t=='camp')return `<h3>残页</h3><p>每击败一个首领，掉落 1 张还没收集到的残页（第 10 卷之后也一样）。残页跨局保存。哪一套收集得越多，越容易掉那一套（权重 = 1 + 3 × 这一套的完成度）。所有残页都集齐后，新的残页会化成永恒合成 ✦5。</p>
+ if(t=='camp')return `<h3>残页</h3><p>每击败一个首领，掉落 1 张还没收集到的残页（第 10 卷之后也一样）。残页跨局保存。哪一套收集得越多，越容易掉那一套（权重 = 1 + 3 × 这一套的完成度）。所有残页都集齐后，新的残页会化成永恒星尘 ◈5。</p>
  <p>拿到第一张残页后，「拾页人」会出现，告诉你残页其实是家具的图纸；营地后方也会出现「残页合成台」。营地右下角的「营地后方」按钮可以把视角转到营地后方。</p>
  <h3>家具</h3><p>在残页合成台用集齐的残页造家具。造好的家具永久保留，都摆在营地后方。</p>
  <table><tr><th>家具</th><th>残页</th><th>作用</th></tr>${PGS.map(s=>`<tr><td>${s.n}</td><td>${s.need}</td><td class="l">${s.d}</td></tr>`).join('')}</table>
@@ -8571,15 +8576,15 @@ BKG.push(['营地',[['camp','营地后方与残页'],['cw','合成物'],['msyn',
  <tr><td>双击下场（先确认，1 能量）</td><td class="l">拆回材料气泡</td><td colspan="3" class="l">回到背包，同一场还能再出场（要再付一次能量）</td></tr>
  <tr><td>丢弃</td><td class="l">没被带走的进下一卷丢弃站</td><td colspan="3" class="l">不能丢弃</td></tr>
  <tr><td>生命</td><td class="l">留下时保留剩余生命</td><td colspan="3" class="l">受的伤一直累积</td></tr></table>
- <h3>合成消耗</h3><p>永恒合成（缝合台或战斗中用身体部位）和烙印合成都要花永恒合成 ✦，按配方的魂重计算：<b>✦ = 魂重 ÷ 40，向上取整，至少 1</b>。魂重按这个召唤物 1 级时算，只看配方，和在哪里合、第几卷合没有关系。比如魂重 80 花 ✦2，魂重 300 花 ✦8。缝合台和烙印合成台的预览里会显示魂重和消耗；战斗中 ✦ 不够时缝不出永恒召唤物。</p>
+ <h3>合成消耗</h3><p>永恒合成（缝合台或战斗中用身体部位）和烙印合成都要花永恒星尘 ◈，按配方的魂重计算：<b>◈ = 魂重 ÷ 40，向上取整，至少 1</b>。魂重按这个召唤物 1 级时算，只看配方，和在哪里合、第几卷合没有关系。比如魂重 80 花 ◈2，魂重 300 花 ◈8。缝合台和烙印合成台的预览里会显示魂重和消耗；战斗中 ◈ 不够时缝不出永恒召唤物。</p>
  <h3>烙印</h3><ul><li>材料按「冒险中解锁到的最高星级」放入，做好后星级不再成长；等级照常提升。</li><li>每局只能烙印 1 个；造好炼神炉后不限次数。场上最多 5 个单位。</li>
  <li>场上合成：只要有一方带烙印，结果就带烙印。永恒召唤物做主体时，结果是「永恒 + 烙印」。</li><li>战后自动跟着你，不占「留下谁」的名额。</li></ul>
  <h3>永恒</h3><ul><li>每场的召唤数量不再限制为 2 个，只受场上 5 个单位的限制。</li><li>永恒召唤物阵亡会加深主角的疯狂（详见「身体」页）。</li></ul>
  <h3>星级解锁</h3><p>每种材料会记下你在冒险中把它带到过的最高星级。烙印合成台、缝合台的永恒合成、材料合成，都按这个星级来算。合成箱里的材料要换进背包、带进一局冒险，才算解锁。</p>`;
- if(t=='msyn'){const P=MSR.split('|').map(x=>[...x]);return `<h3>材料合成台</h3><p>从图鉴里选两种<b>不同属性</b>的材料，合出第三种属性的随机材料。原料不会被消耗，每次花永恒合成 ✦1。结果优先给图鉴里还没有的材料，放进合成箱。</p>
- <ul><li>目标星级从 1★ 起，每升 1★ 要 1 颗点星砂。</li><li>目标星级不能超过两种原料里较高的那个解锁星级。</li><li>结果属性如果没有 1★ 材料，就必须用点星砂升到它最低的星级。</li><li>失败会照样扣掉 ✦ 和点星砂。</li></ul>
+ if(t=='msyn'){const P=MSR.split('|').map(x=>[...x]);return `<h3>材料合成台</h3><p>从图鉴里选两种<b>不同属性</b>的材料，合出第三种属性的随机材料。原料不会被消耗，每次花永恒星尘 ◈1。结果优先给图鉴里还没有的材料，放进合成箱。</p>
+ <ul><li>目标星级从 1★ 起，每升 1★ 要 1 颗点星砂。</li><li>目标星级不能超过两种原料里较高的那个解锁星级。</li><li>结果属性如果没有 1★ 材料，就必须用点星砂升到它最低的星级。</li><li>失败会照样扣掉 ◈ 和点星砂。</li></ul>
  <table><tr><th>目标星级</th>${MSSR.map((r,i)=>`<th>${i+1}★</th>`).join('')}</tr><tr><td>成功率</td>${MSSR.map(r=>`<td>${Math.round(r*100)}%</td>`).join('')}</tr></table>
- <h3>点星砂</h3><p>首领必掉 1 颗，精英战 30% 掉 1 颗；也可以在材料合成台用 ✦${XSP} 换 1 颗。跨局保存。</p>
+ <h3>点星砂</h3><p>首领必掉 1 颗，精英战 30% 掉 1 颗；也可以在材料合成台用 ◈${XSP} 换 1 颗。跨局保存。</p>
  <h3>合成箱</h3><p>合成出来的材料存在合成箱里，跨局保存。在营地里可以换进背包（不消耗合成箱里的材料），背包最多 20 种，满了要选一种换出去。战斗中抽出的气泡星级仍然不超过本局的抽取等级。</p>
  <h3>配方表</h3><p>表里没有的组合，会按两种属性的标签找最接近的属性。</p><table><tr><th>原料</th><th>结果</th><th>原料</th><th>结果</th><th>原料</th><th>结果</th></tr>${(()=>{let h='';for(let i=0;i<P.length;i+=3){h+='<tr>'+[0,1,2].map(j=>P[i+j]?`<td>${GB[EL.findIndex(e=>e.n==P[i+j][0])]||P[i+j][0]} + ${GB[EL.findIndex(e=>e.n==P[i+j][1])]||P[i+j][1]}</td><td>${GB[EL.findIndex(e=>e.n==P[i+j][2])]||P[i+j][2]}</td>`:'<td></td><td></td>').join('')+'</tr>'}return h})()}</table>`}
  return _bx(t)}}
@@ -8754,7 +8759,7 @@ storyPre=function(){const m=G.m;if(m>50||seen('sb'+m))return Promise.resolve();r
 storyPost=function(){G.frag=(G.frag||0)+1;const m=G.m,first=!getMeta().pager,d=pgDrop();let L=[];
  if(m<=50&&!seen('st'+m))L=svLines(SV[m-1].t,SVK(m));else if(m>=50&&m%10==0)L=svLines(SVEND.again);
  if(d){L.push(L_(null,'n',`获得残页 ·「${d.s.n}」第 ${d.no} 页（${d.have}/${d.s.need}）`));if(d.have>=d.s.need)L.push(L_('me','n',`「${d.s.n}」的图纸凑齐了。回营地就能造出来。`))}
- else L.push(L_(null,'n','残页已经全部集齐。新的这张化成了一缕光：永恒合成 ✦+5'));
+ else L.push(L_(null,'n','残页已经全部集齐。新的这张化成了一缕光：永恒星尘 ◈+5'));
  return talk(L).then(()=>{if(first&&d){const m2=getMeta();m2.pager=1;setMeta(m2);return talk(PAGER_LINES)}}).then(()=>{if(m>=50&&m%10==0)return svChoice()})};
 function svChoice(){return ask([L_(null,'n','空着的那一栏对着你。')],SVEND.ask).then(c=>{if(c===0)return talk(svLines(SVEND.yes)).then(()=>svEnding());
  if(!seen('svno'))return talk(svLines(SVEND.no));return talk([L_(null,'n','符纸卷了起来，退到很远的地方。')])})}
@@ -8850,10 +8855,10 @@ const terVein=()=>{try{const map=G&&G.map,n=map&&map.nodes[G.cur];if(!n)return 1
 {const _ni=nodeInfoHTML;nodeInfoHTML=function(n){let h=_ni.apply(this,arguments);try{const k=terKey(n);if(k&&TERR[k]){const ok=terFits(k,n);h+=`<div class="nrow ter"><b style="color:${TERR[k].c}">${TERR[k].n}</b><span>${ok?TERR[k].d:'这一格对这块碎片没有效果（'+TERR[k].d+'）'}</span></div>`}
  terLinks(n).L.forEach(t=>h+=`<div class="nrow ter"><b>相邻</b><span>${t}</span></div>`)}catch(e){}return h}}
 /* 桌面上：空格只写场景名，一行，字号统一 */
-{const _fp=fragPaint;fragPaint=function(x,W,H){_fp.apply(this,arguments);const map=G&&G.map;if(!map||!map.frag||!map.ter)return;const cw=W*12.4/100,ch=H*FLY.h/100,fs=Math.max(9,Math.round(cw*.24));x.save();x.textAlign='center';x.textBaseline='middle';x.font=`${fs}px ${typeof PXF!='undefined'?PXF:'sans-serif'}`;
+{const _fp=fragPaint;fragPaint=function(x,W,H){_fp.apply(this,arguments);const map=G&&G.map;if(!map||!map.frag||!map.ter)return;const cw=W*12.4/100,ch=H*FLY.h/100,fs=cw>=110?24:12;/* 像素字只在 12 的整数倍上是清楚的 */x.imageSmoothingEnabled=false;x.save();x.textAlign='center';x.textBaseline='middle';x.font=`${fs}px ${typeof PXF!='undefined'?PXF:'sans-serif'}`;
  for(const k in map.ter){const T=TERR[map.ter[k]];if(!T)continue;const [c,r]=k.split(',').map(Number),[px,py]=fXY(c,r),X=Math.round(px/100*W-cw/2),Y=Math.round(py/100*H-ch/2),placed=map.cells[k]!=null;
   x.fillStyle=T.c;const L=Math.max(4,Math.round(cw*.16));[[X+2,Y+2,1,1],[X+cw-3,Y+2,-1,1],[X+2,Y+ch-3,1,-1],[X+cw-3,Y+ch-3,-1,-1]].forEach(([a,b,sx,sy])=>{x.fillRect(sx>0?a:a-L+1,b,L,2);x.fillRect(a,sy>0?b:b-L+1,2,L)});
-  if(placed)continue;x.globalAlpha=.16;x.fillRect(X+3,Y+3,cw-6,ch-6);x.globalAlpha=1;const cx=X+cw/2,cy=Y+ch/2;x.lineJoin='round';x.lineWidth=Math.max(2,Math.round(fs*.22));x.strokeStyle='#1a0f08';x.strokeText(T.n,cx,cy+1);x.fillStyle='#f6e6c0';x.fillText(T.n,cx,cy+1)}
+  if(placed)continue;x.globalAlpha=.16;x.fillRect(X+3,Y+3,cw-6,ch-6);x.globalAlpha=1;const cx=X+cw/2,cy=Y+ch/2;{const X0=Math.round(cx),Y0=Math.round(cy)+1,o=fs/12;x.fillStyle='#1a0f08';[[-o,0],[o,0],[0,-o],[0,o],[-o,-o],[o,-o],[-o,o],[o,o],[0,2*o]].forEach(([a,b])=>x.fillText(T.n,X0+a,Y0+b));x.fillStyle='#fff2cc';x.fillText(T.n,X0,Y0)}}
  x.restore()}}
 /* 放下碎片时提示这一格的效果和相邻效果 */
 {const _pl=fPlace;fPlace=function(map,i,c,r){const res=_pl.apply(this,arguments);try{const n=map.nodes[i],k=map.ter&&map.ter[c+','+r];if(n.t!='start'&&UI.mode=='map'){const m=[];if(k&&TERR[k])m.push(terFits(k,n)?`${TERR[k].n}：${TERR[k].d}`:`${TERR[k].n}对这块碎片没有效果`);const L=terLinks(n).L;if(L.length)m.push(L[0]);if(m.length)setTimeout(()=>tip(m.join(' · ')),250)}}catch(e){}return res}}
@@ -11270,9 +11275,9 @@ if(typeof schoolNodeUI=='function'){const _n=schoolNodeUI;schoolNodeUI=function(
 /* ================= 战况栏的阵容标签：只摆前三个，多的收进「展开」，点开弹窗看全部和各自的效果 ================= */
 const SYMAX=3;
 function syWho(s){try{const live=B.P.filter(u=>u.hp>0);if(!s.who||s.who.length>=live.length)return '全队';return [...new Set(s.who.map(u=>u.n.split('·')[0]))].join('、')}catch(e){return '全队'}}
-function syUI(){const L=(B&&B.syP)||[];ovl(`<div class="ph">阵容共鸣 <small>当前生效 ${L.length} 条</small></div><div class="pb"><div class="syl">${L.length?L.map(s=>`<div class="syr"><span class="rch g">✦${s.n}</span><span class="sye"><i>${syWho(s)}</i>${String(effTxt(s.e)).replace(/\+-/g,'−')}</span></div>`).join(''):'<p class="dim" style="text-align:center">现在没有生效的共鸣。</p>'}</div></div><div class="pf"><span></span><button class="btn" data-a="x">关闭</button></div>`)}
+function syUI(){const L=(B&&B.syP)||[];ovl(`<div class="ph">阵容共鸣 <small>当前生效 ${L.length} 条</small></div><div class="pb"><div class="syl">${L.length?L.map(s=>`<div class="syr"><span class="rch g">◈${s.n}</span><span class="sye"><i>${syWho(s)}</i>${String(effTxt(s.e)).replace(/\+-/g,'−')}</span></div>`).join(''):'<p class="dim" style="text-align:center">现在没有生效的共鸣。</p>'}</div></div><div class="pf"><span></span><button class="btn" data-a="x">关闭</button></div>`)}
 ACT.syAll=function(){if(!B)return;syUI()};
-{const _rh=renderHUD;renderHUD=function(){const r=_rh.apply(this,arguments);try{const sy=$('hud').querySelector('.sy'),L=(B&&B.syP)||[];if(sy&&L.length>SYMAX)sy.innerHTML=L.slice(0,SYMAX).map(s=>`<span class="rch g">✦${s.n}</span>`).join('')+`<button type="button" class="symore" data-a="syAll">展开 +${L.length-SYMAX}</button>`;}catch(e){}return r}}
+{const _rh=renderHUD;renderHUD=function(){const r=_rh.apply(this,arguments);try{const sy=$('hud').querySelector('.sy'),L=(B&&B.syP)||[];if(sy&&L.length>SYMAX)sy.innerHTML=L.slice(0,SYMAX).map(s=>`<span class="rch g">◈${s.n}</span>`).join('')+`<button type="button" class="symore" data-a="syAll">展开 +${L.length-SYMAX}</button>`;}catch(e){}return r}}
 document.head.insertAdjacentHTML('beforeend',`<style>#hud .sy{max-height:none;overflow:visible;align-items:center}#hud .symore{pointer-events:auto;font:inherit;font-size:var(--cS,.88em);font-family:var(--cFS,inherit);line-height:1.7;padding:0 .6em;border:0;cursor:pointer;background:#8a1a14;color:#f4e6c0;box-shadow:inset 0 0 0 1px #3a0c08,inset 1px 1px 0 #c8503c,0 2px 0 #0008;white-space:nowrap}
 .syl{display:flex;flex-direction:column;gap:.5em}.syr{display:flex;align-items:baseline;gap:.8em;padding:.35em .5em;background:#0002;box-shadow:inset 0 0 0 1px #4a322244}.syr .rch{flex:none;white-space:nowrap}.syr .sye{flex:1;min-width:0}.syr .sye i{font-style:normal;opacity:.7;margin-right:.6em}</style>`);
 /* ================= 魔书 3.0：6 组 17 页（原来 9 组 32 页并进来，页内用小标签切换）· 长表折叠 + 分类筛选 · 图标 · 示意图 ================= */
@@ -11571,7 +11576,7 @@ window.TUTM=TUTM}
 /* ================= 身体界面二期：不列清单，直接看人。全身剪影圈出四个区 → 点一个区放大 → 每个部位圈出来、引线标名 → 点部位看详情和操作 ================= */
 {const ZONES=[['head','头',['hair','head','eyeR','eyeL','ear','tear','tongue']],['torso','躯干',['lung','heart','liver','blood','torso']],['arms','双臂',['armR','armL','nail']],['legs','双腿',['legR','legL']]];
  /* 放大图里每个部位：[圈的圆心 x, y, 半径, 标签在哪一侧(L/R), 标签的 y]。坐标系 200×220；左右按「面对着你」画，所以左眼在画面右边 */
- const PT={hair:[100,44,12,'L',26],head:[100,72,10,'R',30],eyeR:[82,114,12.5,'L',84],eyeL:[118,114,12.5,'R',88],ear:[149,115,9.5,'R',140],tear:[78,128.5,6.5,'L',136],tongue:[100,151,8.5,'L',186],
+ const PT={hair:[100,44,12,'L',26],head:[100,72,10,'R',30],eyeR:[82,114,12.5,'L',84],eyeL:[118,114,12.5,'R',88],ear:[149,115,9.5,'R',140],tear:[78,128.5,6.5,'L',136],tongue:[100,145.5,8.5,'L',186],
   lung:[80,80,17,'L',58],heart:[110,98,13.5,'R',66],liver:[86,131,14,'L',128],blood:[120,149,8,'R',132],torso:[100,186,10,'R',190],
   armR:[64,84,18,'L',66],armL:[136,84,18,'R',66],nail:[64,202,9,'L',186],legR:[78,104,20,'L',90],legL:[122,104,20,'R',90]};
  const SD={ok:'#1f6a44',used:'#8a5a10',lock:'#5a5460',lost:'#b02818'},SC={ok:'#7ad0a0',used:'#d8b050',lock:'#7a7480',lost:'#ff5a48'},SN={ok:'可用',used:'已用',lock:'未解锁',lost:'已祭献'};
@@ -11614,9 +11619,9 @@ window.TUTM=TUTM}
    +shp('M66,201 L80,197 C83,214 91,223 100,223 C109,223 117,214 120,197 L134,201 L140,228 L60,228 Z','#f3efe4',1,.9)+ln('M70,203 C72,212 72,220 70,228 M130,203 C128,212 128,220 130,228',.45,.4)+ln('M81.6,199 C85,214 92,221 100,221 C108,221 115,214 118.4,199',.4,.45)
    
    +M2(skin(sm([[143.5,108],[149.5,104.5],[153.6,111],[152.6,122],[148.6,130],[143.6,128]]))+ln('M146.6,109.6 C150.4,109.6 150.8,116 149.2,122 C148.4,124.6 146.6,125.2 145.8,123.6',.5,.7))
-   +skin(sm(mir([[100,33],[119,35.4],[135,45],[144.6,61],[147.4,80],[146.4,98],[143.4,114],[137,132],[127,148],[114,162],[105.6,169],[100,170.6]])))
-   +eye(82,'b2eR')+eye(118,'b2eL')+ln('M100.8,131.6 L99.2,136.4',.75,.75)+ln('M99.4,137.4 C100.2,138 101.2,138 102,137.4',.45,.5)
-   +ln('M93.4,149.6 L106.6,149.6',1.1,.95,'#7a2420')+ln('M96.6,153.6 C98.8,154.5 101.2,154.5 103.4,153.6',.45,.45)+`<circle cx="108.8" cy="154" r="1" fill="#7a2a22"/>`
+   +skin(sm(mir([[100,33],[119,35.4],[135,45],[144.6,61],[147.4,80],[146.4,98],[143.4,114],[137,130.0],[127,142.8],[114,154.0],[105.6,159.6],[100,160.9]])))
+   +eye(82,'b2eR')+eye(118,'b2eL')+ln('M100.8,129.7 L99.2,133.5',.75,.75)+ln('M99.4,134.3 C100.2,134.8 101.2,134.8 102,134.3',.45,.5)
+   +ln('M93.4,144.1 L106.6,144.1',1.1,.95,'#7a2420')+ln('M96.6,147.3 C98.8,148.0 101.2,148.0 103.4,147.3',.45,.45)+`<circle cx="108.8" cy="147.6" r="1" fill="#7a2a22"/>`
    +shp('M78,123.4 C75.2,128 75,131 78,132.2 C81,131 80.8,128 78,123.4 Z','#a9d6ea',.95,.6)+`<ellipse cx="77.2" cy="129.4" rx=".7" ry="1.2" fill="#fff" opacity=".9"/>`
    +shp(fr,HA,1,1)+shp('M97,28 C94,20 97,14 104,12 C101.6,17 103,22 107,27 Z M107,27.4 C109,21 114,18.6 119,19.4 C115.4,21.6 114.4,25 115.6,29 Z',HA,1,.9)+ln('M64,60 C72,44 86,36 100,35 M136,60 C128,44 114,36 100,35 M58,92 C58,76 62,64 68,56 M142,92 C142,76 138,64 132,56 M84,36 C80,52 80,74 82,94 M116,36 C120,52 120,74 118,94 M100,34 C99,54 100,76 102,112',.5,.55,HL)+ln('M66,72 C80,62 96,60 110,64 M118,66 C126,68 132,72 138,78',2.2,.3,'#b9a6b6')
    
@@ -11651,11 +11656,21 @@ window.TUTM=TUTM}
    +ln(`M${x-5},22 C${x-8.5},50 ${x-6.5},80 ${x-3.4},95 M${x+6},24 C${x+8.5},52 ${x+6.5},80 ${x+3.4},95`,.5,.45)+ln(`M${x+.6*s},26 C${x-1*s},50 ${x+1*s},74 ${x},92`,.35,.35)+ln(`M${x+1.2*s},119 C${x+2.8*s},140 ${x+2.2*s},165 ${x+.6*s},187`,.55,.55)+ln(`M${x-7*s},124 C${x-9.5*s},136 ${x-8.5*s},150 ${x-5.5*s},162`,.4,.4)
    +ln(`M${x-6.4},189 C${x-7.6},191 ${x-7.6},193 ${x-6.6},194.6 M${x+6.4},189 C${x+7.6},191 ${x+7.6},193 ${x+6.6},194.6`,.5,.6)+ln(`M${x-4},199 L${x-5.6},207 M${x-.4},199 L${x-.6},207.6 M${x+3.4},199 L${x+4.6},207`,.35,.4)+hat(x+s*14,26,12,s*-.3,5.4,s*-3.8,1.8,.34)+hat(x+s*10.4,124,9,s*-.35,5,s*-3.2,1.5,.34)}).join('')};
  const info=(b,mode,md)=>{const s=bodyAvail(b.k),S=BSK[b.k],lv=G?G.lv:1,fc=[0,0,30,50,80][b.t];let act='';
-  if(s=='lock')act='<em class="lk">还没解锁（要缝衣人把这一档打开）</em>';else if(s=='lost')act=mode=='view'?`<button class="pxb${(md.ec||0)<fc?' no':''}" data-a="bodyFix" data-i="${b.k}">修复 ✦${fc}</button>`:'<em class="lost">已祭献</em>';
+  if(s=='lock')act='<em class="lk">还没解锁（要缝衣人把这一档打开）</em>';else if(s=='lost')act=mode=='view'?`<button class="pxb${(md.ec||0)<fc?' no':''}" data-a="bodyFix" data-i="${b.k}">修复 ◈${fc}</button>`:'<em class="lost">已祭献</em>';
   else if(s=='used')act=`<em>${b.k=='blood'?'核心上限已到底':Object.values((B&&B.sheet)||{}).some(x=>MAT[x.mi].body==b.k)?'已在符纸上':'本卷已用'}</em>`;
   else if(mode=='battle')act=`<div class="b2put"><small>缝进符纸的哪个孔位：</small>${Object.keys(SLOTN).map(k=>`<button class="pxb" data-a="bodyPut" data-i="${b.k}:${k}">${SLOTN[k]}</button>`).join('')}${B&&B.P.some(u=>u.et&&!feedOK(u,b.mi,b.k))?`<button class="pxb" data-a="bodyFeed" data-i="${b.k}" style="color:#ff9aff">喂永恒</button>`:''}</div>`;else act='<em class="ok">可用（战斗中打开身体，缝进符纸）</em>';
-  return `<h4 style="color:${SD[s]}">${b.n} <small style="color:${SD[s]}">${BODYT[b.t]} · ${bodyStar(b,lv)}★ · ${SN[s]}</small></h4><p>形 ${b.o} · 质 ${b.f}${b.e>=0?' · '+GB[b.e]+'属性':''} · 化生 ${b.r}</p><p>自带技能：${skS(SKI[b.a])}</p><p>专属「${S.n}」：${skDesc(S)}</p><p class="dim">${b.k=='blood'?'每用一次，本局核心上限 -5':b.t==1?'每卷限用一次，会长回来':b.t==5?'祭献即永久死亡':'祭献后永久失去（可在营地花 ✦ 修复）'}</p><div class="b2act">${act}</div>`};
- const lab=(k,side,y,txt,col,on,act)=>`<button class="b2l ${side}${on?' on':''}" style="top:${(y/220*100).toFixed(1)}%;border-color:${col};color:${col}" data-a="${act}" data-i="${k}">${txt}</button>`;
+  /* 说明尽量用图标和小格子：左边一张部位的像素图标，右边名字和状态；属性一排图标格；两个技能各一行，效果拆成小格；代价一格 */
+  const C=(t,c,ic)=>`<span class="b2c${c?' '+c:''}">${ic||''}${t}</span>`,LB=t=>`<i class="b2t">${t}</i>`,ico=(sh,col)=>`<i class="eli" style="background-image:url(${pxIcon(sh,col)})"></i>`,
+   st={ok:'g',used:'y',lock:'',lost:'r'}[s],sk=SKL[SKI[b.a]],cat=k=>{const c=CATI[k&&(k.c||k.cat)]||CATI.off;return ico(c[0],c[1])},sd=k=>{try{return skDesc(k)}catch(e){return ''}},parts=d=>String(d).split(/[，,；;]/).map(x=>x.trim()).filter(Boolean).map(x=>C(x)).join(''),
+   cost=b.k=='blood'?C('核心上限 −5 / 次','r',ico('cross','#ff8a7a')):b.t==1?C('每卷 1 次 · 会长回来','g',ico('leaf','#8ac46a')):b.t==5?C('祭献 = 永久死亡','r',ico('skull','#e0524a')):C('祭献后失去','r',ico('bone','#e0a06a'))+C('营地修复 ◈'+fc,'y');
+  let mic='';try{mic=`<i class="b2m" style="background-image:url(${MIC.mat(b.mi)})"></i>`}catch(e){}
+  return `<div class="b2h">${mic}<div><h4 style="color:${SD[s]}">${b.n}</h4><div class="b2r">${C(bodyStar(b,lv)+'★','y')}${C(BODYT[b.t])}${C(SN[s],st)}</div></div></div>
+<p class="b2n">身体部位是一种材料：缝进符纸里，按下面的属性和技能生效。</p>
+<div class="b2r">${C(b.o,'',ico(MICO[b.o]||'gem','#e8dcc0'))}${C(b.f)}${b.e>=0?C(GB[b.e],'',elIco(b.e)):''}${C(b.r,'',ico('swirl','#c8a0ff'))}</div>
+<div class="b2k">${LB('技能')}<b>${cat(sk)} ${sk?sk.n:'—'}</b><div class="b2r">${sk?C(TGS[sk.tg]||'','y')+parts(sd(sk)):''}</div></div>
+<div class="b2k sp">${LB('专属技')}<b>${ico('star','#ffd24a')} ${S.n}</b><div class="b2r">${parts(sd(S))}</div></div>
+<div class="b2r b2cost">${LB('代价')}${cost}</div><div class="b2act">${act}</div>`};
+ const lab=(k,side,y,txt,col,on,act)=>(col=({'#7ad0a0':'#1f6a44','#d8b050':'#8a5a10','#7a7480':'#5a5460','#ff5a48':'#b02818'})[col]||col,`<button class="b2l ${side}${on?' on':''}" style="top:${(y/220*100).toFixed(1)}%;border-color:${col};color:${col}" data-a="${act}" data-i="${k}">${txt}</button>`);
  /* 2026-12 改回像素风：细线图先画到一张 120×132 的小画布上（线宽至少一格），再压色阶、去掉半透明边，放大时不做平滑 */
   PXA=function(key,art){const PK=key=='full'?.75:1;let u=PXC.get(key);if(!u){try{const doc=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+art+'</svg>','image/svg+xml'),cv=document.createElement('canvas');cv.width=Math.round(200*PK);cv.height=Math.round(220*PK);const x=cv.getContext('2d');x.setTransform(PK,0,0,PK,0,0);x.lineJoin='round';const clips={};doc.querySelectorAll('clipPath').forEach(c=>{const p=c.querySelector('path');if(p)clips[c.getAttribute('id')]=p.getAttribute('d')});
      const num=(e,k,d)=>{const v=e.getAttribute(k);return v==null||v===''?d:parseFloat(v)};
@@ -11670,24 +11685,25 @@ window.TUTM=TUTM}
        x.restore()}};walk(doc.documentElement);
      const im=x.getImageData(0,0,cv.width,cv.height),D=im.data,q=v=>Math.min(255,Math.round(v/16)*16);for(let i=0;i<D.length;i+=4){if(D[i+3]<120){D[i+3]=0;continue}D[i]=q(D[i]);D[i+1]=q(D[i+1]);D[i+2]=q(D[i+2]);D[i+3]=255}x.putImageData(im,0,0);u=cv.toDataURL('image/png');PXC.set(key,u)}catch(e){console.warn('pxa',e);return art}}
    return `<image href="${u}" x="0" y="0" width="200" height="220" preserveAspectRatio="none" style="image-rendering:pixelated"/>`};
-  bodyUI=function(mode){UI.bodyMode=mode;/* 画面的高按游戏区算（竖屏旋转时 vh 不准），宽按 200:220 跟着走，两边的标签才对得上引线 */const SH=Math.max(150,Math.round(Math.min(GH*.53,GW*.42*1.1)));const S0=bodyState(),md=getMeta(),lv=G?G.lv:1,Z=ZONES.find(z=>z[0]==UI.bodyZ);let svg='',labs='',side='';
-  if(!Z){svg=PXA('full',FULL());ZONES.forEach(([zk,zn,ks])=>{const n=ks.filter(k=>bodyAvail(k)=='ok').length,lost=ks.filter(k=>bodyAvail(k)=='lost').length,col=n?SC.ok:lost==ks.length?SC.lost:ks.every(k=>bodyAvail(k)=='lock')?SC.lock:SC.used,cd=n?SD.ok:lost==ks.length?SD.lost:ks.every(k=>bodyAvail(k)=='lock')?SD.lock:SD.used,[sd,ly]=ZL[zk];
+  bodyUI=function(mode){UI.bodyMode=mode;/* 画面的高按游戏区算（竖屏旋转时 vh 不准），宽按 200:220 跟着走，两边的标签才对得上引线 */const SH=Math.max(150,Math.round(Math.min(GH*.53,GW*.42*1.1)));const S0=bodyState(),md=getMeta(),lv=G?G.lv:1,LK=!(S0.tier>0||(S0.lost||[]).length>0),Z=LK?null:ZONES.find(z=>z[0]==UI.bodyZ);let svg='',labs='',side='';
+  if(LK){/* 还没遇到缝衣人：只是一面镜子，不透露身体能拆能缝 */svg=PXA('full',FULL());side='<h4>身体</h4><p>你的身体还算完整。</p>'}else if(!Z){svg=PXA('full',FULL());ZONES.forEach(([zk,zn,ks])=>{const n=ks.filter(k=>bodyAvail(k)=='ok').length,lost=ks.filter(k=>bodyAvail(k)=='lost').length,col=n?SC.ok:lost==ks.length?SC.lost:ks.every(k=>bodyAvail(k)=='lock')?SC.lock:SC.used,cd=n?SD.ok:lost==ks.length?SD.lost:ks.every(k=>bodyAvail(k)=='lock')?SD.lock:SD.used,[sd,ly]=ZL[zk];
     ZR[zk].forEach(([x,y,w,h])=>{svg+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${cd}1c" stroke="${cd}" stroke-width="1.4" stroke-dasharray="4 2.5" data-a="bodyZ" data-i="${zk}" style="cursor:pointer"/>`});
     const r0=ZR[zk][sd=='L'?0:ZR[zk].length-1],ax=sd=='L'?r0[0]:r0[0]+r0[2],ay=Math.max(r0[1]+6,Math.min(r0[1]+r0[3]-6,ly));svg+=`<path d="M${ax},${ay} L${sd=='L'?48:152},${ly}" stroke="${cd}" stroke-width="1.1" fill="none"/><circle cx="${ax}" cy="${ay}" r="2" fill="${cd}"/>`;
     labs+=lab(zk,sd,ly,`${zn} <small>${n}/${ks.length}</small>`,col,0,'bodyZ')});
-   side=`<h4>身体 <small>点一个圈出来的区域放大看</small></h4><p>圈旁边的数字是「能用的 / 一共的」。绿色：有能用的部位。黄色：这一卷用过了。灰色：还没解锁。红色：已经祭献掉了。</p>${S0.tier?'':'<p class="dim">你的身体还算完整。等遇到缝衣人，才知道它能拿来做什么。</p>'}<p class="dim">身体部位的星级 = 抽取等级 + 档位加成，最低 10★，最高 20★。</p>`}
+   {const D=(c,t)=>`<span class="b2c"><i class="b2d" style="background:${c}"></i>${t}</span>`;
+   side=`<h4>身体 <small>点一个圈出来的区域放大看</small></h4><div class="b2r"><i class="b2t">颜色</i>${D(SD.ok,'可用')}${D(SD.used,'本卷已用')}${D(SD.lock,'未解锁')}${D(SD.lost,'已祭献')}</div><p class="b2n">区域旁的数字（如 3/5）= 这个区域里还能用的部位 / 一共几个。</p><p class="b2n">部位的星级 = 抽取等级 + 档位，在 10★ 到 20★ 之间。</p>${S0.tier?'':'<p class="dim">你的身体还算完整。</p>'}`}}
   else{const [zk,zn,ks]=Z;svg=PXA(zk,ART[zk]());ks.forEach(k=>{const [cx,cy,r,sd,ly]=PT[k],b=BODYK[k],s=bodyAvail(k),col=SC[s],cd=SD[s],on=UI.bodySel==k,lx=sd=='L'?48:152,ex=cx+(sd=='L'?-r:r);
     svg+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${on?cd+'3a':cd+'12'}" stroke="${cd}" stroke-width="${on?2.4:1.4}" ${s=='lock'||s=='lost'?'stroke-dasharray="4 3"':''} data-a="bodyS" data-i="${k}" style="cursor:pointer"/>${s=='lost'?`<path d="M${cx-r*.5},${cy-r*.5} L${cx+r*.5},${cy+r*.5} M${cx+r*.5},${cy-r*.5} L${cx-r*.5},${cy+r*.5}" stroke="${cd}" stroke-width="1.6"/>`:''}
      <path d="M${ex},${cy} L${sd=='L'?lx+10:lx-10},${ly} L${lx},${ly}" stroke="${cd}" stroke-width="1.1" fill="none"/><path d="M${lx},${ly} l${sd=='L'?5:-5},-3 l0,6 Z" fill="${cd}"/>`;
     labs+=lab(k,sd,ly,`${b.n} <small>${s=='ok'?bodyStar(b,lv)+'★':SN[s]}</small>`,col,on,'bodyS')});
-   const sel=BODYK[UI.bodySel]&&ks.includes(UI.bodySel)?BODYK[UI.bodySel]:null;side=sel?info(sel,mode,md):`<h4>${zn} <small>${ks.length} 个部位</small></h4><p>点图上的圈或两边的名字，看这个部位能做什么。</p>`}
-  ovl(`<div class="ph">身体 <small>永恒合成 ✦${md.ec||0} · 疯狂 ${'◆'.repeat(Math.min(10,md.mad||0))||'—'}</small></div><div class="pb body2"><div class="b2s" style="height:${SH}px;width:${Math.round(SH*200/220)}px"><svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid meet">${svg}</svg>${labs}</div><div class="b2i">${side}</div></div>
+   const sel=BODYK[UI.bodySel]&&ks.includes(UI.bodySel)?BODYK[UI.bodySel]:null;side=sel?info(sel,mode,md):`<h4>${zn} <small>${ks.length} 个部位</small></h4><p class="b2n">点图上的圈或两边的名字，看这个部位能做什么。</p>`}
+  ovl(`<div class="ph">身体 <small>永恒星尘 ◈${md.ec||0} · 疯狂 ${'◆'.repeat(Math.min(10,md.mad||0))||'—'}</small></div><div class="pb body2"><div class="b2s" style="height:${SH}px;width:${Math.round(SH*200/220)}px"><svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid meet">${svg}</svg>${labs}</div><div class="b2i">${side}</div></div>
   <div class="pf">${Z?'<button class="btn g" data-a="bodyZ" data-i="">← 回到全身</button>':'<span></span>'}<button class="btn" data-a="x">关闭</button></div>`)};
  Object.assign(ACT,{bodyZ(k){UI.bodyZ=k||null;const z=ZONES.find(x=>x[0]==k);UI.bodySel=z?(z[2].find(p=>bodyAvail(p)=='ok')||z[2][0]):null;bodyUI(UI.bodyMode||'view')},bodyS(k){UI.bodySel=k;bodyUI(UI.bodyMode||'view')}});
  {const _b=ACT.bodyB;ACT.bodyB=function(){UI.bodyZ=null;UI.bodySel=null;return _b.apply(this,arguments)}}
  document.head.insertAdjacentHTML('beforeend',`<style>.body2{display:flex;gap:1em;align-items:stretch}.body2{align-items:flex-start}.b2s{position:relative;flex:none;background:radial-gradient(ellipse at 50% 42%,#f3e7c8,#e2d0a6 62%,#cdb688);box-shadow:inset 0 0 0 2px #3a2416}.b2s svg{position:absolute;inset:0;width:100%;height:100%}
- .b2l{position:absolute;transform:translateY(-50%);width:23%;padding:.25em .2em;font:inherit;line-height:1.25;background:#1c1216;border:2px solid;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none}.b2l.L{left:.5%}.b2l.R{right:.5%}.b2l small{display:block;opacity:.85}.b2l.on{background:#3a2a1c;box-shadow:0 0 0 2px #ffe6a8}
- .b2i{flex:1;min-width:0;text-align:left}.b2i h4{margin:.1em 0 .4em}.b2i p{margin:.3em 0;line-height:1.55}.b2i .dim{opacity:.7}.b2act{margin-top:.6em}.b2put small{display:block;margin-bottom:.3em;opacity:.8}.b2put .pxb{margin:0 .3em .3em 0}</style>`)}
+ .b2cost{margin-top:.6em!important;padding-top:.55em;border-top:2px dashed #8a6a3a88}.b2l{position:absolute;transform:translateY(-50%);width:23%;padding:.25em .2em;font:inherit;line-height:1.25;background:#f4e8c8;box-shadow:inset 0 -2px 0 #e2d0a0,0 0 0 1px #2a180833;border:2px solid;text-align:center;cursor:pointer;-webkit-appearance:none;appearance:none}.b2l.L{left:.5%}.b2l.R{right:.5%}.b2l small{display:block;opacity:.85}.b2l.on{background:#f8e2a2;box-shadow:0 0 0 2px #a8742a}
+ .b2i{flex:1;min-width:0;text-align:left}.b2i h4{margin:.1em 0 .4em}.b2i p{margin:.3em 0;line-height:1.55}.b2i .dim{opacity:.7}.b2act{margin-top:.6em}.b2t{font-style:normal;font-size:var(--cS,.8em);font-family:var(--cFS,inherit);color:#7a4a2a;margin-right:-.1em}.b2n{margin:.3em 0;font-size:var(--cS,.84em);font-family:var(--cFS,inherit);line-height:1.45;color:#5a3a1a!important}.b2k>b{display:flex;align-items:center;gap:.3em}.b2k>b .eli{width:1.2em;height:1.2em}.b2r{display:flex;flex-wrap:wrap;gap:.3em;margin:.35em 0;align-items:center}.b2c{display:inline-flex;align-items:center;gap:.25em;padding:.08em .45em;font-size:var(--cS,.82em);font-family:var(--cFS,inherit);line-height:1.35;background:#1c1216;border:2px solid #6a5a4a;color:#e0d6c2;white-space:nowrap}.b2c.g{border-color:#8ac46a;color:#c6f0a8}.b2c.y{border-color:#c9962e;color:#ffe6a8}.b2c.r{border-color:#e0524a;color:#ffc0b6}.b2c .eli{width:1.1em;height:1.1em;flex:none}.b2d{width:.7em;height:.7em;display:inline-block;box-shadow:0 0 0 1px #000}.b2h{display:flex;gap:.6em;align-items:center}.b2h h4{margin:0}.b2m{width:2.6em;height:2.6em;flex:none;background:#1c1216 center/86% no-repeat;image-rendering:pixelated;box-shadow:0 0 0 2px #6a5a4a}.b2k{display:grid;grid-template-columns:auto 1fr;column-gap:.4em;align-items:center;margin:.45em 0 0;padding-top:.35em;border-top:1px dashed #6a5a4a66}.b2k>.eli{width:1.3em;height:1.3em}.b2k>.b2r{grid-column:1/3;margin:.25em 0 0}.b2k.sp b{color:#ffd24a}.b2put small{display:block;margin-bottom:.3em;opacity:.8}.b2put .pxb{margin:0 .3em .3em 0}</style>`)}
 /* ================= 清晰模式（默认开，设置里可以关）=================
    · 字：界面用的是 12 像素的像素字体。0.85 倍、0.9 倍这种字号会让笔画落在半个像素上，发虚。开了以后：小字一律 10 像素（换用同一套字体的 10 像素版）、正文 12、小标题 20，全是整数倍。
    · 立绘：说话的人不再放大 1.08 倍、不说话的不再缩到 0.9 倍（像素图非整数缩放会花），改成只调明暗；立绘的高度对齐到 100 像素的整数倍。
@@ -12173,10 +12189,16 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 {const T=f=>{try{return f()}catch(e){}};
  /* —— 碎片掉落 —— */
  const _me=mgEnd;mgEnd=function(n,g,s){let got=null;try{const p=s>=.9?.7:s>=.7?.55:s>=.45?.4:s>=.2?.3:0;if(p&&Math.random()<p)got=habGive(g.e)}catch(e){console.warn('hab',e)}
-  const r=_me.apply(this,arguments);if(got)T(()=>{const txt=got.un?`主角能力「${got.a[1]}」解锁了！回营地点帐篷查看。`:`获得能力碎片「${got.a[1]}」 ${got.n}/3`;const pb=$('ovl').querySelector('.pb');if(pb&&$('ovl').classList.contains('on'))pb.insertAdjacentHTML('beforeend',`<p class="mgclue" style="color:#7a1f14">✦ ${txt}</p>`);else tip(txt);if(n.res)n.res+=`<p class="mgclue">✦ ${txt}</p>`});return r};
+  const r=_me.apply(this,arguments);if(got)T(()=>{const txt=got.un?`主角能力「${got.a[1]}」解锁了！回营地点帐篷查看。`:`获得能力碎片「${got.a[1]}」 ${got.n}/3`;const pb=$('ovl').querySelector('.pb');if(pb&&$('ovl').classList.contains('on'))pb.insertAdjacentHTML('beforeend',`<p class="mgclue" style="color:#7a1f14">◈ ${txt}</p>`);else tip(txt);if(n.res)n.res+=`<p class="mgclue">◈ ${txt}</p>`});return r};
  /* —— 帐篷页 —— */
- window.habUI=()=>{const md=habD(),H=md.hab,src=t=>MG.filter(m=>m.e==t).slice(0,3).map(m=>m.n).join('、');
-  ovl(`<div class="ph">主角能力 <small>采集点小游戏会掉碎片，3 片解锁，永久保留</small></div><div class="pb"><div class="habg">${HAB.map(a=>{const on=!!H.on[a[0]],n=Math.min(3,H.f[a[0]]||0);return `<div class="habc ${on?'':'off'}"><span class="tg ${a[3]=='主动'?'a':''}">${a[3]}</span><b>${a[1]}</b><span class="pp">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span><p>${a[4]}</p><small>${on?'已解锁':'碎片来自'+HABN[a[2]]+'小游戏：'+src(a[2])+' 等'}</small></div>`}).join('')}</div></div><div class="pf"><button class="btn" data-a="x">关闭</button></div>`)};
+ /* 帐篷面板：十个能力排成图标格子（图标、名字、三格进度），点哪个，下面只显示那一个的说明 */
+ const HIC={cheer:['sun','#ffd24a'],slash:['sword','#ff8a6a'],steal:['coin','#e8c040'],guard:['shield','#7ab8ff'],hair:['feather','#ff8ad8'],mind:['eye','#c8a0ff'],craft:['gem','#6fe2c8'],recipe:['rune','#e8dcc0'],pbox:['ring','#b080ff'],foresee:['hourglass','#9ad0ff']};
+ window.habUI=()=>{const md=habD(),H=md.hab,src=t=>MG.filter(m=>m.e==t).slice(0,3).map(m=>m.n).join('、');if(!HAB.some(a=>a[0]==UI.habSel))UI.habSel=(HAB.find(a=>H.on[a[0]])||HAB[0])[0];const S=HAB.find(a=>a[0]==UI.habSel),sOn=!!H.on[S[0]];
+  ovl(`<div class="ph">主角能力 <small>采集小游戏掉碎片 · 3 片解锁</small></div><div class="pb"><div class="habT">${HAB.map(a=>{const on=!!H.on[a[0]],n=on?3:Math.min(3,H.f[a[0]]||0),ic=HIC[a[0]]||['star','#ffd24a'];return `<button class="habt${on?' on':''}${a[0]==UI.habSel?' sel':''}" data-a="habSel" data-i="${a[0]}"><i class="hi" style="background-image:url(${pxIcon(ic[0],on?ic[1]:'#8a8078')})"></i><b>${a[1]}</b><span class="pp">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span></button>`}).join('')}</div>
+  <div class="habD"><div class="hdh"><span class="tg ${S[3]=='主动'?'a':''}">${S[3]}</span><b>${S[1]}</b><span class="hds">${sOn?'已解锁':HABN[S[2]]+'小游戏 · '+src(S[2])}</span></div><p>${S[4]}</p></div></div><div class="pf"><button class="btn" data-a="x">关闭</button></div>`)};
+ ACT.habSel=k=>{UI.habSel=k;habUI()};
+ document.head.insertAdjacentHTML('beforeend',`<style>.habT{display:grid;grid-template-columns:repeat(5,1fr);gap:.45em}.habt{display:flex;flex-direction:column;align-items:center;gap:.2em;padding:.4em .2em;font:inherit;color:#8a8078;background:#1c1216;border:2px solid #4a3a30;cursor:pointer;-webkit-appearance:none;appearance:none;min-width:0}.habt.on{color:#f4e2b8;border-color:#c9962e}.habt.sel{box-shadow:0 0 0 2px #ffe6a8;background:#3a2a1c}.habt .hi{width:2.1em;height:2.1em;background:center/contain no-repeat;image-rendering:pixelated}.habt b{font-weight:normal;font-size:var(--cS,.8em);font-family:var(--cFS,inherit);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.habt .pp{display:flex;gap:3px}.habt .pp i{width:7px;height:7px;background:#3a2e28;box-shadow:0 0 0 1px #000}.habt .pp i.on{background:#ffd24a}
+ .habD{margin-top:.6em;padding:.5em .7em;background:#1c1216;border:2px solid #6a5a4a;text-align:left}.habD .hdh{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}.habD .hdh b{color:#ffd24a}.habD .hds{margin-left:auto;font-size:var(--cS,.78em);font-family:var(--cFS,inherit);color:#c8a878}.ovl .habD p,.habD p{margin:.4em 0 0;line-height:1.5;font-size:var(--cS,.88em);font-family:var(--cFS,inherit);color:#e0d6c2!important;opacity:1}.habD .hdh b{color:#ffd24a!important}.habD .tg{padding:0 .4em;font-size:var(--cS,.74em);font-family:var(--cFS,inherit);border:2px solid #8a8a96;color:#d8d2c4}.habD .tg.a{border-color:#e0524a;color:#ffc0b6}</style>`);
  ACT.heroAb=()=>{if(UI.mode=='camp')habUI()};
  /* 帐篷可以点：标签走营地标签那套（data-k=tent），场景里的帐篷本体也加一个看不见的点击盒 */
  {const _ca=campAct;campAct=function(k){if(k=='tent'){if(UI.mode!='camp'||!G)return;try{sfx('click')}catch(e){}habUI();return}return _ca.apply(this,arguments)}}
@@ -12351,6 +12373,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   let r;try{r=_tc.apply(this,arguments)}catch(e){console.warn('toCamp',e)}
   /* 兜底：几秒后还没进营地，或加载画面还盖着，就直接揭开进营地 */
   setTimeout(()=>{try{if(UI.mode!='camp'){UI.lock=0;closeOvl();if(!G||!G.camp)campNew();else enterCamp()}}catch(e){console.warn('toCamp fix',e)}setTimeout(()=>{const d=$('ldv');if(d&&!d.classList.contains('off')&&!V.ctxLost)try{loadScr.off()}catch(e){}},2500)},4500);return r}}
+document.head.insertAdjacentHTML('beforeend',`<style>.petA{display:flex;justify-content:center;gap:1em;margin:.7em 0 .2em}.peb{display:flex;flex-direction:column;align-items:center;gap:.25em;width:6.2em;padding:.5em .4em .45em;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent;border:0;border-image:var(--o-card) 12 fill / .62em repeat;box-shadow:3px 4px 0 #0005;color:#2e1a0a}.peb svg{width:3.4em;height:3.4em;image-rendering:pixelated;filter:drop-shadow(1px 1px 0 #0006)}.peb b{font-weight:normal;font-size:var(--cS,.86em);font-family:var(--cFS,inherit);color:#4a2412}.peb:active{filter:brightness(1.08);transform:translateY(1px)}.peb.done svg{opacity:.4}.peb.done b{color:#3a7a2a}.peb.kill b{color:#a01c10}.peb.lock{cursor:default}.peb.lock svg{opacity:.22}.peb.lock b{color:#7a6a5a}</style>`);
 /* ================= 营地动物：可动骨架 + 写实动作（2026-12）=================
    每只动物都是一副骨架：身体、脖子、头、两只耳朵、四条腿（大型的分上下两节）、尾巴两到三节；鸟是身体、头、两翼、尾。
    动作分两层：慢层是"行为"（吃草、张望、理毛、坐、趴、伸懒腰……），每个行为给各个骨头一个目标角度，平滑过渡过去；
@@ -12498,7 +12521,8 @@ function actor(rig,opt){const A=Object.assign({rig,G:rig.G,o:rig.o,kind:rig.kind
    const D=[[1,0,0],[-1,0,0],[0,-1,0],[0,0,1],[0,0,-1],[1,-1,0],[-1,-1,0],[0,-1,1],[0,-1,-1],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1]];D.forEach(d=>{let b=-1e9,bi=0;for(let i=0;i<N;i++){const v=a[i*3]*d[0]+a[i*3+1]*d[1]+a[i*3+2]*d[2];if(v>b){b=v;bi=i}}pts.push(a[bi*3],a[bi*3+1],a[bi*3+2])})});A.smp[n]=pts}
  A.lift=0;L.push(A);return A}
 const _mi=new THREE.Matrix4(),_mr=new THREE.Matrix4();
-function ground(A,dt){A.root.updateMatrixWorld(true);_mi.copy(A.root.matrixWorld).invert();let my=0,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;const pet=A.pet;for(const n in A.smp){const p=A.smp[n];if(!p.length)continue;_mr.multiplyMatrices(_mi,A.G[n].matrixWorld);const e=_mr.elements;for(let i=0;i<p.length;i+=3){const y=e[1]*p[i]+e[5]*p[i+1]+e[9]*p[i+2]+e[13];if(y<my)my=y;if(pet){const x=e[0]*p[i]+e[4]*p[i+1]+e[8]*p[i+2]+e[12],z=e[2]*p[i]+e[6]*p[i+1]+e[10]*p[i+2]+e[14];if(x<x0)x0=x;if(x>x1)x1=x;if(z<z0)z0=z;if(z>z1)z1=z}}}
+function ground(A,dt){/* 站着走着的不用查，只有趴下、侧身、跳起、窝里的才逐点找最低点 */if(!A.pet&&A.cy>-.001&&A.lift<.001){const b=A.G.body&&A.G.body.rotation;if(!b||Math.abs(b.x)+Math.abs(b.z)<.03)return}
+ A.root.updateMatrixWorld(true);_mi.copy(A.root.matrixWorld).invert();let my=0,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;const pet=A.pet;for(const n in A.smp){const p=A.smp[n];if(!p.length)continue;_mr.multiplyMatrices(_mi,A.G[n].matrixWorld);const e=_mr.elements;for(let i=0;i<p.length;i+=3){const y=e[1]*p[i]+e[5]*p[i+1]+e[9]*p[i+2]+e[13];if(y<my)my=y;if(pet){const x=e[0]*p[i]+e[4]*p[i+1]+e[8]*p[i+2]+e[12],z=e[2]*p[i]+e[6]*p[i+1]+e[10]*p[i+2]+e[14];if(x<x0)x0=x;if(x>x1)x1=x;if(z<z0)z0=z;if(z>z1)z1=z}}}
  const tg=-my;A.lift+=(tg-A.lift)*(tg>A.lift?1:Math.min(1,dt*6));A.root.position.y+=A.lift;
  /* 窝里的：身体往哪边伸得多，就整只往另一边挪一点，始终待在窝中间 */
  if(pet&&x1>x0){const k=A.pc==null?1:Math.min(1,dt*2.5);A.pc=A.pc||[0,0];A.pc[0]+=(-(x0+x1)/2-A.pc[0])*k;A.pc[1]+=(-(z0+z1)/2-A.pc[1])*k;A.root.position.x+=A.pc[0];A.root.position.z+=A.pc[1]}}
@@ -12689,7 +12713,7 @@ function pet(p){L=L.filter(A=>!A.pet);const n=p[0],hold=new THREE.Group();let A;
  else{const k=PETK[n]||PETK.黑猫;A=Q(k[0],n=='黑猫'||n=='野兔'?p[2]:null,k[1],{pet:1,y0:0,o:{snap:n=='松鼠'||n=='白鼬'?8:3.6,tsa:n=='黑猫'?.2:.1,earF:2.5,gd:n=='野兔'?.5:.9,sit:.55}});A.beh=k[1]=='p_squirrel'?'eat':'sleep';A.bs=0;A.bt=rr(4,9);if(POSE[A.beh]){/* 一出场就已经是这个姿势 */const P=POSE[A.beh](A,0,0);for(const m in A.cur)if(P[m])A.cur[m]=P[m].slice();A.cy=P._y||0}}
  const inner=new THREE.Group();inner.scale.setScalar(PSC[n]||1);inner.add(A.root);hold.add(inner);hold.userData.act=A;return hold}
 function happy(){const A=L.find(a=>a.pet);if(!A)return;if(A.kind=='q'){A.beh=A.set.wag?'wag':'look';A.bs=A.T||0;A.bt=3.5;A.lk=0}else{A.beh='hop';A.bs=A.T||0;A.bt=1.2;A.tyaw=A.yaw}}
-return{tick,spawn,pet,happy,clearPet:()=>{L=L.filter(A=>!A.pet)},list:()=>L,POSE,SET,Q,BIRD,actor,blocked,low:()=>LOW}})();
+return{tick,spawn,pet,happy,reset:()=>{L=[];LOW=null;TOP=null;STAT=[]},clearPet:()=>{L=L.filter(A=>!A.pet)},list:()=>L,POSE,SET,Q,BIRD,actor,blocked,low:()=>LOW}})();
 
 /* 新的窝里动物：松鼠、猫头鹰、幼鹿、浣熊、白鼬（杀死后给的材料排在材料表最后，不动原有编号） */
 {const NEWP=[['松鼠','松鼠尾绒',0xb0582a,0xf0dcc0,'无'],['猫头鹰','夜枭翎羽',0x7a5a3a,0xc8a878,'弦'],['幼鹿','幼鹿蹄骨',0xb07a48,0xe8d8bc,'骨'],['浣熊','浣熊指爪',0x6a6a70,0xe8e4dc,'骨'],['白鼬','白鼬尾尖',0xf2efe6,0x14100e,'无']];
@@ -12706,17 +12730,16 @@ petModel=function(p){return FAN.pet(p)};
 {const lab=k=>()=>[tutEl('#campLab .clab[data-k='+k+']',5)],ring=k=>()=>tutEl('#campLab .clab[data-k='+k+']',5);
  const S=[
   {t:'这里是营地。每一局出发之前，都先回到这里做准备；死了、打完了，也回到这里。',h:()=>[]},
-  {t:'左上角是现在的状态：这一局选的流派、背包里有几种材料、疯狂，以及跨局保留的「永恒合成 ✦」。',h:()=>[tutEl('#campHud',4)]},
+  {t:'左上角是现在的状态：这一局选的流派、背包里有几种材料、疯狂，以及跨局保留的 ◈。',h:()=>[tutEl('#campHud',4)]},
   {t:'营地里的每样东西都能点，头上的牌子写着它是什么。点牌子或者点东西本身都行。',h:()=>[...document.querySelectorAll('#campLab .clab')].map(e=>tutRect(e.getBoundingClientRect(),3))},
   {t:'篝火：选这一局的流派。选了以后，开局背包至少一半是这个属性的材料，路上也更容易遇到它。不选就是均衡。',h:lab('fire'),ring:ring('fire')},
   {t:'箱子：这一局带出门的背包。材料、道具、合成物都在里面，出发前可以先看一遍。',h:lab('chest'),ring:ring('chest')},
-  {t:'镜子：主角的身体。身体部位能缝进召唤物里，换来跨局保留的永恒召唤物；代价和疯狂也记在这里。',h:lab('mirror'),ring:ring('mirror')},
+  {t:'镜子：照一照自己，看看现在的样子。',h:lab('mirror'),ring:ring('mirror')},
   {t:'帐篷：主角能力。路上的采集小游戏会掉能力碎片，集满 3 片解锁一个，在这里看进度。',h:lab('tent'),ring:ring('tent')},
   {t:'书架：魔书。全部规则、图鉴和配方都在里面，冒险途中也能随时翻。',h:lab('shelf'),ring:ring('shelf')},
-  {t:'星盘：永恒商店。每局结算拿到的 ✦ 在这里花，买永久加成，或者只管下一局的加成。',h:lab('star'),ring:ring('star')},
+  {t:'星盘：永恒商店。每局结算拿到的 ◈ 在这里花，买永久加成，或者只管下一局的加成。',h:lab('star'),ring:ring('star')},
   {t:'战绩碑：走到过第几卷、打倒过多少敌人，都刻在上面。',h:lab('tomb'),ring:ring('tomb')},
   {t:'宠物窝：有时会有小动物住进来。可以摸一摸、喂一喂；窝里是空的也正常。',h:lab('den'),ring:ring('den')},
-  {t:'缝合台：用身体部位缝出永恒召唤物。刚开始用不上，先知道它在这儿。',h:lab('stitch'),ring:ring('stitch')},
   {t:'右下角可以把视角转到营地后方。那里放残页合成台和造出来的家具，拿到第一张残页以后才用得上。',h:()=>[tutEl('#campTurn',4)],need:()=>tutEl('#campTurn',4)},
   {t:'准备好了，就点路牌出发。出发以后这一局不能再回营地。',h:lab('sign'),ring:ring('sign')},
   {t:'营地引导到这里。忘了可以翻魔书的「营地」一章，或者在设置里点「重看引导」。',h:lab('shelf')}];
@@ -12769,22 +12792,22 @@ ${tb(['怎么变','多少'],[['永恒召唤物阵亡','+1'],['在宠物窝杀死
 
  /* —— 营地 › 营地物件 —— */
  add('营地','campo','营地物件',()=>`<h3>营地</h3><p>每一局都从营地出发：开新游戏、上一局结束后点「回到营地」，都会到这里。在营地里做的事不花时间，准备好了去路牌出发；出发以后，这一局结束前回不来。</p>
-${tb(['物件','做什么'],[['篝火','选这一局的流派（见「搭配 › 流派」）'],['箱子','这一局的背包：材料、道具、合成物'],['镜子','主角的身体：看哪些部位还在、能祭献到哪一层，花 ✦ 修复（见「召唤物 › 合成物 › 身体」）'],['帐篷','主角能力的进度和说明（见「营地 › 主角能力」）'],['书架','魔书，就是这本'],['星盘','永恒商店：用 ✦ 买永久加成和下一局加成（见「营地 › 永恒商店」）'],['战绩碑','最远走到第几卷、出发过几次、图鉴进度、累计拿到多少 ✦、死过几次'],['宠物窝','有时住着一只小动物（见「营地 › 宠物窝」）'],['缝合台','用身体部位缝出永恒召唤物；造了烙印合成台以后，烙印也在这里做'],['路牌','出发，进入第 1 卷']])}
+${tb(['物件','做什么'],[['篝火','选这一局的流派（见「搭配 › 流派」）'],['箱子','这一局的背包：材料、道具、合成物'],['镜子','主角的身体：看哪些部位还在、能祭献到哪一层，花 ◈ 修复（见「召唤物 › 合成物 › 身体」）'],['帐篷','主角能力的进度和说明（见「营地 › 主角能力」）'],['书架','魔书，就是这本'],['星盘','永恒商店：用 ◈ 买永久加成和下一局加成（见「营地 › 永恒商店」）'],['战绩碑','最远走到第几卷、出发过几次、图鉴进度、累计拿到多少 ◈、死过几次'],['宠物窝','有时住着一只小动物（见「营地 › 宠物窝」）'],['缝合台','用身体部位缝出永恒召唤物；造了烙印合成台以后，烙印也在这里做'],['路牌','出发，进入第 1 卷']])}
 <p>点物件本身或它头上的牌子都可以。第一次进营地会有一段引导，设置里可以重看。</p>
-<h3>左上角</h3><p>流派、背包里的材料种数、疯狂、永恒合成 ✦。死过以后会多一行「已死之人」。</p>
+<h3>左上角</h3><p>流派、背包里的材料种数、疯狂、永恒星尘 ◈。死过以后会多一行「已死之人」。</p>
 <h3>营地后方</h3><p>拿到第一张残页以后，右下角多出「营地后方」按钮，把视角转到营地后面的空地：残页合成台和造出来的家具都在那里（见「营地 › 后方与残页」）。再点一次回到篝火。</p>
 <h3>出发时带什么</h3><ul><li>背包：20 种 1★ 材料（永久加成「博闻」每级再多 3 种），选了流派的话至少一半是流派属性。</li><li>在营地里得到的东西：喂宠物换来的金币、杀死宠物得到的材料、从合成箱换进背包的材料、遗物陈列架上选的 1 件遗物、符箓坊选的符纸。</li><li>永恒商店里买好的「下一局加成」，出发时用掉。</li></ul>`,null);
  {const G_=BKG.find(x=>x[0]=='营地');if(G_){const i=G_[1].findIndex(x=>x[0]=='campo');if(i>0)G_[1].unshift(G_[1].splice(i,1)[0])}}
 
  /* —— 营地 › 永恒商店 —— */
- add('营地','eshp','永恒商店',()=>`<h3>永恒合成 ✦</h3><p>✦ 是跨局保留的货币。</p>
-${tb(['来源','多少'],[['一局结束时的结算','总分 ÷ 100'],['所有残页都集齐以后，再掉残页','每张 ✦5']])}
-${tb(['花在哪','多少'],[['永恒商店','见下表'],['缝合台做永恒召唤物、烙印合成台做烙印','魂重 ÷ 40，向上取整，至少 1'],['修复身体','器官 ✦30、肢体 ✦50、首与躯 ✦80'],['材料合成台','每次 ✦1；换点星砂 ✦8']])}
-<p>祭献了心（最终合成）以后，✦、永久加成、永恒召唤物全部清空。</p>
+ add('营地','eshp','永恒商店',()=>`<h3>永恒星尘 ◈</h3><p>◈ 是跨局保留的货币。</p>
+${tb(['来源','多少'],[['一局结束时的结算','总分 ÷ 100'],['所有残页都集齐以后，再掉残页','每张 ◈5']])}
+${tb(['花在哪','多少'],[['永恒商店','见下表'],['缝合台做永恒召唤物、烙印合成台做烙印','魂重 ÷ 40，向上取整，至少 1'],['修复身体','器官 ◈30、肢体 ◈50、首与躯 ◈80'],['材料合成台','每次 ◈1；换点星砂 ◈8']])}
+<p>祭献了心（最终合成）以后，◈、永久加成、永恒召唤物全部清空。</p>
 <h3>永久加成（${PERM.length}）</h3><p>在营地的星盘或结算界面买。买下后每一局都生效。每升一级的价格 = 基础价 ×（当前等级 + 1）。</p>
-${tb(['名字','每级效果','最高','基础价'],PERM.map(p=>[p[1],p[2],'Lv '+p[3],'✦'+p[4]]))}
+${tb(['名字','每级效果','最高','基础价'],PERM.map(p=>[p[1],p[2],'Lv '+p[3],'◈'+p[4]]))}
 <h3>下一局加成（${NEXT.length}）</h3><p>只对下一局生效，出发时用掉。每局最多带 ${NXMAX} 个，出发前可以退还。</p>
-${tb(['效果','价格'],NEXT.map(n=>[n[1],'✦'+n[2]]))}`);
+${tb(['效果','价格'],NEXT.map(n=>[n[1],'◈'+n[2]]))}`);
 
  /* —— 营地 › 主角能力 —— */
  add('营地','habp','主角能力',()=>{const md=getMeta(),H=(md.hab||{f:{},on:{}});
@@ -12803,6 +12826,212 @@ ${tb(['动物','材料','形'],PETS.map(p=>[p[0],p[1],(MAT[p.mi]&&MAT[p.mi].o)||
  /* 配方页的「变异」一段补一句宠物材料 */
  {const _bh=bookHTML;bookHTML=function(t){let h=_bh.apply(this,arguments);if(t=='rec'&&typeof h=='string'&&!h.includes('宠物窝'))h=h.replace('稳定剂可以防止变异','符纸里每放一件宠物窝得来的材料，变异概率再 +15%；理智低于 40 时再 +10%。稳定剂可以防止变异');return h}}
  window.BK4=Object.keys(PG)}
+/* ================= 界面统一（2026-12）=================
+   ① 永恒商店、主角能力、残页合成台：同一套「左列表 + 右详情」面板，一页最多 10 个，翻页像翻书；包角铆钉、污渍磨损、火漆缎带、微光都带。
+   ② 地图点位弹窗：标题和图标居左独占一行，下面一行一个标签（条件 / 奖励 / 惩罚 / 增益 / 减益 / 敌人）。
+   ③ 祝福、遗物：一条一行，左边图标和名字，右边上面是数字格、下面是一句说明。 */
+{const ic=(s,c)=>`<i class="eli" style="background-image:url(${pxIcon(s,c)})"></i>`,big=(s,c)=>`<i class="uvB" style="background-image:url(${pxIcon(s,c)})"></i>`,C=(t,c,i)=>`<span class="b2c${c?' '+c:''}">${i||''}${t}</span>`;
+ const ST={};
+ /* —— 统一面板 —— */
+ function uv(key,o){const s=ST[key]||(ST[key]={pg:0,sel:0}),N=o.items.length,PN=Math.max(1,Math.ceil(N/10));s.pg=Math.max(0,Math.min(s.pg,PN-1));const L=o.items.slice(s.pg*10,s.pg*10+10);if(s.sel>=L.length)s.sel=0;const X=L[s.sel];
+  const pips=x=>{const n=Math.min(5,x.mx||0);return n?`<span class="pp">${Array.from({length:n},(_,j)=>`<i class="${j<Math.round((x.lv||0)/x.mx*n)?'on':''}"></i>`).join('')}</span>`:''};
+  return `<div class="uv"><div class="uvL"><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i><div class="uvRib"><b>${o.title}</b>${o.tabs||''}<small>${o.sub||''}</small></div>
+   <div class="uvPg" id="uvPg">${L.map((x,i)=>`<button class="uvI${i==s.sel?' sel':''}${x.on?' on':''}" data-a="uvSel" data-i="${key}:${i}">${ic(x.ic[0],x.on?x.ic[1]:'#8a8078')}<b>${x.n}</b>${pips(x)}${x.on?'<em class="sl"></em>':''}</button>`).join('')}</div>
+   ${PN>1?`<div class="uvF"><button class="pxb" data-a="uvPg" data-i="${key}:-1"${s.pg<=0?' disabled':''}>◀</button><span>${s.pg+1} / ${PN}</span><button class="pxb" data-a="uvPg" data-i="${key}:1"${s.pg>=PN-1?' disabled':''}>▶</button></div>`:''}</div>
+  <div class="uvR"><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>${X?`<div class="uvM">${big(X.ic[0],X.on?X.ic[1]:'#8a8078')}${X.on?'<em class="seal">✓</em>':''}</div><h4>${X.n}</h4><div class="b2r">${X.chips||''}</div><p>${X.d||''}</p>${X.extra||''}${X.btn||''}`:''}</div></div>`}
+ const RND={};
+ Object.assign(ACT,{uvSel(v){const [k,i]=v.split(':');(ST[k]||(ST[k]={pg:0,sel:0})).sel=+i;try{sfx('tick')}catch(e){}RND[k]&&RND[k]()},uvPg(v){const [k,d]=v.split(':');const s=ST[k];if(!s)return;try{sfx('tick')}catch(e){}s.pg+=+d;s.sel=0;RND[k]&&RND[k]()}});
+
+ /* —— 永恒商店 —— */
+ const SHI={core:'cross',gold:'coin',bag:'gem',lore:'rune',exp:'star',first:'bolt',draw:'bubbles',skill:'note',mate:'ring',sense:'eye'},SHL=['coin','gem','shield','sword','star','flame','leaf','rune','ring','eye','hourglass','moon','sun','bolt','drop','note'];
+ const NXN={g100:'启程盘缠',pack:'行囊',m4:'上品之选',lv3:'熟手',bless:'神龛余荫',bw:'削弱首领',ally:'同行伙伴',m3:'备料',core15:'厚实核心',bounty:'悬赏在身',mst:'老妪引路',x2:'加倍历练'};
+ eshopUI=function(){const md=getMeta(),up=md.up||{},nx=md.nx||[],ec=md.ec||0,T=UI.esT=='next'?'next':'perm';let items;
+  if(T=='perm')items=PERM.map(([k,n,d,mx],i)=>{const lv=up[k]||0,c=lv<mx?permCost(k,lv):0;return{n,ic:[SHL[i%SHL.length],'#ffd24a'],on:lv>0,lv,mx,chips:C('Lv '+lv+' / '+mx,'y')+(lv<mx?C('◈'+c,ec<c?'r':'g',ic('star','#ffd24a')):''),d,btn:lv>=mx?'<em class="uvOk">已满级</em>':`<button class="btn${ec<c?' no':''}" data-a="esBuy" data-i="${k}">升级 ◈${c}</button>`}});
+  else items=NEXT.map(([k,d,c],i)=>{const on=nx.includes(k),nm=NXN[k]||d.replace(/^开局/,'').slice(0,6);return{n:nm,ic:[SHL[(i*3+2)%SHL.length],'#9ad0ff'],on,lv:on?1:0,mx:0,chips:C('◈'+c,on?'y':ec<c?'r':'g',ic('star','#ffd24a'))+C('只管下一局')+(on?C('已备好','g'):''),d,btn:on?`<button class="btn g" data-a="esNx" data-i="${k}">退还</button>`:`<button class="btn${ec<c||nx.length>=NXMAX?' no':''}" data-a="esNx" data-i="${k}">购买 ◈${c}</button>`}});
+  const tabs=`<span class="uvTb">${[['perm','永久'],['next','下一局']].map(([k,n])=>`<button class="${T==k?'on':''}" data-a="esT" data-i="${k}">${n}</button>`).join('')}</span>`;
+  ovl(`<div class="ph">永恒商店</div><div class="pb uvPB">${uv('es'+T,{title:T=='perm'?'永久加成':'下一局加成',tabs,sub:T=='perm'?'':`${nx.length} / ${NXMAX}`,items})}</div><div class="pf esf"><span><b>◈ ${ec}</b></span><button class="btn" data-a="esX">关闭</button></div>`)};
+ RND.esperm=RND.esnext=()=>reOvl(eshopUI);
+
+ /* —— 主角能力 —— */
+ const HIC={cheer:['sun','#ffd24a'],slash:['sword','#ff8a6a'],steal:['coin','#e8c040'],guard:['shield','#7ab8ff'],hair:['feather','#ff8ad8'],mind:['eye','#c8a0ff'],craft:['gem','#6fe2c8'],recipe:['rune','#e8dcc0'],pbox:['ring','#b080ff'],foresee:['hourglass','#9ad0ff']};
+ window.habUI=function(){const md=getMeta(),H=md.hab||{f:{},on:{}};H.f=H.f||{};H.on=H.on||{};const src=t=>{try{return MG.filter(m=>m.e==t).slice(0,3).map(m=>m.n).join('、')}catch(e){return ''}};
+  const items=HAB.map(a=>{const on=!!H.on[a[0]],n=on?3:Math.min(3,H.f[a[0]]||0);return{n:a[1],ic:HIC[a[0]]||['star','#ffd24a'],on,lv:n,mx:3,chips:C(a[3],a[3]=='主动'?'r':'')+C('碎片 '+n+' / 3','y',ic('gem','#ffd24a'))+C(HABN[a[2]]+'小游戏','',ic('leaf','#8ac46a')),d:a[4],extra:on?'':`<p class="uvS">${src(a[2])}</p>`}});
+  ovl(`<div class="ph">主角能力</div><div class="pb uvPB">${uv('hab',{title:'能力',sub:`${HAB.filter(a=>H.on[a[0]]).length} / ${HAB.length}`,items})}</div><div class="pf"><span></span><button class="btn" data-a="x">关闭</button></div>`)};
+ RND.hab=()=>reOvl(habUI);
+
+ /* —— 残页合成台 —— */
+ const PIC=['rune','flame','sun','ring','note','gem','shield','eye','moon','star','bone','leaf','hourglass','coin','feather','sword'];
+ benchUI=function(){const items=PGS.map((s,i)=>{const o=pgOwn(s.k),done=o.length>=s.need,built=furHas(s.k),lockGod=s.k=='god'&&!furHas('brand');
+   return{n:s.n,ic:[PIC[i%PIC.length],'#e8dcc0'],on:built,lv:Math.min(o.length,s.need),mx:s.need,chips:C('残页 '+Math.min(o.length,s.need)+' / '+s.need,done?'g':'y',ic('rune','#e8dcc0'))+(built?C(s.k=='god'?'已升级':'已建造','g'):''),d:s.d,
+    extra:`<div class="pgsl uvSl">${Array.from({length:s.need},(_,j)=>`<i class="pgs${o.includes(j+1)?' on':''}">${j+1}</i>`).join('')}</div>`,btn:built?'':done?(lockGod?'<em class="uvOk">先造烙印合成台</em>':`<button class="btn" data-a="pgBuild" data-i="${s.k}">${s.k=='god'?'升级':'建造'}</button>`):''}});
+  ovl(`<div class="ph">残页合成台</div><div class="pb uvPB">${uv('pg',{title:'图纸',sub:`${PGS.filter(s=>furHas(s.k)).length} / ${PGS.length}`,items})}</div><div class="pf"><span></span><button class="btn g" data-a="x">关闭</button></div>`)};
+ RND.pg=()=>reOvl(benchUI);
+
+ /* —— 祝福：一条一行 —— */
+ /* 数字格一定带上它是什么的数字：取数字前面那个词（「暴击伤害 +0.3」），没有词的数字不单独显示 */
+ const nums=d=>{const out=[];String(d).replace(/([\u4e00-\u9fa5]{2,6}?)\s?([+＋\-−]\s?\d+(?:\.\d+)?\s?%?)/g,(m,w,v)=>{w=w.replace(/^(我方|所有|每个|全体|本卷|战斗中|获得|的)+/,'');if(w&&out.length<2)out.push(C(w+' '+v.replace(/\s/g,''),/^[-−]/.test(v)?'r':'g'))});return out.join('')},
+  EI={am:['sword','#ff8a6a'],df:['shield','#7ab8ff'],en:['bolt','#ffd24a'],mhp:['cross','#6fe28a'],cr:['star','#ffd24a'],cd:['star','#ff8a6a'],ls:['drop','#e0524a'],spd:['feather','#9ad0ff'],rg:['leaf','#8ac46a'],dg:['wisp','#c8a0ff'],pen:['thorn','#e88a4a'],shd:['shield','#c8a0ff']},
+  eic=(e,d)=>{const k=e&&Object.keys(e).find(x=>EI[x]);if(k)return EI[k];d=String(d);return /攻击/.test(d)?EI.am:/防御/.test(d)?EI.df:/能量/.test(d)?EI.en:/生命|核心/.test(d)?EI.mhp:/金币|金/.test(d)?['coin','#ffd24a']:/暴击/.test(d)?EI.cr:/经验|抽取/.test(d)?['star','#9ad0ff']:['rune','#e8dcc0']};
+ shrineUI=function(){const n=G.map.nodes[G.cur];if(!n.opt)n.opt=shuffle(BLESS.map((b,i)=>i)).slice(0,3);
+  ovl(`<div class="ph">神龛</div><div class="pb"><div class="rwL">${n.opt.map(i=>{const b=BLESS[i],I=eic(b[2],b[1]);return `<button class="rwR" data-a="bless" data-i="${i}"><span class="rwA">${big(I[0],I[1])}<b>${b[0]}</b></span><span class="rwB"><span class="b2r">${nums(b[1])}${C('本卷','',ic('rune','#e8dcc0'))}</span><span class="rwD">${b[1].replace(/^本卷(战斗中)?[，,]?/,'')}</span></span></button>`}).join('')}</div>${G.bless?`<p class="dim" style="text-align:center;margin:.5em 0 0">会替换当前的「${G.bless.n}」</p>`:''}</div><div class="pf"><span></span><button class="btn g" data-a="leave">放弃</button></div>`,1)};
+ /* —— 遗物：一条一行 —— */
+ relicPick=function(n,maxQ){return new Promise(res=>{const L=shuffle(relPool(maxQ)).slice(0,n);if(!L.length)return res();UI.relRes=res;
+  ovl(`<div class="ph">遗物</div><div class="pb"><div class="rwL">${L.map(k=>{const R_=RELS[k],I=eic(R_.e,R_.d),qc=ITQC[R_.q+1];return `<button class="rwR" data-a="relPick" data-i="${k}" style="--c:${qc}"><span class="rwA">${big(I[0],I[1])}<b>${R_.n}</b></span><span class="rwB"><span class="b2r"><span class="b2c" style="border-color:${qc};color:${qc}">${ITQ[R_.q+1]}</span>${nums(R_.d)}${C('整局','',ic('rune','#e8dcc0'))}</span><span class="rwD">${R_.d}</span></span></button>`}).join('')}</div></div><div class="pf"><span></span><button class="btn g" data-a="relSkip">放弃</button></div>`,1)})};
+
+ document.head.insertAdjacentHTML('beforeend',`<style>
+ .uvPB{text-align:left}.uvB{display:block;width:2.8em;height:2.8em;margin:0 auto;background:center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 #000)}
+ .uv{display:grid;grid-template-columns:47% 1fr;gap:1.1em;perspective:900px;padding:.3em .5em}
+ .uvL,.uvR{position:relative;border:10px solid transparent;border-image:var(--u-iron2) 5 / 10px repeat;background-clip:padding-box}
+ .uvL{padding:.35em .4em;background:var(--u-hide) 0 0/128px 128px;background-clip:padding-box}
+ .uvR{padding:.45em .7em;text-align:center;color:#3a2416;background:radial-gradient(ellipse at 18% 22%,#b8975a55 0 12%,transparent 30%),radial-gradient(ellipse at 82% 78%,#8a5a2a66 0 10%,transparent 34%),radial-gradient(ellipse at 60% 10%,#6a401a33 0 8%,transparent 26%),linear-gradient(100deg,transparent 48%,#8a6a3a33 49%,transparent 50.5%),radial-gradient(ellipse at 50% 45%,#efe2c0,#dcc79a 62%,#b99a66);background-clip:padding-box}
+ .uv .cn{position:absolute;width:14px;height:14px;background:radial-gradient(circle at 35% 35%,#f0d890,#a87a2a 55%,#4a3010 80%);box-shadow:0 0 0 2px #1c1008;z-index:2}.uv .cn.a{left:-13px;top:-13px}.uv .cn.b{right:-13px;top:-13px}.uv .cn.c{left:-13px;bottom:-13px}.uv .cn.d{right:-13px;bottom:-13px}
+ .uvRib{display:flex;justify-content:space-between;align-items:center;gap:.5em;margin:-.15em -.9em .4em;padding:.2em 1.1em;color:#ffe6a8;background:linear-gradient(#8a1c14,#5a0e0a);box-shadow:0 2px 0 #000,inset 0 1px 0 #ffffff33;clip-path:polygon(0 0,100% 0,calc(100% - .5em) 50%,100% 100%,0 100%,.5em 50%)}.uvRib small{color:#f0c8a0}
+ .uvTb{display:flex;gap:.3em}.uvTb button{font:inherit;font-size:var(--cS,.8em);font-family:var(--cFS,inherit);padding:0 .5em;color:#e8c8a0;background:#3a0a06;border:2px solid #2a0806;cursor:pointer;-webkit-appearance:none;appearance:none}.uvTb button.on{color:#3a1408;background:#ffe6a8}
+ .uvPg{display:grid;grid-template-columns:1fr 1fr;gap:.3em;transform-origin:left center;backface-visibility:hidden}
+ .uvPg.fo{animation:uvFo .28s ease-in forwards}.uvPg.fob{animation:uvFob .28s ease-in forwards}.uvPg.fi{animation:uvFi .32s ease-out}.uvPg.fib{animation:uvFib .32s ease-out}
+ @keyframes uvFo{to{transform:rotateY(-88deg);filter:brightness(.5)}}@keyframes uvFi{from{transform:rotateY(88deg);filter:brightness(.5)}}@keyframes uvFob{to{transform:rotateY(88deg);filter:brightness(.5)}}@keyframes uvFib{from{transform:rotateY(-88deg);filter:brightness(.5)}}
+ .uvI{position:relative;display:flex;align-items:center;gap:.35em;padding:.16em .4em;font:inherit;text-align:left;color:#8a8078;background:#1c1216e6;border:2px solid #4a3a30;cursor:pointer;-webkit-appearance:none;appearance:none;min-width:0}.uvI.on{color:#f4e2b8;border-color:#8a6a3a}.uvI.sel{background:#3a2a1c;box-shadow:0 0 0 2px #ffe6a8;animation:uvSel .45s ease-out}
+ .uvI .eli{width:1.5em;height:1.5em;flex:none}.uvI.on .eli,.uvM .uvB{animation:uvGl 2.6s ease-in-out infinite}.uvI b{flex:1;min-width:0;font-weight:normal;font-size:var(--cS,.84em);font-family:var(--cFS,inherit);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uvI .pp{display:flex;gap:2px}.uvI .pp i{width:5px;height:5px;background:#3a2e28;box-shadow:0 0 0 1px #000}.uvI .pp i.on{background:#ffd24a}
+ .uvI .sl{position:absolute;right:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0524a,#8a1c14);box-shadow:0 0 0 1px #2a0806}
+ @keyframes uvGl{0%,100%{filter:drop-shadow(0 0 0 #ffd24a00)}50%{filter:drop-shadow(0 0 4px #ffd24acc)}}@keyframes uvSel{from{box-shadow:0 0 0 6px #ffe6a800}to{box-shadow:0 0 0 2px #ffe6a8}}
+ .uvF{display:flex;justify-content:center;align-items:center;gap:.8em;margin-top:.3em;color:#f0dcb0}
+ .uvM{position:relative;display:inline-block;padding:.4em;background:#1c1216;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #c9962e}.uvM .seal{display:flex;position:absolute;right:-.7em;bottom:-.7em;width:1.6em;height:1.6em;align-items:center;justify-content:center;font-style:normal;color:#ffd8c8;background:radial-gradient(circle at 35% 30%,#e0524a,#8a1c14 60%,#4a0a06);border-radius:50%;box-shadow:0 0 0 2px #2a0806,2px 2px 0 #0006}
+ .uvR h4{margin:.25em 0 .1em;color:#5a1c12}.uvR .b2r{justify-content:center;margin:.25em 0}.uvR p{margin:.3em 0;line-height:1.45;font-size:var(--cS,.88em);font-family:var(--cFS,inherit);color:#3a2416!important}.uvR .uvS{font-size:var(--cS,.78em);font-family:var(--cFS,inherit);color:#6a4a2a!important}.uvR .btn{margin-top:.2em}.uvOk{font-style:normal;color:#5a1c12}.uvSl{justify-content:center;margin:.3em 0}
+ .nt2{display:flex;align-items:center;justify-content:flex-start;gap:.6em;margin:0 0 .3em;font-size:var(--cM,1.1em);font-family:var(--cFM,inherit);color:#5a1c12;text-align:left}.nr2{display:flex;gap:.6em;align-items:center;padding:.18em .5em;margin-top:.2em;background:#2a1a0e;box-shadow:inset 0 0 0 1px #5a3a18}.nr2>b{flex:none;width:2.6em;font-weight:normal;color:#ffd54a!important;text-align:center}.nr2>b.g{color:#8ae06a!important}.nr2>b.r{color:#ff8a7a!important}.nr2>b.c{color:#9ad0ff!important}.nr2 .b2r{margin:0}.nr2 .stars{color:#ffd24a}
+ .rwL{display:flex;flex-direction:column;gap:.45em}.rwR{display:grid;grid-template-columns:8.5em 1fr;gap:.8em;align-items:center;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent;border:0;border-image:var(--o-card) 12 fill / .62em repeat;box-shadow:3px 4px 0 #0005;color:#2e1a0a;padding:.5em 1em .55em}.rwR:active{filter:brightness(1.08);transform:translateY(1px)}
+ .rwA{display:flex;align-items:center;gap:.5em}.rwA .uvB{width:2.1em;height:2.1em;margin:0;flex:none}.rwA b{color:#8a1a08;font-weight:normal}.rwB{display:flex;flex-direction:column;gap:.2em;min-width:0}.rwB .b2r{margin:0}.rwD{font-size:var(--cS,.84em);font-family:var(--cFS,inherit);line-height:1.4;color:#4a3222}
+ </style>`)}
+/* 祝福、遗物、道具的说明只占一行：先去掉多余的前缀，放不下就把字缩小一点，再放不下用省略号，点一下说明能看全文 */
+{const fit=el=>{if(el.dataset.f1)return;el.dataset.f1=1;const full=el.textContent.trim();el.style.cssText+=';display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%';let s=100;while(el.scrollWidth>el.clientWidth+1&&s>72){s-=4;el.style.fontSize=s+'%'}
+   if(el.scrollWidth>el.clientWidth+1){el.dataset.full=full;el.style.cursor='help'}};
+ const run=()=>{try{document.querySelectorAll('#ovl .rwD').forEach(fit)}catch(e){}};
+ new MutationObserver(()=>requestAnimationFrame(run)).observe(document.getElementById('ovl'),{childList:true,subtree:true});
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-full]');if(t&&!e.target.closest('.rwR')){try{tip(t.dataset.full)}catch(_){}}},true);
+ document.head.insertAdjacentHTML('beforeend',`<style>.pn:has(.rwL){width:min(94%,40em)}.rwR{grid-template-columns:7.5em 1fr}.rwB{overflow:hidden}</style>`)}
+/* 设置里的按钮：文字水平、垂直都居中（字距造成的偏移用缩进补回来；不依赖字体自带的行高） */
+document.head.insertAdjacentHTML('beforeend',`<style>#ovl .setp .pxb,#ovl .setp .btn,#ovl .settab .pxb{display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1.15!important;letter-spacing:1px!important;text-indent:1px!important;padding:.38em .9em!important;min-width:2.6em;box-sizing:border-box;white-space:nowrap;vertical-align:middle}#ovl .setp .btn{padding:.5em 1.6em!important;min-width:7em}</style>`);
+/* ================= 界面修整（2026-12-17）=================
+   设置面板、滚动条、加载画面、点位弹窗字号、背包遗物/增益、身体部位图标、战斗界面布局、采集点合并成一个弹窗。 */
+{const ic=(s,c)=>`<i class="eli" style="background-image:url(${pxIcon(s,c)})"></i>`,big=(s,c)=>`<i class="uvB" style="background-image:url(${pxIcon(s,c)})"></i>`,C=(t,c,i)=>`<span class="b2c${c?' '+c:''}">${i||''}${t}</span>`;
+
+ /* ---------- 设置：固定高度、内部滚动；每个条目等高、居左、垂直居中；去掉小字提示；清晰模式和阴影一样是一行开关 ---------- */
+ const setFix=()=>{try{const p=$('ovl').querySelector('.setp');if(!p)return;/* 固定高度，哪一页都一样高，多出来的在里面滚 */[['height','15.5em'],['max-height','62vh'],['overflow-y','auto'],['box-sizing','border-box'],['flex','none']].forEach(([k,v])=>p.style.setProperty(k,v,'important'));p.querySelectorAll('.setn').forEach(e=>e.remove());
+   const cb=p.querySelector('[data-a=crispT]');if(cb&&!cb.dataset.row){const on=/开/.test(cb.textContent),row=document.createElement('div');row.className='sv';row.innerHTML=`<span>清晰模式</span><div class="sspd"><button class="pxb${on?' on':''}" data-a="crispSet" data-i="1">开</button><button class="pxb${on?'':' on'}" data-a="crispSet" data-i="0">关</button></div>`;const host=cb.closest('.sv');host.parentNode.insertBefore(row,host);host.style.display='none';cb.dataset.row=1}
+   /* 只有按钮的条目也补上标题，和别的条目一个样 */
+   const NM={tutAgain:'引导',achUI:'成就',savOut:'存档码',savIn:'读取存档',toMenu:'主菜单'};p.querySelectorAll('.sv.sbtn').forEach(sv=>{if(sv.style.display=='none'||sv.dataset.sp)return;sv.dataset.sp=1;const bs=[...sv.querySelectorAll('button')];if(!bs.length)return;const par=sv.parentNode;bs.forEach(b=>{const r=document.createElement('div');r.className='sv';const t=document.createElement('span');t.textContent=NM[b.dataset.a]||'';const w=document.createElement('div');w.className='sspd';b.className='pxb';w.appendChild(b);r.appendChild(t);r.appendChild(w);par.insertBefore(r,sv)});sv.remove()})}catch(e){console.warn('setFix',e)}};
+ {const _su=setUI;setUI=function(){const r=_su.apply(this,arguments);setFix();return r}}
+ {const _st=ACT.setTab;ACT.setTab=function(){const r=_st.apply(this,arguments);setFix();return r}}
+ ACT.crispSet=v=>{const cb=document.querySelector('#ovl [data-a=crispT]'),on=cb&&/开/.test(cb.textContent);if(!cb||(+v==1)==on)return;ACT.crispT()};
+
+ /* ---------- 加载画面：像素画的血月夜（星空、带环形山的月亮、云、松林剪影），和游戏一个画风 ---------- */
+ const moonBG=(()=>{let url=null;return()=>{if(url)return url;const W=240,H=135,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');let sd=11;const R=()=>{sd=(sd*16807)%2147483647;return (sd&0xffffff)/0x1000000};
+   /* 天：上黑下暗红，用抖点过渡，不用平滑渐变 */
+   const SK=['#07040a','#0d060c','#150810','#1e0a12','#2a0d13','#381014'];for(let y=0;y<H;y++)for(let X=0;X<W;X++){const t=y/H*(SK.length-1),i=Math.floor(t),f=t-i;x.fillStyle=SK[Math.min(SK.length-1,i+(((X*7+y*13)%8)/8<f?1:0))];x.fillRect(X,y,1,1)}
+   for(let i=0;i<70;i++){const X=R()*W|0,Y=R()*H*.6|0;x.fillStyle=R()<.2?'#ffd8c0':'#8a5a5a';x.fillRect(X,Y,1,1)}
+   /* 月亮：三圈光晕 + 明暗面 + 环形山 */
+   const cx=120,cy=44,r=24;[[r+18,'#3a0f12'],[r+11,'#4e1214'],[r+5,'#6a1816']].forEach(([rr,c])=>{x.fillStyle=c;for(let y=-rr;y<=rr;y++)for(let X=-rr;X<=rr;X++)if(X*X+y*y<=rr*rr&&((X+y)&1))x.fillRect(cx+X,cy+y,1,1)});
+   for(let y=-r;y<=r;y++)for(let X=-r;X<=r;X++){const d=Math.hypot(X,y);if(d>r)continue;const l=(-X*.55-y*.6)/r+.25+(R()-.5)*.08;x.fillStyle=l>.55?'#f0786a':l>.2?'#d8483e':l>-.15?'#b02a26':l>-.5?'#861c1c':'#5c1216';x.fillRect(cx+X,cy+y,1,1)}
+   [[-9,-6,5],[7,4,6],[-2,10,3],[10,-10,3],[-13,7,2],[2,-13,2]].forEach(([a,b,rr])=>{for(let y=-rr;y<=rr;y++)for(let X=-rr;X<=rr;X++){const d=Math.hypot(X,y);if(d>rr||Math.hypot(a+X,b+y)>r-1)continue;x.fillStyle=d>rr-1?(X+y<0?'#6a1418':'#e86a5c'):'#9a2222';x.fillRect(cx+a+X,cy+b+y,1,1)}});
+   /* 云带：横着的暗条，遮住月亮一角 */
+   [[60,58,70,'#1c080e'],[150,36,56,'#200a10'],[20,30,40,'#16060c'],[170,66,60,'#1a070d']].forEach(([X0,Y0,L,c])=>{x.fillStyle=c;for(let k=0;k<4;k++){const o=[0,6,2,10][k],l=L-[0,14,8,22][k];x.fillRect(X0+o,Y0+k*2-3,l,2)}});
+   /* 松林剪影：两层 */
+   [['#12070a',104,.9],['#070305',116,1.25]].forEach(([c,base,sc],li)=>{x.fillStyle=c;for(let X0=-6;X0<W+6;X0+=li?9:7){const h=(14+R()*16)*sc|0,w=(5+R()*3)*sc|0;for(let y=0;y<h;y++){const ww=Math.max(1,Math.round(w*(y/h)*(1-.25*((y%5)<2?1:0))));x.fillRect(X0-ww,base-h+y,ww*2+1,1)}}x.fillRect(0,base,W,H-base)});
+   url=cv.toDataURL();return url}})();
+ {const st=document.createElement('style');document.head.appendChild(st);const apply=()=>{try{st.textContent=`#ldv{background:#07040a url(${moonBG()}) center/cover no-repeat!important;image-rendering:pixelated}#ldv::before{display:none!important}`}catch(e){}};apply()}
+
+ /* ---------- 身体部位：每个部位自己的像素图标（材料图标也跟着用这一套） ---------- */
+ const BIC=(()=>{const P={k:'#2a1810',s:'#f0c8a0',d:'#c8946a',r:'#c8362c',R:'#7a1a14',o:'#ff8a7a',w:'#f8f4ec',b:'#6ab8e8',B:'#b8e0f8',p:'#46307a',q:'#7a5ab8',n:'#f6dcd4',i:'#4a7ad0',l:'#e89a9a',L:'#b85a5a',v:'#8a3a2a',V:'#b85a40'},
+   A={hair:['....pp......','...pqqp.....','..pqpqqp....','..pqpqpqp...','...pqpqpq...','...pqpqpqp..','....pqpqpq..','....pqpqpp..','.....pqpqp..','.....ppqp...','......pp....'],
+    nail:['............','....kkkk....','...knnnnk...','..knnwnnnk..','..knwnnnnk..','..knnnnnnk..','..knnnnnnk..','..kssssssk..','..ksssdssk..','..kssssssk..','...kkkkkk...'],
+    tear:['............','.....bb.....','.....bb.....','....bbbb....','....bBbb....','...bbBbbb...','...bBbbbb...','...bbbbbb...','...bbbbbb...','....bbbb....'],
+    blood:['............','.....rr.....','.....rr.....','....rrrr....','....rorr....','...rrorrr...','...rorrrR...','...rrrrrR...','...rrrrRR...','....RRRR....'],
+    eyeL:['............','............','...kkkkkk...','..kwwwwwwk..','.kwwiiiiwwk.','.kwiwkkiiwk.','.kwiikkiiwk.','.kwwiiiiwwk.','..kwwwwwwk..','...kkkkkk...'],
+    eyeR:['............','............','...kkkkkk...','..kwwwwwwk..','.kwwiiiiwwk.','.kwiikkwiwk.','.kwiikkiiwk.','.kwwiiiiwwk.','..kwwwwwwk..','...kkkkkk...'],
+    tongue:['............','..kkkkkkkk..','..kRRRRRRk..','...krrrrk...','...kroRrk...','...krrRrk...','...krrRrk...','...krrrrk...','....krrk....','.....kk.....'],
+    ear:['....kkkk....','...kssssk...','..kssddssk..','..ksdssdsk..','..ksdsssdk..','..kssdssdk..','...ksdsdk...','...kssdsk...','....kssk....','....ksdk....','.....kk.....'],
+    lung:['.....kk.....','.....kk.....','..kk.kk.kk..','.kllkkkkllk.','.kllllllllk.','kllLllllLllk','kllllllllllk','klLllllllLlk','kllllkklllLk','.kllk..kllk.','..kk....kk..'],
+    liver:['............','............','..kkkkkk....','.kvvvvvvkk..','kvVVvvvvvvk.','kvVvvvvvvvvk','kvvvvvvvvvk.','.kvvvvvvkk..','..kkvvkk....','....kk......'],
+    armL:['.........kk.','........kssk','.......kssk.','......kssk..','.....kssk...','....ksdk....','...kssk.....','..kssk......','.ksssk......','kssssk......','kskskk......','.k.k........'],
+    legL:['..kkkk......','..kssk......','..kssk......','..kssk......','..ksdk......','..kssk......','..kssk......','..kssk......','..ksskkk....','..kssssssk..','..kkkkkkkk..'],
+    head:['...pppppp...','..pqqqqqqp..','.pqqssssqqp.','.pqssssssqp.','.pskksskksp.','.pssssssssp.','..kssddssk..','..kssRRssk..','...kssssk...','....kkkk....'],
+    torso:['..kk....kk..','.ksskkkkssk.','kssssssssssk','kssdssssdssk','.kssssssssk.','.kssssssssk.','..kssddssk..','..kssssssk..','..kssssssk..','..kssssssk..','..kkkkkkkk..'],
+    heart:['............','..kk...kk...','.krrk.krrk..','krorrkrrrrk.','krrrrrrrrRk.','krrrrrrrrRk.','.krrrrrrRk..','..krrrrRk...','...krrRk....','....kRk.....','.....k......']};
+   A.armR=A.armL.map(r=>[...r.padEnd(12,'.')].reverse().join(''));A.legR=A.legL.map(r=>[...r.padEnd(12,'.')].reverse().join(''));const cache={};
+   return k=>{if(cache[k])return cache[k];const rows=A[k];if(!rows)return '';const cv=document.createElement('canvas');cv.width=cv.height=12;const x=cv.getContext('2d');rows.forEach((row,y)=>[...row].forEach((c,X)=>{if(P[c]){x.fillStyle=P[c];x.fillRect(X,y,1,1)}}));return cache[k]=cv.toDataURL()}})();
+ try{if(typeof MIC!='undefined'&&MIC.mat){const _m=MIC.mat;MIC.mat=function(mi){const m=MAT[mi];if(m&&m.body){const u=BIC(m.body);if(u)return u}return _m.apply(this,arguments)}}}catch(e){}
+
+ /* ---------- 背包：遗物、增益改成一条一行（图标 + 名字 | 带名字的数字格 + 一句话） ---------- */
+ const nums=d=>{const out=[];String(d).replace(/([一-龥]{2,6}?)\s?([+＋\-−]\s?\d+(?:\.\d+)?\s?%?)/g,(m,w,v)=>{w=w.replace(/^(我方|所有|每个|全体|本卷|战斗中|获得|的)+/,'');if(w&&out.length<2)out.push(C(w+' '+v.replace(/\s/g,''),/^[-−]/.test(v)?'r':'g'))});return out.join('')};
+ const kic=t=>/^祝福/.test(t)?['rune','#ffd24a']:/^抽取/.test(t)?['bubbles','#9ad0ff']:/^护心/.test(t)?['cross','#6fe28a']:/^伙伴/.test(t)?['ring','#ff8ad8']:/^悬赏/.test(t)?['coin','#ffd24a']:/^原初/.test(t)?['rune','#e8dcc0']:/^下一局/.test(t)?['hourglass','#9ad0ff']:/^永久/.test(t)?['gem','#6fe2c8']:/^阵容/.test(t)?['shield','#7ab8ff']:/^场景/.test(t)?['cloud','#b0c0d0']:['star','#ffd24a'];
+ const relIc=d=>/攻击/.test(d)?['sword','#ff8a6a']:/防御|护盾/.test(d)?['shield','#7ab8ff']:/能量/.test(d)?['bolt','#ffd24a']:/生命|核心|回复/.test(d)?['cross','#6fe28a']:/金/.test(d)?['coin','#ffd24a']:/暴击/.test(d)?['star','#ff8a6a']:/吸血/.test(d)?['drop','#e0524a']:/速度/.test(d)?['feather','#9ad0ff']:['ring','#c8a0ff'];
+ {const _cu=collUI;collUI=function(){const r=_cu.apply(this,arguments);try{const o=$('ovl');
+   if(UI.bagT=='buff'){const bf=o.querySelector('.bf');if(bf&&!bf.dataset.r2){bf.dataset.r2=1;const rows=[...bf.querySelectorAll('.row')].map(e=>[e.querySelector('b').textContent,e.querySelector('span').textContent,e.querySelector('small').textContent]);
+     if(bf.parentNode&&bf.parentNode.classList.contains('cg'))bf.parentNode.className='';bf.className='rwL';bf.innerHTML=rows.map(([t,d,sc])=>{const I=kic(t);let chips=C(sc,'',ic('hourglass','#e8dcc0')),desc=d;
+      if(/^抽取/.test(t)){chips=C('材料最高 '+G.lv+'★','y',ic('star','#ffd24a'))+C('能量上限 +'+Math.ceil(G.lv/2),'g',ic('bolt','#ffd24a'))+C('每回合回能 +'+Math.floor(G.lv/2),'g',ic('bolt','#9ad0ff'))+C(sc,'');desc=''}else chips=nums(d)+chips;
+      return `<div class="rwR rwS"><span class="rwA">${big(I[0],I[1])}<b>${t}</b></span><span class="rwB"><span class="b2r">${chips}</span>${desc?`<span class="rwD">${desc}</span>`:''}</span></div>`}).join('')}}
+   if(UI.bagT=='rel'){const cg=o.querySelector('.pb .cg');if(cg&&(G.rel||[]).length&&!cg.dataset.r2){cg.dataset.r2=1;cg.className='rwL';cg.innerHTML=G.rel.map(k=>{const R_=RELS[k];if(!R_)return '';const I=relIc(R_.d),qc=ITQC[R_.q+1];return `<div class="rwR rwS"><span class="rwA">${big(I[0],I[1])}<b>${R_.n}</b></span><span class="rwB"><span class="b2r"><span class="b2c" style="border-color:${qc};color:${qc}">${ITQ[R_.q+1]}</span>${nums(R_.d)}${C('整局','',ic('rune','#e8dcc0'))}</span><span class="rwD">${R_.d}</span></span></div>`}).join('')}}
+  }catch(e){console.warn('bag2',e)}return r}}
+
+ /* ---------- 采集点：只留一个弹窗。玩法、难度、失败、工具、奖励都写在地图上点开的那个弹窗里，点「前往」直接开始 ---------- */
+ {const _ni=nodeInfoHTML;nodeInfoHTML=function(n){try{if(n.t=='mini'&&n.mg==null&&!n.bk&&!n.res)n.mg=R(MG.length);if(n.t=='mini'&&n.mg!=null&&!n.bk&&!n.res){const g=MG[n.mg],tk=mgTool(g.c),st=Math.max(1,Math.min(5,Math.round(g.d*2)));let hint='';try{hint=mgHintT(g).replace('{g}',g.g).replace('{b}',g.b)}catch(e){}
+    return `<div class="nrow"><b>玩法</b><span>${MGC[g.c][0]} · ${MGE[g.e]}${hint?'：'+hint:''}</span></div><div class="nrow"><b>难度</b><span class="stars">${'★'.repeat(st)}</span></div><div class="nrow"><b>失败</b><span class="${g.p!='none'?'bd':''}">${{none:'无惩罚',hurt:'核心受伤',fight:'惊动怪物，进入战斗'}[g.p]}</span></div>${tk?`<div class="nrow"><b>工具</b><span>${ITM[tk].n}（奖励 +${{1:20,3:50,5:100}[ITM[tk].q]}%）</span></div>`:''}<div class="nrow"><b>奖励</b><span><i class="gS">S</i> 两份材料+稀有道具+配方线索　<i class="gA">A</i> 材料+道具　<i class="gB">B</i> 材料　<i class="gC">C</i> 金币　另有机会掉能力碎片</span></div>`}}catch(e){console.warn('mini1',e)}return _ni.apply(this,arguments)}}
+ try{if(typeof mgUI=='function'){const _mg=mgUI;mgUI=function(){const n=G.map.nodes[G.cur],fresh=n&&n.mg!=null&&!n.bk&&!n.res;const r=_mg.apply(this,arguments);if(fresh){try{const o=$('ovl');o.style.visibility='hidden';ACT.mgGo();setTimeout(()=>{o.style.visibility=''},60)}catch(e){$('ovl').style.visibility='';console.warn('mini2',e)}}return r}}}catch(e){}
+
+ /* ---------- 战斗界面：速度按钮跟着「结束回合」走（不再叠在上面）；预测面板上移并放大字；出手顺序条换成铁边皮底并写明是出手顺序 ---------- */
+ const place=()=>{try{const b=$('spdBtn'),e=document.querySelector('#game [data-a=end]'),g=$('game');if(!b||!e||!g)return;const er=e.getBoundingClientRect(),gr=g.getBoundingClientRect();if(er.width<4)return;const sc=gr.width/(g.offsetWidth||gr.width)||1;b.style.right=Math.round((gr.right-er.right)/sc+ (er.width/sc-b.offsetWidth)/2)+'px';b.style.bottom=Math.round((gr.bottom-er.top)/sc+8)+'px';/* 预测面板：字尽量大，但顶上不能出屏 */const p=$('pred');if(p&&p.offsetHeight>4){const key=p.offsetHeight+'|'+gr.height+'|'+p.textContent.length;if(p._fk!=key){let f=1.28;p.style.setProperty('font-size',f+'em','important');while(f>.9&&(p.getBoundingClientRect().top-gr.top<6*sc||p.scrollHeight>p.clientHeight+2)){f-=.06;p.style.setProperty('font-size',f.toFixed(2)+'em','important')}p._fk=p.offsetHeight+'|'+gr.height+'|'+p.textContent.length}}}catch(_){}};
+ setInterval(place,700);window.addEventListener('resize',()=>setTimeout(place,120));
+
+ document.head.insertAdjacentHTML('beforeend',`<style>
+ /* 设置 */
+ #ovl .pb.setp{height:min(58vh,15.5em)!important;max-height:none!important;overflow-y:auto!important;box-sizing:border-box}
+ #ovl .setsec .sv,#ovl .setsec label.sv{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:1em!important;height:3.5em;min-height:3.5em;box-sizing:border-box;padding:0 .4em!important;margin:0!important;border-top:0!important;border-bottom:2px dashed #6a462055}
+ #ovl .setsec .sv:last-child{border-bottom:0}
+ #ovl .setsec .sv>span{flex:none;width:6.5em;min-width:6.5em;text-align:left;color:#5a1c12;line-height:1.2}
+ #ovl .setsec .sv .sspd{flex:0 1 auto!important;flex-wrap:nowrap!important;align-items:center;gap:.5em!important;padding:.3em .4em!important;margin:0!important;overflow-x:auto;max-width:100%;border:8px solid transparent;border-image:var(--u-iron2) 5 / 8px repeat;background:var(--u-hide) 0 0/128px 128px;background-clip:padding-box}
+ #ovl .setsec .sv input[type=range]{flex:1 1 auto;margin:0!important;align-self:center}
+ #ovl .setsec .sv>b{flex:none;align-self:center}
+ /* 滚动条：铁轨 + 铜滑块，哪儿都不出现系统自带的那种 */
+ #game *{scrollbar-width:thin;scrollbar-color:#b8862e #2a1a10}
+ #game ::-webkit-scrollbar{width:10px;height:10px;background:transparent}
+ #game ::-webkit-scrollbar-track{background:#2a1a10;box-shadow:inset 0 0 0 2px #0e0806,inset 0 0 0 3px #5a4030;border-radius:0}
+ #game ::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#f0d080 0 20%,#c9962e 20% 70%,#7a5418 70%);box-shadow:inset 0 0 0 2px #1c1008;border-radius:0;min-height:28px}
+ #game ::-webkit-scrollbar-thumb:active{background:linear-gradient(90deg,#fff0b0 0 20%,#e0b040 20% 70%,#8a6420 70%)}
+ #game ::-webkit-scrollbar-button{display:none;width:0;height:0}#game ::-webkit-scrollbar-corner{background:#2a1a10}
+ /* 点位弹窗：标题在最上面的横幅里，比正文大一号；正文、标签、特殊格子的说明统一字号 */
+ #ovl .pn .ph.nph{font-size:var(--cM,1.18em);font-family:var(--cFM,inherit)!important;white-space:nowrap}#ovl .pn .ph.nph>.nic{display:none!important}
+ /* 标签：浅底深字，和羊皮面板一套；绿=加成 黄=重点 红=代价 */
+ .b2c{background:#f4e8c8!important;border:2px solid #5a3a1a!important;color:#2a1808!important;box-shadow:inset 0 -2px 0 #e2d0a0}.b2c.g{background:#dfeec4!important;border-color:#4a7a2a!important;color:#1f4a14!important;box-shadow:inset 0 -2px 0 #c4dca4}.b2c.y{background:#f8e2a2!important;border-color:#a8742a!important;color:#4a2e06!important;box-shadow:inset 0 -2px 0 #e8c878}.b2c.r{background:#f5d0c6!important;border-color:#a8322a!important;color:#701610!important;box-shadow:inset 0 -2px 0 #e4b0a4}
+ .b2c *{color:inherit!important}.b2c .eli,.b2c i[style*=background-image]{filter:drop-shadow(1px 0 0 #2a1808) drop-shadow(-1px 0 0 #2a1808) drop-shadow(0 1px 0 #2a1808) drop-shadow(0 -1px 0 #2a1808)}
+ .b2t{color:#5a3210!important;font-size:var(--cS,.86em);font-family:var(--cFS,inherit)!important}#ovl .pn .ph.nph>span{white-space:nowrap}
+ #ovl .pn.node .ndesc,#ovl .pn.node .nrow>b,#ovl .pn.node .nrow>span,#ovl .pn.node .nrow.ter>b,#ovl .pn.node .nrow.ter>span,#ovl .npb .nrow>b,#ovl .npb .nrow>span{font-size:1em!important;line-height:1.5!important;font-family:var(--cFM,inherit)!important}
+ #ovl .pn .chc>b{font-size:var(--cM,1.1em);font-family:var(--cFM,inherit)!important}#ovl .pn .chc>span{font-size:1em!important;line-height:1.45}
+ #ovl .nrow .gS{color:#a8740a!important}#ovl .nrow .gA{color:#2a7a30!important}#ovl .nrow .gB{color:#245a9a!important}#ovl .nrow .gC{color:#6a5848!important}#ovl .nrow .gS,#ovl .nrow .gA,#ovl .nrow .gB,#ovl .nrow .gC{font-style:normal;font-weight:bold;text-shadow:none!important}
+ /* 卡片：同一排等高，说明写全；按钮和标签字号统一 */
+ #ovl .cg{align-items:stretch!important}#ovl .cg>.mc{display:flex;flex-direction:column}#ovl .cg>.mc>.ft2{margin-top:auto!important;padding-top:.4em}
+ #ovl .mc .mt{white-space:normal!important;overflow:visible!important;line-height:1.4}
+ #ovl .mc .ft2 .btn,#ovl .mc .ft2 .tag,#ovl .mc .ft2>span,#ovl .mc .ft2::after{font-size:var(--cS,.9em)!important;line-height:1.3!important}
+ #ovl .mc .ft2 .btn{padding:.3em .6em!important;min-height:0!important}
+ .rwR.rwS{cursor:default}.rwR.rwS:active{filter:none;transform:none}
+ .kl{font-style:normal;font-size:var(--cS,.78em);font-family:var(--cFS,inherit);color:#7a4a2a;margin-right:.3em}.kk small .kl{margin-left:0}
+ /* 流派面板和身体面板一样高 */
+ #ovl .pn:has(.schg){height:min(74vh,26.3em)!important;display:flex!important;flex-direction:column}#ovl .pn:has(.schg) .pb{flex:1 1 auto;min-height:0;height:auto!important;max-height:none!important;overflow-y:auto}
+ /* 战斗 */
+ #spdBtn{font-size:1em!important;width:3.3em!important;height:1.9em!important}
+ #pred{bottom:calc(100% + 2em)!important;font-size:var(--cL,1.28em);font-family:var(--cFS,inherit)}
+ #spd{gap:.3em!important;padding:.25em .4em .5em;align-items:center}
+ #spd::before{content:'出手顺序';flex:none;font-size:var(--cS,.72em);font-family:var(--cFS,inherit);color:#ffe9a8;padding:.2em .5em;margin-right:.2em;border:6px solid transparent;border-image:var(--u-iron2) 5 / 6px repeat;background:var(--u-hide) 0 0/128px 128px;background-clip:padding-box;text-shadow:1px 1px 0 #000}
+ #spd .sc{width:3.1em!important;font-size:var(--cS,.78em);font-family:var(--cFS,inherit)!important;padding:.1em 0!important;border:6px solid transparent;border-image:var(--u-iron2) 5 / 6px repeat;background:var(--u-hide) 0 0/128px 128px!important;background-clip:padding-box!important;box-shadow:none!important;color:#ffe9b8!important;text-shadow:1px 1px 0 #000}
+ #spd .sc.e{color:#ffc0b0!important;filter:hue-rotate(-18deg) saturate(1.3)}#spd .sc.on{box-shadow:0 0 0 2px #fff3a0!important;transform:translateY(.2em)!important}
+ #spd .sc i{font-size:var(--cS,.9em);font-family:var(--cFS,inherit)!important;color:#9ad8ff!important}#spd .sc i::before{content:'速 ';color:#c8b898;font-size:var(--cS,.85em);font-family:var(--cFS,inherit)}
+ /* 电脑大屏上气泡跟着窗口放大 */
+ #bz .bub{font-size:max(.9em,1.1vw)!important}
+ </style>`)}
+/* ================= 没遇到缝衣人之前：哪儿都不透露「身体能拆、能缝」 ================= */
+{const LK=()=>{try{const s=bodyState();return !(s.tier>0||(s.lost||[]).length>0)}catch(e){return false}};window.bodyLK=LK;
+ const _cl=campLabs;campLabs=function(){const r=_cl.apply(this,arguments);try{if(LK()){const e=$('campLab').querySelector('[data-k=stitch]');if(e)e.innerHTML='<b>旧木台</b>'}}catch(e){}return r};
+ const _ca=campAct;campAct=function(k){if(k=='stitch'&&LK()){try{sfx('click')}catch(e){}tip('一张落了灰的旧木台，上面什么也没有。');return}return _ca.apply(this,arguments)};ACT.campAct=k=>campAct(k);
+ const _bh=bookHTML;bookHTML=function(k){let h=_bh.apply(this,arguments);if(!LK()||!h)return h;try{const d=document.createElement('div');d.innerHTML=h;const bad=/缝合台|身体部位|祭献|修复身体|缝进|缝出|缝衣人/;
+   d.querySelectorAll('tr,li,p').forEach(e=>{const t=e.textContent;if(e.tagName=='TR'&&e.cells[0]&&e.cells[0].textContent.trim()=='镜子'){e.cells[1].textContent='照一照自己，看看现在的样子';return}if(bad.test(t)&&!e.querySelector('tr,li,p'))e.remove()});h=d.innerHTML}catch(e){}return h}}
 /* ================= 3D：像素渲染管线 ================= */
 const PXF='"Fusion Pixel 12px Proportional SC",monospace';
 function init3D(){try{if(typeof THREE=='undefined')throw new Error('three.js 未加载');
@@ -14265,7 +14494,9 @@ document.head.insertAdjacentHTML('beforeend','<style>#cineUI.vig.v2 .cap{bottom:
 V.rd=rd;
 function memScenes(){const o={};try{if(V.B3&&V.B3.sc)o.battle=V.B3.sc}catch(e){}try{if(V.camp&&V.camp.sc)o.camp=V.camp.sc}catch(e){}return o}
 function memTrim(mode){const S=memScenes();for(const k in S){if(k==mode)continue;S[k].traverse(l=>{if(l.isLight&&l.shadow&&l.shadow.map){l.shadow.map.dispose();l.shadow.map=null;l.shadow.needsUpdate=true}})}}
-{const _sm=setMode;setMode=function(m){const r=_sm.apply(this,arguments);try{memTrim(m)}catch(e){console.warn('memTrim',e)}return r}}
+/* ③ 出发以后营地整个场景（树林、动物、家具）用不上了，放掉；回营地时在加载画面后面重搭。之前它一整局都占着内存。 */
+function campFree(){try{if(!V.camp||UI.mode=='camp')return;const sc=V.camp.sc;sc.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.isLight&&o.shadow&&o.shadow.map){o.shadow.map.dispose();o.shadow.map=null}});try{if(sc.background&&sc.background.dispose)sc.background.dispose()}catch(e){}V.camp=null;try{CAMP.O=null;CAMP.petM=null;CAMP.den=null;CAMP.objs=[]}catch(e){}try{if(typeof FAN!='undefined')FAN.reset()}catch(e){}}catch(e){console.warn('campFree',e)}}
+{const _sm=setMode;setMode=function(m){const r=_sm.apply(this,arguments);try{memTrim(m)}catch(e){console.warn('memTrim',e)}if(m!='camp'&&m!='menu')setTimeout(campFree,2500);return r}}
 V.memInfo=()=>({geo:rd.info.memory.geometries,tex:rd.info.memory.textures,prog:rd.info.programs?rd.info.programs.length:0,tri:rd.info.render.triangles,calls:rd.info.render.calls});
 {const cv=rd.domElement;
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();V.ctxLost=1;try{const d=loadScr.on();const m=d.querySelector('.ldm');if(m)m.textContent='画面恢复中…'}catch(_){}},false);
